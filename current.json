@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "release": "34e06649e112e85ef70f09d2a57579091a78eeba1c0c7437134a0608292454c3",
+  "release": "55169a72a3f463dd52fb0f1ca7a0a5dfe601ff7aada26b04c806baf6270ad69f",
   "raw_sha256": "93c84bee47ce5b9e36122c21b697f652bb7d74fd7432437bf8fe895418518656",
-  "inputs_sha256": "63775cf8794e6fec683a3a42f1e87196cd50ea05d49ab232b562ca2ecf0fe744",
-  "output_sha256": "4712c5830c8ac8a952c11e30cac25ac5aee91abfc9c2a5bae22021476665d30f",
-  "script": "versions/34e06649e112e85ef70f09d2a57579091a78eeba1c0c7437134a0608292454c3/game.modded.js",
+  "inputs_sha256": "dd4490076d2425797335c98ac9be84a2316223fd3a76a56536894321f874927e",
+  "output_sha256": "7f8799d383b3c791efc14a9be2cc605a1e94f64fc38c50c80aad0e55ab4c1765",
+  "script": "versions/55169a72a3f463dd52fb0f1ca7a0a5dfe601ff7aada26b04c806baf6270ad69f/game.modded.js",
   "source_url": "https://devast.io/js/u86nYlvtmJS6lWntVKCCO.js",
   "source_candidates": [
     "https://devast.io/js/u86nYlvtmJS6lWntVKCCO.js"
   ],
-  "activated_at": "2026-11-28T19:52:52.633283+00:00",
-  "previous_release": "025651aa2d3a1300a9d65961de05d8e079540f6460427df6c82a6177016e5643",
+  "activated_at": "2026-11-29T00:45:09.217582+00:00",
+  "previous_release": "34e06649e112e85ef70f09d2a57579091a78eeba1c0c7437134a0608292454c3",
   "validation": "passed",
   "live_server": "not_tested",
   "publication": "github",
-  "mod_bundle_sha256": "a7cd5fb34ec94b5c68cec7b9aa2a991a2dda377b316f038098480c473b30425e",
+  "mod_bundle_sha256": "678071c4e22a0bb91a917e9291c9f3b041d68fdacf7108f030122956c1ce7ac8",
   "resource_override_sha256": "f015cf5b504b73d50fa7524dc6cf88fb0c34f98fa990ac02840a5ddd660d0b0a"
 }
