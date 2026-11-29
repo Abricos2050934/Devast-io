@@ -1,6 +1,6 @@
 {
-  "baseline": "baselines/native-2026-11-24-current.js.gz",
-  "sha256": "f486858e2155cc0cca5f95fa66e0ecd6f7c8a670cc62b655e8dac0bf06724930",
-  "source_url": "https://devast.io/js/SoU74f1CSGBLrnN70LACrWeKIQ.js",
+  "baseline": "baselines/native-2026-11-24-2002.js.gz",
+  "sha256": "f9f94b979a4f597d0de2686cf5c41f2d65687b03476072b1b32802f82c92f214",
+  "source_url": "https://devast.io/js/ZfEmnNKOgaFxkz1h9KeG.js",
   "game_version": "0.35.3026"
 }

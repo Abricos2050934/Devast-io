@@ -892,7 +892,14 @@ function __installDevastMod(B) {
         const anchor=MOD.mouseFovEnable?GetAllTargets.mouseMapCords:self,range=MOD.mouseFovEnable?MOD.mouseFov:MOD.aimMaxRange;
         const heldPlayer=held&&GetAllTargets.players[held.id]===held;
         const permitted=held&&(heldPlayer?MOD.target!=='ghouls'&&this.isPlayerCandidate(held):MOD.target!=='players'&&GetAllTargets.ghouls[held.id]===held);
-        if(held&&held.active&&permitted&&Math.hypot(held.x-anchor.x,held.y-anchor.y)<=range)target=held;
+        if(MOD.mouseFovEnable&&MOD.VideoAimEnabled){
+          // Reuse the original filters/range checks, with a separate scoring
+          // receiver so its stick bonus and hold timer cannot override the cursor.
+          const selector=this._cursorSelector||(this._cursorSelector=Object.create(this));
+          selector.targetPlayer=null;selector._heldTarget=null;selector._heldUntil=0;
+          target=selector.findNearestPlayerTo(anchor,range);
+        }
+        else if(held&&held.active&&permitted&&Math.hypot(held.x-anchor.x,held.y-anchor.y)<=range)target=held;
         else target=this.findNearestPlayerTo(anchor,range);
       }
     }
@@ -1372,9 +1379,9 @@ function __installDevastMod(B) {
     };
   }
   function cursorWorld(cursor = mouse || GetAllTargets.mousePosition) {
-    // Canvas backing pixels already encode the graphics density. Use the
-    // native camera scale here so that density is not applied twice.
-    const v = B.view(), can = v.ctx?.canvas || document.getElementById('can');
+    // Undo the same camera * graphics-density projection used by at().
+    // Backing pixels from the canvas rectangle still include this density.
+    const v = view(), can = v.ctx?.canvas || document.getElementById('can');
     if (!can || !(v.scale > 0)) return null;
     const r = can.getBoundingClientRect();
     if (!r.width || !r.height) return null;
@@ -1686,7 +1693,7 @@ function __installDevastMod(B) {
     const ratio=canvas.width/rect.width,height=canvas.height/ratio,compact=height<550;
     const number=(value)=>value===null?'—':value.toFixed(1)+' ms';
     const active=MOD.VideoAimEnabled&&MOD.AdaptiveAimEnabled;
-    const source=timing.source==='measured'?timing.samples+' зам.':'задано';
+    const source=timing.source==='measured'?timing.samples+' зам.':timing.source==='network-estimate'?'оценка сети':'задано';
     const avg='avgPing: '+number(timing.avgPing)+' ('+source+(compact&&!active?'; режим выкл.':'')+')';
     const lines=compact?[avg,'currentPing: '+number(timing.currentPing)+'  deltaPing: '+number(timing.deltaPing),'delay: '+number(timing.totalDelayMs)+'  lead: '+number(timing.leadMs)]:[
       avg,'currentPing: '+number(timing.currentPing),'deltaPing: '+number(timing.deltaPing),

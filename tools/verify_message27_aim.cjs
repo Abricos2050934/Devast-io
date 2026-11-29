@@ -84,8 +84,11 @@ function verifyMessage27Aim(m,n,s,reference){
      // rectangle; the uploaded overlay used raw client coordinates. Validate
      // the host mapping directly instead of treating that correction as a
      // regression of the imported renderer.
-     const rect=n.ctx.canvas.getBoundingClientRect(),mouse={x:(point.x-rect.left)*n.ctx.canvas.width/rect.width/view.scale-view.x,y:(point.y-rect.top)*n.ctx.canvas.height/rect.height/view.scale-view.y};
+     const rect=n.ctx.canvas.getBoundingClientRect(),pixelScale=view.scale*ratio;
+     const mouse={x:(point.x-rect.left)*n.ctx.canvas.width/rect.width/pixelScale-view.x,y:(point.y-rect.top)*n.ctx.canvas.height/rect.height/pixelScale-view.y};
      check(Math.abs(m.targets.mouseMapCords.x-mouse.x)<1e-9&&Math.abs(m.targets.mouseMapCords.y-mouse.y)<1e-9,'Canvas screen-to-world coordinates differ');
+     const projected={x:rect.left+(m.targets.mouseMapCords.x+view.x)*pixelScale*rect.width/n.ctx.canvas.width,y:rect.top+(m.targets.mouseMapCords.y+view.y)*pixelScale*rect.height/n.ctx.canvas.height};
+     check(Math.abs(projected.x-point.x)<1e-9&&Math.abs(projected.y-point.y)<1e-9,'Cursor projection does not round-trip through native backing pixels');
      check(JSON.stringify(m.targets.cameraCenter)===JSON.stringify(ref.targets.cameraCenter),'Uploaded camera center differs');
      // Resume the original source-equivalence comparison with cursor FOV
      // disabled: its historical raw-client mapping is deliberately different.

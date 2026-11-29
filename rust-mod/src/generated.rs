@@ -14921,6 +14921,7 @@ fn f_118(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
                     Err(e) => return Err(e),
                 };
             }
+            let network_ping = super::latency::browser_rtt(&env);
             let _ = op(
                 "init",
                 &[env.clone(), s("currentPing"), {
@@ -14952,7 +14953,7 @@ fn f_118(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
                         }
                     };
                     if nullish(&v1817) {
-                        V::NULL
+                        network_ping.map(n).unwrap_or(V::NULL)
                     } else {
                         v1817
                     }
@@ -14995,6 +14996,8 @@ fn f_118(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
                                 prop(get(&env, "rttSamples")?, s("length"))?,
                             ],
                         )?
+                    } else if let Some(estimate) = network_ping {
+                        n(estimate)
                     } else {
                         {
                             let v1825 = u();
@@ -15201,6 +15204,8 @@ fn f_118(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
                         s("value"),
                         if truth(&prop(get(&env, "rttSamples")?, s("length"))?) {
                             s("measured")
+                        } else if network_ping.is_some() {
+                            s("network-estimate")
                         } else {
                             s("configured")
                         },
@@ -41286,7 +41291,38 @@ fn f_206(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
                                     }
                                 }],
                             )?;
-                            if truth(&{
+                            if truth(&prop(get(&env, "MOD")?, s("mouseFovEnable"))?)
+                                && truth(&prop(get(&env, "MOD")?, s("VideoAimEnabled"))?)
+                            {
+                                // A separate receiver bypasses only legacy stick/hold
+                                // state, retaining the original candidate filters.
+                                let aiming = get(&env, "@this")?;
+                                let cached = prop(aiming.clone(), s("_cursorSelector"))?;
+                                let selector = if truth(&cached) {
+                                    cached
+                                } else {
+                                    let object = get(&env, "Object")?;
+                                    let created = op("call1", &[
+                                        prop(object.clone(), s("create"))?, object, aiming.clone()
+                                    ])?;
+                                    let _ = op("set", &[
+                                        aiming, s("_cursorSelector"), created.clone()
+                                    ])?;
+                                    created
+                                };
+                                for (key, value) in [
+                                    ("targetPlayer", V::NULL),
+                                    ("_heldTarget", V::NULL),
+                                    ("_heldUntil", n(0.0)),
+                                ] {
+                                    let _ = op("set", &[selector.clone(), s(key), value])?;
+                                }
+                                let selected = op("call2", &[
+                                    prop(selector.clone(), s("findNearestPlayerTo"))?,
+                                    selector, get(&env, "anchor")?, get(&env, "range")?
+                                ])?;
+                                let _ = op("write", &[env.clone(), s("target"), selected])?;
+                            } else if truth(&{
                                 let v4648 = {
                                     let v4649 = {
                                         let v4650 = get(&env, "held")?;
@@ -47484,6 +47520,9 @@ fn f_252(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
 // @program 1
 // setSetting
 fn f_253(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
+    if let Ok(diagnostics) = get(&parent, "diagnostics") {
+        let _ = op("set", &[diagnostics, s("_visualDirty"), b(true)]);
+    }
     let result: E = (|| -> E {
         let env = op(
             "function_scope",
@@ -48342,24 +48381,25 @@ fn f_257(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
         )?;
         let ballistic = get(&parent, "ballistic")?;
         let track = prop(ballistic.clone(), s("track"))?;
-        let _ = op(
-            "call5",
-            &[
-                track,
-                ballistic,
-                key,
-                server_x,
-                server_y,
-                active.clone(),
-                meta,
-            ],
-        )?;
+        let track_args = op("array", &[])?;
+        for value in [key, server_x, server_y, active.clone(), meta] {
+            let _ = op("push", &[track_args.clone(), value])?;
+        }
+        let track_parent = bridge_function_parent(&track);
+        if tracking::track(&track_parent, &track_args)
+            .map_err(Flow::Throw)?
+            .is_none()
+        {
+            let _ = op("apply", &[track, ballistic, track_args])?;
+        }
         let aim = get(&parent, "aimModule")?;
-        let _ = op(
-            "call1",
-            &[prop(aim.clone(), s("ensure"))?, aim.clone(), id.clone()],
-        )?;
         let group = prop(get(&parent, "GetAllTargets")?, kind.clone())?;
+        if !truth(&prop(group.clone(), id.clone())?) {
+            let _ = op(
+                "call1",
+                &[prop(aim.clone(), s("ensure"))?, aim.clone(), id.clone()],
+            )?;
+        }
         if !truth(&active) {
             let entity = prop(group, id.clone())?;
             let _ = op("call0", &[prop(entity.clone(), s("setInactive"))?, entity])?;
@@ -48380,19 +48420,14 @@ fn f_257(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
                 y.clone(),
             ],
         )?) {
-            let _ = op(
-                "call6",
-                &[
-                    prop(aim.clone(), s("position"))?,
-                    aim,
-                    kind,
-                    id,
-                    x,
-                    y,
-                    weapon,
-                    packed,
-                ],
-            )?;
+            let position = prop(aim.clone(), s("position"))?;
+            let position_parent = bridge_function_parent(&position);
+            let position_args = op("array", &[])?;
+            for value in [kind, id, x, y, weapon, packed] {
+                let _ = op("push", &[position_args.clone(), value])?;
+            }
+            let _ = f_87(position_parent, aim, position_args, position)
+                .map_err(Flow::Throw)?;
         }
         Ok(u())
     })();
@@ -49821,6 +49856,7 @@ fn f_269(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
 // @program 1
 // collect
 fn f_270(parent: V, _receiver: V, _args: V, _callee: V) -> Result<V, V> {
+    return bridge_frame_collect(&parent);
     // Numeric collection keeps the same reusable records and WeakMap identity.
     let result: E = (|| {
         let bindings = get(&parent, "B")?;
@@ -50035,8 +50071,8 @@ fn f_273(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
             let _ = op(
                 "init",
                 &[env.clone(), s("v"), {
-                    let v5780 = get(&env, "B")?;
-                    let v5781 = prop(v5780.clone(), s("view"))?;
+                    let v5780 = u();
+                    let v5781 = get(&env, "view")?;
                     op("call0", &[v5781, v5780])?
                 }],
             )?;
@@ -56100,6 +56136,8 @@ fn f_296(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
                                 s(" зам."),
                             ],
                         )?
+                    } else if prop(get(&env, "timing")?, s("source"))?.as_string().as_deref() == Some("network-estimate") {
+                        s("оценка сети")
                     } else {
                         s("задано")
                     },
@@ -70008,6 +70046,9 @@ fn f_373(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
 // @program 1
 // sampleAimRtt
 fn f_374(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
+    if let Ok(diagnostics) = get(&parent, "diagnostics") {
+        let _ = op("set", &[diagnostics, s("_visualDirty"), b(true)]);
+    }
     let result: E = (|| -> E {
         let env = op(
             "function_scope",
@@ -70491,6 +70532,23 @@ fn f_385(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
 // @program 1
 // render
 fn f_386(parent: V, receiver: V, args: V, callee: V) -> Result<V, V> {
+    // The native render hook is a permanent hot path. Its cadence and the
+    // top-level calls are handled directly to avoid rebuilding interpreter
+    // scopes on every game frame.
+    let outcome = frame::render(&parent, &args);
+    if let Err(Flow::Throw(error)) = outcome {
+        let report = match get(&parent, "report") {
+            Ok(report) => report,
+            Err(Flow::Throw(value) | Flow::Return(value)) => return Err(value),
+            Err(_) => return Err(js_sys::Error::new("Unable to report render failure").into()),
+        };
+        match op("call1", &[report, u(), error]) {
+            Ok(_) | Err(Flow::Return(_)) => return Ok(u()),
+            Err(Flow::Throw(value)) => return Err(value),
+            Err(_) => return Err(js_sys::Error::new("Unable to report render failure").into()),
+        }
+    }
+    return finish(outcome);
     let result: E = (|| -> E {
         let env = op(
             "function_scope",

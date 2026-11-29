@@ -4,6 +4,7 @@ __pycache__/
 
 .updater/
 dist/auto-update/
+dist/rust-auto-update/
 
 # Generated contents of a restored handoff snapshot
 /MANIFEST.json

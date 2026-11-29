@@ -104,7 +104,10 @@
     "tests/aim-review.test.cjs",
     "tests/movement-ownership.test.cjs",
     "tests/video-prediction.test.cjs",
-    "tests/video-aim-hud.test.cjs"
+    "tests/video-aim-hud.test.cjs",
+    "tests/owner-label-projection.test.cjs",
+    "tests/video-aim-auto-ping.test.cjs",
+    "tests/video-cursor-switch.test.cjs"
   ],
   "required_browsers": [
     "chromium",

@@ -1,0 +1,42 @@
+{
+  "scope": "Exact original native UI and cache functions, for isolated offline regression tests",
+  "nativeSha256": "6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a",
+  "functions": {
+    "ⲟ︍ߌ": {
+      "source": "function ⲟ︍ߌ ( сᚂ༤ )  {var ܐ٦ࡉ=$( \"\\x61\\143\\x63\\157\\x75\\156t\\u0043\\141\\160\\163\");var ⲣ️ᄅ = ܐ٦ࡉ[ᴇᴄᚊ ] ;var ᴀ̜̌=օ９̂[\"\\x63\\141\\160\\u0073\" ] ,ᴏа２ =ᴀ̜̌-сᚂ༤ , ᴌᴘވ=0 ;ⲣࡀއ (ᴀ̜̌ );ⲣ️ᄅ[ⲅ̗̋]=ⲣ️ᄅ[ ϲ༡︋ ][ ᴑρމ](/ dv-caps-up/g,\"\");void ⲣ️ᄅ[ﾠ๐３];ⲣ️ᄅ[ⲅ̗̋]+=\"\\x20\\x64\\x76\\55\\x63\\141\\160s\\x2D\\x75\\160\"; function ⲟߒ８(ⲥⲣᄅ) {(00===ᴌᴘވ)&& (ᴌᴘވ=ⲥⲣᄅ ) ;var ᴑι︆ = Math[рօ̟](01,(ⲥⲣᄅ - ᴌᴘވ) /1200);ܐ٦ࡉ[ᅟܐр ] =ᅟࡈᄇ (Math[ᴉ︈͠](ᴏа２+ ( (ρࡃ́-Math[аހ３]( ᴑ༠ϲ-ᴑι︆ , Ꮷ︆і) ) *сᚂ༤) ));if(( (ᴑι︆<0X1 )  && (null!==օ９̂))&&  (օ９̂[\"\\x63\\u0061\\x70\\x73\"]  === ᴀ̜̌ )  ) requestAnimationFrame(ⲟߒ８) ;};ܐ٦ࡉ[еᚅ７]=ᅟࡈᄇ(ᴏа２);requestAnimationFrame( ⲟߒ８);е๗̠((\"\\x2b\"+ᅟࡈᄇ(сᚂ༤ ) ) +\"\\x20\\x63\\x61\\160\\x73\\x20\\x65\\x61\\162\\156\\x65\\x64\\x21\",true);}",
+      "sha256": "d0e816df879fb8dba35a755e380706e7773de31b6fcee509e26e9d8b9531bff2",
+      "decodedStart": 2686586
+    },
+    "ᴌ๐̊": {
+      "source": "function ᴌ๐̊(с５ᴀ)  {var ᅟѕᚃ=с５ᴀ.ᅟѕᚃ;if(ᅟѕᚃ.аᚆ︇!== ᴑމ６)return null;for(var ㅤ︎ࡃ =0;а‌ᴌ[ᴎᚄ९] > ㅤ︎ࡃ;ㅤ︎ࡃ++ ){if(а‌ᴌ[ ㅤ︎ࡃ]=== ᅟѕᚃ)return ϲ༥ᄈ[ㅤ︎ࡃ] ; }var ܐ༨٩=ࡀѕ७(ᅟѕᚃ);а‌ᴌ[ѕ︎ހ](ᅟѕᚃ);ϲ༥ᄈ[ᴀށ८] (ܐ༨٩);return ܐ༨٩ ;}",
+      "sha256": "d2aa16f87670ee3633e4b04725d600c8281a6f05555669c64e6821e567dde26c",
+      "decodedStart": 1921327
+    },
+    "ᅟࡈᄇ": {
+      "source": "function ᅟࡈᄇ(ᅠᄄߌ){return String(Math[ⲅ６५](ᅠᄄߌ||00)) [ ᴏ̟︁](/\\B(?=(\\d{3})+(?!\\d))/g,\"\\x2C\");}",
+      "sha256": "f82d624e8d1f81d3dd213d2139824a35c305f735a9f0a55e92dbc3c629db32d5",
+      "decodedStart": 2673483
+    }
+  },
+  "constants": {
+    "ᴇᴄᚊ": "parentNode",
+    "ⲅ̗̋": "className",
+    "ϲ༡︋": "className",
+    "ᴑρމ": "replace",
+    "ﾠ๐３": "offsetWidth",
+    "рօ̟": "min",
+    "ᅟܐр": "textContent",
+    "ᴉ︈͠": "round",
+    "ρࡃ́": 1,
+    "аހ３": "pow",
+    "ᴑ༠ϲ": 1,
+    "Ꮷ︆і": 3,
+    "еᚅ７": "textContent",
+    "ᴑމ６": 1,
+    "ᴎᚄ९": "length",
+    "ѕ︎ހ": "push",
+    "ᴀށ८": "push",
+    "ⲅ６५": "floor",
+    "ᴏ̟︁": "replace"
+  }
+}

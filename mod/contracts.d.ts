@@ -50,7 +50,9 @@ interface WeaponProfile { speed?:number; range?:number; muzzle?:number; forward?
 interface SpeedModel { speed:number; source:string; samples:number }
 interface PredictionFailure { valid:false; status:'stale-position'|'unreachable'|'no-target'|'session-ended'; distance?:number; speed?:number; source?:string; samples?:number }
 interface PredictionSuccess extends SpeedModel { valid:true; status:'tracking'; angle:number; x:number; y:number; ox:number; oy:number; distance:number; flight:number; motionModel:'linear'|'circle'|'strafe'|'drifting-strafe'; selfVelocity:Point; targetVelocity:Point; video?:VideoAimTiming&{iterations:number;exactFallback:boolean} }
-interface VideoAimTiming { enabled:boolean; avgPing:number; currentPing:number|null; deltaPing:number|null; samples:number; source:'configured'|'measured'; leadMs:number; totalDelayMs:number; aimSteps:number }
+interface VideoAimTiming { enabled:boolean; avgPing:number; currentPing:number|null; deltaPing:number|null; samples:number; source:'configured'|'measured'|'network-estimate'; leadMs:number; totalDelayMs:number; aimSteps:number }
+interface BrowserNetworkEstimate { readonly rtt?:number }
+interface Navigator { readonly connection?:BrowserNetworkEstimate; readonly mozConnection?:BrowserNetworkEstimate; readonly webkitConnection?:BrowserNetworkEstimate }
 type Prediction = PredictionFailure|PredictionSuccess;
 interface BallisticAim {
  track(key:string,x:number,y:number,active:boolean,meta?:MotionMeta):void;
@@ -80,7 +82,7 @@ interface AimTargets {
 interface AimState {
  lastAngle:number; targetPlayer:AimTarget|null; currentTarget?:AimTarget|null; _heldTarget?:AimTarget|null;
  _heldUntil?:number; _smoothAngle?:number; selfId:number; dead:boolean; mouseDown:boolean; refreshing:boolean;
- _refreshTimer:number|null; prediction?:Prediction;
+ _refreshTimer:number|null; prediction?:Prediction; _cursorSelector?:AimState;
  resolve():number; spearResolve():number; aimSmooth(angle:number):number;
  findNearestPlayerTo(point:Point|undefined,range:number):AimTarget|null;
  isPlayerCandidate(target:AimTarget|undefined|null):boolean;

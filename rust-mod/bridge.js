@@ -1,7 +1,7 @@
 // Generic browser/ECMAScript interop. Mod functions are compiled in generated.rs.
 var __devastRustOps = (() => {
   let wasm;
-  const functionIds=new WeakMap();
+  const functionIds=new WeakMap(),functionParents=new WeakMap();
   const U = undefined;
   function scope(parent, fn = false) { return { parent, fn, slots: new Map(), globals: parent?.globals || globalThis }; }
   function slot(env, key) {
@@ -46,7 +46,7 @@ var __devastRustOps = (() => {
     };
     Object.defineProperty(fn, 'name', { value: name || '', configurable: true });
     Object.defineProperty(fn, 'length', { value: arity, configurable: true });
-    functionIds.set(fn,id);
+    functionIds.set(fn,id);functionParents.set(fn,env);
     return fn;
   }
   function binary(code, a, c) {
@@ -70,6 +70,28 @@ var __devastRustOps = (() => {
   }
   function fastUnary(operator,value) {
     switch(operator){case '+':return +value;case '-':return -value;case '~':return ~value;case '!':return !value;case 'typeof':return typeof value;case 'void':return U;default:throw new Error('Unsupported unary operation');}
+  }
+  function frameCollect(env) {
+    // The updater rewrites the placeholder keys to the current native field
+    // names. The logical-name fallback keeps the canonical fixture build
+    // usable without a native binding adaptation step.
+    const B=read(env,'B'),entities=B.entities,borders=entities.border,
+      groups=entities['__RUST_ENTITY_GROUPS__']??entities['ᴎ̂２'];
+    const playerType=B.categories.player,records=read(env,'collectedRecords'),players=read(env,'playerRecords'),cache=read(env,'entityRecords');
+    let count=0,playerCount=0;
+    for(let type=0;type<borders.length;type++){
+      const border=borders[type],group=groups[type];if(!border||!group)continue;
+      const indices=border['__RUST_BORDER_INDICES__']??border['ⲣᴑᴏ'];
+      for(let i=0;i<border.border;i++){
+        const entity=group[indices[i]];
+        const state=entity?.['__RUST_ENTITY_STATE__']??entity?.['е̝ހ'];
+        if(!entity||state!==0||!Number.isFinite(entity.x)||!Number.isFinite(entity.y))continue;
+        let record=cache.get(entity);
+        if(!record){record={type,e:entity};cache.set(entity,record);}else record.type=type;
+        records[count++]=record;if(type===playerType)players[playerCount++]=record;
+      }
+    }
+    records.length=count;players.length=playerCount;return records;
   }
   function deref(ref) { return ref[0] === 'name' ? read(ref[1], ref[2]) : ref[1][ref[2]]; }
   function putref(ref, value) {
@@ -124,7 +146,7 @@ var __devastRustOps = (() => {
   function alias(env,key,getter,setter){env.slots.set(key,{kind:'var',ready:true,get value(){return getter();},set value(value){setter(value);}});}
   const dispatchOp=(name,a,b,c,d,e,f,g)=>op(name,[a,b,c,d,e,f,g]);
   return { op, dispatchOp, attach(value) { wasm = value; }, scope, read, write, decl, init, alias,
-    binary,functionScope,fastUnary,deref,putref,functionId:fn=>functionIds.get(fn)??-1,
+    binary,functionScope,fastUnary,frameCollect,deref,putref,functionId:fn=>functionIds.get(fn)??-1,functionParent:fn=>functionParents.get(fn),
     fastGet:(object,key)=>object[key],fastSet:(object,key,value)=>{object[key]=value;return value;},
     fastArray:()=>[],fastPush:(array,value)=>{array.push(value);return array;},
     fastApply:(fn,receiver,args)=>Reflect.apply(fn,receiver,args),

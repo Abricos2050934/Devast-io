@@ -20,6 +20,10 @@ impl From<V> for Flow {
 extern "C" {
     #[wasm_bindgen(js_namespace = __devastRustOps, js_name = functionId)]
     fn bridge_function_id(function: &V) -> i32;
+    #[wasm_bindgen(js_namespace = __devastRustOps, js_name = functionParent)]
+    fn bridge_function_parent(function: &V) -> V;
+    #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = frameCollect)]
+    fn bridge_frame_collect(env: &V) -> Result<V, V>;
     #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = call5)]
     fn bridge_call5(function: &V, receiver: &V, a: &V, b: &V, c: &V, d: &V, e: &V) -> Result<V, V>;
     #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = call6)]
@@ -202,6 +206,7 @@ fn run_cycle(parent: &V, kind: Option<V>, run: impl FnOnce() -> E) -> E {
 
 mod frame;
 mod generated;
+mod latency;
 mod motion;
 mod targeting;
 mod tracking;

@@ -52,7 +52,10 @@ function packageClient({candidateDir=null,outputDir=null}={}){
  const pkg=build({nativeBindings:symbols});
  const wasm=fs.readFileSync(path.join(pkg,'mod_bg.wasm'));
  const glue=fs.readFileSync(path.join(pkg,'mod.js'),'utf8').replace('document.currentScript !== null','document.currentScript != null');
- const bridge=read('rust-mod/bridge.js');
+ const bridge=read('rust-mod/bridge.js')
+  .replaceAll('__RUST_ENTITY_GROUPS__',symbols['ᴎ̂２'])
+  .replaceAll('__RUST_BORDER_INDICES__',symbols['ⲣᴑᴏ'])
+  .replaceAll('__RUST_ENTITY_STATE__',symbols['е̝ހ']);
  const bindingNames=[...new Set([...Object.values(symbols),'__devastClientBuild','__devastIntegrityCompatibility'])];
  const native='const __rustNativeBindings={'+bindingNames.map(name=>'get '+JSON.stringify(name)+'(){return '+name+';}').join(',')+'};\n'+
   'const __rustGlobals=new Proxy(globalThis,{has:(t,k)=>Object.hasOwn(__rustNativeBindings,k)||Reflect.has(t,k),get:(t,k)=>Object.hasOwn(__rustNativeBindings,k)?__rustNativeBindings[k]:Reflect.get(t,k,t),set:(t,k,v)=>Reflect.set(t,k,v,t)});';

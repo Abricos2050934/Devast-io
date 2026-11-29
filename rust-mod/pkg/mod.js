@@ -351,8 +351,16 @@ let wasm_bindgen;
             const ret = __devastRustOps.fastUnary(arg0, arg1);
             return ret;
         }, arguments) };
+        imports.wbg.__wbg_frameCollect_afd6d5f3a376839b = function() { return handleError(function (arg0) {
+            const ret = __devastRustOps.frameCollect(arg0);
+            return ret;
+        }, arguments) };
         imports.wbg.__wbg_functionId_a18329c1c34af74d = function(arg0) {
             const ret = __devastRustOps.functionId(arg0);
+            return ret;
+        };
+        imports.wbg.__wbg_functionParent_c7149fd4c3cd1eab = function(arg0) {
+            const ret = __devastRustOps.functionParent(arg0);
             return ret;
         };
         imports.wbg.__wbg_functionScope_e4bfdab1bf1f7053 = function() { return handleError(function (arg0, arg1, arg2) {

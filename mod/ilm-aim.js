@@ -756,8 +756,8 @@ function __createBallisticAim(settings, clock) {
   const maxAge=350, maxGap=500, maxSpeed=1800;
   const maxHistory=1250, maxObservations=32, circleHistory=600;
   // Experimental interpretation of the screenshot, not its recovered formula.
-  // RTT samples must be real round trips supplied by a verified integration.
-  // Until then the configured fallback is reported as configured, not measured.
+  // Verified RTT samples take priority. Network Information supplies only a
+  // browser network estimate; keep its source distinct from server measurements.
   const rttSamples=[];
   function bounded(value, fallback, minimum, maximum) {
     return Number.isFinite(value)?Math.max(minimum,Math.min(maximum,value)):fallback;
@@ -773,12 +773,18 @@ function __createBallisticAim(settings, clock) {
   function timingInfo() {
     const at=clock(),window=Math.round(bounded(settings.videoPingSteps,125,1,250));
     while(rttSamples.length&&(rttSamples.length>window||at-rttSamples[0].at>10000||at<rttSamples[0].at))rttSamples.shift();
-    const currentPing=rttSamples.at(-1)?.value??null;
-    const avgPing=rttSamples.length?rttSamples.reduce((sum,item)=>sum+item.value,0)/rttSamples.length:bounded(settings.videoPingMs,90,0,500);
+    let networkPing=null;
+    try {
+      const connection=typeof navigator==='undefined'?null:navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+      const rtt=connection?.rtt;
+      if(typeof rtt==='number'&&Number.isFinite(rtt)&&rtt>0&&rtt<=2000)networkPing=rtt;
+    }catch(_){} // Unsupported or denied APIs leave the configured fallback intact.
+    const currentPing=rttSamples.at(-1)?.value??networkPing;
+    const avgPing=rttSamples.length?rttSamples.reduce((sum,item)=>sum+item.value,0)/rttSamples.length:networkPing??bounded(settings.videoPingMs,90,0,500);
     const leadMs=bounded(avgPing,90,0,500);
     const totalDelayMs=Math.min(750,leadMs+bounded(settings.videoDelayMs,1,0,100)+bounded(settings.videoDelaySendMs,20,0,100)+bounded(settings.predictionLatencyMs,0,0,500));
     return {enabled:!!settings.VideoAimEnabled,avgPing,currentPing,deltaPing:currentPing===null?null:currentPing-avgPing,samples:rttSamples.length,
-      source:rttSamples.length?'measured':'configured',leadMs,totalDelayMs,aimSteps:Math.round(bounded(settings.videoAimSteps,2,1,8))};
+      source:rttSamples.length?'measured':networkPing!==null?'network-estimate':'configured',leadMs,totalDelayMs,aimSteps:Math.round(bounded(settings.videoAimSteps,2,1,8))};
   }
   // Use an evenly spaced observation clock only when packet arrivals support
   // one. Whole-slot gaps preserve the timing of a missing observation.
