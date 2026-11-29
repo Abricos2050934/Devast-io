@@ -5,11 +5,11 @@
   "source_url": "https://devast.io/js/u86nYlvtmJS6lWntVKCCO.js",
   "raw_sha256": "93c84bee47ce5b9e36122c21b697f652bb7d74fd7432437bf8fe895418518656",
   "rust_inputs_sha256": "0475b512cf2faacdc975f5b192a885975305f649aa3c67c60a8e77607cacba80",
-  "output_sha256": "7de6922b0570bb4160d834290c05241d9d09156eb477d74c255ede8b7d757826",
-  "wasm_sha256": "cca96e9bfd329646f14b1302138eab05500039b4430618673c2b29b6b4ccf2f0",
+  "output_sha256": "945d268dc693ca86185b2fecab3b58a1bb417387bcecf19f0b1681df0fa7b090",
+  "wasm_sha256": "2e7a3753f90d85ce18250aaaf989a6739a728b768a036b78d5d3806ba7908302",
   "backend": "Rust/WebAssembly",
   "script": "versions/64865af1bbe87655cffdc415c75d8328ca768b45c8963488d47228685e9b1cb5/client.js",
   "validation": "passed",
-  "activated_at": "2026-11-29T00:34:14.828691+00:00",
+  "activated_at": "2026-11-29T00:49:24.650778+00:00",
   "publication": "github"
 }
