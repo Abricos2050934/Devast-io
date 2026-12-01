@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "scope": "Rust/Wasm regression, offline native browser fixtures and Resource Override import; no live server session",
+  "owned_functions": 406,
+  "output_sha256": "49e2faf730dcc3d0589a62e995d499560bf1876c5f57cc97659abb23688a8444",
+  "wasm_sha256": "e498c0846bf4d0d819c0b1edbe832546d98263ea2f08bcf0472c9af222a15935",
+  "source_sha256": {
+    "rust-mod/src/generated.rs": "70461920394aed4ffa75bfc4f0fabb950ae7d40b91eafdf5d4b6f96dca44b868",
+    "rust-mod/src/lib.rs": "06837a6b4b58f6b4269c9cef2127f04e266a63a42e4bc0196ee347985c7ca0c9",
+    "rust-mod/src/latency.rs": "b91de99bf1b3ac20321d4d0c3b2093b5445f94a5036a12af04afc486b5630b00",
+    "mod/responsive.ts": "70067ebf33e74932ec26ac9c38b9cbd3ccfec5ad2da2962170dd93d843d93d4d",
+    "mod/ballistic-model.ts": "59067e0054c4dbd5ba2cde09f8e343287c3b610b6e4166543aa64c84d49a517c"
+  },
+  "tests": {
+    "canonical": {
+      "passed": 307,
+      "failed": 0
+    },
+    "native": {
+      "passed": 307,
+      "failed": 0
+    },
+    "focused": {
+      "passed": 11,
+      "failed": 0
+    }
+  },
+  "browsers": [
+    {
+      "status": "passed",
+      "browser": "chromium",
+      "version": "156.0.8078.79",
+      "output_sha256": "49e2faf730dcc3d0589a62e995d499560bf1876c5f57cc97659abb23688a8444",
+      "page_errors": [],
+      "cursorProjectionCases": 18,
+      "video": {
+        "status": "passed",
+        "configured_ping_is_labelled": true,
+        "automatic_browser_estimate_is_labelled": true,
+        "measured_samples_are_explicit": true,
+        "gun_native_packets": true,
+        "spear_native_speed_and_geometry": true,
+        "native_angle_before_shot": true,
+        "controls_connected": true,
+        "stale_target_released": true,
+        "no_additional_ping_packets": true,
+        "left_hud_values_and_toggle": true
+      }
+    },
+    {
+      "status": "passed",
+      "browser": "firefox",
+      "version": "153.0",
+      "output_sha256": "49e2faf730dcc3d0589a62e995d499560bf1876c5f57cc97659abb23688a8444",
+      "page_errors": [],
+      "cursorProjectionCases": 18,
+      "video": {
+        "status": "passed",
+        "configured_ping_is_labelled": true,
+        "automatic_browser_estimate_is_labelled": true,
+        "measured_samples_are_explicit": true,
+        "gun_native_packets": true,
+        "spear_native_speed_and_geometry": true,
+        "native_angle_before_shot": true,
+        "controls_connected": true,
+        "stale_target_released": true,
+        "no_additional_ping_packets": true,
+        "left_hud_values_and_toggle": true
+      }
+    }
+  ],
+  "resource_override_import": "passed",
+  "texture_changes": false,
+  "latency_source": "fresh verified RTT samples > labelled browser Network Information estimate > configured fallback",
+  "publication": "not_published"
+}

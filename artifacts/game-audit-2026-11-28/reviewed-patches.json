@@ -1,0 +1,32 @@
+{
+  "scope": "offline reviewed patch candidate, not installed or published; no currency transactions",
+  "nativeSha256": "6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a",
+  "inputDecodedSha256": "84e33c8f86e2834645d4f1c0396e3f4f091d6ccc731cb33313f7e9e62ae7f3b7",
+  "outputDecodedSha256": "1b8686f5688b8219e397fc92886a9aeb519d8183064014eb9bbeeffb975c43f8",
+  "patches": [
+    {
+      "start": 2686586,
+      "end": 2687272,
+      "text": "function ⲟ︍ߌ ( сᚂ༤ )  {\n  var __capsAnimationAccount = օ９̂;\nvar ܐ٦ࡉ=$( \"\\x61\\143\\x63\\157\\x75\\156t\\u0043\\141\\160\\163\");var ⲣ️ᄅ = ܐ٦ࡉ[ᴇᴄᚊ ] ;var ᴀ̜̌=օ９̂[\"\\x63\\141\\160\\u0073\" ] ,ᴏа２ =ᴀ̜̌-сᚂ༤ , ᴌᴘވ=0 ;ⲣࡀއ (ᴀ̜̌ );ⲣ️ᄅ[ⲅ̗̋]=ⲣ️ᄅ[ ϲ༡︋ ][ ᴑρމ](/ dv-caps-up/g,\"\");void ⲣ️ᄅ[ﾠ๐３];ⲣ️ᄅ[ⲅ̗̋]+=\"\\x20\\x64\\x76\\55\\x63\\141\\160s\\x2D\\x75\\160\"; function ⲟߒ８(ⲥⲣᄅ) {\n    if (օ９̂ !== __capsAnimationAccount || օ９̂ === null || օ９̂[\"caps\"] !== ᴀ̜̌) return;\n(00===ᴌᴘވ)&& (ᴌᴘވ=ⲥⲣᄅ ) ;var ᴑι︆ = Math[рօ̟](01,(ⲥⲣᄅ - ᴌᴘވ) /1200);ܐ٦ࡉ[ᅟܐр ] =ᅟࡈᄇ (Math[ᴉ︈͠](ᴏа２+ ( (ρࡃ́-Math[аހ３]( ᴑ༠ϲ-ᴑι︆ , Ꮷ︆і) ) *сᚂ༤) ));if(( (ᴑι︆<0X1 )  && (null!==օ９̂))&&  (օ９̂[\"\\x63\\u0061\\x70\\x73\"]  === ᴀ̜̌ )  ) requestAnimationFrame(ⲟߒ８) ;};ܐ٦ࡉ[еᚅ７]=ᅟࡈᄇ(ᴏа２);requestAnimationFrame( ⲟߒ８);е๗̠((\"\\x2b\"+ᅟࡈᄇ(сᚂ༤ ) ) +\"\\x20\\x63\\x61\\160\\x73\\x20\\x65\\x61\\162\\156\\x65\\x64\\x21\",true);}",
+      "before": "function ⲟ︍ߌ ( сᚂ༤ )  {var ܐ٦ࡉ=$( \"\\x61\\143\\x63\\157\\x75\\156t\\u0043\\141\\160\\163\");var ⲣ️ᄅ = ܐ٦ࡉ[ᴇᴄᚊ ] ;var ᴀ̜̌=օ９̂[\"\\x63\\141\\160\\u0073\" ] ,ᴏа２ =ᴀ̜̌-сᚂ༤ , ᴌᴘވ=0 ;ⲣࡀއ (ᴀ̜̌ );ⲣ️ᄅ[ⲅ̗̋]=ⲣ️ᄅ[ ϲ༡︋ ][ ᴑρމ](/ dv-caps-up/g,\"\");void ⲣ️ᄅ[ﾠ๐３];ⲣ️ᄅ[ⲅ̗̋]+=\"\\x20\\x64\\x76\\55\\x63\\141\\160s\\x2D\\x75\\160\"; function ⲟߒ８(ⲥⲣᄅ) {(00===ᴌᴘވ)&& (ᴌᴘވ=ⲥⲣᄅ ) ;var ᴑι︆ = Math[рօ̟](01,(ⲥⲣᄅ - ᴌᴘވ) /1200);ܐ٦ࡉ[ᅟܐр ] =ᅟࡈᄇ (Math[ᴉ︈͠](ᴏа２+ ( (ρࡃ́-Math[аހ３]( ᴑ༠ϲ-ᴑι︆ , Ꮷ︆і) ) *сᚂ༤) ));if(( (ᴑι︆<0X1 )  && (null!==օ９̂))&&  (օ９̂[\"\\x63\\u0061\\x70\\x73\"]  === ᴀ̜̌ )  ) requestAnimationFrame(ⲟߒ８) ;};ܐ٦ࡉ[еᚅ７]=ᅟࡈᄇ(ᴏа２);requestAnimationFrame( ⲟߒ８);е๗̠((\"\\x2b\"+ᅟࡈᄇ(сᚂ༤ ) ) +\"\\x20\\x63\\x61\\160\\x73\\x20\\x65\\x61\\162\\156\\x65\\x64\\x21\",true);}"
+    },
+    {
+      "start": 1921327,
+      "end": 1921529,
+      "text": "function ᴌ๐̊(с５ᴀ) {\n  var image = с５ᴀ.ᅟѕᚃ;\n  if (image.аᚆ︇ !== ᴑމ６) return null;\n  if (а‌ᴌ.has(image)) return а‌ᴌ.get(image);\n  var result = ࡀѕ७(image);\n  а‌ᴌ.set(image, result);\n  return result;\n}",
+      "before": "function ᴌ๐̊(с５ᴀ)  {var ᅟѕᚃ=с５ᴀ.ᅟѕᚃ;if(ᅟѕᚃ.аᚆ︇!== ᴑމ６)return null;for(var ㅤ︎ࡃ =0;а‌ᴌ[ᴎᚄ९] > ㅤ︎ࡃ;ㅤ︎ࡃ++ ){if(а‌ᴌ[ ㅤ︎ࡃ]=== ᅟѕᚃ)return ϲ༥ᄈ[ㅤ︎ࡃ] ; }var ܐ༨٩=ࡀѕ७(ᅟѕᚃ);а‌ᴌ[ѕ︎ހ](ᅟѕᚃ);ϲ༥ᄈ[ᴀށ८] (ܐ༨٩);return ܐ༨٩ ;}"
+    },
+    {
+      "start": 1802795,
+      "end": 1802807,
+      "text": "",
+      "before": "var ϲ༥ᄈ =[];"
+    },
+    {
+      "start": 1802792,
+      "end": 1802794,
+      "text": "new WeakMap()",
+      "before": "[]"
+    }
+  ]
+}

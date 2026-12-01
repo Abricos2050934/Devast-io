@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "checked_at": "2026-11-24T20:15:19.031483+00:00",
+  "state": "source_checked",
+  "page_url": "https://devast.io/",
+  "page_sha256": "3be1d13bed869391f641b93a1c4d0f34cab6e448ddba2290c5a557340fbda5fa",
+  "current_raw_sha256": "f9f94b979a4f597d0de2686cf5c41f2d65687b03476072b1b32802f82c92f214",
+  "candidates": [
+    {
+      "url": "https://devast.io/js/ZfEmnNKOgaFxkz1h9KeG.js",
+      "raw_sha256": "f9f94b979a4f597d0de2686cf5c41f2d65687b03476072b1b32802f82c92f214",
+      "bytes": 7292685,
+      "matches_current": true
+    }
+  ]
+}

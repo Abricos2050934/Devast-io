@@ -1,0 +1,23 @@
+{
+  "scope": "Anonymous read-only GET; no game tokens or handshake data sent",
+  "checks": [
+    {
+      "url": "https://case-numbers.vercel.app/api/case-numbers",
+      "method": "GET",
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8",
+      "vercel_error": "DEPLOYMENT_NOT_FOUND",
+      "deployment_not_found": true,
+      "route_not_found": true
+    },
+    {
+      "url": "https://generator-access.vercel.app/api/process",
+      "method": "GET",
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8",
+      "vercel_error": "DEPLOYMENT_NOT_FOUND",
+      "deployment_not_found": true,
+      "route_not_found": true
+    }
+  ]
+}

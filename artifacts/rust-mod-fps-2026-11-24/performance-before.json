@@ -1,0 +1,243 @@
+{
+  "scope": "synthetic per-operation CPU time in milliseconds; not game FPS",
+  "rows": [
+    {
+      "backend": "js",
+      "rows": [
+        {
+          "players": 30,
+          "aim_enabled": false,
+          "operation": "render",
+          "median": 0.0826020000000014,
+          "p95": 0.13773299999999722,
+          "max": 0.15016200000000168
+        },
+        {
+          "players": 30,
+          "aim_enabled": false,
+          "operation": "resolve",
+          "median": 0.12049799999999777,
+          "p95": 0.1975709999999964,
+          "max": 3.4398789999999977,
+          "valid_prediction": true
+        },
+        {
+          "players": 30,
+          "aim_enabled": false,
+          "operation": "moving_packet",
+          "median": 0.005338000000001841,
+          "p95": 0.03569300000000197,
+          "max": 0.10685799999999546
+        },
+        {
+          "players": 30,
+          "aim_enabled": true,
+          "operation": "render",
+          "median": 0.0646550000000019,
+          "p95": 0.11076399999999609,
+          "max": 0.12214000000000169
+        },
+        {
+          "players": 30,
+          "aim_enabled": true,
+          "operation": "resolve",
+          "median": 0.0944990000000061,
+          "p95": 0.1477079999999944,
+          "max": 0.4874799999999979,
+          "valid_prediction": true
+        },
+        {
+          "players": 30,
+          "aim_enabled": true,
+          "operation": "moving_packet",
+          "median": 0.004706999999996242,
+          "p95": 0.025127000000004784,
+          "max": 0.026670000000002858
+        },
+        {
+          "players": 90,
+          "aim_enabled": false,
+          "operation": "render",
+          "median": 0.07896700000000578,
+          "p95": 0.16097800000000007,
+          "max": 0.7139650000000017
+        },
+        {
+          "players": 90,
+          "aim_enabled": false,
+          "operation": "resolve",
+          "median": 0.23647900000000277,
+          "p95": 0.35197900000000004,
+          "max": 0.9324459999999988,
+          "valid_prediction": true
+        },
+        {
+          "players": 90,
+          "aim_enabled": false,
+          "operation": "moving_packet",
+          "median": 0.004366000000004533,
+          "p95": 0.014240999999998394,
+          "max": 0.04778100000000052
+        },
+        {
+          "players": 90,
+          "aim_enabled": true,
+          "operation": "render",
+          "median": 0.06651800000000208,
+          "p95": 0.1193360000000041,
+          "max": 0.13835400000000675
+        },
+        {
+          "players": 90,
+          "aim_enabled": true,
+          "operation": "resolve",
+          "median": 0.250709999999998,
+          "p95": 0.32498999999999967,
+          "max": 0.4631739999999951,
+          "valid_prediction": true
+        },
+        {
+          "players": 90,
+          "aim_enabled": true,
+          "operation": "moving_packet",
+          "median": 0.003956000000002291,
+          "p95": 0.02798200000000861,
+          "max": 0.42278399999999294
+        }
+      ],
+      "motion": [
+        {
+          "kind": "strafe",
+          "cold_median": 0.9555909999999983,
+          "cold_max": 2.101102999999995,
+          "warm_median": 0.06776999999999589
+        },
+        {
+          "kind": "drifting-strafe",
+          "cold_median": 0.6266660000000002,
+          "cold_max": 1.272709000000006,
+          "warm_median": 0.04236300000000881
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "rows": [
+        {
+          "players": 30,
+          "aim_enabled": false,
+          "operation": "render",
+          "median": 6.337399000000005,
+          "p95": 6.968901000000017,
+          "max": 7.119332999999983
+        },
+        {
+          "players": 30,
+          "aim_enabled": false,
+          "operation": "resolve",
+          "median": 14.157215999999949,
+          "p95": 15.170321999999942,
+          "max": 15.327784000000065,
+          "valid_prediction": true
+        },
+        {
+          "players": 30,
+          "aim_enabled": false,
+          "operation": "moving_packet",
+          "median": 0.6689579999999751,
+          "p95": 2.0810639999999694,
+          "max": 3.1731049999998504
+        },
+        {
+          "players": 30,
+          "aim_enabled": true,
+          "operation": "render",
+          "median": 6.150532000000112,
+          "p95": 6.740342999999939,
+          "max": 6.802234999999882
+        },
+        {
+          "players": 30,
+          "aim_enabled": true,
+          "operation": "resolve",
+          "median": 13.750174000000015,
+          "p95": 16.701792999999952,
+          "max": 26.283091000000013,
+          "valid_prediction": true
+        },
+        {
+          "players": 30,
+          "aim_enabled": true,
+          "operation": "moving_packet",
+          "median": 0.6241110000000845,
+          "p95": 2.095243999999866,
+          "max": 4.620732999999973
+        },
+        {
+          "players": 90,
+          "aim_enabled": false,
+          "operation": "render",
+          "median": 15.745421000000078,
+          "p95": 16.38866199999984,
+          "max": 16.74596900000006
+        },
+        {
+          "players": 90,
+          "aim_enabled": false,
+          "operation": "resolve",
+          "median": 30.52828099999988,
+          "p95": 31.49708099999998,
+          "max": 33.54333299999962,
+          "valid_prediction": true
+        },
+        {
+          "players": 90,
+          "aim_enabled": false,
+          "operation": "moving_packet",
+          "median": 0.6280570000003536,
+          "p95": 1.7670490000000427,
+          "max": 2.3827179999998407
+        },
+        {
+          "players": 90,
+          "aim_enabled": true,
+          "operation": "render",
+          "median": 15.694566000000123,
+          "p95": 16.317685999999867,
+          "max": 29.674309999999878
+        },
+        {
+          "players": 90,
+          "aim_enabled": true,
+          "operation": "resolve",
+          "median": 31.2892439999996,
+          "p95": 32.15000499999951,
+          "max": 32.427215000000615,
+          "valid_prediction": true
+        },
+        {
+          "players": 90,
+          "aim_enabled": true,
+          "operation": "moving_packet",
+          "median": 0.6298400000005131,
+          "p95": 2.1341520000005403,
+          "max": 3.5064879999999903
+        }
+      ],
+      "motion": [
+        {
+          "kind": "strafe",
+          "cold_median": 67.78906000000006,
+          "cold_max": 81.54289599999993,
+          "warm_median": 4.215398999999707
+        },
+        {
+          "kind": "drifting-strafe",
+          "cold_median": 94.45619299999998,
+          "cold_max": 98.6424390000002,
+          "warm_median": 4.527349999999387
+        }
+      ]
+    }
+  ]
+}

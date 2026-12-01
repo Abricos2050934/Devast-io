@@ -1,0 +1,49 @@
+{
+  "scope": "Current Devast homepage with local third-client substitution; menu only, no game-server login",
+  "clientSha256": "22dbe1022bdda19a43f9cb03ad345dd339b69d858c578b710091701e1a4234a0",
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "http": 200,
+  "browser": "156.0.8078.79",
+  "runtime": {
+    "menu": true,
+    "aim": true,
+    "targets": true,
+    "grok": true,
+    "overlay": true,
+    "aimKey": "KeyZ",
+    "modFolders": [
+      "👑 Aim Bot 👑",
+      "Aim Line",
+      "🧪 Dynamic Aim (Test)",
+      "Keyboard",
+      "👁 Visuals",
+      "🔑 Token Changer",
+      "Config",
+      "Automation",
+      "Raid / Open",
+      "Spam Chat",
+      "Copy Nicknames",
+      "Player List",
+      "Zoom"
+    ]
+  },
+  "moduleChecks": {
+    "transport": true,
+    "targetHistory": true,
+    "disabledFallback": true,
+    "toggledAim": true,
+    "toggledList": true
+  },
+  "status": "passed"
+}

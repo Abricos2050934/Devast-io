@@ -1,0 +1,42 @@
+
+added 1 package in 256ms
+
+> devast-rust-mod-source@0.1.0 test
+> node tools/rust_source_smoke.cjs
+
+{"status":"passed","backend":"Rust/WebAssembly","gui":true,"settings":true,"analytic_intercept":true,"wasm_dispatch":true,"cleanup":true}
+
+> devast-rust-mod-source@0.1.0 build
+> node tools/build_rust_client.cjs
+
+   Compiling wasm-bindgen-shared v0.2.105
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling rustversion v1.0.23
+   Compiling bumpalo v3.20.4
+   Compiling once_cell v1.21.4
+   Compiling cfg-if v1.0.5
+   Compiling wasm-bindgen v0.2.105
+   Compiling syn v2.0.119
+   Compiling wasm-bindgen-macro-support v0.2.105
+   Compiling wasm-bindgen-macro v0.2.105
+   Compiling js-sys v0.3.82
+   Compiling wasm-bindgen-futures v0.4.55
+   Compiling devast-owned-mod v0.1.0 (/tmp/devast-rust-source-i0uCXK/rust-mod/.native-build)
+    Finished `release` profile [optimized] target(s) in 55.86s
+{
+  "status": "built-not-browser-verified",
+  "owned_functions": 406,
+  "native_language": "JavaScript",
+  "owned_backend": "Rust/WebAssembly",
+  "native_source": "https://devast.io/js/ZfEmnNKOgaFxkz1h9KeG.js",
+  "native_input_sha256": "a187f088f237190ba155f318b9c9cd45a1cb1d961686c4677aee017385153823",
+  "output_sha256": "0e72efd7cd88d6955d8a4601784099bdfa990e182679db4590820136ffee52e1",
+  "wasm_sha256": "00d8da88eb4435dbed51c716857cc548946817f2a63e50f0f231266ec13f2458",
+  "bytes": 10464393,
+  "native_outside_owned_modules": "byte-identical",
+  "publication": "not_published",
+  "live_server": "not_tested",
+  "dir": "/tmp/devast-rust-source-i0uCXK/artifacts/rust-mod-2026-11-24-current"
+}

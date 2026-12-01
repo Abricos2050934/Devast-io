@@ -1,0 +1,24 @@
+✔ the actual Resource Override importer accepts our generated Rust JSON and retains Unicode payload (2.230363ms)
+✔ the actual importer rejects the former domain and file IDs independently (1.06322ms)
+✔ the ready Rust JSON imports successfully and contains the exact verified client (121.699379ms)
+✔ Resource Override v1 schema and embedded loader match the supplied format (1.255153ms)
+✔ loader fetches our current stable JS synchronously with cache busting, and starts it once (1.577068ms)
+✔ same JSON loads a newly published client after a fresh page load (2.086881ms)
+✔ HTTP errors, network failures and HTML do not execute a game client (2.467753ms)
+✔ a failed request can retry, but an already running client is never loaded twice (1.398505ms)
+✔ fast scope bindings preserve TDZ, shadowing, const and outer var assignment (2.315969ms)
+✔ direct property operations and aliases preserve getters, setters and thrown errors (0.877376ms)
+✔ fused calls preserve receivers, ordered arguments, callback reentry and exceptions (2.037007ms)
+✔ fast unary operations preserve signed zero and native coercion errors (0.829574ms)
+✔ numeric Rust strafe fits retain source models and intercepts across seeded motion histories (1755.116725ms)
+✔ optimized Rust eligibility matches source across activity, metadata and clan changes (133.690704ms)
+✔ lazy Rust player projection and colors preserve labels, hitboxes and karma drawing (103.501942ms)
+✔ Rust scoring retains source range, floored-distance ties, stick and hold choices (1346.891314ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1865.743241

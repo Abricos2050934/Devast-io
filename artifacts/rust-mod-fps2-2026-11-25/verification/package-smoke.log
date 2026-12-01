@@ -1,0 +1,5 @@
+
+> devast-rust-mod-source@0.1.0 test
+> node tools/rust_source_smoke.cjs
+
+{"status":"passed","backend":"Rust/WebAssembly","gui":true,"settings":true,"analytic_intercept":true,"wasm_dispatch":true,"cleanup":true}

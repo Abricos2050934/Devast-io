@@ -1,0 +1,184 @@
+{
+  "scope": "native original-client menu CPU sampling; advertising excluded; no game-server session or modified game JS",
+  "pageErrors": [],
+  "requestsBlocked": 7,
+  "localProxyCertificateException": true,
+  "http": 200,
+  "modPresent": false,
+  "gameScripts": [
+    {
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "sha256": "6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a",
+      "bytes": 7093412
+    }
+  ],
+  "durationMs": 6172.504,
+  "samples": 5552,
+  "nativeSelfMs": 81.75099999999999,
+  "idleMs": 5.297,
+  "topNative": [
+    {
+      "name": "εܙɑ",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 4315456,
+      "selfMs": 17.631000000000004
+    },
+    {
+      "name": "ϲ๘‍",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 811137,
+      "selfMs": 13.214000000000002
+    },
+    {
+      "name": "ι๐ᚅ",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 4335870,
+      "selfMs": 7.659999999999999
+    },
+    {
+      "name": "ܐᚈ̇",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 853983,
+      "selfMs": 7.125000000000001
+    },
+    {
+      "name": "іߑމ",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 4346194,
+      "selfMs": 6.585
+    },
+    {
+      "name": "ܐᚈ̇",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 3638393,
+      "selfMs": 6.552
+    },
+    {
+      "name": "ᴄ̵̗",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 4322307,
+      "selfMs": 4.382
+    },
+    {
+      "name": "ᴇܓᚈ",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 4258929,
+      "selfMs": 3.29
+    },
+    {
+      "name": "ᴑܖ̡",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 4342015,
+      "selfMs": 3.262
+    },
+    {
+      "name": "ㅤ７̅",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 805526,
+      "selfMs": 3.26
+    },
+    {
+      "name": "ᅠ᠋̅",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 4329759,
+      "selfMs": 2.1660000000000004
+    },
+    {
+      "name": "ո༨８",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 3625109,
+      "selfMs": 1.119
+    },
+    {
+      "name": "ι７ࡀ",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 824971,
+      "selfMs": 1.11
+    },
+    {
+      "name": "ɑᚁ९",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 4315112,
+      "selfMs": 1.108
+    },
+    {
+      "name": "ɑ̖ރ",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 4300728,
+      "selfMs": 1.103
+    },
+    {
+      "name": "ᴘ̝ᚆ",
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "line": 1,
+      "column": 4224731,
+      "selfMs": 1.093
+    }
+  ],
+  "topAll": [
+    {
+      "name": "(program)",
+      "selfMs": 6020.526000000066
+    },
+    {
+      "name": "drawImage",
+      "selfMs": 51.46000000000001
+    },
+    {
+      "name": "εܙɑ",
+      "selfMs": 17.631000000000004
+    },
+    {
+      "name": "ϲ๘‍",
+      "selfMs": 13.214000000000002
+    },
+    {
+      "name": "ι๐ᚅ",
+      "selfMs": 7.659999999999999
+    },
+    {
+      "name": "ܐᚈ̇",
+      "selfMs": 7.125000000000001
+    },
+    {
+      "name": "іߑމ",
+      "selfMs": 6.585
+    },
+    {
+      "name": "ܐᚈ̇",
+      "selfMs": 6.552
+    },
+    {
+      "name": "requestAnimationFrame",
+      "selfMs": 6.546
+    },
+    {
+      "name": "(idle)",
+      "selfMs": 5.297
+    },
+    {
+      "name": "ᴄ̵̗",
+      "selfMs": 4.382
+    },
+    {
+      "name": "setTransform",
+      "selfMs": 4.365
+    }
+  ],
+  "result": "profile-captured"
+}

@@ -102,8 +102,8 @@ fn op(name: &str, args: &[V]) -> E {
         "array" => bridge_array(),
         "push" => bridge_push(arg(0), arg(1)),
         "apply" => bridge_apply(arg(0), arg(1), arg(2)),
-        "binary" => bridge_binary(arg(0), arg(1), arg(2)),
-        "unary" => bridge_unary(arg(0), arg(1)),
+        "binary" => operators::binary(arg(0), arg(1), arg(2)),
+        "unary" => operators::unary(arg(0), arg(1)),
         "scope" => bridge_scope(arg(0)),
         "function_scope" => bridge_function_scope(arg(0), arg(1), arg(2)),
         "write" => bridge_write(arg(0), arg(1), arg(2)),
@@ -208,6 +208,7 @@ mod frame;
 mod generated;
 mod latency;
 mod motion;
+mod operators;
 mod targeting;
 mod tracking;
 

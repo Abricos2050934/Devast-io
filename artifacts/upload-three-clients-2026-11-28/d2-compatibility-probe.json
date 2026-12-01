@@ -1,0 +1,459 @@
+{
+  "scope": "Read-only structural compatibility probe; no source transplant performed",
+  "oldFunctions": 1178,
+  "currentFunctions": 16388,
+  "uniqueFunctionMatches": 75,
+  "ambiguousMatches": 4,
+  "pairs": [
+    {
+      "old": "Âáaaá",
+      "oldStart": 21261,
+      "new": "ѕ̟ࠁ",
+      "newStart": 245106
+    },
+    {
+      "old": "âaÀaá",
+      "oldStart": 23007,
+      "new": "ﾠߐ٣",
+      "newStart": 246292
+    },
+    {
+      "old": "ÃÅãâÄ",
+      "oldStart": 23858,
+      "new": "ոᴑ५",
+      "newStart": 246922
+    },
+    {
+      "old": "B",
+      "oldStart": 81520,
+      "new": "ι٣︌",
+      "newStart": 287942
+    },
+    {
+      "old": "H",
+      "oldStart": 82170,
+      "new": "ᴏ९ܚ",
+      "newStart": 290453
+    },
+    {
+      "old": "o",
+      "oldStart": 82701,
+      "new": "ⲣ͏ܒ",
+      "newStart": 288510
+    },
+    {
+      "old": "E",
+      "oldStart": 83666,
+      "new": "ո٠१",
+      "newStart": 289331
+    },
+    {
+      "old": "x",
+      "oldStart": 84668,
+      "new": "ϲߍ४",
+      "newStart": 289681
+    },
+    {
+      "old": "J",
+      "oldStart": 84900,
+      "new": "ѕࠁϲ",
+      "newStart": 290563
+    },
+    {
+      "old": "T",
+      "oldStart": 85642,
+      "new": "ᴘᚄމ",
+      "newStart": 291901
+    },
+    {
+      "old": "Y",
+      "oldStart": 88083,
+      "new": "ⲅ️ᴏ",
+      "newStart": 292775
+    },
+    {
+      "old": "y",
+      "oldStart": 89404,
+      "new": "І९ܚ",
+      "newStart": 304083
+    },
+    {
+      "old": "k",
+      "oldStart": 90943,
+      "new": "ᴏ１і",
+      "newStart": 306034
+    },
+    {
+      "old": "R",
+      "oldStart": 91808,
+      "new": "аࡉ４",
+      "newStart": 307065
+    },
+    {
+      "old": "u",
+      "oldStart": 93143,
+      "new": "ᴉ︆̞",
+      "newStart": 319602
+    },
+    {
+      "old": "a",
+      "oldStart": 93434,
+      "new": "ոޅ̝",
+      "newStart": 320124
+    },
+    {
+      "old": "H",
+      "oldStart": 96548,
+      "new": "ᴀс๐",
+      "newStart": 336121
+    },
+    {
+      "old": "R",
+      "oldStart": 98921,
+      "new": "ᴘᚄމ",
+      "newStart": 335083
+    },
+    {
+      "old": "onDeleteItem",
+      "oldStart": 109377,
+      "new": "ᴎ༤༣",
+      "newStart": 376994
+    },
+    {
+      "old": "onNewItem",
+      "oldStart": 109815,
+      "new": "ԁࡈࠂ",
+      "newStart": 377959
+    },
+    {
+      "old": "onPlayerHeal",
+      "oldStart": 111119,
+      "new": "ⲅϲ̀",
+      "newStart": 377367
+    },
+    {
+      "old": "onReplaceItem",
+      "oldStart": 111435,
+      "new": "ᴇᄁᄅ",
+      "newStart": 380228
+    },
+    {
+      "old": "onReplaceAmmo",
+      "oldStart": 114322,
+      "new": "с９๗",
+      "newStart": 381019
+    },
+    {
+      "old": "onStartInteraction",
+      "oldStart": 114574,
+      "new": "ԁ３٤",
+      "newStart": 380933
+    },
+    {
+      "old": "onReplaceItemAndAmmo",
+      "oldStart": 114986,
+      "new": "ᴉࡆ̃",
+      "newStart": 382087
+    },
+    {
+      "old": "onNight",
+      "oldStart": 115618,
+      "new": "ᴄނ１",
+      "newStart": 382004
+    },
+    {
+      "old": "onWarmOff",
+      "oldStart": 118662,
+      "new": "օߍ٢",
+      "newStart": 384021
+    },
+    {
+      "old": "onPlayerEat",
+      "oldStart": 123877,
+      "new": "ᴘ̶ᚄ",
+      "newStart": 387895
+    },
+    {
+      "old": "Y",
+      "oldStart": 134218,
+      "new": "ᴏ︄༢",
+      "newStart": 412499
+    },
+    {
+      "old": "LE",
+      "oldStart": 137798,
+      "new": "callback",
+      "newStart": 413813
+    },
+    {
+      "old": "G",
+      "oldStart": 138295,
+      "new": "ᅠⲅ༧",
+      "newStart": 413250
+    },
+    {
+      "old": "L6",
+      "oldStart": 141943,
+      "new": "Ꮷ๘ᄉ",
+      "newStart": 412371
+    },
+    {
+      "old": "L8",
+      "oldStart": 142436,
+      "new": "ⲅ๐٣",
+      "newStart": 414008
+    },
+    {
+      "old": "LL",
+      "oldStart": 142731,
+      "new": "ԁⲟ︋",
+      "newStart": 415398
+    },
+    {
+      "old": "m",
+      "oldStart": 147531,
+      "new": "օ̄༧",
+      "newStart": 887607
+    },
+    {
+      "old": "A",
+      "oldStart": 147672,
+      "new": "ո５ࡃ",
+      "newStart": 887034
+    },
+    {
+      "old": "c",
+      "oldStart": 147994,
+      "new": "еࠀ̡",
+      "newStart": 885861
+    },
+    {
+      "old": "H",
+      "oldStart": 149605,
+      "new": "ᅠι︌",
+      "newStart": 887199
+    },
+    {
+      "old": "E",
+      "oldStart": 151377,
+      "new": "ᴄ๕２",
+      "newStart": 891554
+    },
+    {
+      "old": "x",
+      "oldStart": 151837,
+      "new": "ᅟ٨４",
+      "newStart": 888483
+    },
+    {
+      "old": "a",
+      "oldStart": 161731,
+      "new": "ᴀ̝̋",
+      "newStart": 919777
+    },
+    {
+      "old": "S",
+      "oldStart": 224864,
+      "new": "ᴘ̘̎",
+      "newStart": 970211
+    },
+    {
+      "old": "k",
+      "oldStart": 225395,
+      "new": "с︉ߑ",
+      "newStart": 970675
+    },
+    {
+      "old": "u",
+      "oldStart": 225568,
+      "new": "ﾠᴑօ",
+      "newStart": 971250
+    },
+    {
+      "old": "z",
+      "oldStart": 225990,
+      "new": "а̏̂",
+      "newStart": 971068
+    },
+    {
+      "old": "N",
+      "oldStart": 226248,
+      "new": "ոр̍",
+      "newStart": 971367
+    },
+    {
+      "old": "a",
+      "oldStart": 226435,
+      "new": "ᴌ९̉",
+      "newStart": 970522
+    },
+    {
+      "old": "y",
+      "oldStart": 227443,
+      "new": "partition",
+      "newStart": 1022698
+    },
+    {
+      "old": "k",
+      "oldStart": 227793,
+      "new": "ᅠܜ९",
+      "newStart": 1023024
+    },
+    {
+      "old": null,
+      "oldStart": 235191,
+      "new": null,
+      "newStart": 1041198
+    },
+    {
+      "old": "N",
+      "oldStart": 261278,
+      "new": "І๓ߓ",
+      "newStart": 1534234
+    },
+    {
+      "old": "a",
+      "oldStart": 261448,
+      "new": "Ꮷߍ̞",
+      "newStart": 1534068
+    },
+    {
+      "old": "P",
+      "oldStart": 346860,
+      "new": "ⲅ̟ߋ",
+      "newStart": 1646539
+    },
+    {
+      "old": "q",
+      "oldStart": 354793,
+      "new": "ⲅ̟ߋ",
+      "newStart": 1656938
+    },
+    {
+      "old": "O",
+      "oldStart": 365014,
+      "new": "ᴉѕᚊ",
+      "newStart": 1685622
+    },
+    {
+      "old": "kZ",
+      "oldStart": 436723,
+      "new": "ο༦ᚃ",
+      "newStart": 1828289
+    },
+    {
+      "old": "kn",
+      "oldStart": 442279,
+      "new": "ᴇܓᚈ",
+      "newStart": 1867303
+    },
+    {
+      "old": "w2",
+      "oldStart": 460335,
+      "new": "ᴘ̝ᚆ",
+      "newStart": 1833105
+    },
+    {
+      "old": "wS",
+      "oldStart": 507234,
+      "new": "ᴄ̵̗",
+      "newStart": 1908922
+    },
+    {
+      "old": "wo",
+      "oldStart": 507832,
+      "new": "ᅠᚄе",
+      "newStart": 1887899
+    },
+    {
+      "old": "wi",
+      "oldStart": 508185,
+      "new": "і९６",
+      "newStart": 1891354
+    },
+    {
+      "old": "wq",
+      "oldStart": 508932,
+      "new": "ᴑᄅ︊",
+      "newStart": 1887208
+    },
+    {
+      "old": "wP",
+      "oldStart": 517401,
+      "new": "Іࡀ̎",
+      "newStart": 1884665
+    },
+    {
+      "old": "wb",
+      "oldStart": 518603,
+      "new": "ԁ๘ᴇ",
+      "newStart": 1894590
+    },
+    {
+      "old": "wX",
+      "oldStart": 520892,
+      "new": "сѕ̘",
+      "newStart": 1917821
+    },
+    {
+      "old": "wF",
+      "oldStart": 521428,
+      "new": "ⲥ५ᚇ",
+      "newStart": 1885751
+    },
+    {
+      "old": "wC",
+      "oldStart": 521699,
+      "new": "аࠀᚊ",
+      "newStart": 1884500
+    },
+    {
+      "old": "wQ",
+      "oldStart": 525196,
+      "new": "ᴀ̀︆",
+      "newStart": 1891523
+    },
+    {
+      "old": "wO",
+      "oldStart": 536244,
+      "new": "ᴌ̃︉",
+      "newStart": 1886032
+    },
+    {
+      "old": "ws",
+      "oldStart": 538971,
+      "new": "аބߋ",
+      "newStart": 1882158
+    },
+    {
+      "old": "u6",
+      "oldStart": 551620,
+      "new": "ⲥᴏࡂ",
+      "newStart": 1882896
+    },
+    {
+      "old": "um",
+      "oldStart": 552545,
+      "new": "ᴄᴎɑ",
+      "newStart": 1933524
+    },
+    {
+      "old": "aÀÁãÅ",
+      "oldStart": 560069,
+      "new": "і̊༠",
+      "newStart": 1944575
+    },
+    {
+      "old": "i",
+      "oldStart": 1022073,
+      "new": "ⲣࡂι",
+      "newStart": 2642143
+    },
+    {
+      "old": "E",
+      "oldStart": 1022226,
+      "new": "ιᚇ̂",
+      "newStart": 2642899
+    }
+  ]
+}

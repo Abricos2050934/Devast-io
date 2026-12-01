@@ -11,6 +11,7 @@ const client = fs.readFileSync(clientPath, 'utf8');
 const resource = JSON.parse(fs.readFileSync(resourcePath, 'utf8'));
 const rule = resource.data.find(group => group.id === 'd4')?.rules.find(item => item.fileId === 'f276');
 if (!rule || rule.file !== client || !rule.on) throw Error('Resource Override does not embed the generated third client exactly');
+if (rule.match !== '*://devast.io/js/u86nYlvtmJS6lWntVKCCO.js*') throw Error('Resource Override match is not pinned to the current game client');
 
 (async () => {
   const report = {
@@ -55,6 +56,7 @@ if (!rule || rule.file !== client || !rule.on) throw Error('Resource Override do
       targets: !!window.GetAllTargets,
       grok: !!window.GROK_MOD,
       overlay: !!document.getElementById('d4-aim-overlay'),
+      camera: !!window.__d4Camera,
       aimKey: window.MOD?.AimbotKey,
       modFolders: window.AimbotMenu ? Object.keys(window.AimbotMenu.__folders) : []
     }));
@@ -75,18 +77,40 @@ if (!rule || rule.file !== client || !rule.on) throw Error('Resource Override do
         const beforeList = GROK_MOD.PlayersListEnabled;
         dispatchEvent(new KeyboardEvent('keydown', {code: GROK_MOD.PlayersListKey, key: 'l'}));
         const toggledList = GROK_MOD.PlayersListEnabled !== beforeList;
+        const syntheticView = {
+          canvas: {width: 1920, height: 1080},
+          rect: {left: 17, top: 23, width: 960, height: 540},
+          scale: 1.75,
+          offsetX: -420,
+          offsetY: 90
+        };
+        const clientPoint = {x: 497, y: 293};
+        const worldPoint = __d4Camera.toWorld(clientPoint, syntheticView);
+        const roundTrip = __d4Camera.toClient(worldPoint, syntheticView);
+        const expectedX = ((clientPoint.x - syntheticView.rect.left) * syntheticView.canvas.width / syntheticView.rect.width) / syntheticView.scale - syntheticView.offsetX;
+        const expectedY = ((clientPoint.y - syntheticView.rect.top) * syntheticView.canvas.height / syntheticView.rect.height) / syntheticView.scale - syntheticView.offsetY;
+        const cameraProjection = Math.abs(worldPoint.x - expectedX) < 1e-9 &&
+          Math.abs(worldPoint.y - expectedY) < 1e-9 &&
+          Math.abs(roundTrip.x - clientPoint.x) < 1e-9 &&
+          Math.abs(roundTrip.y - clientPoint.y) < 1e-9;
+        GetAllTargets.lines[0].reset(-1, -1, -1, -1);
+        const finiteLineReset = [GetAllTargets.lines[0].x1, GetAllTargets.lines[0].y1,
+          GetAllTargets.lines[0].x2, GetAllTargets.lines[0].y2].every(Number.isFinite);
         return {
           transport: packets.length === 1 && packets[0][0] === 6 && packets[0][1] === 123,
           targetHistory: target.x === 110 && target.y === 220 && target.prevX[0] === 100 && target.prevY[0] === 200,
           disabledFallback: fallback === 77,
           toggledAim,
-          toggledList
+          toggledList,
+          cameraProjection,
+          finiteLineReset
         };
       } finally {
         globalThis.__autoPortAimbotPacketTransport = originalTransport;
       }
     });
-    if (report.http !== 200 || report.pageErrors.length || !Object.values(report.runtime).slice(0, 5).every(Boolean)) {
+    const requiredRuntime = ['menu', 'aim', 'targets', 'grok', 'overlay', 'camera'];
+    if (report.http !== 200 || report.pageErrors.length || !requiredRuntime.every(key => report.runtime[key])) {
       throw Error('Third-client browser startup failed: ' + JSON.stringify(report));
     }
     if (!Object.values(report.moduleChecks).every(Boolean)) throw Error('Third-client module check failed: ' + JSON.stringify(report.moduleChecks));

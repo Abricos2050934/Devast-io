@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "verified_at": "2026-11-24T20:16:57.833Z",
+  "owned_backend": "Rust/WebAssembly",
+  "owned_functions": 406,
+  "native_source": "https://devast.io/js/ZfEmnNKOgaFxkz1h9KeG.js",
+  "native_raw_sha256": "f9f94b979a4f597d0de2686cf5c41f2d65687b03476072b1b32802f82c92f214",
+  "client": {
+    "bytes": 10464393,
+    "sha256": "b4c2fb5d6210cd088a59afbfe4329a11a7c744596945cabe097a30cbf3f6ee27",
+    "wasm_sha256": "cbf17bb64f6598d44d968bd0af248e6dca9fa0416d5c14cb02ec4b403ec8427b",
+    "native_outside_owned_modules": "byte-identical"
+  },
+  "resource_override": {
+    "sha256": "9f3b2999e810cc194edab4d4a63fd705e448163be0d48a9d532da9146619b651",
+    "embedded_client_matches": true,
+    "group_id": "d1",
+    "file_id": "f1",
+    "import_validation": {
+      "status": "passed",
+      "upstream": "kylepaulsen/ResourceOverride",
+      "commit": "219ff6e75e36d20106988208f8d55fe66676d8ef",
+      "tests_passed": 8,
+      "ready_file_accepted": true,
+      "clean_build_file_accepted": true,
+      "former_ids_rejected": true
+    }
+  },
+  "source_archive": {
+    "sha256": "8fefe57dd9be05c7976b72c83209a36dd97bb6a5f978b320c5e20c1487f023ef",
+    "contains_typescript": false,
+    "clean_dependency_install": "passed",
+    "clean_smoke_test": "passed",
+    "clean_full_client_build": "passed"
+  },
+  "tests": {
+    "repository": {
+      "python_passed": 87,
+      "node_passed": 393,
+      "node_skipped": 1,
+      "failed": 0
+    },
+    "native_candidate": {
+      "passed": 294,
+      "failed": 0
+    },
+    "rust_runtime": {
+      "passed": 301,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "156.0.8078.79",
+        "status": "passed",
+        "page_errors": 0,
+        "output_sha256": "b4c2fb5d6210cd088a59afbfe4329a11a7c744596945cabe097a30cbf3f6ee27",
+        "report": "validation-chromium.json"
+      },
+      {
+        "name": "firefox",
+        "version": "153.0",
+        "status": "passed",
+        "page_errors": 0,
+        "output_sha256": "b4c2fb5d6210cd088a59afbfe4329a11a7c744596945cabe097a30cbf3f6ee27",
+        "report": "validation-firefox.json"
+      }
+    ]
+  },
+  "source_check": {
+    "schema": 1,
+    "checked_at": "2026-11-24T20:15:19.031483+00:00",
+    "state": "source_checked",
+    "page_url": "https://devast.io/",
+    "page_sha256": "3be1d13bed869391f641b93a1c4d0f34cab6e448ddba2290c5a557340fbda5fa",
+    "current_raw_sha256": "f9f94b979a4f597d0de2686cf5c41f2d65687b03476072b1b32802f82c92f214",
+    "candidates": [
+      {
+        "url": "https://devast.io/js/ZfEmnNKOgaFxkz1h9KeG.js",
+        "raw_sha256": "f9f94b979a4f597d0de2686cf5c41f2d65687b03476072b1b32802f82c92f214",
+        "bytes": 7292685,
+        "matches_current": true
+      }
+    ]
+  },
+  "scope": {
+    "live_server": "not_tested",
+    "publication": "not_published"
+  },
+  "performance": "Dynamic JsValue interop; Rust variant slower than JavaScript in the test fixture; no speedup claim"
+}

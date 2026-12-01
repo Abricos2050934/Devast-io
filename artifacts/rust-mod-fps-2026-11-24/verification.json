@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "verified_at": "2026-11-24T20:57:57.218Z",
+  "owned_backend": "Rust/WebAssembly",
+  "owned_functions": 406,
+  "function_manifest_unchanged": true,
+  "native_source": "https://devast.io/js/ZfEmnNKOgaFxkz1h9KeG.js",
+  "native_raw_sha256": "f9f94b979a4f597d0de2686cf5c41f2d65687b03476072b1b32802f82c92f214",
+  "client": {
+    "bytes": 8794442,
+    "sha256": "7df2c79ff27f71397c2ba469e4e80287e2289dd96ca112c03b3b0800fb68cc9a",
+    "wasm_sha256": "6c4c024e7ddfa30c50439c6a17cb221efb20cb26e1014b534a692dec9f3f7915",
+    "native_outside_owned_modules": "byte-identical"
+  },
+  "source_sha256": {
+    "rust-mod/src/lib.rs": "40e94b452f3512988864b27819c8282f73f83990b600c5d155852ef8e5936692",
+    "rust-mod/src/generated.rs": "a50fd703d122e77a9830dd3d9866a2e463a12ccf789adabfc923309d7f592291",
+    "rust-mod/src/motion.rs": "c8dfd5d865ce6c3603b83d97f1e8891a9980e47c077b00764143d4c6eba72a42",
+    "rust-mod/bridge.js": "6031d281ce01ed254c6f16ec60773f507e122a24034c7a168a1881cd92f7f9a3",
+    "rust-mod/Cargo.toml": "996226df012d88b75e065c8c829a60c0f96d90ce228779cfb53bedb12528fc38",
+    "rust-mod/Cargo.lock": "6462c0ee1195e84124d8eb67c7538d94a9d2041177bfff8477e1d33f3ecaf343"
+  },
+  "resource_override": {
+    "sha256": "d9a2368d251911632c7833c1eff88eb15885d889cf94a45789603253582db913",
+    "embedded_client_matches": true,
+    "ids": [
+      "d1",
+      "f1"
+    ],
+    "actual_importer": "passed",
+    "clean_build_importer": "passed",
+    "importer_commit": "219ff6e75e36d20106988208f8d55fe66676d8ef"
+  },
+  "source_archive": {
+    "sha256": "92644c96714cdef526238b11adc2365e6a0090a23fae2ebb1ff1f85df137c29f",
+    "contains_typescript": false,
+    "numeric_motion_module_included": true,
+    "clean_install": "passed",
+    "clean_smoke_test": "passed",
+    "clean_full_build": "passed"
+  },
+  "tests": {
+    "canonical_rust": {
+      "passed": 301,
+      "failed": 0
+    },
+    "native_rust": {
+      "passed": 301,
+      "failed": 0
+    },
+    "focused": {
+      "passed": 16,
+      "failed": 0
+    },
+    "eligibility_parity_cases": 1296,
+    "selection_parity_scenes": 320,
+    "visual_parity_cases": 8,
+    "motion_parity_histories": 96,
+    "motion_parity_tolerance": 1e-7,
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "156.0.8078.79",
+        "status": "passed",
+        "page_errors": 0,
+        "output_sha256": "7df2c79ff27f71397c2ba469e4e80287e2289dd96ca112c03b3b0800fb68cc9a"
+      },
+      {
+        "name": "firefox",
+        "version": "153.0",
+        "status": "passed",
+        "page_errors": 0,
+        "output_sha256": "7df2c79ff27f71397c2ba469e4e80287e2289dd96ca112c03b3b0800fb68cc9a"
+      }
+    ]
+  },
+  "performance": {
+    "scope": "synthetic per-operation CPU time in milliseconds; not game FPS",
+    "samples_per_operation": 25,
+    "warmup_calls": 5,
+    "frame_workloads": [
+      {
+        "players": 30,
+        "operation": "render",
+        "before_median_ms": 6.150532000000112,
+        "after_median_ms": 2.698721999999975,
+        "after_p95_ms": 11.504512999999974,
+        "speedup": 2.279053566836513
+      },
+      {
+        "players": 30,
+        "operation": "resolve",
+        "before_median_ms": 13.750174000000015,
+        "after_median_ms": 3.1735230000000456,
+        "after_p95_ms": 3.5577279999999973,
+        "speedup": 4.332779059738914,
+        "valid_prediction": true
+      },
+      {
+        "players": 30,
+        "operation": "moving_packet",
+        "before_median_ms": 0.6241110000000845,
+        "after_median_ms": 0.2882950000000619,
+        "after_p95_ms": 1.072983000000022,
+        "speedup": 2.1648346311935707
+      },
+      {
+        "players": 90,
+        "operation": "render",
+        "before_median_ms": 15.694566000000123,
+        "after_median_ms": 4.744249000000082,
+        "after_p95_ms": 5.27186800000004,
+        "speedup": 3.308124426015551
+      },
+      {
+        "players": 90,
+        "operation": "resolve",
+        "before_median_ms": 31.2892439999996,
+        "after_median_ms": 5.11904299999992,
+        "after_p95_ms": 5.626650999999811,
+        "speedup": 6.112322947863515,
+        "valid_prediction": true
+      },
+      {
+        "players": 90,
+        "operation": "moving_packet",
+        "before_median_ms": 0.6298400000005131,
+        "after_median_ms": 0.29815000000007785,
+        "after_p95_ms": 1.6889609999998356,
+        "speedup": 2.1124937112203543
+      }
+    ],
+    "cold_models": [
+      {
+        "kind": "strafe",
+        "before": {
+          "kind": "strafe",
+          "cold_median": 67.78906000000006,
+          "cold_max": 81.54289599999993,
+          "warm_median": 4.215398999999707
+        },
+        "after": {
+          "kind": "strafe",
+          "cold_median": 4.36058399999979,
+          "cold_max": 6.959246000000121,
+          "warm_median": 1.9159369999999853
+        }
+      },
+      {
+        "kind": "drifting-strafe",
+        "before": {
+          "kind": "drifting-strafe",
+          "cold_median": 94.45619299999998,
+          "cold_max": 98.6424390000002,
+          "warm_median": 4.527349999999387
+        },
+        "after": {
+          "kind": "drifting-strafe",
+          "cold_median": 4.37573499999985,
+          "cold_max": 8.22808000000009,
+          "warm_median": 1.938532000000123
+        }
+      }
+    ],
+    "live_fps": "not_measured",
+    "physics_and_features": "preserved; compared with original source"
+  },
+  "scope": {
+    "live_server": "not_tested",
+    "publication": "not_published"
+  }
+}

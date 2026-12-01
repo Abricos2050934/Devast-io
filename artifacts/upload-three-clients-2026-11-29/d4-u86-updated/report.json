@@ -1,0 +1,26 @@
+{
+  "source": "third uploaded d4/f276 client module",
+  "currentNativeSha256": "c68c7c8caf39d55f1602caebee51b62ce7d9eb2d6f8952139dd659d664ff7e8b",
+  "outputClientSha256": "497bc0b602c117dea8afc269d31dcf2cf5c51dda953d90d40debf692afeb3852",
+  "outputBytes": 4622563,
+  "resourceOverrideBytes": 4838072,
+  "nativeAnchors": [
+    "packet-position-history",
+    "packet-removal-history",
+    "message15-native-aim-transport",
+    "jitter-native-fire-priority",
+    "message15-native-afterRelease",
+    "ilm-native-angle-bookkeeping-primary",
+    "ilm-native-angle-bookkeeping-secondary",
+    "ilm-native-self-server-angle",
+    "ilm-native-clan-colors"
+  ],
+  "preservedSettings": [
+    "GROK_MOD",
+    "MOD"
+  ],
+  "output": {
+    "clientPath": "artifacts/upload-three-clients-2026-11-29/d4-u86-updated/client.js",
+    "resourcePath": "artifacts/upload-three-clients-2026-11-29/d4-u86-updated/Devast-io-Third-Updated.json"
+  }
+}

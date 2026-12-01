@@ -1,0 +1,11 @@
+✔ the actual Resource Override importer accepts our generated Rust JSON and retains Unicode payload (3.035362ms)
+✔ the actual importer rejects the former domain and file IDs independently (2.068835ms)
+✔ the ready Rust JSON imports successfully and contains the exact verified client (350.828286ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 465.610268

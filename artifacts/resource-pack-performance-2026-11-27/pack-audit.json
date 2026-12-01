@@ -1,0 +1,1533 @@
+{
+  "scope": "resource pack and its own local-visual draw wrapper; no game protocol patches",
+  "inputSha256": "4ed736d0b45ea82eeb4daacdca979f3051da1a8c02328ee15c1958bd2fbc7ec5",
+  "images": [
+    {
+      "match": "https://devast.io/img/day-AK47.png",
+      "beforeBytes": 16622,
+      "afterBytes": 14418,
+      "width": 213,
+      "height": 131,
+      "filteredPixelSha256": "6e8f52dff8cf5cf26eb22e3c76b7e4ea6d500203ba0377c72987bd5d104eb47f"
+    },
+    {
+      "match": "https://devast.io/img/night-AK47.png",
+      "beforeBytes": 16622,
+      "afterBytes": 14418,
+      "width": 213,
+      "height": 131,
+      "filteredPixelSha256": "6e8f52dff8cf5cf26eb22e3c76b7e4ea6d500203ba0377c72987bd5d104eb47f"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-ak47.png",
+      "beforeBytes": 12994,
+      "afterBytes": 12982,
+      "width": 185,
+      "height": 77,
+      "filteredPixelSha256": "c6f28e85cb90881aafc8fca3ffed8d5fb1179d2ebe91fb17387db3ea01e21acf"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-ak47.png",
+      "beforeBytes": 11366,
+      "afterBytes": 11354,
+      "width": 185,
+      "height": 77,
+      "filteredPixelSha256": "ab58b33045ac15750c88a7109b90dd0b6ac648f6ec8d265a9b0ffe359bd25a16"
+    },
+    {
+      "match": "https://devast.io/img/day-AK47-cartridge.png",
+      "beforeBytes": 500,
+      "afterBytes": 498,
+      "width": 15,
+      "height": 31,
+      "filteredPixelSha256": "b4fffdb841685de2d73fcd5219e153d7b20b22bead9f512687ae5e9ef863b413"
+    },
+    {
+      "match": "https://devast.io/img/night-AK47-cartridge.png",
+      "beforeBytes": 515,
+      "afterBytes": 511,
+      "width": 15,
+      "height": 31,
+      "filteredPixelSha256": "722f4356c4d20b5c7614de3bb0ccb9988ce108b50cd25ab359d153d191d985e1"
+    },
+    {
+      "match": "https://devast.io/img/day-bullet3.png",
+      "beforeBytes": 21778,
+      "afterBytes": 21640,
+      "width": 2050,
+      "height": 33,
+      "filteredPixelSha256": "034a85827089b782c723ad5bb5887708fab958862230c632859d3186dbb72a16"
+    },
+    {
+      "match": "https://devast.io/img/day-bullet4.png",
+      "beforeBytes": 13375,
+      "afterBytes": 13215,
+      "width": 2050,
+      "height": 33,
+      "filteredPixelSha256": "6e9e5d9444553ada9ade718a9c9fdd25735983dbfe0a076bfd1ab761a893972b"
+    },
+    {
+      "match": "https://devast.io/img/day-bullet4l.png",
+      "beforeBytes": 19792,
+      "afterBytes": 19680,
+      "width": 2050,
+      "height": 33,
+      "filteredPixelSha256": "29987742ecd774e862373a8e3f10e9e7f9bb435f9836ec77577caf4b4104374d"
+    },
+    {
+      "match": "https://devast.io/img/night-bullet3.png",
+      "beforeBytes": 20494,
+      "afterBytes": 20384,
+      "width": 2050,
+      "height": 33,
+      "filteredPixelSha256": "dc3c4535e58b0b1bbfdd0cdda9f9aa63b07f26258ffdaf83b6c0b0646ed0eecf"
+    },
+    {
+      "match": "https://devast.io/img/night-bullet4.png",
+      "beforeBytes": 13632,
+      "afterBytes": 13491,
+      "width": 2050,
+      "height": 33,
+      "filteredPixelSha256": "40ffd5b710200cf1ba19030b8d371b756b41807ff711d83f6050343c202899d5"
+    },
+    {
+      "match": "https://devast.io/img/night-bullet4l.png",
+      "beforeBytes": 18174,
+      "afterBytes": 18052,
+      "width": 2050,
+      "height": 33,
+      "filteredPixelSha256": "9b294a74e4e572d0d2633573163b8a1abbb2c5ecc076afbf4b8cff10329133bd"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-laser-submachine.png",
+      "beforeBytes": 12392,
+      "afterBytes": 12377,
+      "width": 181,
+      "height": 100,
+      "filteredPixelSha256": "4c62672b3492a934f12419b37726c0284273d6a5a41d177a959e4edd99f2895c"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-laser-submachine.png",
+      "beforeBytes": 10631,
+      "afterBytes": 10619,
+      "width": 181,
+      "height": 100,
+      "filteredPixelSha256": "64fdcededa10aa0ab4ca8c9747ae8037d26bfb69128b5c70d7c194ba0fc4991f"
+    },
+    {
+      "match": "https://devast.io/img/day-cells-cartridge.png",
+      "beforeBytes": 243,
+      "afterBytes": 235,
+      "width": 16,
+      "height": 25,
+      "filteredPixelSha256": "728108a5e721d2173d915768d340e13769abdfcdfe73c1ce255f968d45fa257d"
+    },
+    {
+      "match": "https://devast.io/img/night-cells-cartridge.png",
+      "beforeBytes": 260,
+      "afterBytes": 254,
+      "width": 16,
+      "height": 25,
+      "filteredPixelSha256": "125742be30a61981c203547409a9b592e2cfc546fc652ce574c84765da1e164d"
+    },
+    {
+      "match": "https://devast.io/img/day-laser0.png",
+      "beforeBytes": 11371,
+      "afterBytes": 11238,
+      "width": 778,
+      "height": 39,
+      "filteredPixelSha256": "7daa1230dd148a13a7f6798b3edddb69f22758f30cc8b1862c4fbdb14890c102"
+    },
+    {
+      "match": "https://devast.io/img/night-laser0.png",
+      "beforeBytes": 10717,
+      "afterBytes": 10621,
+      "width": 778,
+      "height": 39,
+      "filteredPixelSha256": "e38781668ee7c61f1f56aa5a463a8297da5f4caef91aeb6feff0e012af8ae6b5"
+    },
+    {
+      "match": "https://devast.io/img/day-laser1l.png",
+      "beforeBytes": 8597,
+      "afterBytes": 8539,
+      "width": 778,
+      "height": 29,
+      "filteredPixelSha256": "d9d57da1e806def8454ac27d5dcf41c1005c799cd764ceeeb1f3ea973117b590"
+    },
+    {
+      "match": "https://devast.io/img/night-laser1l.png",
+      "beforeBytes": 8694,
+      "afterBytes": 8649,
+      "width": 778,
+      "height": 29,
+      "filteredPixelSha256": "e648ff1318d49f2bcb16b5a8e0e8b56e82587f5c163e716643c6c101d10c3ba4"
+    },
+    {
+      "match": "https://devast.io/img/day-laser-effect0.png",
+      "beforeBytes": 5201,
+      "afterBytes": 5161,
+      "width": 82,
+      "height": 74,
+      "filteredPixelSha256": "41fff972ae3d90fe899bd3edef8039c3fb408b7d341a6023cca20f6bca612fc0"
+    },
+    {
+      "match": "https://devast.io/img/night-laser-effect0.png",
+      "beforeBytes": 5486,
+      "afterBytes": 5426,
+      "width": 82,
+      "height": 74,
+      "filteredPixelSha256": "a99c574946fc077bc80f6abcfc8fb82cd158f129763c1c2c634dc02ecdb39c98"
+    },
+    {
+      "match": "https://devast.io/img/day-laser-effect1.png",
+      "beforeBytes": 5764,
+      "afterBytes": 5711,
+      "width": 72,
+      "height": 77,
+      "filteredPixelSha256": "7e328b6731b0eddd1a7d128a20cc2da34bcb0954c60c58ea51e8ba30847d10e4"
+    },
+    {
+      "match": "https://devast.io/img/night-laser-effect1.png",
+      "beforeBytes": 5678,
+      "afterBytes": 5620,
+      "width": 72,
+      "height": 77,
+      "filteredPixelSha256": "2b437f0779612208e39c68d0585932925b11b4a977ecf873c983386d0ea4c0b2"
+    },
+    {
+      "match": "https://devast.io/img/day-laser-effect2.png",
+      "beforeBytes": 5921,
+      "afterBytes": 5875,
+      "width": 72,
+      "height": 77,
+      "filteredPixelSha256": "6d6d4e020f45077564454d84de5b7da584b374dea4d34d27129f9eb732885331"
+    },
+    {
+      "match": "https://devast.io/img/night-laser-effect2.png",
+      "beforeBytes": 6217,
+      "afterBytes": 6136,
+      "width": 72,
+      "height": 77,
+      "filteredPixelSha256": "4da155e153d18013bec155cad4cb7a3c49cc4718d64c6bf414d027aaa8bf75c2"
+    },
+    {
+      "match": "https://devast.io/img/day-laser-effect3.png",
+      "beforeBytes": 6988,
+      "afterBytes": 6935,
+      "width": 86,
+      "height": 91,
+      "filteredPixelSha256": "1d11db25ebf20a977d1deb37b722abb8b040bfedb95ad109a47ca86b16f782cb"
+    },
+    {
+      "match": "https://devast.io/img/night-laser-effect3.png",
+      "beforeBytes": 7218,
+      "afterBytes": 7154,
+      "width": 86,
+      "height": 91,
+      "filteredPixelSha256": "b99451c904a0f85765b11025413ae36cf5165c14875e8e4b468c8103a4d0743a"
+    },
+    {
+      "match": "https://devast.io/img/day-laser-effect4.png",
+      "beforeBytes": 6669,
+      "afterBytes": 6613,
+      "width": 88,
+      "height": 95,
+      "filteredPixelSha256": "5e587cec2b8ce43a9309e7c7d0d66355a1fa247aa93a7d0d199c70eaa8c495f7"
+    },
+    {
+      "match": "https://devast.io/img/night-laser-effect4.png",
+      "beforeBytes": 6511,
+      "afterBytes": 6466,
+      "width": 88,
+      "height": 95,
+      "filteredPixelSha256": "0e6c71800e6ff219fb61e46614d90b3144dc2a6d875a1b8017690b68dba6d1a5"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-tesla-armor.png",
+      "beforeBytes": 27180,
+      "afterBytes": 25765,
+      "width": 149,
+      "height": 136,
+      "filteredPixelSha256": "3a62b7ad1a8ba8c4a5c9f62307ffd2f7bc86f1ceb4db7b0d6e355ee05b4b4589"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-tesla-armor.png",
+      "beforeBytes": 25704,
+      "afterBytes": 24691,
+      "width": 149,
+      "height": 136,
+      "filteredPixelSha256": "b3672f87fba2dce18a2af7e7d3df83ee9fdd608d691cece6b7f23c4de904380d"
+    },
+    {
+      "match": "https://devast.io/img/day-SWAT-suit.png",
+      "beforeBytes": 22545,
+      "afterBytes": 22545,
+      "width": 268,
+      "height": 228,
+      "filteredPixelSha256": "8c60f659ac0d07649a3ea6ca3ac556c221068f2f62364bd363a7225acd228f60"
+    },
+    {
+      "match": "https://devast.io/img/night-SWAT-suit.png",
+      "beforeBytes": 34846,
+      "afterBytes": 34232,
+      "width": 268,
+      "height": 228,
+      "filteredPixelSha256": "fff1f314ed3a7d8aad7a702ffeea201216fbbf66f63db712a4e91a02364563d4"
+    },
+    {
+      "match": "https://devast.io/img/day-left-arm-SWAT-suit.png",
+      "beforeBytes": 4760,
+      "afterBytes": 3903,
+      "width": 104,
+      "height": 74,
+      "filteredPixelSha256": "b0db7f312941c4434420006d44fa2ec974e9a5fb457b1515e39f31f4a87d6a1c"
+    },
+    {
+      "match": "https://devast.io/img/night-left-arm-SWAT-suit.png",
+      "beforeBytes": 6462,
+      "afterBytes": 5494,
+      "width": 104,
+      "height": 74,
+      "filteredPixelSha256": "15c6afa08cdc3edec6dfae0729699b41012f20fcad367191f6263484e13f8893"
+    },
+    {
+      "match": "https://devast.io/img/day-right-arm-SWAT-suit.png",
+      "beforeBytes": 4759,
+      "afterBytes": 3902,
+      "width": 104,
+      "height": 74,
+      "filteredPixelSha256": "0963662008567197bf39e8e33d9b1e943f81bcb480e86b26a08d6d2223e40e78"
+    },
+    {
+      "match": "https://devast.io/img/night-right-arm-SWAT-suit.png",
+      "beforeBytes": 6509,
+      "afterBytes": 5566,
+      "width": 104,
+      "height": 74,
+      "filteredPixelSha256": "5771a6d516d455acbe7946a40733efd31bedf882e726b2d0a4c2b90ddb82c430"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-SWAT-suit.png",
+      "beforeBytes": 19438,
+      "afterBytes": 18438,
+      "width": 131,
+      "height": 136,
+      "filteredPixelSha256": "ae8ea42a8a51751caa2c0d8c950722755609c7f4ae088855d3725ac7609e30e3"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-SWAT-suit.png",
+      "beforeBytes": 18454,
+      "afterBytes": 17679,
+      "width": 131,
+      "height": 136,
+      "filteredPixelSha256": "e264761f3fa3e68b0b7cc9134e2aab4de6794270f94fd033aa6d562c8f844af8"
+    },
+    {
+      "match": "https://devast.io/img/day-sulfur-axe.png",
+      "beforeBytes": 39761,
+      "afterBytes": 37967,
+      "width": 123,
+      "height": 275,
+      "filteredPixelSha256": "4d4ffb9aa01441075f26a684f200bc72d7249168ed706a64729bf843d3858fda"
+    },
+    {
+      "match": "https://devast.io/img/night-sulfur-axe.png",
+      "beforeBytes": 38444,
+      "afterBytes": 36912,
+      "width": 123,
+      "height": 275,
+      "filteredPixelSha256": "cb109c53140a6399fc9b11237b8aca26ca549902b54535697bc98be615858d2f"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-sulfur-axe.png",
+      "beforeBytes": 14066,
+      "afterBytes": 13659,
+      "width": 81,
+      "height": 152,
+      "filteredPixelSha256": "f5bfa8f7456058f685c690ddf51c920b4818a296d0c808df027e544996a861ef"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-sulfur-axe.png",
+      "beforeBytes": 13365,
+      "afterBytes": 13092,
+      "width": 81,
+      "height": 152,
+      "filteredPixelSha256": "62850e8ef82a0578b4c2414a0bc740dd13a8739bed6f29a81c6ce2e040dbb56d"
+    },
+    {
+      "match": "https://devast.io/img/day-sulfur-pickaxe.png",
+      "beforeBytes": 32815,
+      "afterBytes": 32039,
+      "width": 246,
+      "height": 218,
+      "filteredPixelSha256": "8f061dc360be0798bd806e2fa1533d4385f4526eef15f93aaa084516cce2b47c"
+    },
+    {
+      "match": "https://devast.io/img/night-sulfur-pickaxe.png",
+      "beforeBytes": 31261,
+      "afterBytes": 30779,
+      "width": 246,
+      "height": 218,
+      "filteredPixelSha256": "054bf40414d247d1a808f93af95762dcf7d4d135cc2c84d5cbc24c674a2f1354"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-sulfur-pickaxe.png",
+      "beforeBytes": 12219,
+      "afterBytes": 12005,
+      "width": 140,
+      "height": 163,
+      "filteredPixelSha256": "b8fc702bbbad1e812362682af545ab88cbdf55c2d99572c5d28add827c134774"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-sulfur-pickaxe.png",
+      "beforeBytes": 11545,
+      "afterBytes": 11433,
+      "width": 140,
+      "height": 163,
+      "filteredPixelSha256": "ce379dc7ea34176c012f98a5d99e93dafa68601303d5da30ab35ae37d2e05d8b"
+    },
+    {
+      "match": "https://devast.io/img/day-dead-player.png",
+      "beforeBytes": 27053,
+      "afterBytes": 25788,
+      "width": 238,
+      "height": 238,
+      "filteredPixelSha256": "1b6a8c382a2b04f47156ca64a186ab20ac0947cd74da24a372b80ca8bdde326c"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-bullet-sniper.png",
+      "beforeBytes": 5317,
+      "afterBytes": 5227,
+      "width": 100,
+      "height": 88,
+      "filteredPixelSha256": "1015481c881cecafe6f4a4fd0d582afa0ce96423db78fdd07023a61ad6de1cea"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-sniper.png",
+      "beforeBytes": 8573,
+      "afterBytes": 8561,
+      "width": 185,
+      "height": 62,
+      "filteredPixelSha256": "005169bd3d77bce0d1e3c0078de450e27bbbd6cb5d0baef5b3bda80b3e1958cc"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-blood1.png",
+      "beforeBytes": 742,
+      "afterBytes": 742,
+      "width": 23,
+      "height": 24,
+      "filteredPixelSha256": "719db2aef39f451cd4ec0af4c63dc94e7fe0f04375b33e16d5eca3c15779ab82"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-blood2.png",
+      "beforeBytes": 971,
+      "afterBytes": 957,
+      "width": 32,
+      "height": 23,
+      "filteredPixelSha256": "bcf34d0f738f46d85786bd0ca22c7e1f99963a1aa61055464856f094e51037c4"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-blood3.png",
+      "beforeBytes": 1122,
+      "afterBytes": 1120,
+      "width": 28,
+      "height": 30,
+      "filteredPixelSha256": "971685783233f4439b7d3207f29418a9f088e3c32f086c37fd25015c51fc9e7c"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-blood4.png",
+      "beforeBytes": 890,
+      "afterBytes": 879,
+      "width": 24,
+      "height": 26,
+      "filteredPixelSha256": "069357b7a88c7950ff64a707e092d82bacd5f7508447ab1bed2dc855917d229d"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-blood5.png",
+      "beforeBytes": 747,
+      "afterBytes": 747,
+      "width": 27,
+      "height": 21,
+      "filteredPixelSha256": "05c78861ca57b79a0eec04dbf016356cfa3b73b8f99921270f2f942033b3d949"
+    },
+    {
+      "match": "https://devast.io/img/day-sniper.png",
+      "beforeBytes": 11330,
+      "afterBytes": 11318,
+      "width": 213,
+      "height": 43,
+      "filteredPixelSha256": "20297361e2aae9d6e587d9aff1e96b30d60b50d2bee9560d174df0a19322c0d9"
+    },
+    {
+      "match": "https://devast.io/img/hurt-player.png",
+      "beforeBytes": 31515,
+      "afterBytes": 31173,
+      "width": 247,
+      "height": 247,
+      "filteredPixelSha256": "e18d27550e7f809a284c30db7b587a4e55e2765d1f5b27e588e957f842d84d00"
+    },
+    {
+      "match": "https://devast.io/img/night-dead-player.png",
+      "beforeBytes": 33280,
+      "afterBytes": 31855,
+      "width": 238,
+      "height": 238,
+      "filteredPixelSha256": "d5ef4efedde6ddcb7fdc86659fe8e6035dad21b102759b3170e5631bb7a7debb"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-bullet-sniper.png",
+      "beforeBytes": 5249,
+      "afterBytes": 5163,
+      "width": 100,
+      "height": 88,
+      "filteredPixelSha256": "b2325ad55d701f7a401a0190c70fa50126ee43ec6659dc2edf9ace887f7f3459"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-sniper.png",
+      "beforeBytes": 7347,
+      "afterBytes": 7285,
+      "width": 185,
+      "height": 62,
+      "filteredPixelSha256": "c1b6f40c1cf549c52d5ba7a58c9adaf6783108a425919bf8a64a26285e8db0c7"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-blood1.png",
+      "beforeBytes": 839,
+      "afterBytes": 835,
+      "width": 23,
+      "height": 24,
+      "filteredPixelSha256": "b221e31486db0fc7db6c372a0a5180e4c4688bbfa67f9e1b3e6dc478806fcc7d"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-blood2.png",
+      "beforeBytes": 1063,
+      "afterBytes": 1063,
+      "width": 32,
+      "height": 23,
+      "filteredPixelSha256": "23d365d5e57b8d5ef26ef8ea78d1ade2571c8791ac7fd8553b09d89b57b59092"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-blood3.png",
+      "beforeBytes": 1388,
+      "afterBytes": 1388,
+      "width": 28,
+      "height": 30,
+      "filteredPixelSha256": "0d62aceafe5a8b2fb10f304f82a2d7aa01f1c46c1d3a2d5a902f306217e15396"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-blood4.png",
+      "beforeBytes": 1009,
+      "afterBytes": 1009,
+      "width": 24,
+      "height": 26,
+      "filteredPixelSha256": "712d75905c102a9800f101b7358b5ab728c39266664050e5a1a58623d9bbceff"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-blood5.png",
+      "beforeBytes": 893,
+      "afterBytes": 893,
+      "width": 27,
+      "height": 21,
+      "filteredPixelSha256": "89bd8e613a4fe35f639577abb8e08f5ce3093c4d2d5490e10a95b4f692ea3553"
+    },
+    {
+      "match": "https://devast.io/img/night-sniper.png",
+      "beforeBytes": 9708,
+      "afterBytes": 9626,
+      "width": 213,
+      "height": 43,
+      "filteredPixelSha256": "56e2bb3ae00854009cdd1ce0174ef779d4edbae4e81071d96c1987ea170635c4"
+    },
+    {
+      "match": "https://devast.io/img/day-coat.png",
+      "beforeBytes": 63132,
+      "afterBytes": 61934,
+      "width": 348,
+      "height": 308,
+      "filteredPixelSha256": "e2a5ed48daf71622b1538d231e561ef4c42e3e12d35fcb9a0606ca88084b4ef7"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-coat.png",
+      "beforeBytes": 19983,
+      "afterBytes": 19197,
+      "width": 127,
+      "height": 125,
+      "filteredPixelSha256": "6f4dbea0f5bd0e04d40e08b3744f65f12418009ded78f3c3d2560eda32702efa"
+    },
+    {
+      "match": "https://devast.io/img/day-left-arm-coat.png",
+      "beforeBytes": 16228,
+      "afterBytes": 15175,
+      "width": 106,
+      "height": 71,
+      "filteredPixelSha256": "736d0482cc45bc60700ac45db8d596c520281e77e7f95ae9fab86f963d7c0af3"
+    },
+    {
+      "match": "https://devast.io/img/day-right-arm-coat.png",
+      "beforeBytes": 15075,
+      "afterBytes": 14101,
+      "width": 106,
+      "height": 71,
+      "filteredPixelSha256": "c0f32d1bcbec32126b34721e27b2718b7f36ddc1d622b3f6df7645663b488244"
+    },
+    {
+      "match": "https://devast.io/img/night-coat.png",
+      "beforeBytes": 59767,
+      "afterBytes": 59327,
+      "width": 348,
+      "height": 308,
+      "filteredPixelSha256": "e7f9074e208e11acaa471b2776bec17acd3849d697d86d2edd5e0c880a6c4a0a"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-coat.png",
+      "beforeBytes": 18817,
+      "afterBytes": 18401,
+      "width": 127,
+      "height": 125,
+      "filteredPixelSha256": "aa2a23b6b7c230ee4ad1df21f4570adc668145c4d51c7bad67e5cb5853718251"
+    },
+    {
+      "match": "https://devast.io/img/night-left-arm-coat.png",
+      "beforeBytes": 15353,
+      "afterBytes": 14609,
+      "width": 106,
+      "height": 71,
+      "filteredPixelSha256": "6b991943ef50cf496826437be03ff16d6cae5b6ecff94952490d51c6bc07947a"
+    },
+    {
+      "match": "https://devast.io/img/night-right-arm-coat.png",
+      "beforeBytes": 14181,
+      "afterBytes": 13465,
+      "width": 106,
+      "height": 71,
+      "filteredPixelSha256": "809b2d0781299653efd4aeb5b267ac8e1369734715f28ee43edbacb840d02e56"
+    },
+    {
+      "match": "https://devast.io/img/day-fridge.png",
+      "beforeBytes": 51060,
+      "afterBytes": 50988,
+      "width": 248,
+      "height": 248,
+      "filteredPixelSha256": "b9e85c111b5bab3f8a599d812c668fcb4f3eaa319566bfa097c16d49637bfd10"
+    },
+    {
+      "match": "https://devast.io/img/day-fridge0.png",
+      "beforeBytes": 52566,
+      "afterBytes": 52494,
+      "width": 236,
+      "height": 236,
+      "filteredPixelSha256": "423217fc4e9289da5f336d37199503247a9f9874cedd4e09a2bf58b02760d7c3"
+    },
+    {
+      "match": "https://devast.io/img/day-fridge1.png",
+      "beforeBytes": 44823,
+      "afterBytes": 44763,
+      "width": 236,
+      "height": 236,
+      "filteredPixelSha256": "c2b74e48525292bc31c752ec5d651f32e5c9f932815486c7ee7a67163907ff2a"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-fridge.png",
+      "beforeBytes": 14581,
+      "afterBytes": 14569,
+      "width": 143,
+      "height": 141,
+      "filteredPixelSha256": "311d2fae7b015338ec65b04116b1a2fb88b0d5e228d3be10fc7fd654aa30d1fe"
+    },
+    {
+      "match": "https://devast.io/img/day-left-arm0.png",
+      "beforeBytes": 8903,
+      "afterBytes": 8891,
+      "width": 97,
+      "height": 61,
+      "filteredPixelSha256": "c08b0b58eb0bd4a2153571c2805e4a9f517e359b5e1a26024f9442fc8d3aaf56"
+    },
+    {
+      "match": "https://devast.io/img/day-left-arm2.png",
+      "beforeBytes": 9659,
+      "afterBytes": 9647,
+      "width": 109,
+      "height": 69,
+      "filteredPixelSha256": "49a335e00e20e4b61f50bcde5709bc24f62fee639148554c3ca54e7fb0431d95"
+    },
+    {
+      "match": "https://devast.io/img/day-left-arm4.png",
+      "beforeBytes": 9847,
+      "afterBytes": 9835,
+      "width": 109,
+      "height": 69,
+      "filteredPixelSha256": "808f95b5913c4876cee91c1242ba36cb04c2caa47412c6e4cb6add8532e66aa5"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-fridge0.png",
+      "beforeBytes": 1831,
+      "afterBytes": 1820,
+      "width": 28,
+      "height": 42,
+      "filteredPixelSha256": "45502a910252098978b48f9969bec40fffbc5d9d1235da051c3fd79394310fa7"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-fridge1.png",
+      "beforeBytes": 1547,
+      "afterBytes": 1547,
+      "width": 45,
+      "height": 28,
+      "filteredPixelSha256": "caa187d0b8bbe673b4e6b08ff35c22e6cc400747b766e36e147ae38c73a92545"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-fridge2.png",
+      "beforeBytes": 1392,
+      "afterBytes": 1381,
+      "width": 39,
+      "height": 32,
+      "filteredPixelSha256": "e26b7f80d2a04c9bb8531b82e4e693a547cf1561d5af9c6c8f01d40392ace6b8"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-fridge3.png",
+      "beforeBytes": 1014,
+      "afterBytes": 1014,
+      "width": 27,
+      "height": 29,
+      "filteredPixelSha256": "8e6757f5e3ebce690b75cf03d7fce9c29c934e2ee5e11ea37b2fcee97944e1f4"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-fridge4.png",
+      "beforeBytes": 771,
+      "afterBytes": 771,
+      "width": 17,
+      "height": 37,
+      "filteredPixelSha256": "7e9710c1fd06ca9d2363f713e075487898cc4c6e0ab6ebf28109fd9c490d922e"
+    },
+    {
+      "match": "https://devast.io/img/day-right-arm0.png",
+      "beforeBytes": 8664,
+      "afterBytes": 8652,
+      "width": 97,
+      "height": 61,
+      "filteredPixelSha256": "5c384822440b9f33de1305bdd7d58e1dc1185c8b97cbb29ce301711257edd0bd"
+    },
+    {
+      "match": "https://devast.io/img/day-right-arm2.png",
+      "beforeBytes": 8454,
+      "afterBytes": 8442,
+      "width": 109,
+      "height": 69,
+      "filteredPixelSha256": "ffbb8fee08588b7280ff26f4334557b418e87e69f50b1f6442a379ae2181c7b2"
+    },
+    {
+      "match": "https://devast.io/img/day-right-arm4.png",
+      "beforeBytes": 9452,
+      "afterBytes": 9440,
+      "width": 109,
+      "height": 69,
+      "filteredPixelSha256": "6281067a6e0447c012fb8556c770f641ec40712656cad268489c3316ff8b449d"
+    },
+    {
+      "match": "https://devast.io/img/day-skin0.png",
+      "beforeBytes": 50187,
+      "afterBytes": 50115,
+      "width": 258,
+      "height": 258,
+      "filteredPixelSha256": "e0e3c4daf14eb8bc072a94a51fd62cd0f3b4145cc117bde304da40ad74c909ac"
+    },
+    {
+      "match": "https://devast.io/img/day-skin1.png",
+      "beforeBytes": 51823,
+      "afterBytes": 51751,
+      "width": 266,
+      "height": 266,
+      "filteredPixelSha256": "12dcc153f40a2c1adaa0e905b5fc3c317b53329b65bf0b6e79f2082fd0c151e3"
+    },
+    {
+      "match": "https://devast.io/img/day-skin2.png",
+      "beforeBytes": 51717,
+      "afterBytes": 51645,
+      "width": 264,
+      "height": 264,
+      "filteredPixelSha256": "f917bce10752f7d83bf36e8599cfa807d2ef0ecc54806ac3c59b2b1e805f8814"
+    },
+    {
+      "match": "https://devast.io/img/day-skin3.png",
+      "beforeBytes": 51075,
+      "afterBytes": 51003,
+      "width": 266,
+      "height": 266,
+      "filteredPixelSha256": "44fa63a34637d5a7cb08cce0d2df2b46b917cc9ec7494a23c81b1e9ebfca083a"
+    },
+    {
+      "match": "https://devast.io/img/day-skin4.png",
+      "beforeBytes": 51427,
+      "afterBytes": 51355,
+      "width": 266,
+      "height": 266,
+      "filteredPixelSha256": "6b1de00f3a40cacb2a63b4d8f5621995f15af06c34f62262acdd681f2bb4cebe"
+    },
+    {
+      "match": "https://devast.io/img/day-skin5.png",
+      "beforeBytes": 52680,
+      "afterBytes": 52608,
+      "width": 266,
+      "height": 266,
+      "filteredPixelSha256": "6eebb7503f781a7d9a88eaf934c91c91c1a57022ff0f95169fe92d0958e42526"
+    },
+    {
+      "match": "https://devast.io/img/e-fridge.png",
+      "beforeBytes": 6944,
+      "afterBytes": 6750,
+      "width": 222,
+      "height": 135,
+      "filteredPixelSha256": "9d8b28aab027fc7036e0234c4681f917653e8881a9b428ed48a9e81f93c3488d"
+    },
+    {
+      "match": "https://devast.io/img/night-fridge.png",
+      "beforeBytes": 47041,
+      "afterBytes": 46981,
+      "width": 248,
+      "height": 248,
+      "filteredPixelSha256": "9fd57f4f0f0b264550418850f5f75d9457b67f4961d6ebd3714259a24b3c32b8"
+    },
+    {
+      "match": "https://devast.io/img/night-fridge0.png",
+      "beforeBytes": 48576,
+      "afterBytes": 48516,
+      "width": 236,
+      "height": 236,
+      "filteredPixelSha256": "68d3698714d1fd10d830641ba431ff49cbfab1adc6d747f7fa59d7ae57c6f5bf"
+    },
+    {
+      "match": "https://devast.io/img/night-fridge1.png",
+      "beforeBytes": 41244,
+      "afterBytes": 41184,
+      "width": 236,
+      "height": 236,
+      "filteredPixelSha256": "0ac6c7f630613a152288ca65ff2694f9897e69468552d4198c82183c5837d054"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-fridge.png",
+      "beforeBytes": 13565,
+      "afterBytes": 13553,
+      "width": 143,
+      "height": 141,
+      "filteredPixelSha256": "ed1ea51b414c998a6219e88ef7de3823e21c08eed5481b84f83582c9b116b97a"
+    },
+    {
+      "match": "https://devast.io/img/night-left-arm0.png",
+      "beforeBytes": 8461,
+      "afterBytes": 8449,
+      "width": 97,
+      "height": 61,
+      "filteredPixelSha256": "0a5ad127b2b04ba24399e0655ce92d46803b759b71277f1ced2bf0e97e3ac694"
+    },
+    {
+      "match": "https://devast.io/img/night-left-arm2.png",
+      "beforeBytes": 9170,
+      "afterBytes": 9158,
+      "width": 109,
+      "height": 69,
+      "filteredPixelSha256": "ad30611bf250389803ba574793978beea7d89a8fb3822e89c27524f0d91c427c"
+    },
+    {
+      "match": "https://devast.io/img/night-left-arm4.png",
+      "beforeBytes": 9359,
+      "afterBytes": 9347,
+      "width": 109,
+      "height": 69,
+      "filteredPixelSha256": "f0251be0d98f2d55ddae393b5506aab2a85fd87072822d5f7ec2d7fd4a1762ba"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-fridge0.png",
+      "beforeBytes": 2055,
+      "afterBytes": 2048,
+      "width": 28,
+      "height": 42,
+      "filteredPixelSha256": "a18bdb14f7740185f3502fd854c3003ce8d599c33b5cd950f7ae1ea984cabf6d"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-fridge1.png",
+      "beforeBytes": 1905,
+      "afterBytes": 1878,
+      "width": 45,
+      "height": 28,
+      "filteredPixelSha256": "7a13780e36ba30561f8e0c8b3adb07e7149a10e97294750742f5db9254b22c55"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-fridge2.png",
+      "beforeBytes": 1726,
+      "afterBytes": 1691,
+      "width": 39,
+      "height": 32,
+      "filteredPixelSha256": "cce80ea84d87ac7d0f7e3da78e8616445caef9b540be8e3e4ab7198f7de93920"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-fridge3.png",
+      "beforeBytes": 1113,
+      "afterBytes": 1106,
+      "width": 27,
+      "height": 29,
+      "filteredPixelSha256": "f0596419240e6b2b7dfeb04ac300258c1840fd42d812cb08c35f2678559ffde8"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-fridge4.png",
+      "beforeBytes": 845,
+      "afterBytes": 845,
+      "width": 17,
+      "height": 37,
+      "filteredPixelSha256": "420dccd18b73a0b0f9a38f3aba2be8cf55d818c40a7c75940261f90b4ec41c09"
+    },
+    {
+      "match": "https://devast.io/img/night-right-arm0.png",
+      "beforeBytes": 8223,
+      "afterBytes": 8223,
+      "width": 97,
+      "height": 61,
+      "filteredPixelSha256": "8ffba1207f917524c17428f2d3a933d9ae4cbd29c7b39978de723b6265b473be"
+    },
+    {
+      "match": "https://devast.io/img/night-right-arm2.png",
+      "beforeBytes": 8044,
+      "afterBytes": 8044,
+      "width": 109,
+      "height": 69,
+      "filteredPixelSha256": "d765c264fdd75f43fc86fe8024d023f898c8025d58dbf91787c41c0f1424eeec"
+    },
+    {
+      "match": "https://devast.io/img/night-right-arm4.png",
+      "beforeBytes": 8971,
+      "afterBytes": 8959,
+      "width": 109,
+      "height": 69,
+      "filteredPixelSha256": "98434d8ae3551008578b9567123c80cf46620050922eb6753d45fdbf5d9e1881"
+    },
+    {
+      "match": "https://devast.io/img/night-skin0.png",
+      "beforeBytes": 47196,
+      "afterBytes": 47136,
+      "width": 258,
+      "height": 258,
+      "filteredPixelSha256": "6cc78f30e4d88f019c6f638073a42829ab0ee1be2a52443523e744156d025859"
+    },
+    {
+      "match": "https://devast.io/img/night-skin1.png",
+      "beforeBytes": 48559,
+      "afterBytes": 48499,
+      "width": 266,
+      "height": 266,
+      "filteredPixelSha256": "8f8a748fa864cb4212bb7cf495250e909b52f256b1b64ac21cbee404aad18297"
+    },
+    {
+      "match": "https://devast.io/img/night-skin2.png",
+      "beforeBytes": 48553,
+      "afterBytes": 48493,
+      "width": 266,
+      "height": 266,
+      "filteredPixelSha256": "d48585f987f7169d2111b972682ae7ad33275a12f8405c62436e15479ec8efb8"
+    },
+    {
+      "match": "https://devast.io/img/night-skin3.png",
+      "beforeBytes": 47779,
+      "afterBytes": 47719,
+      "width": 266,
+      "height": 266,
+      "filteredPixelSha256": "2aecbeb582e0188dc4c36c983b10e6681de057d8174e137eea582e6753889bc6"
+    },
+    {
+      "match": "https://devast.io/img/night-skin4.png",
+      "beforeBytes": 48316,
+      "afterBytes": 48256,
+      "width": 266,
+      "height": 266,
+      "filteredPixelSha256": "965f0044a669c3a80db4070d49226d0f0880c53c2728945395a3988289588f54"
+    },
+    {
+      "match": "https://devast.io/img/night-skin5.png",
+      "beforeBytes": 49343,
+      "afterBytes": 49271,
+      "width": 266,
+      "height": 266,
+      "filteredPixelSha256": "ee9f838bf581ebdbfd8db2bb0477bf59f9f4972916d72e8b3e1e28a71a24c1d5"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-sleeping-bag.png",
+      "beforeBytes": 28307,
+      "afterBytes": 28271,
+      "width": 149,
+      "height": 151,
+      "filteredPixelSha256": "b93fb8378c681fdb6673af62a0ee013e54f7b1ef2553b85b43bb0763c163de51"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-fur1.png",
+      "beforeBytes": 1753,
+      "afterBytes": 1743,
+      "width": 32,
+      "height": 34,
+      "filteredPixelSha256": "72ddf0d937f28350d13910a99d3cbe06e82843e91ca90dc750e3dfe08b89394a"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-fur2.png",
+      "beforeBytes": 1415,
+      "afterBytes": 1415,
+      "width": 28,
+      "height": 38,
+      "filteredPixelSha256": "f50279ffe3322f3c9e129f1c931cd227ed611babde85a7be3f4bb40b258bde90"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-fur3.png",
+      "beforeBytes": 2881,
+      "afterBytes": 2818,
+      "width": 45,
+      "height": 46,
+      "filteredPixelSha256": "dab7f210eca56be8d5df38043665c10229abdf54fc11999003a5f0459e227cf4"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-fur4.png",
+      "beforeBytes": 2114,
+      "afterBytes": 2107,
+      "width": 34,
+      "height": 42,
+      "filteredPixelSha256": "7f1ec1146af2914559332438e166b0d8f7086f21d31914400bd0a5527442c41f"
+    },
+    {
+      "match": "https://devast.io/img/day-particules-fur5.png",
+      "beforeBytes": 2010,
+      "afterBytes": 2010,
+      "width": 32,
+      "height": 49,
+      "filteredPixelSha256": "4caff0f3101f79fb9a4a8ada17c9208b696d59d3c2a6c1254f02a4f682f001e4"
+    },
+    {
+      "match": "https://devast.io/img/day-sleeping-bag.png",
+      "beforeBytes": 69706,
+      "afterBytes": 69610,
+      "width": 248,
+      "height": 259,
+      "filteredPixelSha256": "1b47a5cf10f649d7e09846757920fb7bd8fdee46bd5d25aa9bee0611b14f341d"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-sleeping-bag.png",
+      "beforeBytes": 26535,
+      "afterBytes": 26499,
+      "width": 149,
+      "height": 151,
+      "filteredPixelSha256": "0c4aaea3129dde2f164ac655471e9db4f816ac2aacee02ce55b635bb540417a5"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-fur1.png",
+      "beforeBytes": 1733,
+      "afterBytes": 1725,
+      "width": 32,
+      "height": 34,
+      "filteredPixelSha256": "757d473df2664f2e6bfd79f4ae06411b014f46d6edadd8313366870c35e85237"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-fur2.png",
+      "beforeBytes": 1803,
+      "afterBytes": 1790,
+      "width": 28,
+      "height": 38,
+      "filteredPixelSha256": "851d00c8dd1f8e3544d59ff49962dd57e0d298e7ae1b61fbbfac4d8c6f977788"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-fur3.png",
+      "beforeBytes": 2847,
+      "afterBytes": 2811,
+      "width": 45,
+      "height": 46,
+      "filteredPixelSha256": "85dc1117994b783832540d36ca5027dfd1a7d66a5e7d6228297f99cc4c258f33"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-fur4.png",
+      "beforeBytes": 2100,
+      "afterBytes": 2089,
+      "width": 34,
+      "height": 42,
+      "filteredPixelSha256": "0e82649373423d9eb5d3fdf3fd0f8a31b7e0418703fb130df0ab40c065e594e6"
+    },
+    {
+      "match": "https://devast.io/img/night-particules-fur5.png",
+      "beforeBytes": 2317,
+      "afterBytes": 2299,
+      "width": 32,
+      "height": 49,
+      "filteredPixelSha256": "797bae5e1f5b2e8c1e0132435172b7474391a465b79151ddd2810d0755c60860"
+    },
+    {
+      "match": "https://devast.io/img/night-sleeping-bag.png",
+      "beforeBytes": 65176,
+      "afterBytes": 65092,
+      "width": 248,
+      "height": 259,
+      "filteredPixelSha256": "21345ab37aae6b0d354e5b1db6170f59dcc418f93da62a9c7c4d7f8bbff3dd6d"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-hammer.png",
+      "beforeBytes": 16067,
+      "afterBytes": 15864,
+      "width": 183,
+      "height": 187,
+      "filteredPixelSha256": "21254a73a71f1c67fd4937313808b26406c47170498c537df754886425c3bf8e"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-laser-sniper.png",
+      "beforeBytes": 9813,
+      "afterBytes": 9801,
+      "width": 155,
+      "height": 65,
+      "filteredPixelSha256": "26de496b0409cbeb3469c07f7a41fd3ea336bc482ee270cf9b91565411b999a9"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-radiation-suit.png",
+      "beforeBytes": 15286,
+      "afterBytes": 14689,
+      "width": 113,
+      "height": 128,
+      "filteredPixelSha256": "62149285a4a4bdaf725d4a3f9e7c4e01c8ff2cd6d7fc15febb0507c3ab2bfb70"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-repair-hammer.png",
+      "beforeBytes": 12675,
+      "afterBytes": 12581,
+      "width": 183,
+      "height": 187,
+      "filteredPixelSha256": "976e1b1acb8a1b5cba5568bc6736d93b8ff19f8a318804633be961683907ff9a"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-super-hammer.png",
+      "beforeBytes": 11765,
+      "afterBytes": 11696,
+      "width": 110,
+      "height": 176,
+      "filteredPixelSha256": "7053479c9a1eff56819ce47bd962bcde39abf65eab22f35156b4ac9eaa378ced"
+    },
+    {
+      "match": "https://devast.io/img/day-hammer.png",
+      "beforeBytes": 32086,
+      "afterBytes": 31508,
+      "width": 161,
+      "height": 296,
+      "filteredPixelSha256": "0b6fed3c274a0542ecc8b1c960334be8afeef48a64607a80538507b221aaf4d0"
+    },
+    {
+      "match": "https://devast.io/img/day-laser-sniper.png",
+      "beforeBytes": 17220,
+      "afterBytes": 17196,
+      "width": 229,
+      "height": 63,
+      "filteredPixelSha256": "bb0468a2add4d3c365068103a377d3b2fb86e44bdd1dd3e93df187a042396b55"
+    },
+    {
+      "match": "https://devast.io/img/day-left-arm-radiation-suit.png",
+      "beforeBytes": 12679,
+      "afterBytes": 12295,
+      "width": 104,
+      "height": 74,
+      "filteredPixelSha256": "5f617a8c4c1e7efb49924c19d7df5cbe7a74bcd1de241e1709d64086b7c2f8c7"
+    },
+    {
+      "match": "https://devast.io/img/day-radiation-suit.png",
+      "beforeBytes": 58066,
+      "afterBytes": 56569,
+      "width": 348,
+      "height": 308,
+      "filteredPixelSha256": "0a46d03802bc9f1ae87251a619925de26af18e43a666f6c52bc9a51a136adb3c"
+    },
+    {
+      "match": "https://devast.io/img/day-repair-hammer.png",
+      "beforeBytes": 29219,
+      "afterBytes": 28758,
+      "width": 156,
+      "height": 289,
+      "filteredPixelSha256": "6136276fd491e141f4e1f7de80f21f3ad3868f8baa0395396a0c365c7eea9213"
+    },
+    {
+      "match": "https://devast.io/img/day-right-arm-radiation-suit.png",
+      "beforeBytes": 11675,
+      "afterBytes": 11417,
+      "width": 104,
+      "height": 74,
+      "filteredPixelSha256": "11a0c948794d720e150c77e50d95e7b4becb70d4c5dbfa24dd3e9625d50405d1"
+    },
+    {
+      "match": "https://devast.io/img/day-super-hammer.png",
+      "beforeBytes": 30547,
+      "afterBytes": 30511,
+      "width": 171,
+      "height": 296,
+      "filteredPixelSha256": "a61cb93ef75feedc7ef080f5512ca8a4c18a46c0bfc035f13d90fa81a17583aa"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-hammer.png",
+      "beforeBytes": 15318,
+      "afterBytes": 15290,
+      "width": 183,
+      "height": 187,
+      "filteredPixelSha256": "9552bcb492849b33dd1d28c847b0920de84ca707666000742c96e35a4f97fbe3"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-laser-sniper.png",
+      "beforeBytes": 8548,
+      "afterBytes": 8504,
+      "width": 155,
+      "height": 65,
+      "filteredPixelSha256": "ff76e73317944db392b5a9ef6193a32500c208ef2ff6258f6df614264213077d"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-radiation-suit.png",
+      "beforeBytes": 14449,
+      "afterBytes": 14157,
+      "width": 113,
+      "height": 128,
+      "filteredPixelSha256": "691e7dfc85d0830cc59ceb2901c699add17a99933cda6657e409bcc73e81e3c1"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-repair-hammer.png",
+      "beforeBytes": 12075,
+      "afterBytes": 12063,
+      "width": 183,
+      "height": 187,
+      "filteredPixelSha256": "78b78906c318dbddd40a06cdcd8c224664c461ea97c148c297a69f40a671efab"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-super-hammer.png",
+      "beforeBytes": 11063,
+      "afterBytes": 11051,
+      "width": 110,
+      "height": 176,
+      "filteredPixelSha256": "f21e35760435fe1dd89c5b397b231c3369ccb262489150296dfe01d1fd658924"
+    },
+    {
+      "match": "https://devast.io/img/night-hammer.png",
+      "beforeBytes": 30637,
+      "afterBytes": 30397,
+      "width": 161,
+      "height": 296,
+      "filteredPixelSha256": "402670047920535c1455779cc05f1b8852ef9919988c09c0020f99232f4110da"
+    },
+    {
+      "match": "https://devast.io/img/night-laser-sniper.png",
+      "beforeBytes": 14840,
+      "afterBytes": 14828,
+      "width": 229,
+      "height": 63,
+      "filteredPixelSha256": "93531d13d4221ba02f60701987102f135a56371880240b991abbc282ccbade1a"
+    },
+    {
+      "match": "https://devast.io/img/night-left-arm-radiation-suit.png",
+      "beforeBytes": 12227,
+      "afterBytes": 12023,
+      "width": 104,
+      "height": 74,
+      "filteredPixelSha256": "e1bde13d6be1889faad6e175df96aeab3b91875d5c5a97ca0143a122e57914f7"
+    },
+    {
+      "match": "https://devast.io/img/night-radiation-suit.png",
+      "beforeBytes": 55113,
+      "afterBytes": 54592,
+      "width": 348,
+      "height": 308,
+      "filteredPixelSha256": "33b03e73f085d6f85d60dc5e98aa2dff822953c7ce1aaf61fc1eec10b7df1593"
+    },
+    {
+      "match": "https://devast.io/img/night-repair-hammer.png",
+      "beforeBytes": 28000,
+      "afterBytes": 27699,
+      "width": 156,
+      "height": 289,
+      "filteredPixelSha256": "b0b0b454d0331bfc91251fb9fbca405682339a3adbb89236a81398df13fca177"
+    },
+    {
+      "match": "https://devast.io/img/night-right-arm-radiation-suit.png",
+      "beforeBytes": 11145,
+      "afterBytes": 11056,
+      "width": 104,
+      "height": 74,
+      "filteredPixelSha256": "a3948bd4776554febd0fd7395d11b571bfe9e03fb3c826f75b9ed8f47bb6d986"
+    },
+    {
+      "match": "https://devast.io/img/night-super-hammer.png",
+      "beforeBytes": 28802,
+      "afterBytes": 28766,
+      "width": 171,
+      "height": 296,
+      "filteredPixelSha256": "b32311581beab78a770c5b05bb5a23db4ca04ef4b3fbf96a1bfa3ec841c78dd4"
+    },
+    {
+      "match": "https://devast.io/img/day-tesla-bot-death.png",
+      "beforeBytes": 131037,
+      "afterBytes": 130296,
+      "width": 293,
+      "height": 397,
+      "filteredPixelSha256": "7cc0b00fc4b4277c46c1bfde92b0077e5559cc41d14cbeb7f7c6a9d6b29deb95"
+    },
+    {
+      "match": "https://devast.io/img/day-tesla-bot-left-arm.png",
+      "beforeBytes": 23034,
+      "afterBytes": 22837,
+      "width": 178,
+      "height": 94,
+      "filteredPixelSha256": "9a2d5752cfb625e213a5f216fbac738c020f62154e6cb08ac39d590f4fc78dce"
+    },
+    {
+      "match": "https://devast.io/img/day-tesla-bot-right-arm.png",
+      "beforeBytes": 23053,
+      "afterBytes": 22838,
+      "width": 178,
+      "height": 94,
+      "filteredPixelSha256": "1a5f7de74ed5892c646417146c9e842b8f3d6702e6d79bbacab5bea0bca85581"
+    },
+    {
+      "match": "https://devast.io/img/day-tesla-bot.png",
+      "beforeBytes": 117871,
+      "afterBytes": 117216,
+      "width": 383,
+      "height": 343,
+      "filteredPixelSha256": "5a06c6a0b09644d5d8ea5e8e8d43754386f4f1762ca1580cc47cc099053c87e5"
+    },
+    {
+      "match": "https://devast.io/img/night-tesla-bot-death.png",
+      "beforeBytes": 120828,
+      "afterBytes": 120660,
+      "width": 293,
+      "height": 397,
+      "filteredPixelSha256": "5c3da6d4521b7561b9ac481aa559d6afe1c4891eea4c23129b9cd0e1d3b83035"
+    },
+    {
+      "match": "https://devast.io/img/night-tesla-bot-left-arm.png",
+      "beforeBytes": 22280,
+      "afterBytes": 22256,
+      "width": 178,
+      "height": 94,
+      "filteredPixelSha256": "55fc0a62281d431f36e0b97a40d2baa0c51d157bf87f901a48bf49396b427c33"
+    },
+    {
+      "match": "https://devast.io/img/night-tesla-bot-right-arm.png",
+      "beforeBytes": 22410,
+      "afterBytes": 22359,
+      "width": 178,
+      "height": 94,
+      "filteredPixelSha256": "4ccfdc9707fcbeb38b0805e93c5af40e9e142a9e9130ab0620b0d8f4bff5a69e"
+    },
+    {
+      "match": "https://devast.io/img/night-tesla-bot.png",
+      "beforeBytes": 109332,
+      "afterBytes": 109176,
+      "width": 383,
+      "height": 343,
+      "filteredPixelSha256": "e16d3a5e045ed9ee64f38dafee6e27244388d5c69e4347bfe3869d5b5011dbeb"
+    },
+    {
+      "match": "https://devast.io/img/tesla-bot-hurt.png",
+      "beforeBytes": 7678,
+      "afterBytes": 6668,
+      "width": 383,
+      "height": 343,
+      "filteredPixelSha256": "d99360ba2dad11c5c44883257522a751d84db6ede9ef4e00686b6371eed5b3e4"
+    },
+    {
+      "match": "https://devast.io/img/day-ground-wood-spear.png",
+      "beforeBytes": 2547,
+      "afterBytes": 2502,
+      "width": 41,
+      "height": 254,
+      "filteredPixelSha256": "ad25a5e5f4647673c266d5341fada3f90c13feb6c9e96638e8e97145bb5b574d"
+    },
+    {
+      "match": "https://devast.io/img/day-wood-spear.png",
+      "beforeBytes": 1605,
+      "afterBytes": 1593,
+      "width": 311,
+      "height": 24,
+      "filteredPixelSha256": "998b66967ab4920a2fed15540fca4e5850bd42d8b3104aeba17e30455e94ca08"
+    },
+    {
+      "match": "https://devast.io/img/day-wood-spear0.png",
+      "beforeBytes": 2143,
+      "afterBytes": 2134,
+      "width": 863,
+      "height": 24,
+      "filteredPixelSha256": "e90dfe50a22eb7992fd543e24a73db59dd3bfdbd2006a2f87b8e925062393499"
+    },
+    {
+      "match": "https://devast.io/img/day-wood-spear1.png",
+      "beforeBytes": 1738,
+      "afterBytes": 1737,
+      "width": 863,
+      "height": 24,
+      "filteredPixelSha256": "ad063f15ddf0ae692ef5cf7f891d7f90d9882582d4fc5f3cc608996b11c0f2a5"
+    },
+    {
+      "match": "https://devast.io/img/night-ground-wood-spear.png",
+      "beforeBytes": 2404,
+      "afterBytes": 2379,
+      "width": 41,
+      "height": 254,
+      "filteredPixelSha256": "9c2dbf838f65ac63e95d2e82a72b1f457690f36c6ab0ee79ae6d2fbdc79afa27"
+    },
+    {
+      "match": "https://devast.io/img/night-wood-spear.png",
+      "beforeBytes": 1627,
+      "afterBytes": 1622,
+      "width": 311,
+      "height": 24,
+      "filteredPixelSha256": "8e574a67820fbd50219939cdefb159ceb9bee50ea26e7a23cc9cd96575aa5fe4"
+    },
+    {
+      "match": "https://devast.io/img/night-wood-spear0.png",
+      "beforeBytes": 2477,
+      "afterBytes": 2463,
+      "width": 863,
+      "height": 24,
+      "filteredPixelSha256": "335fa072613f78231326ce7466ef7e4b9b6f9d9509224e3ee98889b1448494a0"
+    },
+    {
+      "match": "https://devast.io/img/night-wood-spear1.png",
+      "beforeBytes": 2061,
+      "afterBytes": 2060,
+      "width": 863,
+      "height": 24,
+      "filteredPixelSha256": "d47905cca891fc1cb1820e902d823f6db310e12bcd0d616cc6d17b1a4d0bee56"
+    },
+    {
+      "match": "https://devast.io/img/day-grenade0.png",
+      "beforeBytes": 204169,
+      "afterBytes": 196548,
+      "width": 540,
+      "height": 540,
+      "filteredPixelSha256": "295324acdd21a10fb945fd39674080f0592f90d6fd39c6e63a87ba2e6b4b9619"
+    },
+    {
+      "match": "https://devast.io/img/day-grenade1.png",
+      "beforeBytes": 201614,
+      "afterBytes": 194061,
+      "width": 540,
+      "height": 540,
+      "filteredPixelSha256": "b8d86af66bf1df30abdbc736fcb9f03f1b8d478232c2758af0ea6a6f4e1b2ec7"
+    },
+    {
+      "match": "https://devast.io/img/night-grenade0.png",
+      "beforeBytes": 203054,
+      "afterBytes": 195867,
+      "width": 540,
+      "height": 540,
+      "filteredPixelSha256": "80ab55446c7d94be1adbbb03e849576f7275d35505c193375b355a4dc4d0cbef"
+    },
+    {
+      "match": "https://devast.io/img/night-grenade1.png",
+      "beforeBytes": 201340,
+      "afterBytes": 194227,
+      "width": 540,
+      "height": 540,
+      "filteredPixelSha256": "fbcc48223d610df068502b4dde764f9e2fbaa6b0f0b0328d8e58ce31f1c04114"
+    },
+    {
+      "match": "https://devast.io/img/karma0.png",
+      "beforeBytes": 2419,
+      "afterBytes": 2379,
+      "width": 65,
+      "height": 48,
+      "filteredPixelSha256": "cc2123326b1811235a0c43bb2cd99dc90d8020292cd79a35ab1ba95ed71f0adf"
+    },
+    {
+      "match": "https://devast.io/img/karma5.png",
+      "beforeBytes": 3582,
+      "afterBytes": 3494,
+      "width": 65,
+      "height": 48,
+      "filteredPixelSha256": "7b3dd64cff9bdebca9c03cec692d85f548615d60c923e48d6440b200c3b41e1a"
+    },
+    {
+      "match": "https://devast.io/img/day-campfire-light-1.png",
+      "beforeBytes": 171,
+      "afterBytes": 171,
+      "width": 153,
+      "height": 153,
+      "filteredPixelSha256": "049bb0f712b15b4980ec9bfd0127c3e9264b067089b9f93fde852117a64dd78b"
+    },
+    {
+      "match": "https://devast.io/img/day-campfire-light-2.png",
+      "beforeBytes": 144,
+      "afterBytes": 144,
+      "width": 129,
+      "height": 129,
+      "filteredPixelSha256": "1febcd8ca6bda3eb2d81390c4bb6c412a86f6efa04ae68bdc419357dcdcd02c6"
+    },
+    {
+      "match": "https://devast.io/img/day-campfire-light-3.png",
+      "beforeBytes": 110,
+      "afterBytes": 110,
+      "width": 90,
+      "height": 90,
+      "filteredPixelSha256": "7e3eebbd6c233c9db7790a3b8f2ed8e099639fa4e8deaaf5510a7e45d2d76f1c"
+    },
+    {
+      "match": "https://devast.io/img/night-campfire-light-1.png",
+      "beforeBytes": 171,
+      "afterBytes": 171,
+      "width": 153,
+      "height": 153,
+      "filteredPixelSha256": "049bb0f712b15b4980ec9bfd0127c3e9264b067089b9f93fde852117a64dd78b"
+    },
+    {
+      "match": "https://devast.io/img/night-campfire-light-2.png",
+      "beforeBytes": 144,
+      "afterBytes": 144,
+      "width": 129,
+      "height": 129,
+      "filteredPixelSha256": "1febcd8ca6bda3eb2d81390c4bb6c412a86f6efa04ae68bdc419357dcdcd02c6"
+    },
+    {
+      "match": "https://devast.io/img/night-campfire-light-3.png",
+      "beforeBytes": 110,
+      "afterBytes": 110,
+      "width": 90,
+      "height": 90,
+      "filteredPixelSha256": "7e3eebbd6c233c9db7790a3b8f2ed8e099639fa4e8deaaf5510a7e45d2d76f1c"
+    }
+  ],
+  "links": [
+    {
+      "match": "https://devast.io/img/night-laser-submachine.png",
+      "before": "https://github.com/Xquerz1/nothingess/blob/main/night-submachine.png?raw=true",
+      "after": "https://raw.githubusercontent.com/Xquerz1/nothingess/main/night-submachine.png"
+    },
+    {
+      "match": "https://devast.io/img/day-tesla-armor.png",
+      "before": "https://github.com/yehonatanbarmaslyuk-code/z/blob/main/dss.png?raw=true",
+      "after": "https://raw.githubusercontent.com/yehonatanbarmaslyuk-code/z/main/dss.png"
+    },
+    {
+      "match": "https://devast.io/img/night-tesla-armor.png",
+      "before": "https://github.com/yehonatanbarmaslyuk-code/z/blob/main/TeslaArmorNight2.png?raw=true",
+      "after": "https://raw.githubusercontent.com/yehonatanbarmaslyuk-code/z/main/TeslaArmorNight2.png"
+    },
+    {
+      "match": "https://devast.io/img/day-left-arm-tesla-armor.png",
+      "before": "https://github.com/yehonatanbarmaslyuk-code/z/blob/main/LeftArmTeslaArmor.png?raw=true",
+      "after": "https://raw.githubusercontent.com/yehonatanbarmaslyuk-code/z/main/LeftArmTeslaArmor.png"
+    },
+    {
+      "match": "https://devast.io/img/night-left-arm-tesla-armor.png",
+      "before": "https://github.com/yehonatanbarmaslyuk-code/z/blob/main/LeftArmTeslaArmorNight.png?raw=true",
+      "after": "https://raw.githubusercontent.com/yehonatanbarmaslyuk-code/z/main/LeftArmTeslaArmorNight.png"
+    },
+    {
+      "match": "https://devast.io/img/day-right-arm-tesla-armor.png",
+      "before": "https://github.com/yehonatanbarmaslyuk-code/z/blob/main/RightArmTeslaArmor.png?raw=true",
+      "after": "https://raw.githubusercontent.com/yehonatanbarmaslyuk-code/z/main/RightArmTeslaArmor.png"
+    },
+    {
+      "match": "https://devast.io/img/night-right-arm-tesla-armor.png",
+      "before": "https://github.com/yehonatanbarmaslyuk-code/z/blob/main/RightArmTeslaArmorNight.png?raw=true",
+      "after": "https://raw.githubusercontent.com/yehonatanbarmaslyuk-code/z/main/RightArmTeslaArmorNight.png"
+    }
+  ],
+  "rulesBefore": 250,
+  "rulesAfter": 250,
+  "inputBytes": 5656608,
+  "outputBytes": 5546500,
+  "embeddedPngBytesBefore": 4187753,
+  "embeddedPngBytesAfter": 4116860,
+  "uniqueEmbeddedPngs": 181,
+  "textureDimensionsUnchanged": true,
+  "filteredPixelDataUnchanged": true,
+  "outputSha256": "17a025ec7b210470cb5d8b52191ecca6c250a9f3793fce85b27a0335dd845163"
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "anonymous original homepage and public JavaScript only; no game server login or currency operations",
+  "scripts": [
+    {
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "bytes": 7093412,
+      "sha256": "6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a"
+    }
+  ],
+  "errors": [],
+  "localProxyCertificateException": true,
+  "http": 200,
+  "result": "public-source-saved"
+}

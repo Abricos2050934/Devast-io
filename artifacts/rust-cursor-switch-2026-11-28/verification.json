@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "scope": "offline Rust/Wasm regression and full native browser fixtures; no live server session",
+  "owned_functions": 406,
+  "output_sha256": "672f7c2700c884ec504c8aea8a011fc4a312683f868785b7b9209b8094b1cfa4",
+  "wasm_sha256": "16e6af1daf84c10934ccea0e8b112b8a52900df84cb86fb8d43eed9be24f3823",
+  "source_sha256": {
+    "rust-mod/src/generated.rs": "3a0804ee84aa46154860eccb9bcb214c692d1372c6e9edf26400227870fad6c8",
+    "rust-mod/src/lib.rs": "06837a6b4b58f6b4269c9cef2127f04e266a63a42e4bc0196ee347985c7ca0c9",
+    "rust-mod/src/latency.rs": "b91de99bf1b3ac20321d4d0c3b2093b5445f94a5036a12af04afc486b5630b00",
+    "mod/responsive.ts": "648e397f02564ee560d6b71eafe2c9282b65a83334cc8f967d2328dd3b77a68f",
+    "mod/contracts.d.ts": "efd991bc02bf9bef8d44a128724674941a46f2bc50e42dd766bc42a68999c6d0"
+  },
+  "tests": {
+    "canonical": {
+      "passed": 310,
+      "failed": 0
+    },
+    "native": {
+      "passed": 310,
+      "failed": 0
+    },
+    "focused": {
+      "passed": 11,
+      "failed": 0
+    }
+  },
+  "browsers": [
+    {
+      "status": "passed",
+      "browser": "chromium",
+      "version": "156.0.8078.79",
+      "output_sha256": "672f7c2700c884ec504c8aea8a011fc4a312683f868785b7b9209b8094b1cfa4",
+      "page_errors": [],
+      "cursor_target_switching": true,
+      "explicit_target_lock_preserved": true,
+      "projection_cases": 18
+    },
+    {
+      "status": "passed",
+      "browser": "firefox",
+      "version": "153.0",
+      "output_sha256": "672f7c2700c884ec504c8aea8a011fc4a312683f868785b7b9209b8094b1cfa4",
+      "page_errors": [],
+      "cursor_target_switching": true,
+      "explicit_target_lock_preserved": true,
+      "projection_cases": 18
+    }
+  ],
+  "resource_override_import": "passed",
+  "cursor_mode": {
+    "VideoAimEnabled": true,
+    "AdaptiveAimEnabled": true,
+    "mouseFovEnable": true,
+    "lockId": -1,
+    "selection": "nearest eligible target to cursor within mouseFov; ignores stick and hold"
+  },
+  "previous_owner_and_ping_fixes": "included",
+  "publication": "not_published"
+}

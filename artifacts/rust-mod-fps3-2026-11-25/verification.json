@@ -1,0 +1,47 @@
+{
+  "status": "functional-passed-performance-spikes-remain",
+  "owned_functions": 406,
+  "client_sha256": "d7f85af3f9a30dc818fb7e1de2491b8aa0e7acd59f5a1a8669aa8030d7844348",
+  "wasm_sha256": "f4a1d5afa65f44e41be3c7226517d60586a62d7f465213bdb56bae23ccd16ee4",
+  "raw_game_sha256": "f9f94b979a4f597d0de2686cf5c41f2d65687b03476072b1b32802f82c92f214",
+  "native_input_sha256": "a187f088f237190ba155f318b9c9cd45a1cb1d961686c4677aee017385153823",
+  "canonical_tests": {
+    "passed": 301,
+    "failed": 0
+  },
+  "native_tests": {
+    "passed": 301,
+    "failed": 0
+  },
+  "focused_tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "import_tests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "browsers": {
+    "chromium": {
+      "status": "passed",
+      "page_errors": 0,
+      "console_errors": 10
+    },
+    "firefox": {
+      "status": "passed",
+      "page_errors": 0,
+      "console_errors": 0
+    }
+  },
+  "source_archive_smoke": "passed",
+  "archive_sha256": "7976ed183009289a2b31d87e73a2fc8657422fdf80c0dc5cefb8553647163df9",
+  "workload": "verification/all-functions-workload.json",
+  "performance": {
+    "universal_no_lag_claim": false,
+    "legacy_dense_p95_ms": 134.2,
+    "dense_slow_loot_p95_ms": 43.6,
+    "scope": "synthetic CPU replay; no live device FPS or GPU measurement"
+  },
+  "publication": "not_published",
+  "live_server": "not_tested"
+}

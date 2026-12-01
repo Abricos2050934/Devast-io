@@ -1,0 +1,550 @@
+{
+  "startedAt": "2026-11-27T16:28:27.232Z",
+  "mode": "original official client; no script or response replacement",
+  "browser": "Firefox",
+  "tlsVerification": true,
+  "proxyCa": "trusted only in temporary Firefox profile",
+  "payloadPolicy": "No outgoing payloads, cookies, headers or account identity retained. Incoming frames retain opcode and length; only a three-byte death event is retained verbatim.",
+  "http": [
+    {
+      "at": 1396,
+      "host": "devast.io",
+      "path": "/",
+      "status": 304,
+      "method": "GET"
+    },
+    {
+      "at": 1489,
+      "host": "devast.io",
+      "path": "/css/style.css",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1490,
+      "host": "devast.io",
+      "path": "/js/6XTwmwoCfUf8gAauG.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1512,
+      "host": "devast.io",
+      "path": "/img/currency-128.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1522,
+      "host": "devast.io",
+      "path": "/img/badge-ui-0.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1526,
+      "host": "devast.io",
+      "path": "/img/currency-48.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1526,
+      "host": "devast.io",
+      "path": "/img/changelog-33.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1531,
+      "host": "devast.io",
+      "path": "/img/cosmetics-icon.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1533,
+      "host": "devast.io",
+      "path": "/img/how-to-play-icon.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1533,
+      "host": "devast.io",
+      "path": "/img/leaderboard-icon.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1540,
+      "host": "devast.io",
+      "path": "/img/day-lapabot.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1540,
+      "host": "devast.io",
+      "path": "/img/inv-orange-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1540,
+      "host": "devast.io",
+      "path": "/img/inv-tomato-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1541,
+      "host": "devast.io",
+      "path": "/img/inv-cooked-steak-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1541,
+      "host": "devast.io",
+      "path": "/img/inv-can-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1541,
+      "host": "devast.io",
+      "path": "/img/inv-campfire-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1541,
+      "host": "devast.io",
+      "path": "/img/inv-campfire-bbq-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1542,
+      "host": "devast.io",
+      "path": "/img/inv-coat-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1542,
+      "host": "devast.io",
+      "path": "/img/inv-radaway-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1557,
+      "host": "devast.io",
+      "path": "/img/inv-gaz-mask-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1557,
+      "host": "devast.io",
+      "path": "/img/inv-gaz-protection-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1558,
+      "host": "devast.io",
+      "path": "/img/inv-bandage-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1558,
+      "host": "devast.io",
+      "path": "/img/inv-wood-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1558,
+      "host": "devast.io",
+      "path": "/img/inv-workbench-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1558,
+      "host": "devast.io",
+      "path": "/img/inv-wood-door-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1558,
+      "host": "devast.io",
+      "path": "/img/inv-sleeping-bag-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1558,
+      "host": "devast.io",
+      "path": "/img/day-ghoul.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1559,
+      "host": "devast.io",
+      "path": "/img/day-skin0.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1559,
+      "host": "devast.io",
+      "path": "/img/karma5.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1559,
+      "host": "devast.io",
+      "path": "/img/inv-landmine-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1559,
+      "host": "devast.io",
+      "path": "/img/caps-icon.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1559,
+      "host": "devast.io",
+      "path": "/img/badge-ui-7.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/badge-ui-13.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/shop-currency.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/changelog-33-skin.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/changelog-33-color.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/chest1.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/chest4.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/devast-io-currency-3-shop.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/private-server-icon.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/staff-button-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/settings-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/changelog-33-kill.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1567,
+      "host": "devast.io",
+      "path": "/img/inv-uranium-door-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1570,
+      "host": "devast.io",
+      "path": "/img/inv-laser-sniper-turret-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1571,
+      "host": "devast.io",
+      "path": "/img/changelog-33-ghoul.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1571,
+      "host": "devast.io",
+      "path": "/img/changelog-32.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1571,
+      "host": "devast.io",
+      "path": "/img/inv-sniper-turret-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1571,
+      "host": "devast.io",
+      "path": "/img/inv-steel-chest-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1571,
+      "host": "devast.io",
+      "path": "/img/inv-cable-uran-wall-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1571,
+      "host": "devast.io",
+      "path": "/img/inv-automatic-uran-door-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1571,
+      "host": "devast.io",
+      "path": "/img/inv-uranium-wall-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1571,
+      "host": "devast.io",
+      "path": "/img/inv-stone-door-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1572,
+      "host": "devast.io",
+      "path": "/img/inv-ghoul-drug-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1572,
+      "host": "devast.io",
+      "path": "/img/map-machine-button-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/logic-button-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/inv-rifle-turret-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/inv-camouflage-gear-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/day-boar-body.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/clan-icon.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/changelog-31.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/inv-laser-turret-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/ghoul-target-button-click.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/inv-turret-base-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/inv-stone-wall-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/day-deer-body.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/changelog-30.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/inv-uranium-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1573,
+      "host": "devast.io",
+      "path": "/img/inv-junk-out.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1574,
+      "host": "devast.io",
+      "path": "/img/day-ground-uranium-wall.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1574,
+      "host": "devast.io",
+      "path": "/img/day-ground-uranium-door.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1574,
+      "host": "devast.io",
+      "path": "/img/changelog-29.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1574,
+      "host": "devast.io",
+      "path": "/img/badge-ui-1.png",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 1574,
+      "host": "devast.io",
+      "path": "/img/inv-wood-wall-out.png",
+      "status": 200,
+      "method": "GET"
+    }
+  ],
+  "gameScripts": [
+    {
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "bytes": 7093412,
+      "sha256": "6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "at": 2844,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"An AudioContext was prevented from starting automatically. It must be created or resumed after a user gesture on the page.\" {file: \"https://devast.io/js/6XTwmwoCfUf8gAauG.js\" line: 1}]"
+    }
+  ],
+  "sockets": [],
+  "uiSamples": [],
+  "browserVersion": "153.0",
+  "homepageStatus": 304,
+  "result": "probe-error",
+  "failure": "Homepage HTTP 304",
+  "finishedAt": "2026-11-27T16:28:30.077Z"
+}

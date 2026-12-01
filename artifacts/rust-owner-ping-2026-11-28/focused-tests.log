@@ -1,0 +1,19 @@
+✔ fast scope bindings preserve TDZ, shadowing, const and outer var assignment (3.274162ms)
+✔ direct property operations and aliases preserve getters, setters and thrown errors (1.359667ms)
+✔ fused calls preserve receivers, ordered arguments, callback reentry and exceptions (3.04892ms)
+✔ fast unary operations preserve signed zero and native coercion errors (1.400677ms)
+✔ numeric Rust strafe fits retain source models and intercepts across seeded motion histories (716.269167ms)
+✔ Rust roster cache observes in-place names, clans, colors, hiding and reopening (252.639313ms)
+✔ optimized Rust eligibility matches source across activity, metadata and clan changes (485.087927ms)
+✔ lazy Rust player projection and colors preserve labels, hitboxes and karma drawing (184.633268ms)
+✔ Rust scoring retains source range, floored-distance ties, stick and hold choices (274.786519ms)
+✔ sparse high UIDs retain numeric tie order without changing target results (87.121515ms)
+✔ Rust batch tracking preserves coalescing, circle confirmation and every history reset (1182.022886ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1603.827098

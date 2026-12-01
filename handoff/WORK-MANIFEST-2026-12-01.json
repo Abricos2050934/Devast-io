@@ -1,0 +1,947 @@
+{
+  "date": "2026-12-01",
+  "baseCommit": "1525b9679706fd39ffbd4afd528ad8d013004f99",
+  "scope": "Changed and previously untracked nonignored project work; build caches, credentials and node_modules excluded",
+  "files": [
+    {
+      "path": "CODEX-CHAT-SUMMARY.md",
+      "bytes": 15291,
+      "sha256": "5685daace25f3414bcd6ed590cdfdb8c54fc4fead71b6fe5947b549d39de72c5"
+    },
+    {
+      "path": "CONTINUE-IN-NEW-CHAT.md",
+      "bytes": 17829,
+      "sha256": "c0183cde5e87ca125156de7986ac3a1ffcd0984b935e28333f7699aa89958869"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/additional-excerpts.md",
+      "bytes": 21503,
+      "sha256": "507e5bec5a8478ab412b904e1dd7f9b4bf674ccb73bc44b4879e7947cc0bdc7c"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/caps-animation.fixed.js",
+      "bytes": 1105,
+      "sha256": "585552921c013e4e9f6c39417b75155fcd38057968a1cf2ac1494fe71b707c9c"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/function-inventory.json",
+      "bytes": 6504719,
+      "sha256": "c5c661a35d582e01123bbae97378da9335e3ff3232e178965bf6340a719cc2a2"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/native-6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a.js",
+      "bytes": 7093412,
+      "sha256": "6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/native-excerpts.md",
+      "bytes": 19536,
+      "sha256": "091e5cad01a8e832ffca2e26bca1497a799851955f858a6c7f83801a266cb932"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/native-menu-check.json",
+      "bytes": 472,
+      "sha256": "2eaaa8d9d5faa6d5fb1351336f747be5f707ebbdeb5e678b5f171971db0504db"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/native-reviewed.fixed.js",
+      "bytes": 4424493,
+      "sha256": "1b8686f5688b8219e397fc92886a9aeb519d8183064014eb9bbeeffb975c43f8"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/reviewed-patches.json",
+      "bytes": 3589,
+      "sha256": "aff53fae7782b9d402056e98e7014db2c36b7a111e853e244a06d7a2a70cd0e8"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/shadow-cache-benchmark.json",
+      "bytes": 3961,
+      "sha256": "f356212cc5fa19089d13549ddcf656f50c8eb6e9f82272fdb14fcac37bba0042"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/shadow-lookup.fixed.js",
+      "bytes": 248,
+      "sha256": "f28b077412e2bbab36d789d546e9ba6796822f6ea3ecaf4043af4b60ef652769"
+    },
+    {
+      "path": "artifacts/game-audit-2026-11-28/source-check.json",
+      "bytes": 422,
+      "sha256": "40898bc5559774b27930c61af3dad8c701fb35e7c1c1d0afb627e0a65967e355"
+    },
+    {
+      "path": "artifacts/resource-pack-performance-2026-11-27/browser-check.json",
+      "bytes": 1980,
+      "sha256": "6a178ef33f976e717edd13dfb874ec4d88e35f12fbab69a512907b9c4c7e0bda"
+    },
+    {
+      "path": "artifacts/resource-pack-performance-2026-11-27/native-menu-profile.json",
+      "bytes": 4059,
+      "sha256": "6dd52886ca9948cc6aaaae7f2ab97ed46435d1e515b74b647bf17956c3d5a698"
+    },
+    {
+      "path": "artifacts/resource-pack-performance-2026-11-27/native-menu.cpuprofile",
+      "bytes": 46604,
+      "sha256": "28968385e375ef69480bfb4e2c800329055be8cf905618014016570016c5ccc2"
+    },
+    {
+      "path": "artifacts/resource-pack-performance-2026-11-27/pack-audit.json",
+      "bytes": 51779,
+      "sha256": "dc037e066fd474a1a46f27641f1cc4b80936a0f764390f1482eedb50961713e4"
+    },
+    {
+      "path": "artifacts/resource-pack-performance-2026-11-27/space_pack_v21_optimized.json",
+      "bytes": 5546500,
+      "sha256": "17a025ec7b210470cb5d8b52191ecca6c250a9f3793fce85b27a0335dd845163"
+    },
+    {
+      "path": "artifacts/rust-cursor-switch-2026-11-28/Devast-io-Rust-Cursor-Switch.json",
+      "bytes": 8755401,
+      "sha256": "59f0132c1a591a023024a27b0d0fdd743cd5d57a80563dd848e908bcba9c674a"
+    },
+    {
+      "path": "artifacts/rust-cursor-switch-2026-11-28/Devast-io-Rust-Resource-Override-Fixed.json",
+      "bytes": 8755401,
+      "sha256": "59f0132c1a591a023024a27b0d0fdd743cd5d57a80563dd848e908bcba9c674a"
+    },
+    {
+      "path": "artifacts/rust-cursor-switch-2026-11-28/Devast-io-Rust-Resource-Override.json",
+      "bytes": 8755401,
+      "sha256": "59f0132c1a591a023024a27b0d0fdd743cd5d57a80563dd848e908bcba9c674a"
+    },
+    {
+      "path": "artifacts/rust-cursor-switch-2026-11-28/build.json",
+      "bytes": 611,
+      "sha256": "e62728aa02ae9d82c694eb39611e1646f00d9a8f59b1eedd8d3b8351c2dc9d00"
+    },
+    {
+      "path": "artifacts/rust-cursor-switch-2026-11-28/canonical-tests.log",
+      "bytes": 30255,
+      "sha256": "5116cedb0cce48a0d8f4e0a49a623729d0c9c39fd20890c92f47aa6d4a4d88cb"
+    },
+    {
+      "path": "artifacts/rust-cursor-switch-2026-11-28/client.js",
+      "bytes": 8543484,
+      "sha256": "672f7c2700c884ec504c8aea8a011fc4a312683f868785b7b9209b8094b1cfa4"
+    },
+    {
+      "path": "artifacts/rust-cursor-switch-2026-11-28/focused-tests.log",
+      "bytes": 1211,
+      "sha256": "5307080419569cc13071e911304ea5ed03ee47a19b5b9a6f94d80ca46f5748ee"
+    },
+    {
+      "path": "artifacts/rust-cursor-switch-2026-11-28/native-tests.log",
+      "bytes": 30310,
+      "sha256": "3d935b12ed2e6994d2ad16e1a5603a577c8805c35b2747e4746fbf5a93e6cfbb"
+    },
+    {
+      "path": "artifacts/rust-cursor-switch-2026-11-28/verification.json",
+      "bytes": 2056,
+      "sha256": "c8cffb381968ffe4aca60028636628431f8dcb421de894dca78817f166840779"
+    },
+    {
+      "path": "artifacts/rust-mod-2026-11-24-current/Devast-io-Rust-Resource-Override-Fixed.json",
+      "bytes": 10673217,
+      "sha256": "9f3b2999e810cc194edab4d4a63fd705e448163be0d48a9d532da9146619b651"
+    },
+    {
+      "path": "artifacts/rust-mod-2026-11-24-current/Devast-io-Rust-Resource-Override.json",
+      "bytes": 10673217,
+      "sha256": "9f3b2999e810cc194edab4d4a63fd705e448163be0d48a9d532da9146619b651"
+    },
+    {
+      "path": "artifacts/rust-mod-2026-11-24-current/Devast-io-Rust-source.zip",
+      "bytes": 2598405,
+      "sha256": "8fefe57dd9be05c7976b72c83209a36dd97bb6a5f978b320c5e20c1487f023ef"
+    },
+    {
+      "path": "artifacts/rust-mod-2026-11-24-current/build.json",
+      "bytes": 615,
+      "sha256": "cc73721b9a90ae12a178d64d57393c9b98722aa67242bb225ee47df87804c732"
+    },
+    {
+      "path": "artifacts/rust-mod-2026-11-24-current/client.js",
+      "bytes": 10464393,
+      "sha256": "b4c2fb5d6210cd088a59afbfe4329a11a7c744596945cabe097a30cbf3f6ee27"
+    },
+    {
+      "path": "artifacts/rust-mod-2026-11-24-current/source-check.json",
+      "bytes": 550,
+      "sha256": "98df0f8027ed41a9f4176f24f4e72baedb66b5aee52b7e7e8e3996ccece4278f"
+    },
+    {
+      "path": "artifacts/rust-mod-2026-11-24-current/validation-chromium.json",
+      "bytes": 294713,
+      "sha256": "4a5bae136a8d458c788ee1e16acd0d111e010b8dd168bc72394abd19816a2d32"
+    },
+    {
+      "path": "artifacts/rust-mod-2026-11-24-current/validation-firefox.json",
+      "bytes": 78452,
+      "sha256": "4e5a504a3b66e315abd8010eb4c0b79f3a64bb3aa0804ce02cd7c3fb14baf590"
+    },
+    {
+      "path": "artifacts/rust-mod-2026-11-24-current/verification.json",
+      "bytes": 2991,
+      "sha256": "c9a9837169c3496f92e9ff4dd9815e194987a6d25de3381cd27c942a64a744e3"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/Devast-io-Rust-Resource-Override-Fixed.json",
+      "bytes": 9003399,
+      "sha256": "d9a2368d251911632c7833c1eff88eb15885d889cf94a45789603253582db913"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/Devast-io-Rust-Resource-Override.json",
+      "bytes": 9003399,
+      "sha256": "d9a2368d251911632c7833c1eff88eb15885d889cf94a45789603253582db913"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/Devast-io-Rust-source.zip",
+      "bytes": 2345204,
+      "sha256": "92644c96714cdef526238b11adc2365e6a0090a23fae2ebb1ff1f85df137c29f"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/README.md",
+      "bytes": 4930,
+      "sha256": "fe39f3754943dd00cc961322aa1016a1876f63be5ff98c766f904e513f511e2e"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/build.json",
+      "bytes": 614,
+      "sha256": "5d0cfcd6b0831985c34453d7fcdba326b3e465f8a3fc487daa7a04c0c2dd1583"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/client.js",
+      "bytes": 8794442,
+      "sha256": "7df2c79ff27f71397c2ba469e4e80287e2289dd96ca112c03b3b0800fb68cc9a"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/performance-after.json",
+      "bytes": 6712,
+      "sha256": "c2009974ec46d57bf32575b0a61a49026e42580331184b4a0641898dfd8d785d"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/performance-before.json",
+      "bytes": 6729,
+      "sha256": "a0c1baee382301d5aa17830e68d24b0044c4502bc4cadc16561a892fa3f3474c"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/validation-chromium.json",
+      "bytes": 330933,
+      "sha256": "1a4d68b9da3eb5b547e9e5d3c07ce632025cbaeb530e9cbf586f1755097eebed"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/validation-firefox.json",
+      "bytes": 78452,
+      "sha256": "7fdfb492afe728a149b1b5f87500e10b4eebf32973cf9c8f99f60c6c421ab0eb"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-2026-11-24/verification.json",
+      "bytes": 5506,
+      "sha256": "d2f973a3b80d49fbcad3d37a54c0d9c2365a823b8bd68fa0ff9a4bdd3d1c2c8d"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-stable-2026-11-28/Devast-io-Rust-Resource-Override-Fixed.json",
+      "bytes": 8805267,
+      "sha256": "bde695f97bc1f2e303e6deb76531d44c1f2eb9142dcaa22f51553d2b83e2864b"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-stable-2026-11-28/Devast-io-Rust-Resource-Override.json",
+      "bytes": 8805267,
+      "sha256": "bde695f97bc1f2e303e6deb76531d44c1f2eb9142dcaa22f51553d2b83e2864b"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-stable-2026-11-28/build.json",
+      "bytes": 615,
+      "sha256": "90d4babf4685fdc31d79628b7af47a33ab71daaea68ae6f680f08b14ee14145e"
+    },
+    {
+      "path": "artifacts/rust-mod-fps-stable-2026-11-28/client.js",
+      "bytes": 8593275,
+      "sha256": "33ef83fd5d11d389263a702b78abc2bb6e67e956bc7a700c7b22540e85eec6db"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/Devast-io-Rust-Resource-Override-Fixed.json",
+      "bytes": 9040426,
+      "sha256": "ff4e7d996b303fb3264d9c70ebfaa65c4f0bc4a29af1b537ddf67c4170af5c0f"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/Devast-io-Rust-Resource-Override.json",
+      "bytes": 9040426,
+      "sha256": "ff4e7d996b303fb3264d9c70ebfaa65c4f0bc4a29af1b537ddf67c4170af5c0f"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/Devast-io-Rust-source.zip",
+      "bytes": 2366340,
+      "sha256": "0053b75f36dea4547ead1a34b3b5aa2df13b5be5005145a2d75c22292e981aec"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/build.json",
+      "bytes": 614,
+      "sha256": "42d6b796fc1b5424ed38d09542879a570b788cd1b18f927e9e8f8567527d03e9"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/client.js",
+      "bytes": 8831367,
+      "sha256": "ff11436b95b605a3b226d05208a0545379361cbc6d403a3e36cbab69147505b5"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/verification.json",
+      "bytes": 1209,
+      "sha256": "64e57f8ce7803e6fc32ed92c33dbd46a4f4dcc23e132ec12d40f8cc6cc7e9565"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/verification/canonical-tests.log",
+      "bytes": 29291,
+      "sha256": "23bda78a258915f06a73ff5c2793614ec268e70a3a09b237138cb525bcb2ba26"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/verification/native-tests.log",
+      "bytes": 29307,
+      "sha256": "d46560c581ef91c3df83c7cdde5a01d5e7e98a9fd332eeda78ae6293a30c5024"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/verification/package-build.log",
+      "bytes": 1401,
+      "sha256": "671c5230d15ea2385813c7f4e1fa2f2dfcbe079bac8b728f5515e0689de923ad"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/verification/package-smoke.log",
+      "bytes": 211,
+      "sha256": "cdf62324b07bbf8bd176210bc709b06fb01b63797ac07c72355add008965a53d"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/verification/validation-chromium.json",
+      "bytes": 337033,
+      "sha256": "f31ddf7cf987b285c7156b52a1b45f2b9c091ba0024d1720f94dbf85e3c240cb"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/verification/validation-firefox.json",
+      "bytes": 78452,
+      "sha256": "2791fe5566bfbc9d12f4ccd6ad4cb8cb5c9403bb411b2ce08d4cf56ff20dc678"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/verification/workload-after.json",
+      "bytes": 10671,
+      "sha256": "be63d1ca564bad888c190c0700c84b5664cfacfe65ae0d1cc26efcd35a3ed60d"
+    },
+    {
+      "path": "artifacts/rust-mod-fps2-2026-11-25/verification/workload-before.json",
+      "bytes": 10665,
+      "sha256": "41b97161e57bcbdd2f7d5e12ef5fbabef4d88cb50d38de2595c5e7476e5ff408"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/Devast-io-Rust-Resource-Override-Fixed.json",
+      "bytes": 9022074,
+      "sha256": "931882e1df22322cd09c1d728f84196c31252622132bcb168992492b1b108a43"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/Devast-io-Rust-Resource-Override.json",
+      "bytes": 9022074,
+      "sha256": "931882e1df22322cd09c1d728f84196c31252622132bcb168992492b1b108a43"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/Devast-io-Rust-source.zip",
+      "bytes": 2371327,
+      "sha256": "7976ed183009289a2b31d87e73a2fc8657422fdf80c0dc5cefb8553647163df9"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/build.json",
+      "bytes": 614,
+      "sha256": "f2243ca3dcdfc5b59f3f631e188b0c1b43258127f6554466220c65ca7d0be8fc"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/client.js",
+      "bytes": 8813015,
+      "sha256": "d7f85af3f9a30dc818fb7e1de2491b8aa0e7acd59f5a1a8669aa8030d7844348"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/verification.json",
+      "bytes": 1358,
+      "sha256": "39c2af5073f121735e5d611be9b5a52209806c1a77b3c08492abd8148da1cb56"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/verification/all-functions-workload.json",
+      "bytes": 22806,
+      "sha256": "ed9650caccd286a3784e4d457bb2bf9a3ab054b86c6e243cbbab990c3b2d5bbf"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/verification/canonical-tests.log",
+      "bytes": 29355,
+      "sha256": "2128d36cf5dc4b5bba20a9b67c622c0fc80fa784cca070924d35786197aa67f9"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/verification/focused-tests.log",
+      "bytes": 1211,
+      "sha256": "633ebd6f536750ec9a59306526badacfeab63a368b36e6dba090b50711662f05"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/verification/import-tests.log",
+      "bytes": 419,
+      "sha256": "05a0e963e4b63965ececd869c923187d5b4a331436384d8ca66b4c134d85c622"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/verification/native-tests.log",
+      "bytes": 29380,
+      "sha256": "8838eb903a468ada30a1fb02ea7a8123b5be76b2c1b9612779eea7ef347445b6"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/verification/source-smoke.log",
+      "bytes": 211,
+      "sha256": "cdf62324b07bbf8bd176210bc709b06fb01b63797ac07c72355add008965a53d"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/verification/validation-chromium.json",
+      "bytes": 294713,
+      "sha256": "8c2a0352b1ec5829c592bb8f43b423bd22c4dbdc7add62ce605f4b8d6dfbdbca"
+    },
+    {
+      "path": "artifacts/rust-mod-fps3-2026-11-25/verification/validation-firefox.json",
+      "bytes": 78452,
+      "sha256": "d131b8579bdd951c3dc8eb732e1dde7c54dca0c5888b0abcbcb007ebb76abfab"
+    },
+    {
+      "path": "artifacts/rust-operators-2026-11-30/Devast-io-Rust-Resource-Override-Fixed.json",
+      "bytes": 8803391,
+      "sha256": "6182584e07d5734c413dd7f87621f925e1a36ed5d797d80f5da4f84038d63487"
+    },
+    {
+      "path": "artifacts/rust-operators-2026-11-30/Devast-io-Rust-Resource-Override.json",
+      "bytes": 8803391,
+      "sha256": "6182584e07d5734c413dd7f87621f925e1a36ed5d797d80f5da4f84038d63487"
+    },
+    {
+      "path": "artifacts/rust-operators-2026-11-30/build.json",
+      "bytes": 615,
+      "sha256": "55974ef0cb3c71edfd6d6536d56ecb59113c929cd4677f34742e05f275c5c059"
+    },
+    {
+      "path": "artifacts/rust-operators-2026-11-30/client.js",
+      "bytes": 8591399,
+      "sha256": "c2a28d283709c8334aa3365b27b201a236717ea1c5e35ce4ddacd0c6986a3816"
+    },
+    {
+      "path": "artifacts/rust-owner-ping-2026-11-28/Devast-io-Rust-Resource-Override-Fixed.json",
+      "bytes": 8752817,
+      "sha256": "595ce3c3270d83387cb4a7f0417d968742a25ca1ade5740d667ab467e5649bea"
+    },
+    {
+      "path": "artifacts/rust-owner-ping-2026-11-28/Devast-io-Rust-Resource-Override.json",
+      "bytes": 8752817,
+      "sha256": "595ce3c3270d83387cb4a7f0417d968742a25ca1ade5740d667ab467e5649bea"
+    },
+    {
+      "path": "artifacts/rust-owner-ping-2026-11-28/build.json",
+      "bytes": 611,
+      "sha256": "a70f153ce8ded94d0bc1418deb097e623e655fec70a2a0c59ec6716020fbeb83"
+    },
+    {
+      "path": "artifacts/rust-owner-ping-2026-11-28/canonical-tests.log",
+      "bytes": 29940,
+      "sha256": "86921c92dbbf7dc15c251dcfb0456a8632131fa907e9f2750cd438d0ae2e02bf"
+    },
+    {
+      "path": "artifacts/rust-owner-ping-2026-11-28/client.js",
+      "bytes": 8540900,
+      "sha256": "49e2faf730dcc3d0589a62e995d499560bf1876c5f57cc97659abb23688a8444"
+    },
+    {
+      "path": "artifacts/rust-owner-ping-2026-11-28/focused-tests.log",
+      "bytes": 1210,
+      "sha256": "834d0cc67d838f85873b77c5afcbfda0af4f95efc3a476daa0183a8ff6a4d160"
+    },
+    {
+      "path": "artifacts/rust-owner-ping-2026-11-28/native-tests.log",
+      "bytes": 29946,
+      "sha256": "d0b72b5ff5a3e4380b587df06310f77d353b34baa75d6be7fa4d1250d79b7c11"
+    },
+    {
+      "path": "artifacts/rust-owner-ping-2026-11-28/verification.json",
+      "bytes": 2780,
+      "sha256": "e2747285c18eddcc7ee550bd3501c706d4af08ddcdfc17fdfec8c6e32c866232"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/current-candidates.json",
+      "bytes": 183,
+      "sha256": "71b2a8aac50ee165a787ac1f4113af76586f5024a59944a2fd6d99ec61cd95d0"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/decoded.js",
+      "bytes": 1072310,
+      "sha256": "6e68525a126bec6f00aa8564ab7fe6427afdd984bb021197a2fa2a7eedccedc6"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/payload-1.js",
+      "bytes": 1052,
+      "sha256": "6d939ef4c695ada8689cb79b869c2e232d8ffd52043a95a05c539ca492ea3531"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/payload-2-decoded.js",
+      "bytes": 911333,
+      "sha256": "6084d908dd1fc63a2669a639d9c6ff225c68d7eb6a057ca56e40547a4ba4fbf2"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/payload-2.js",
+      "bytes": 911333,
+      "sha256": "6084d908dd1fc63a2669a639d9c6ff225c68d7eb6a057ca56e40547a4ba4fbf2"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/payload-vs-d2.json",
+      "bytes": 4491,
+      "sha256": "7e19778175607ddf8b0cf64660e5825c3b9b2247286e27e69b8d798a56adc48a"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/u86-updated/Devast-io-ScriptIO-u86-Updated.json",
+      "bytes": 4843548,
+      "sha256": "5e99bec32c4bf4d482ea869bd342f8e344456caee52e0559129cc0166c82552b"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/u86-updated/browser-check.json",
+      "bytes": 961,
+      "sha256": "dde5fee2b49018dbcfc0abe24961a16957c2ea192839a869a850bec5ec3ee173"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/u86-updated/client.js",
+      "bytes": 4627861,
+      "sha256": "ac0737eda7a75d5bd8e55b22e64ed30df190720ef31978cd9ec42b3603438f91"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/u86-updated/report.json",
+      "bytes": 1195,
+      "sha256": "8cb8d3f37151cf24724af38eb5c954e8318c7525e488c01d3c1d24f259fd98e2"
+    },
+    {
+      "path": "artifacts/upload-fps-client-2026-11-29/webcrack/deobfuscated.js",
+      "bytes": 1204274,
+      "sha256": "5b38d87c594f33754edcbaefede7d85fa6906be13193326d3883e5510d82b7cf"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d2-compatibility-probe.json",
+      "bytes": 8390,
+      "sha256": "0b5e4d863fd4fa1102566e688ae4f8d93ca407df95fdde8745abaafdcd0b83d0"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d2-external-services.json",
+      "bytes": 667,
+      "sha256": "31e84cb8da263f79d966b6f98d7787382ff31757a139abcef838971c0d453f97"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d2-function-index.json",
+      "bytes": 1180037,
+      "sha256": "853c4a8456d9761fd7ddec782fefa62da7a12d0e116cbfcf902fec3b729bdde5"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d2-normalized-candidates.json",
+      "bytes": 62921,
+      "sha256": "04d0ba235eb6eac99b3d57f9f29233b77c5051faa5c7eee7017f89743ba2f863"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d2-original.js",
+      "bytes": 1176594,
+      "sha256": "4a3faf1b0763628c02b2271140cf9228cda9e528839835deeb2b98613227935e"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d3-decoded.js",
+      "bytes": 5216396,
+      "sha256": "3fec5721e80e017e21af1567a106bd8fab812390cefda9ccaa79745ab3dd741d"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d3-original.js",
+      "bytes": 7782062,
+      "sha256": "04a5ccc542c677c8ce1b9a56e92228930e2f29a49d407d08f99cfd1217bd1807"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d4-decoded.js",
+      "bytes": 5230909,
+      "sha256": "412c4c9134fcddcc6d93295e0dac4add5062b3bafc4ea584ab3c7ba127e9ec40"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d4-normalized-candidates.json",
+      "bytes": 160817,
+      "sha256": "5bb89c57d6fa8d5ba8d68fd81efba100eaaa95c0766dd113b624e924e359db3e"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d4-original.js",
+      "bytes": 7796575,
+      "sha256": "99cb10cf0dd9492838af93c96517f29685204042e70f9f6ca668f4d5e0bf7d6d"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d4-port-analysis.json",
+      "bytes": 384791,
+      "sha256": "a67d3c67c418ac65fe1985bed9b407659fe47282237eeef8cbdd45b7969217ad"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d4-updated/Devast-io-Third-Updated.json",
+      "bytes": 4787668,
+      "sha256": "7dcfea6fc8b3455abcc2861ef985d629a464e99ac4e64963aa912b6f06e42ee0"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d4-updated/browser-check.json",
+      "bytes": 1337,
+      "sha256": "ceb7e403dca808b73f05ce5a142292b49129ebc700d7066fe9d7c59905d8d4a8"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d4-updated/client.js",
+      "bytes": 4572163,
+      "sha256": "22dbe1022bdda19a43f9cb03ad345dd339b69d858c578b710091701e1a4234a0"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-28/d4-updated/report.json",
+      "bytes": 851,
+      "sha256": "fa12b500081f771926b73593210e52537f211ae5a79f23fc313c9af626683e89"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-29-d4-u86-port-analysis.json",
+      "bytes": 400556,
+      "sha256": "300171d72da48f153b9031a25133a1459992b3505214792d72040d6721770448"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-29-native-name-map.json",
+      "bytes": 1060809,
+      "sha256": "1a447749048c247cb2aa31ee0f08cbd4962954437fa73eb6514927ed30fd1849"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-29/d4-u86-updated/Devast-io-Third-Updated.json",
+      "bytes": 4838072,
+      "sha256": "d6731200a9a15e01993efb849d212ace099e319d7fcdc52a51949665800bf45b"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-29/d4-u86-updated/browser-check.json",
+      "bytes": 1416,
+      "sha256": "3dfa111cb9676a67e310b8932e669ad53f15d3a1cc73b392687eddf5eeb2178c"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-29/d4-u86-updated/client.js",
+      "bytes": 4622563,
+      "sha256": "497bc0b602c117dea8afc269d31dcf2cf5c51dda953d90d40debf692afeb3852"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-29/d4-u86-updated/green-diagnostic.png",
+      "bytes": 598380,
+      "sha256": "9bfd648173014074a651174763c3e40cbe1282d4252c3167e71636eb9f841606"
+    },
+    {
+      "path": "artifacts/upload-three-clients-2026-11-29/d4-u86-updated/report.json",
+      "bytes": 925,
+      "sha256": "c71e6a306e14f71509c3a52a9196a5c25530ccd84caceb97c111c4fac17b3f02"
+    },
+    {
+      "path": "docs/rust-operators-2026-11-30.md",
+      "bytes": 1051,
+      "sha256": "49de5b51d39161f99f99806a725488f8ade745837f7e9a55faacbbf9c2ec9ad2"
+    },
+    {
+      "path": "handoff/SESSION-2026-12-01.md",
+      "bytes": 11567,
+      "sha256": "a99ced2754820427154ab7c5d249445de5626f2ed1d5392b11e3968e5925542a"
+    },
+    {
+      "path": "rust-mod/native/owned-runtime.js",
+      "bytes": 4062801,
+      "sha256": "fafed34d60300ed129a3a242cf3e391e9d01521d01f1bc05e7b5e9ab006adc73"
+    },
+    {
+      "path": "rust-mod/native/pkg/mod_bg.wasm",
+      "bytes": 3018277,
+      "sha256": "f0767939f249d1e0babcf5e295b589d233b41437e93845df27a2c9b442178b66"
+    },
+    {
+      "path": "rust-mod/pkg/mod_bg.wasm",
+      "bytes": 3018309,
+      "sha256": "1515b301b404c23ce9a2deeb711c2497c7a21257f4381c75cb50d18abe15f01d"
+    },
+    {
+      "path": "rust-mod/src/lib.rs",
+      "bytes": 8890,
+      "sha256": "81793ecc493de381c2ae75aebccade575ed8191be316eed8f9548e56b302c99f"
+    },
+    {
+      "path": "rust-mod/src/operators.rs",
+      "bytes": 1478,
+      "sha256": "05dfa05328248add22229bf3be7a95f95966d3b2d500d67dd21f9067c415387c"
+    },
+    {
+      "path": "tools/analyze_uploaded_third_port.cjs",
+      "bytes": 6525,
+      "sha256": "7027207c98a6558405e758c63943dbd7d145088df62c96abc512408d623c9679"
+    },
+    {
+      "path": "tools/build_uploaded_fps_client.cjs",
+      "bytes": 8227,
+      "sha256": "5b239eee64ce102176d6f455d74abf0d353112c43c16692b08650176b8facabe"
+    },
+    {
+      "path": "tools/extract_string_payload.cjs",
+      "bytes": 1966,
+      "sha256": "a7cb2c36483df477ab9dbc144cf0249e7bd5e70051a5e960915dd00182282679"
+    },
+    {
+      "path": "tools/port_uploaded_third.cjs",
+      "bytes": 29589,
+      "sha256": "77d02f9d3fd3f9e0ec051eb09af072137b4deebec3042ce88dca734cbc37f7ec"
+    },
+    {
+      "path": "tools/verify_uploaded_fps_client.cjs",
+      "bytes": 4088,
+      "sha256": "729fecacd6c11253a00e33ae34c178a44cbaae1942a4eea46b3221e7155f787a"
+    },
+    {
+      "path": "tools/verify_uploaded_third.cjs",
+      "bytes": 6858,
+      "sha256": "349ed77e5f4d823725aac9aa6da6914b8fb446511d619d608fc61702dbdb1a54"
+    },
+    {
+      "path": "verification/official-session-2026-11-27/README.md",
+      "bytes": 7636,
+      "sha256": "9b718e5f222084fd21e0c13534ce75d29e8f4da510f6f17d9e267e68a12a24c5"
+    },
+    {
+      "path": "verification/official-session-2026-11-27/attempt1-report.json",
+      "bytes": 19589,
+      "sha256": "40d0f182f0a43b76f67d0e36c8f0ad1607c94d492831563c1a5a389d711ff49e"
+    },
+    {
+      "path": "verification/official-session-2026-11-27/final.png",
+      "bytes": 590959,
+      "sha256": "588b5c6f040da8b6cdf1972effc5d53b1c26a6f3f8419624f4e8047f96b51d12"
+    },
+    {
+      "path": "verification/official-session-2026-11-27/home.png",
+      "bytes": 861594,
+      "sha256": "17fd6204f0a5cb2f23870d4526a18753b7c76c5435641f108bfd0f0dcc06aa67"
+    },
+    {
+      "path": "verification/official-session-2026-11-27/official-native.js",
+      "bytes": 7093412,
+      "sha256": "6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a"
+    },
+    {
+      "path": "verification/official-session-2026-11-27/readiness-report.json",
+      "bytes": 11759,
+      "sha256": "8744f3ad35d89cbfb893252bfc480b4ce947bfb6b4a624f7b20a32715585304c"
+    },
+    {
+      "path": "verification/official-session-2026-11-27/report.json",
+      "bytes": 19156,
+      "sha256": "d6c3e37307ed714af7fe7dba1f3d94ef6218546c42219c16a2864fdec5fe3c0a"
+    },
+    {
+      "path": "verification/rust-2026-11-24-current/clean-source-build.log",
+      "bytes": 1642,
+      "sha256": "153e0b4e9ae1c87adff0d925f3e6970356d61f112cda19fa7c7ad159172219fb"
+    },
+    {
+      "path": "verification/rust-2026-11-24-current/native-candidate-tests.log",
+      "bytes": 28351,
+      "sha256": "146ca6e7fd149445f14260beb866885a113b9815372740cda3c6efcd95a2ab66"
+    },
+    {
+      "path": "verification/rust-2026-11-24-current/repository-tests.log",
+      "bytes": 53657,
+      "sha256": "ad39e064bba8632017dd75a6e993069ff48a81e94f2bc0be8ec144f5d2ec49cd"
+    },
+    {
+      "path": "verification/rust-2026-11-24-current/resource-override-import-tests.log",
+      "bytes": 879,
+      "sha256": "322774b869c7b81edd7ee34f6c00a5c03e11215cd871f101a83097a6422f9e29"
+    },
+    {
+      "path": "verification/rust-2026-11-24-current/rust-build.log",
+      "bytes": 832,
+      "sha256": "7d088f89e7236897e572bd8a05180cd0aa766c1e2c0c573b84b6ae43ceb16178"
+    },
+    {
+      "path": "verification/rust-2026-11-24-current/rust-tests.log",
+      "bytes": 29475,
+      "sha256": "d14bdef90c1ee57e8504fedcb70cd223c85efc717cfeff6bcea105101c248431"
+    },
+    {
+      "path": "verification/rust-2026-11-24-current/static-check.log",
+      "bytes": 241,
+      "sha256": "cd766b3c973d28ebedc1ef5f6977f8c2cf04fb13af81f62e8706c045284e525f"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/bindings.json",
+      "bytes": 7871,
+      "sha256": "a7147599adba206954acc4ff947763e773f692f1ff691b6c1633ea81b799ea88"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/game.modded.js",
+      "bytes": 4665872,
+      "sha256": "370ab417c5f3feaea24e273ba21d26cca1b8a0061279003e736aecf39e579ca3"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/ilm-aim.js",
+      "bytes": 67657,
+      "sha256": "3b09ceb2c72c559fc564e7702f34923c2cfb32fdb410b2e5039d382769f388ff"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/index.html",
+      "bytes": 125571,
+      "sha256": "4ec9fa167ab6478e9b19d2a3e762d55acb4f000f2417e7b5b4c3d8ac098a94ae"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/installer.fixture.js",
+      "bytes": 117699,
+      "sha256": "7b6065cfe434d8a75b798bd2fef4a331ccd2af209752908510f8d260087ba0e4"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/native.js",
+      "bytes": 4424451,
+      "sha256": "84e33c8f86e2834645d4f1c0396e3f4f091d6ccc731cb33313f7e9e62ae7f3b7"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/port-report.json",
+      "bytes": 7738,
+      "sha256": "65ef19e391be1052a36ef86765481c54fc8562956e862aeb09ea21d5d4c90769"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/profile.json",
+      "bytes": 296131,
+      "sha256": "49193d6337af506e9fd94a7de68d46727672654fdf07bf32d3292da948e15e44"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/raw.js",
+      "bytes": 7093412,
+      "sha256": "6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/roles.json",
+      "bytes": 1017,
+      "sha256": "300d96e3d501aaf6dda5a101cef203fad415d373f67f904aee6d323e797db5df"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/source.json",
+      "bytes": 184,
+      "sha256": "8ee7848b7ea69d44d2e4eedcbcd8e9f72114030d61b2ae8e2742e75e443e6610"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/candidate/validation.json",
+      "bytes": 78590,
+      "sha256": "35a377130eed77948eede762a9b2a0e69aafdd3a860e31b2895fa74397c2c9c9"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/chromium.json",
+      "bytes": 148091,
+      "sha256": "de9d83bbb21f7556b918e1bc5cd3e043a6ddc90cbbe2e469df80f85fda7d307a"
+    },
+    {
+      "path": "verification/rust-cursor-switch-2026-11-28/firefox.json",
+      "bytes": 78590,
+      "sha256": "35a377130eed77948eede762a9b2a0e69aafdd3a860e31b2895fa74397c2c9c9"
+    },
+    {
+      "path": "verification/rust-fps-2026-11-24/canonical-tests.log",
+      "bytes": 29327,
+      "sha256": "fd9c421c30ee5fb8fdf6c5d44ebd3d020f550c0bc2b7c63b67c6b7adb8e5a4e3"
+    },
+    {
+      "path": "verification/rust-fps-2026-11-24/clean-source-build.log",
+      "bytes": 1637,
+      "sha256": "623c556240746e7219a2615088f39f3f75ea6f4cb07e650ea5b854fc9a40fbdb"
+    },
+    {
+      "path": "verification/rust-fps-2026-11-24/focused-tests.log",
+      "bytes": 1682,
+      "sha256": "e985c6c1ea98fbfdd9c01ad9345b10b5a6ef30b2dfcfd5e7dca5034ec0d9f0cc"
+    },
+    {
+      "path": "verification/rust-fps-2026-11-24/native-build.log",
+      "bytes": 827,
+      "sha256": "b72a2dc4c28f184c1eb14da745ba9dbc27829647ba6cb5ed34aa75f7b57c77ff"
+    },
+    {
+      "path": "verification/rust-fps-2026-11-24/native-tests.log",
+      "bytes": 29331,
+      "sha256": "126cffb1b4e0ddeb277ceb8168bf0457b41cc4dd69b5a2fe01fd829bbefec24d"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/bindings.json",
+      "bytes": 7871,
+      "sha256": "a7147599adba206954acc4ff947763e773f692f1ff691b6c1633ea81b799ea88"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/game.modded.js",
+      "bytes": 4665404,
+      "sha256": "f9b51b1b2fbb71f0d214426d5ec745da4c611431c12765298abaa80c84a159ce"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/ilm-aim.js",
+      "bytes": 67657,
+      "sha256": "3b09ceb2c72c559fc564e7702f34923c2cfb32fdb410b2e5039d382769f388ff"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/index.html",
+      "bytes": 125571,
+      "sha256": "4ec9fa167ab6478e9b19d2a3e762d55acb4f000f2417e7b5b4c3d8ac098a94ae"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/installer.fixture.js",
+      "bytes": 117231,
+      "sha256": "289c9fb1652564813273df2988edc73579b15c9dfb8b8ddfdfcb35ac3981a3c1"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/native.js",
+      "bytes": 4424451,
+      "sha256": "84e33c8f86e2834645d4f1c0396e3f4f091d6ccc731cb33313f7e9e62ae7f3b7"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/port-report.json",
+      "bytes": 7740,
+      "sha256": "b4921e9c06d596b602327917c18f62f5554d2b231317936ac505ac6133f70659"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/profile.json",
+      "bytes": 296131,
+      "sha256": "49193d6337af506e9fd94a7de68d46727672654fdf07bf32d3292da948e15e44"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/raw.js",
+      "bytes": 7093412,
+      "sha256": "6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/roles.json",
+      "bytes": 1017,
+      "sha256": "300d96e3d501aaf6dda5a101cef203fad415d373f67f904aee6d323e797db5df"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/source.json",
+      "bytes": 184,
+      "sha256": "8ee7848b7ea69d44d2e4eedcbcd8e9f72114030d61b2ae8e2742e75e443e6610"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/candidate/validation.json",
+      "bytes": 78461,
+      "sha256": "f5112f20d604e2e102b8a7659554f5aa41e18e16000a33682534fc9829cb73c4"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/chromium.json",
+      "bytes": 125466,
+      "sha256": "e97adbde399a1b4c393b3819a0f785156a8a76dbdb9b554a7149ba8016549caf"
+    },
+    {
+      "path": "verification/rust-owner-ping-2026-11-28/firefox.json",
+      "bytes": 78461,
+      "sha256": "f5112f20d604e2e102b8a7659554f5aa41e18e16000a33682534fc9829cb73c4"
+    },
+    {
+      "path": "verification/session-save-2026-12-01/rust-disconnect-review-2026-12-01.log",
+      "bytes": 3291,
+      "sha256": "643e1413f49c6fed506b58cb17f47f268443033538e7d3990228f1b4c1167116"
+    },
+    {
+      "path": "verification/session-save-2026-12-01/rust-improvement-build.log",
+      "bytes": 777,
+      "sha256": "f1ad5a6683df726ef64219455801daf6fc89083afe90ae23d579f79f4824d830"
+    },
+    {
+      "path": "verification/session-save-2026-12-01/rust-improvement-parity.log",
+      "bytes": 1214,
+      "sha256": "a08da3602d9781907aec32b055fb37520ad98428940d27cda072461c9f25e85c"
+    },
+    {
+      "path": "verification/session-save-2026-12-01/rust-improvement-tests-final.log",
+      "bytes": 30271,
+      "sha256": "81a2ec1b1c9eb51f9586905ff3c0f0699203842b82ebea5941c8605b9bfd2f4e"
+    }
+  ]
+}

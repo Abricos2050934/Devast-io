@@ -1,0 +1,264 @@
+{
+  "scope": "Static candidate correspondences; mappings remain evidence for a reviewed port.",
+  "oldFunctions": 896,
+  "currentFunctions": 1178,
+  "exactUniqueFunctionPairs": 21,
+  "pairs": [
+    {
+      "old": {
+        "name": null,
+        "start": 56610,
+        "end": 56637
+      },
+      "current": {
+        "name": null,
+        "start": 77042,
+        "end": 77081
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 58811,
+        "end": 58829
+      },
+      "current": {
+        "name": null,
+        "start": 84410,
+        "end": 84455
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 58932,
+        "end": 58973
+      },
+      "current": {
+        "name": null,
+        "start": 84595,
+        "end": 84651
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 69209,
+        "end": 69266
+      },
+      "current": {
+        "name": null,
+        "start": 89872,
+        "end": 89948
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 69278,
+        "end": 69299
+      },
+      "current": {
+        "name": null,
+        "start": 89962,
+        "end": 90000
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 69315,
+        "end": 69342
+      },
+      "current": {
+        "name": null,
+        "start": 90012,
+        "end": 90060
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 69359,
+        "end": 69387
+      },
+      "current": {
+        "name": null,
+        "start": 90074,
+        "end": 90126
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 69461,
+        "end": 69484
+      },
+      "current": {
+        "name": null,
+        "start": 90287,
+        "end": 90329
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 69576,
+        "end": 69601
+      },
+      "current": {
+        "name": null,
+        "start": 90520,
+        "end": 90566
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 69685,
+        "end": 69712
+      },
+      "current": {
+        "name": null,
+        "start": 90741,
+        "end": 90791
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 69729,
+        "end": 69761
+      },
+      "current": {
+        "name": null,
+        "start": 90803,
+        "end": 90859
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 69778,
+        "end": 69811
+      },
+      "current": {
+        "name": null,
+        "start": 90873,
+        "end": 90933
+      }
+    },
+    {
+      "old": {
+        "name": "m",
+        "start": 69816,
+        "end": 69852
+      },
+      "current": {
+        "name": "N",
+        "start": 92086,
+        "end": 92146
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 94863,
+        "end": 94887
+      },
+      "current": {
+        "name": null,
+        "start": 139305,
+        "end": 139347
+      }
+    },
+    {
+      "old": {
+        "name": "ap",
+        "start": 99878,
+        "end": 99943
+      },
+      "current": {
+        "name": "r",
+        "start": 138159,
+        "end": 138211
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 183674,
+        "end": 183750
+      },
+      "current": {
+        "name": null,
+        "start": 226954,
+        "end": 227046
+      }
+    },
+    {
+      "old": {
+        "name": "G",
+        "start": 188538,
+        "end": 188564
+      },
+      "current": {
+        "name": "Q",
+        "start": 232867,
+        "end": 232905
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 189974,
+        "end": 190012
+      },
+      "current": {
+        "name": null,
+        "start": 233859,
+        "end": 233907
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 197641,
+        "end": 197714
+      },
+      "current": {
+        "name": null,
+        "start": 256011,
+        "end": 256112
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 214946,
+        "end": 215012
+      },
+      "current": {
+        "name": null,
+        "start": 265267,
+        "end": 265399
+      }
+    },
+    {
+      "old": {
+        "name": null,
+        "start": 295066,
+        "end": 295084
+      },
+      "current": {
+        "name": null,
+        "start": 1037493,
+        "end": 1037509
+      }
+    }
+  ],
+  "identifiers": {},
+  "properties": {},
+  "moduleExternalReferences": [],
+  "modulePropertyReferences": []
+}

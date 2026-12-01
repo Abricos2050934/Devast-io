@@ -1,0 +1,16 @@
+✔ the actual Resource Override importer accepts our generated Rust JSON and retains Unicode payload (2.334737ms)
+✔ the actual importer rejects the former domain and file IDs independently (0.981058ms)
+✔ the ready Rust JSON imports successfully and contains the exact verified client (79.16901ms)
+✔ Resource Override v1 schema and embedded loader match the supplied format (1.189206ms)
+✔ loader fetches our current stable JS synchronously with cache busting, and starts it once (1.451122ms)
+✔ same JSON loads a newly published client after a fresh page load (2.027563ms)
+✔ HTTP errors, network failures and HTML do not execute a game client (2.239847ms)
+✔ a failed request can retry, but an already running client is never loaded twice (1.514877ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.140894

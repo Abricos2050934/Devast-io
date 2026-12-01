@@ -86,7 +86,9 @@ function externalReferences() {
     [source.indexOf('// ========== GROK MOD:'), source.indexOf('// ========== END GROK MOD ==========')],
     [source.indexOf('/* ===================== MOD BLOCK (ported) ===================== */'), source.indexOf('/* =================== MOD BLOCK end =================== */')]
   ];
-  if (ranges.some(([start, end]) => start < 0 || end < start)) throw Error('Third-client module markers changed');
+  // Native-to-native mapping has no uploaded module markers; identifier and
+  // property correspondence is still useful for adapting a later release.
+  if (ranges.some(([start, end]) => start < 0 || end < start)) return [];
   const inside = position => ranges.some(([start, end]) => position >= start && position <= end);
   const refs = new Map();
   for (const node of old.analysis.nodes) {
@@ -112,6 +114,7 @@ function modulePropertyReferences() {
     [source.indexOf('// ========== GROK MOD:'), source.indexOf('// ========== END GROK MOD ==========')],
     [source.indexOf('/* ===================== MOD BLOCK (ported) ===================== */'), source.indexOf('/* =================== MOD BLOCK end =================== */')]
   ];
+  if (ranges.some(([start, end]) => start < 0 || end < start)) return [];
   const inside = position => ranges.some(([start, end]) => position >= start && position <= end);
   const refs = new Map();
   for (const node of old.analysis.nodes) {

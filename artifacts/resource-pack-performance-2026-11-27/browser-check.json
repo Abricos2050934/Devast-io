@@ -1,0 +1,74 @@
+{
+  "scope": "offline browser UI/pixel equivalence and CPU wrapper benchmark; not game FPS",
+  "importer": "passed",
+  "rows": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.79",
+      "drawArgumentsEquivalent": true,
+      "canvasPixelsEquivalent": true,
+      "resetAndFailedLoadRetry": "passed",
+      "boundedCache": "passed",
+      "before": {
+        "firstPreview": 3,
+        "secondPreview": 6,
+        "firstApply": 12,
+        "secondApply": 18,
+        "forwardingCpu": {
+          "callsPerRound": 120000,
+          "unrelatedMedianMs": 24.099999997764826,
+          "replacedMedianMs": 38.400000002235174
+        },
+        "oldestPreviewReloaded": true,
+        "errors": []
+      },
+      "after": {
+        "firstPreview": 3,
+        "secondPreview": 3,
+        "firstApply": 6,
+        "secondApply": 6,
+        "forwardingCpu": {
+          "callsPerRound": 120000,
+          "unrelatedMedianMs": 19.400000002235174,
+          "replacedMedianMs": 38.19999999925494
+        },
+        "oldestPreviewReloaded": true,
+        "errors": []
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "drawArgumentsEquivalent": true,
+      "canvasPixelsEquivalent": true,
+      "resetAndFailedLoadRetry": "passed",
+      "boundedCache": "passed",
+      "before": {
+        "firstPreview": 3,
+        "secondPreview": 6,
+        "firstApply": 12,
+        "secondApply": 18,
+        "forwardingCpu": {
+          "callsPerRound": 120000,
+          "unrelatedMedianMs": 51,
+          "replacedMedianMs": 53
+        },
+        "oldestPreviewReloaded": true,
+        "errors": []
+      },
+      "after": {
+        "firstPreview": 3,
+        "secondPreview": 3,
+        "firstApply": 6,
+        "secondApply": 6,
+        "forwardingCpu": {
+          "callsPerRound": 120000,
+          "unrelatedMedianMs": 32,
+          "replacedMedianMs": 51
+        },
+        "oldestPreviewReloaded": true,
+        "errors": []
+      }
+    }
+  ]
+}

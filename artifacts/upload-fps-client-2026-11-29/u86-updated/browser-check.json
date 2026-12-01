@@ -1,0 +1,31 @@
+{
+  "scope": "Current Devast homepage with local u86 substitution; no game-server login",
+  "clientSha256": "ac0737eda7a75d5bd8e55b22e64ed30df190720ef31978cd9ec42b3603438f91",
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "http": 200,
+  "browser": "156.0.8078.79",
+  "runtime": {
+    "menu": true,
+    "aim": true,
+    "camera": true,
+    "compat": true,
+    "hud": true,
+    "hudText": true,
+    "performanceFolder": true,
+    "aliasWrite": true,
+    "oldDisplay": "block",
+    "startupError": null
+  },
+  "status": "passed"
+}

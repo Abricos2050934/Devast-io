@@ -1,0 +1,14 @@
+{
+  "status": "built-not-browser-verified",
+  "owned_functions": 406,
+  "native_language": "JavaScript",
+  "owned_backend": "Rust/WebAssembly",
+  "native_source": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+  "native_input_sha256": "f9b51b1b2fbb71f0d214426d5ec745da4c611431c12765298abaa80c84a159ce",
+  "output_sha256": "49e2faf730dcc3d0589a62e995d499560bf1876c5f57cc97659abb23688a8444",
+  "wasm_sha256": "e498c0846bf4d0d819c0b1edbe832546d98263ea2f08bcf0472c9af222a15935",
+  "bytes": 8540900,
+  "native_outside_owned_modules": "byte-identical",
+  "publication": "not_published",
+  "live_server": "not_tested"
+}

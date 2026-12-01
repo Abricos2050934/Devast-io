@@ -1,0 +1,20 @@
+{
+  "scope": "original homepage with locally substituted decoded JS; menu only, no server login",
+  "localProxyCertificateException": true,
+  "rows": [
+    {
+      "version": "decoded-before",
+      "http": 200,
+      "pageErrors": [],
+      "animationCallbacksDuring1500ms": 58,
+      "webSockets": 0
+    },
+    {
+      "version": "decoded-patched",
+      "http": 200,
+      "pageErrors": [],
+      "animationCallbacksDuring1500ms": 48,
+      "webSockets": 0
+    }
+  ]
+}

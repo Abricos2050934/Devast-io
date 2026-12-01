@@ -1,0 +1,17 @@
+   Compiling devast-owned-mod v0.1.0 (/workspace/Devast-io/rust-mod/.native-build)
+    Finished `release` profile [optimized] target(s) in 49.48s
+{
+  "status": "built-not-browser-verified",
+  "owned_functions": 406,
+  "native_language": "JavaScript",
+  "owned_backend": "Rust/WebAssembly",
+  "native_source": "https://devast.io/js/ZfEmnNKOgaFxkz1h9KeG.js",
+  "native_input_sha256": "a187f088f237190ba155f318b9c9cd45a1cb1d961686c4677aee017385153823",
+  "output_sha256": "b4c2fb5d6210cd088a59afbfe4329a11a7c744596945cabe097a30cbf3f6ee27",
+  "wasm_sha256": "cbf17bb64f6598d44d968bd0af248e6dca9fa0416d5c14cb02ec4b403ec8427b",
+  "bytes": 10464393,
+  "native_outside_owned_modules": "byte-identical",
+  "publication": "not_published",
+  "live_server": "not_tested",
+  "dir": "/workspace/Devast-io/artifacts/rust-mod-2026-11-24-current"
+}

@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "release": "artifacts/rust-mod-fps2-2026-11-25",
+  "owned_functions": 406,
+  "game_source": "https://devast.io/js/ZfEmnNKOgaFxkz1h9KeG.js",
+  "game_source_sha256": "a187f088f237190ba155f318b9c9cd45a1cb1d961686c4677aee017385153823",
+  "client_sha256": "ff11436b95b605a3b226d05208a0545379361cbc6d403a3e36cbab69147505b5",
+  "wasm_sha256": "625a316f7892d1894fb4878179a976b7aef36a15b1cc6179c9ab40bd0b9f003d",
+  "client_bytes": 8831367,
+  "canonical_tests": "301/301",
+  "native_tests": "301/301",
+  "focused_tests": "bridge4,target4,motion1,tracking1",
+  "browser": {
+    "chromium": {
+      "status": "passed",
+      "page_errors": 0,
+      "output_sha256": "ff11436b95b605a3b226d05208a0545379361cbc6d403a3e36cbab69147505b5",
+      "console_errors": 10
+    },
+    "firefox": {
+      "status": "passed",
+      "page_errors": 0,
+      "output_sha256": "ff11436b95b605a3b226d05208a0545379361cbc6d403a3e36cbab69147505b5",
+      "console_errors": 0
+    }
+  },
+  "source_archive_sha256": "0053b75f36dea4547ead1a34b3b5aa2df13b5be5005145a2d75c22292e981aec",
+  "publication": "not_published",
+  "live_server": "not_tested",
+  "workload_scope": "synthetic CPU frame replay; not real device FPS"
+}

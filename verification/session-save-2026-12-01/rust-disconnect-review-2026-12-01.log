@@ -1,0 +1,42 @@
+✔ server rejection 8 cannot turn into automatic restoration after native close (114.206288ms)
+✔ server rejection 16 cannot turn into automatic restoration after native close (71.159104ms)
+✔ server rejection 512 cannot turn into automatic restoration after native close (108.762428ms)
+✔ server rejection 1024 cannot turn into automatic restoration after native close (69.033525ms)
+✔ an ordinary transport loss still permits the existing bounded restoration (70.215176ms)
+✔ stale entry deadlines never close an already active playable socket (340.179653ms)
+✔ an entry timeout retains its close event but a replaced socket cannot contaminate the report (60.67163ms)
+✔ a replacement socket gets a new entry deadline without an intervening state change (64.617998ms)
+✔ an earlier socket closing does not prevent a stalled login from unlocking Play (110.454818ms)
+✔ disposed native preflight cannot start an old connection (191.448338ms)
+✔ nested native preflights keep ownership and reject a stale second stage (56.019369ms)
+✔ fresh recovery bounds server-list failure: missing-server (65.399462ms)
+✔ fresh recovery bounds server-list failure: throw (63.316937ms)
+✔ fresh recovery bounds server-list failure: timeout (65.748388ms)
+✔ normal join remains possible after earlier restore attempts (57.338957ms)
+✔ native network failure codes are recorded without account contents (70.462576ms)
+✔ a slow transport open gets a full application-handshake deadline (53.143371ms)
+✔ a duplicate transport open cannot keep extending the handshake deadline (51.050951ms)
+✔ an old transport open cannot postpone the current socket deadline (61.566291ms)
+✔ death diagnostics follow the actual incoming opcode 5 (164.361536ms)
+✔ death diagnostics follow the actual incoming opcode 27 (124.715731ms)
+✔ death diagnostics follow the actual incoming opcode 203 (87.523389ms)
+✔ dynamic, mismatched, missing and ambiguous death dispatches stop generation (3.354054ms)
+✔ the mapped prefix excludes unrelated packet contents and invalid expected opcodes (103.663868ms)
+✔ reviewed combat bridge preserves codec/socket arguments while keeping native input activity separate (8.859195ms)
+✔ changed native transport contracts stop generation (5.268872ms)
+✔ installed aim uses the dedicated bridge; other features retain the ordinary sender (140.466239ms)
+✔ wire observer runs after a successful send and never changes bytes or propagates diagnostic errors (7.253393ms)
+✔ ambiguous or structurally changed native wire send contracts stop generation (2.628412ms)
+✔ wire reports include native traffic with automation off, split sockets, retain close snapshots and contain no payloads (114.928044ms)
+✔ wire history remains bounded and expires while lifetime totals remain available (84.637947ms)
+✔ reports record independent spear and hidden angle settings that can affect native control with gun aim disabled (74.908267ms)
+✔ first server death survives repeated joins and returned reports cannot overwrite its metadata (152.964554ms)
+✔ an earlier native network rejection is retained separately from a later character death (164.335989ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1813.646015

@@ -1,0 +1,630 @@
+{
+  "startedAt": "2026-11-27T16:30:25.279Z",
+  "mode": "original official client; no script or response replacement",
+  "browser": "Firefox",
+  "tlsVerification": true,
+  "proxyCa": "trusted only in temporary Firefox profile",
+  "payloadPolicy": "No outgoing payloads, cookies, headers or account identity retained. Incoming frames retain opcode and length; only a three-byte death event is retained verbatim.",
+  "http": [
+    {
+      "at": 906,
+      "host": "devast.io",
+      "path": "/",
+      "status": 304,
+      "method": "GET"
+    },
+    {
+      "at": 990,
+      "host": "devast.io",
+      "path": "/js/6XTwmwoCfUf8gAauG.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 2689,
+      "host": "devast.io",
+      "path": "/list",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 3068,
+      "host": "atlanta3.devast.io",
+      "path": "/",
+      "status": 404,
+      "method": "GET"
+    },
+    {
+      "at": 3276,
+      "host": "losangeles1.devast.io",
+      "path": "/",
+      "status": 404,
+      "method": "GET"
+    },
+    {
+      "at": 3502,
+      "host": "osaka1.devast.io",
+      "path": "/",
+      "status": 404,
+      "method": "GET"
+    },
+    {
+      "at": 3716,
+      "host": "sydney3.devast.io",
+      "path": "/",
+      "status": 404,
+      "method": "GET"
+    },
+    {
+      "at": 4260,
+      "host": "frankfurt3.devast.io",
+      "path": "/",
+      "status": 404,
+      "method": "GET"
+    },
+    {
+      "at": 12971,
+      "host": "token.devast.io",
+      "path": "/[redacted]",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "at": 13822,
+      "host": "token.devast.io",
+      "path": "/[redacted]",
+      "status": 200,
+      "method": "GET"
+    }
+  ],
+  "gameScripts": [
+    {
+      "url": "https://devast.io/js/6XTwmwoCfUf8gAauG.js",
+      "bytes": 7093412,
+      "sha256": "6d2ed2575e07807a935259c6ca4d0decfde6817053ee3c1ffe41b6fb8101ce9a"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "at": 2224,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"An AudioContext was prevented from starting automatically. It must be created or resumed after a user gesture on the page.\" {file: \"https://devast.io/js/6XTwmwoCfUf8gAauG.js\" line: 1}]"
+    },
+    {
+      "at": 2711,
+      "type": "error",
+      "message": "[JavaScript Error: \"XML Parsing Error: syntax error\nLocation: https://devast.io/list\nLine Number 1, Column 1:\" {file: \"https://devast.io/list\" line: 1}]"
+    },
+    {
+      "at": 2869,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"The value of the attribute “expires” for the cookie “_ga_1VFDV304JT” has been overwritten.\" {file: \"https://devast.io/\" line: 0}]"
+    },
+    {
+      "at": 3036,
+      "type": "error",
+      "message": "[JavaScript Error: \"XML Parsing Error: syntax error\nLocation: https://ads2.nocorspolicy.com/ads/\nLine Number 1, Column 1:\" {file: \"https://ads2.nocorspolicy.com/ads/\" line: 1}]"
+    },
+    {
+      "at": 3070,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at https://atlanta3.devast.io/ (Reason: CORS header ‘Access-Control-Allow-Origin’ missing). Status code: 404.\"]"
+    },
+    {
+      "at": 3128,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cookie “_li_dcdm_c” has been rejected for invalid domain.\" {file: \"https://devast.io/\" line: 0}]"
+    },
+    {
+      "at": 3162,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cookie “_li_dcdm_c” has been rejected for invalid domain.\" {file: \"https://devast.io/\" line: 0}]"
+    },
+    {
+      "at": 3277,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at https://losangeles1.devast.io/ (Reason: CORS header ‘Access-Control-Allow-Origin’ missing). Status code: 404.\"]"
+    },
+    {
+      "at": 3503,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at https://osaka1.devast.io/ (Reason: CORS header ‘Access-Control-Allow-Origin’ missing). Status code: 404.\"]"
+    },
+    {
+      "at": 3753,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at https://sydney3.devast.io/ (Reason: CORS header ‘Access-Control-Allow-Origin’ missing). Status code: 404.\"]"
+    },
+    {
+      "at": 3925,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cookie “_gd1795797029167_sharedId” has been rejected for invalid domain.\" {file: \"https://devast.io/\" line: 0}]"
+    },
+    {
+      "at": 3926,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cookie “_gd1795797029167_sharedId” has been rejected for invalid domain.\" {file: \"https://devast.io/\" line: 0}]"
+    },
+    {
+      "at": 3926,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cookie “_gd1795797029169_sharedId” has been rejected for invalid domain.\" {file: \"https://devast.io/\" line: 0}]"
+    },
+    {
+      "at": 3926,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cookie “_gd1795797029169_sharedId” has been rejected for invalid domain.\" {file: \"https://devast.io/\" line: 0}]"
+    },
+    {
+      "at": 4170,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"This page is in Quirks Mode. Page layout may be impacted. For Standards Mode use “<!DOCTYPE html>”.\" {file: \"https://i.liadm.com/sync-container\" line: 0}]"
+    },
+    {
+      "at": 4283,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at https://frankfurt3.devast.io/ (Reason: CORS header ‘Access-Control-Allow-Origin’ missing). Status code: 404.\"]"
+    },
+    {
+      "at": 4553,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cookie “cto_bundle” has been rejected for invalid domain.\" {file: \"https://devast.io/\" line: 0}]"
+    },
+    {
+      "at": 4554,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cookie “cto_bidid” has been rejected for invalid domain.\" {file: \"https://devast.io/\" line: 0}]"
+    },
+    {
+      "at": 4669,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at https://prebid.loopmertb.com/ (Reason: CORS request did not succeed). Status code: (null).\"]"
+    },
+    {
+      "at": 5016,
+      "type": "error",
+      "message": "[JavaScript Error: \"Cookie “cto_dna_bundle” has been rejected for invalid domain.\" {file: \"https://devast.io/\" line: 0}]"
+    },
+    {
+      "at": 5200,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"Fingerprinting Protection is altering screen.availWidth and screen.availHeight. These values may not match your actual screen dimensions. This protection helps prevent websites building a fingerprint that can be used to track us"
+    },
+    {
+      "at": 5656,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js\" line: 1640}]"
+    },
+    {
+      "at": 5657,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js\" line: 1640}]"
+    },
+    {
+      "at": 5657,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js\" line: 1640}]"
+    },
+    {
+      "at": 5657,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js\" line: 1640}]"
+    },
+    {
+      "at": 5657,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js\" line: 1640}]"
+    },
+    {
+      "at": 5657,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js\" line: 1640}]"
+    },
+    {
+      "at": 5657,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval\" line: 1640}]"
+    },
+    {
+      "at": 5657,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval\" line: 1640}]"
+    },
+    {
+      "at": 5657,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval\" line: 1640}]"
+    },
+    {
+      "at": 5657,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval\" line: 1640}]"
+    },
+    {
+      "at": 5657,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval\" line: 1640}]"
+    },
+    {
+      "at": 5667,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval line 1640 > eval\" line: 1}]"
+    },
+    {
+      "at": 5667,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval line 1640 > eval\" line: 1}]"
+    },
+    {
+      "at": 5668,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval line 1640 > eval line 1 > eval\" line: 1}]"
+    },
+    {
+      "at": 5668,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval line 1640 > eval line 1 > eval\" line: 1}]"
+    },
+    {
+      "at": 5668,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval line 1640 > eval\" line: 1}]"
+    },
+    {
+      "at": 5668,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval line 1640 > eval line 1 > eval\" line: 1}]"
+    },
+    {
+      "at": 5668,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval line 1640 > eval\" line: 1}]"
+    },
+    {
+      "at": 5668,
+      "type": "warning",
+      "message": "[JavaScript Warning: \"unreachable code after return statement\" {file: \"https://pagead2.googlesyndication.[opaque value omitted].js line 2 > eval line 1640 > eval line 1 > eval\" line: 1}]"
+    }
+  ],
+  "sockets": [
+    {
+      "id": 1,
+      "host": "atlanta4.devast.io",
+      "createdAt": 14894,
+      "sent": 2,
+      "received": 17,
+      "sentBytes": 107,
+      "receivedBytes": 2365,
+      "frames": [
+        {
+          "at": 14918,
+          "direction": "out",
+          "kind": "binary",
+          "bytes": 99
+        },
+        {
+          "at": 14987,
+          "direction": "in",
+          "kind": "text",
+          "bytes": 381,
+          "summary": {
+            "format": "json",
+            "shape": "array",
+            "length": 121,
+            "elementTypes": [
+              "number",
+              "number",
+              "number",
+              "string",
+              "number",
+              "number",
+              "number",
+              "string"
+            ],
+            "messageType": 2,
+            "errorLikeStrings": []
+          }
+        },
+        {
+          "at": 14989,
+          "direction": "in",
+          "kind": "text",
+          "bytes": 42,
+          "summary": {
+            "format": "json",
+            "shape": "array",
+            "length": 19,
+            "elementTypes": [
+              "number",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "messageType": 5,
+            "errorLikeStrings": []
+          }
+        },
+        {
+          "at": 14989,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 78,
+          "opcode": 52
+        },
+        {
+          "at": 15018,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 25,
+          "opcode": 71
+        },
+        {
+          "at": 15018,
+          "direction": "in",
+          "kind": "text",
+          "bytes": 24,
+          "summary": {
+            "format": "json",
+            "shape": "array",
+            "length": 9,
+            "elementTypes": [
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "messageType": 7,
+            "errorLikeStrings": []
+          }
+        },
+        {
+          "at": 15018,
+          "direction": "in",
+          "kind": "text",
+          "bytes": 26,
+          "summary": {
+            "format": "json",
+            "shape": "array",
+            "length": 7,
+            "elementTypes": [
+              "number",
+              "number",
+              "string",
+              "number",
+              "number",
+              "string",
+              "number"
+            ],
+            "messageType": 9,
+            "errorLikeStrings": []
+          }
+        },
+        {
+          "at": 15019,
+          "direction": "in",
+          "kind": "text",
+          "bytes": 21,
+          "summary": {
+            "format": "json",
+            "shape": "array",
+            "length": 7,
+            "elementTypes": [
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "messageType": 14,
+            "errorLikeStrings": []
+          }
+        },
+        {
+          "at": 15019,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 65,
+          "opcode": 74
+        },
+        {
+          "at": 15020,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 6,
+          "opcode": 65
+        },
+        {
+          "at": 15021,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 1542,
+          "opcode": 20
+        },
+        {
+          "at": 15112,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 42,
+          "opcode": 53
+        },
+        {
+          "at": 15365,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 22,
+          "opcode": 20
+        },
+        {
+          "at": 15854,
+          "direction": "out",
+          "kind": "binary",
+          "bytes": 8
+        },
+        {
+          "at": 15854,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 22,
+          "opcode": 20
+        },
+        {
+          "at": 15964,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 22,
+          "opcode": 20
+        },
+        {
+          "at": 16386,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 22,
+          "opcode": 20
+        },
+        {
+          "at": 16869,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 22,
+          "opcode": 20
+        },
+        {
+          "at": 17036,
+          "direction": "in",
+          "kind": "binary",
+          "bytes": 3,
+          "opcode": 27,
+          "deathPrefixHex": "1b0000"
+        }
+      ],
+      "histogram": {
+        "20": 6,
+        "27": 1,
+        "52": 1,
+        "53": 1,
+        "65": 1,
+        "71": 1,
+        "74": 1
+      },
+      "errors": [],
+      "death": {
+        "at": 17036,
+        "hex": "1b0000"
+      },
+      "closedAt": 17056,
+      "closeReasonAvailable": false
+    }
+  ],
+  "uiSamples": [
+    {
+      "at": 20269,
+      "text": ""
+    }
+  ],
+  "browserVersion": "153.0",
+  "homepageStatus": 304,
+  "serverOptions": [
+    {
+      "label": "Auto Select Server",
+      "selected": true,
+      "disabled": false
+    },
+    {
+      "label": "atlanta - 14 players",
+      "selected": false,
+      "disabled": true
+    },
+    {
+      "label": "Atlanta 1 - 7 players",
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "label": "Atlanta 2 - 7 players",
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "label": "frankfurt - 54 players",
+      "selected": false,
+      "disabled": true
+    },
+    {
+      "label": "Frankfurt 1 - 42 players",
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "label": "Frankfurt 2 - 12 players",
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "label": "losangeles - 10 players",
+      "selected": false,
+      "disabled": true
+    },
+    {
+      "label": "Losangeles 1 - 6 players",
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "label": "Losangeles 2 - 4 players",
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "label": "osaka - 15 players",
+      "selected": false,
+      "disabled": true
+    },
+    {
+      "label": "Osaka 1 - 8 players",
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "label": "Osaka 2 - 7 players",
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "label": "sydney - 9 players",
+      "selected": false,
+      "disabled": true
+    },
+    {
+      "label": "Sydney 1 - 5 players",
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "label": "Sydney 2 - 4 players",
+      "selected": false,
+      "disabled": false
+    },
+    {
+      "label": "All servers - 223 players",
+      "selected": false,
+      "disabled": true
+    }
+  ],
+  "beforeJoinModPresent": false,
+  "playClickedAt": 10149,
+  "observationEndedAt": 21590,
+  "afterJoinModPresent": false,
+  "result": "server-death-observed",
+  "finishedAt": "2026-11-27T16:30:46.884Z"
+}
