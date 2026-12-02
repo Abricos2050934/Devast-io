@@ -1,0 +1,1302 @@
+{
+  "startedAt": "2026-12-01T11:26:51.893Z",
+  "mode": "rust",
+  "engine": "chromium",
+  "scope": "normal official survival UI join, fresh guest context, no IP or authentication changes",
+  "clientSha256": "c2a28d283709c8334aa3365b27b201a236717ea1c5e35ce4ddacd0c6986a3816",
+  "frames": [
+    {
+      "at": 14767,
+      "host": "atlanta5.devast.io",
+      "direction": "sent",
+      "bytes": 92
+    },
+    {
+      "at": 14845,
+      "host": "atlanta5.devast.io",
+      "direction": "received",
+      "bytes": 279,
+      "jsonType": 2
+    },
+    {
+      "at": 14873,
+      "host": "atlanta5.devast.io",
+      "direction": "received",
+      "bytes": 39,
+      "jsonType": 5
+    },
+    {
+      "at": 14873,
+      "host": "atlanta5.devast.io",
+      "direction": "received",
+      "bytes": 18,
+      "opcode": 52
+    },
+    {
+      "at": 14874,
+      "host": "atlanta5.devast.io",
+      "direction": "received",
+      "bytes": 25,
+      "opcode": 71
+    },
+    {
+      "at": 14874,
+      "host": "atlanta5.devast.io",
+      "direction": "received",
+      "bytes": 5,
+      "opcode": 47
+    },
+    {
+      "at": 14926,
+      "host": "atlanta5.devast.io",
+      "direction": "received",
+      "bytes": 1042,
+      "opcode": 20
+    },
+    {
+      "at": 14978,
+      "host": "atlanta5.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 15046,
+      "host": "atlanta5.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 15284,
+      "host": "atlanta5.devast.io",
+      "direction": "received",
+      "bytes": 3,
+      "opcode": 27,
+      "deathHex": "1b0000"
+    }
+  ],
+  "samples": [
+    {
+      "at": 10962,
+      "rust": {
+        "backend": "Rust/WebAssembly",
+        "functions": 406
+      },
+      "connection": {
+        "schema": 3,
+        "recoveryVersion": 5,
+        "auditBuild": "integrity-autoupdate-v1",
+        "build": {
+          "fingerprint": "fcf8bd2b59743023b48134e2841b543e7ffe848d9f39202c5ef2b07c7078559c",
+          "nativeSha256": "c68c7c8caf39d55f1602caebee51b62ce7d9eb2d6f8952139dd659d664ff7e8b"
+        },
+        "integrityCompatibility": true,
+        "legacySettingsMigration": {
+          "status": "not-needed",
+          "moved": 0
+        },
+        "integrityFlag": 0,
+        "state": 0,
+        "phase": "advertising",
+        "sessionEnded": false,
+        "awaitingPlay": false,
+        "normalJoinRequired": false,
+        "automaticRecoveryBlocked": false,
+        "nativeReady": true,
+        "nativePending": false,
+        "adWaiting": true,
+        "socketState": null,
+        "socketBufferedBytes": null,
+        "transport": null,
+        "nativeWireTraffic": {
+          "scope": "native send calls returned without throwing; delivery is not confirmed and payloads are not recorded",
+          "totals": {
+            "packets": 0,
+            "bytes": 0
+          },
+          "recentSeconds": [],
+          "peakSecond": null
+        },
+        "pickupRequests": {
+          "scope": "mod pickup calls accepted by the native sender; delivery and server acceptance are not confirmed",
+          "retentionMs": 120000,
+          "maxEntries": 128,
+          "requests": []
+        },
+        "combatNow": {
+          "angle": 0,
+          "attack": 0,
+          "release": 0
+        },
+        "animationTiming": {
+          "samples": 120,
+          "meanGapMs": 25.55,
+          "p95GapMs": 33.4,
+          "fpsEstimate": 39,
+          "hidden": false
+        },
+        "modCommandsByOpcode": {},
+        "automationSettings": {
+          "autoBuild": false,
+          "fastLoot": false,
+          "slowLoot": false,
+          "autoTake": false,
+          "spamChat": false
+        },
+        "automationTransport": {
+          "deferred": {
+            "aim": 0,
+            "loot": 0,
+            "build": 0,
+            "take": 0,
+            "chat": 0,
+            "keepAlive": 0
+          },
+          "aimHighWaterBytes": 4096
+        },
+        "automationLimits": {
+          "fastLootIntervalMs": 25,
+          "fastLootBurst": 8,
+          "autoBuildIntervalMs": 50
+        },
+        "modTraffic": {
+          "scope": "mod-generated-commands-only",
+          "retentionMs": 1800000,
+          "maxSeconds": 1800,
+          "seconds": [],
+          "lifetimePeak": null,
+          "settingsChanges": [
+            {
+              "at": 1389,
+              "settings": {
+                "AimBotEnabled": false,
+                "AimbotSpearEnabled": false,
+                "AdaptiveAimEnabled": true,
+                "JitterEnabled": false,
+                "AntiAimbot": false,
+                "autoFire": false,
+                "hidePlayerAngle": false,
+                "hideAimbotAngle": false,
+                "FAutoLootEnabled": false,
+                "SAutoLootEnabled": false,
+                "AutoBuiledEnabled": false,
+                "AutoTakeEnabled": false,
+                "SpamChatEnabled": false,
+                "AntiKickEnabled": false
+              }
+            }
+          ],
+          "discardedSettingsChanges": 0
+        },
+        "connectionCallbacks": {
+          "wrapped": 0,
+          "accepted": 0,
+          "rejectedStale": 0,
+          "rejectedWhileConnected": 0,
+          "rejectedAfterDispose": 0,
+          "rejectedDuplicate": 0
+        },
+        "aimTransport": {
+          "cycles": 0,
+          "blockedCycles": 352,
+          "nativeYields": 0,
+          "invalidCycles": 0,
+          "lastInvalidReason": null,
+          "nativeSenderAvailable": true,
+          "sourceTickRateMs": 50,
+          "deduplicatedDirections": 0
+        },
+        "aimSettings": {
+          "enabled": false,
+          "spear": false,
+          "hidePlayerAngle": false,
+          "hideAimbotAngle": false,
+          "source": "message27-bby",
+          "adaptive": true,
+          "video": {
+            "enabled": false,
+            "avgPing": 700,
+            "currentPing": 700,
+            "deltaPing": 0,
+            "samples": 0,
+            "source": "network-estimate",
+            "leadMs": 500,
+            "totalDelayMs": 521,
+            "aimSteps": 2
+          },
+          "jitter": false,
+          "jitterSpeed": 360,
+          "strafe": false,
+          "autoFire": false,
+          "target": "players",
+          "lockId": -1,
+          "distanceCoefficient": 80,
+          "offsetCoefficient": 0.8
+        },
+        "lastFailureCode": 0,
+        "serverListRefreshFailures": 0,
+        "gatewayRecoveries": 0,
+        "initialHomeRecoveries": 0,
+        "stored": {
+          "token": true,
+          "tokenId": false,
+          "userId": false,
+          "accountToken": false
+        },
+        "modErrorCount": 0,
+        "browserFailures": {
+          "exceptions": 0,
+          "unhandledRejections": 0,
+          "resourceErrors": 1
+        },
+        "firstServerDeath": null,
+        "firstConnectionEnd": null,
+        "events": []
+      },
+      "errors": []
+    },
+    {
+      "at": 11991,
+      "rust": {
+        "backend": "Rust/WebAssembly",
+        "functions": 406
+      },
+      "connection": {
+        "schema": 3,
+        "recoveryVersion": 5,
+        "auditBuild": "integrity-autoupdate-v1",
+        "build": {
+          "fingerprint": "fcf8bd2b59743023b48134e2841b543e7ffe848d9f39202c5ef2b07c7078559c",
+          "nativeSha256": "c68c7c8caf39d55f1602caebee51b62ce7d9eb2d6f8952139dd659d664ff7e8b"
+        },
+        "integrityCompatibility": true,
+        "legacySettingsMigration": {
+          "status": "not-needed",
+          "moved": 0
+        },
+        "integrityFlag": 0,
+        "state": 0,
+        "phase": "advertising",
+        "sessionEnded": false,
+        "awaitingPlay": false,
+        "normalJoinRequired": false,
+        "automaticRecoveryBlocked": false,
+        "nativeReady": true,
+        "nativePending": false,
+        "adWaiting": true,
+        "socketState": null,
+        "socketBufferedBytes": null,
+        "transport": null,
+        "nativeWireTraffic": {
+          "scope": "native send calls returned without throwing; delivery is not confirmed and payloads are not recorded",
+          "totals": {
+            "packets": 0,
+            "bytes": 0
+          },
+          "recentSeconds": [],
+          "peakSecond": null
+        },
+        "pickupRequests": {
+          "scope": "mod pickup calls accepted by the native sender; delivery and server acceptance are not confirmed",
+          "retentionMs": 120000,
+          "maxEntries": 128,
+          "requests": []
+        },
+        "combatNow": {
+          "angle": 0,
+          "attack": 0,
+          "release": 0
+        },
+        "animationTiming": {
+          "samples": 120,
+          "meanGapMs": 25.42,
+          "p95GapMs": 33.4,
+          "fpsEstimate": 39,
+          "hidden": false
+        },
+        "modCommandsByOpcode": {},
+        "automationSettings": {
+          "autoBuild": false,
+          "fastLoot": false,
+          "slowLoot": false,
+          "autoTake": false,
+          "spamChat": false
+        },
+        "automationTransport": {
+          "deferred": {
+            "aim": 0,
+            "loot": 0,
+            "build": 0,
+            "take": 0,
+            "chat": 0,
+            "keepAlive": 0
+          },
+          "aimHighWaterBytes": 4096
+        },
+        "automationLimits": {
+          "fastLootIntervalMs": 25,
+          "fastLootBurst": 8,
+          "autoBuildIntervalMs": 50
+        },
+        "modTraffic": {
+          "scope": "mod-generated-commands-only",
+          "retentionMs": 1800000,
+          "maxSeconds": 1800,
+          "seconds": [],
+          "lifetimePeak": null,
+          "settingsChanges": [
+            {
+              "at": 1389,
+              "settings": {
+                "AimBotEnabled": false,
+                "AimbotSpearEnabled": false,
+                "AdaptiveAimEnabled": true,
+                "JitterEnabled": false,
+                "AntiAimbot": false,
+                "autoFire": false,
+                "hidePlayerAngle": false,
+                "hideAimbotAngle": false,
+                "FAutoLootEnabled": false,
+                "SAutoLootEnabled": false,
+                "AutoBuiledEnabled": false,
+                "AutoTakeEnabled": false,
+                "SpamChatEnabled": false,
+                "AntiKickEnabled": false
+              }
+            }
+          ],
+          "discardedSettingsChanges": 0
+        },
+        "connectionCallbacks": {
+          "wrapped": 0,
+          "accepted": 0,
+          "rejectedStale": 0,
+          "rejectedWhileConnected": 0,
+          "rejectedAfterDispose": 0,
+          "rejectedDuplicate": 0
+        },
+        "aimTransport": {
+          "cycles": 0,
+          "blockedCycles": 394,
+          "nativeYields": 0,
+          "invalidCycles": 0,
+          "lastInvalidReason": null,
+          "nativeSenderAvailable": true,
+          "sourceTickRateMs": 50,
+          "deduplicatedDirections": 0
+        },
+        "aimSettings": {
+          "enabled": false,
+          "spear": false,
+          "hidePlayerAngle": false,
+          "hideAimbotAngle": false,
+          "source": "message27-bby",
+          "adaptive": true,
+          "video": {
+            "enabled": false,
+            "avgPing": 700,
+            "currentPing": 700,
+            "deltaPing": 0,
+            "samples": 0,
+            "source": "network-estimate",
+            "leadMs": 500,
+            "totalDelayMs": 521,
+            "aimSteps": 2
+          },
+          "jitter": false,
+          "jitterSpeed": 360,
+          "strafe": false,
+          "autoFire": false,
+          "target": "players",
+          "lockId": -1,
+          "distanceCoefficient": 80,
+          "offsetCoefficient": 0.8
+        },
+        "lastFailureCode": 0,
+        "serverListRefreshFailures": 0,
+        "gatewayRecoveries": 0,
+        "initialHomeRecoveries": 0,
+        "stored": {
+          "token": true,
+          "tokenId": false,
+          "userId": false,
+          "accountToken": false
+        },
+        "modErrorCount": 0,
+        "browserFailures": {
+          "exceptions": 0,
+          "unhandledRejections": 0,
+          "resourceErrors": 1
+        },
+        "firstServerDeath": null,
+        "firstConnectionEnd": null,
+        "events": []
+      },
+      "errors": []
+    },
+    {
+      "at": 13589,
+      "rust": {
+        "backend": "Rust/WebAssembly",
+        "functions": 406
+      },
+      "connection": {
+        "schema": 3,
+        "recoveryVersion": 5,
+        "auditBuild": "integrity-autoupdate-v1",
+        "build": {
+          "fingerprint": "fcf8bd2b59743023b48134e2841b543e7ffe848d9f39202c5ef2b07c7078559c",
+          "nativeSha256": "c68c7c8caf39d55f1602caebee51b62ce7d9eb2d6f8952139dd659d664ff7e8b"
+        },
+        "integrityCompatibility": true,
+        "legacySettingsMigration": {
+          "status": "not-needed",
+          "moved": 0
+        },
+        "integrityFlag": 0,
+        "state": 0,
+        "phase": "joining",
+        "sessionEnded": false,
+        "awaitingPlay": false,
+        "normalJoinRequired": false,
+        "automaticRecoveryBlocked": false,
+        "nativeReady": true,
+        "nativePending": true,
+        "adWaiting": false,
+        "socketState": null,
+        "socketBufferedBytes": null,
+        "transport": null,
+        "nativeWireTraffic": {
+          "scope": "native send calls returned without throwing; delivery is not confirmed and payloads are not recorded",
+          "totals": {
+            "packets": 0,
+            "bytes": 0
+          },
+          "recentSeconds": [],
+          "peakSecond": null
+        },
+        "pickupRequests": {
+          "scope": "mod pickup calls accepted by the native sender; delivery and server acceptance are not confirmed",
+          "retentionMs": 120000,
+          "maxEntries": 128,
+          "requests": []
+        },
+        "combatNow": {
+          "angle": 0,
+          "attack": 0,
+          "release": 0
+        },
+        "animationTiming": {
+          "samples": 120,
+          "meanGapMs": 24.86,
+          "p95GapMs": 33.4,
+          "fpsEstimate": 40,
+          "hidden": false
+        },
+        "modCommandsByOpcode": {},
+        "automationSettings": {
+          "autoBuild": false,
+          "fastLoot": false,
+          "slowLoot": false,
+          "autoTake": false,
+          "spamChat": false
+        },
+        "automationTransport": {
+          "deferred": {
+            "aim": 0,
+            "loot": 0,
+            "build": 0,
+            "take": 0,
+            "chat": 0,
+            "keepAlive": 0
+          },
+          "aimHighWaterBytes": 4096
+        },
+        "automationLimits": {
+          "fastLootIntervalMs": 25,
+          "fastLootBurst": 8,
+          "autoBuildIntervalMs": 50
+        },
+        "modTraffic": {
+          "scope": "mod-generated-commands-only",
+          "retentionMs": 1800000,
+          "maxSeconds": 1800,
+          "seconds": [],
+          "lifetimePeak": null,
+          "settingsChanges": [
+            {
+              "at": 1389,
+              "settings": {
+                "AimBotEnabled": false,
+                "AimbotSpearEnabled": false,
+                "AdaptiveAimEnabled": true,
+                "JitterEnabled": false,
+                "AntiAimbot": false,
+                "autoFire": false,
+                "hidePlayerAngle": false,
+                "hideAimbotAngle": false,
+                "FAutoLootEnabled": false,
+                "SAutoLootEnabled": false,
+                "AutoBuiledEnabled": false,
+                "AutoTakeEnabled": false,
+                "SpamChatEnabled": false,
+                "AntiKickEnabled": false
+              }
+            }
+          ],
+          "discardedSettingsChanges": 0
+        },
+        "connectionCallbacks": {
+          "wrapped": 5,
+          "accepted": 1,
+          "rejectedStale": 0,
+          "rejectedWhileConnected": 0,
+          "rejectedAfterDispose": 0,
+          "rejectedDuplicate": 0
+        },
+        "aimTransport": {
+          "cycles": 0,
+          "blockedCycles": 430,
+          "nativeYields": 0,
+          "invalidCycles": 0,
+          "lastInvalidReason": null,
+          "nativeSenderAvailable": true,
+          "sourceTickRateMs": 50,
+          "deduplicatedDirections": 0
+        },
+        "aimSettings": {
+          "enabled": false,
+          "spear": false,
+          "hidePlayerAngle": false,
+          "hideAimbotAngle": false,
+          "source": "message27-bby",
+          "adaptive": true,
+          "video": {
+            "enabled": false,
+            "avgPing": 700,
+            "currentPing": 700,
+            "deltaPing": 0,
+            "samples": 0,
+            "source": "network-estimate",
+            "leadMs": 500,
+            "totalDelayMs": 521,
+            "aimSteps": 2
+          },
+          "jitter": false,
+          "jitterSpeed": 360,
+          "strafe": false,
+          "autoFire": false,
+          "target": "players",
+          "lockId": -1,
+          "distanceCoefficient": 80,
+          "offsetCoefficient": 0.8
+        },
+        "lastFailureCode": 0,
+        "serverListRefreshFailures": 0,
+        "gatewayRecoveries": 0,
+        "initialHomeRecoveries": 0,
+        "stored": {
+          "token": true,
+          "tokenId": false,
+          "userId": false,
+          "accountToken": false
+        },
+        "modErrorCount": 0,
+        "browserFailures": {
+          "exceptions": 0,
+          "unhandledRejections": 0,
+          "resourceErrors": 1
+        },
+        "firstServerDeath": null,
+        "firstConnectionEnd": null,
+        "events": []
+      },
+      "errors": []
+    },
+    {
+      "at": 14624,
+      "rust": {
+        "backend": "Rust/WebAssembly",
+        "functions": 406
+      },
+      "connection": {
+        "schema": 3,
+        "recoveryVersion": 5,
+        "auditBuild": "integrity-autoupdate-v1",
+        "build": {
+          "fingerprint": "fcf8bd2b59743023b48134e2841b543e7ffe848d9f39202c5ef2b07c7078559c",
+          "nativeSha256": "c68c7c8caf39d55f1602caebee51b62ce7d9eb2d6f8952139dd659d664ff7e8b"
+        },
+        "integrityCompatibility": true,
+        "legacySettingsMigration": {
+          "status": "not-needed",
+          "moved": 0
+        },
+        "integrityFlag": 0,
+        "state": 2,
+        "phase": "connecting",
+        "sessionEnded": false,
+        "awaitingPlay": false,
+        "normalJoinRequired": false,
+        "automaticRecoveryBlocked": false,
+        "nativeReady": true,
+        "nativePending": true,
+        "adWaiting": false,
+        "socketState": 0,
+        "socketBufferedBytes": 0,
+        "transport": {
+          "id": 1,
+          "openForMs": null,
+          "receiveGapMs": null,
+          "sentMessages": 0,
+          "sentBytes": 0,
+          "sendGapMs": null,
+          "receivedMessages": 0,
+          "localCloseSource": null
+        },
+        "nativeWireTraffic": {
+          "scope": "native send calls returned without throwing; delivery is not confirmed and payloads are not recorded",
+          "totals": {
+            "packets": 0,
+            "bytes": 0
+          },
+          "recentSeconds": [],
+          "peakSecond": null
+        },
+        "pickupRequests": {
+          "scope": "mod pickup calls accepted by the native sender; delivery and server acceptance are not confirmed",
+          "retentionMs": 120000,
+          "maxEntries": 128,
+          "requests": []
+        },
+        "combatNow": {
+          "angle": 0,
+          "attack": 0,
+          "release": 0
+        },
+        "animationTiming": {
+          "samples": 120,
+          "meanGapMs": 34.58,
+          "p95GapMs": 33.4,
+          "fpsEstimate": 29,
+          "hidden": false
+        },
+        "modCommandsByOpcode": {},
+        "automationSettings": {
+          "autoBuild": false,
+          "fastLoot": false,
+          "slowLoot": false,
+          "autoTake": false,
+          "spamChat": false
+        },
+        "automationTransport": {
+          "deferred": {
+            "aim": 0,
+            "loot": 0,
+            "build": 0,
+            "take": 0,
+            "chat": 0,
+            "keepAlive": 0
+          },
+          "aimHighWaterBytes": 4096
+        },
+        "automationLimits": {
+          "fastLootIntervalMs": 25,
+          "fastLootBurst": 8,
+          "autoBuildIntervalMs": 50
+        },
+        "modTraffic": {
+          "scope": "mod-generated-commands-only",
+          "retentionMs": 1800000,
+          "maxSeconds": 1800,
+          "seconds": [],
+          "lifetimePeak": null,
+          "settingsChanges": [
+            {
+              "at": 1389,
+              "settings": {
+                "AimBotEnabled": false,
+                "AimbotSpearEnabled": false,
+                "AdaptiveAimEnabled": true,
+                "JitterEnabled": false,
+                "AntiAimbot": false,
+                "autoFire": false,
+                "hidePlayerAngle": false,
+                "hideAimbotAngle": false,
+                "FAutoLootEnabled": false,
+                "SAutoLootEnabled": false,
+                "AutoBuiledEnabled": false,
+                "AutoTakeEnabled": false,
+                "SpamChatEnabled": false,
+                "AntiKickEnabled": false
+              }
+            }
+          ],
+          "discardedSettingsChanges": 0
+        },
+        "connectionCallbacks": {
+          "wrapped": 5,
+          "accepted": 3,
+          "rejectedStale": 0,
+          "rejectedWhileConnected": 0,
+          "rejectedAfterDispose": 0,
+          "rejectedDuplicate": 0
+        },
+        "aimTransport": {
+          "cycles": 0,
+          "blockedCycles": 455,
+          "nativeYields": 0,
+          "invalidCycles": 0,
+          "lastInvalidReason": null,
+          "nativeSenderAvailable": true,
+          "sourceTickRateMs": 50,
+          "deduplicatedDirections": 0
+        },
+        "aimSettings": {
+          "enabled": false,
+          "spear": false,
+          "hidePlayerAngle": false,
+          "hideAimbotAngle": false,
+          "source": "message27-bby",
+          "adaptive": true,
+          "video": {
+            "enabled": false,
+            "avgPing": 700,
+            "currentPing": 700,
+            "deltaPing": 0,
+            "samples": 0,
+            "source": "network-estimate",
+            "leadMs": 500,
+            "totalDelayMs": 521,
+            "aimSteps": 2
+          },
+          "jitter": false,
+          "jitterSpeed": 360,
+          "strafe": false,
+          "autoFire": false,
+          "target": "players",
+          "lockId": -1,
+          "distanceCoefficient": 80,
+          "offsetCoefficient": 0.8
+        },
+        "lastFailureCode": 0,
+        "serverListRefreshFailures": 0,
+        "gatewayRecoveries": 0,
+        "initialHomeRecoveries": 0,
+        "stored": {
+          "token": true,
+          "tokenId": false,
+          "userId": false,
+          "accountToken": false
+        },
+        "modErrorCount": 0,
+        "browserFailures": {
+          "exceptions": 0,
+          "unhandledRejections": 0,
+          "resourceErrors": 1
+        },
+        "firstServerDeath": null,
+        "firstConnectionEnd": null,
+        "events": []
+      },
+      "errors": []
+    }
+  ],
+  "pageErrors": [],
+  "socketErrors": [
+    {
+      "at": 13687,
+      "host": "127.0.0.1",
+      "error": "Error in connection establishment: net::ERR_UNSAFE_PORT"
+    }
+  ],
+  "httpFailures": [
+    {
+      "at": 15465,
+      "host": "t.adx.opera.com",
+      "status": 424
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "homepageHttp": 200,
+  "serverOptions": [
+    {
+      "label": "Auto Select Server",
+      "disabled": false,
+      "selected": true
+    },
+    {
+      "label": "atlanta - 4 players",
+      "disabled": true,
+      "selected": false
+    },
+    {
+      "label": "Atlanta 1 - 1 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "Atlanta 2 - 3 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "frankfurt - 31 players",
+      "disabled": true,
+      "selected": false
+    },
+    {
+      "label": "Frankfurt 1 - 22 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "Frankfurt 2 - 9 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "losangeles - 2 players",
+      "disabled": true,
+      "selected": false
+    },
+    {
+      "label": "Losangeles 1 - 1 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "Losangeles 2 - 1 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "osaka - 4 players",
+      "disabled": true,
+      "selected": false
+    },
+    {
+      "label": "Osaka 1 - 2 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "Osaka 2 - 2 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "sydney - 6 players",
+      "disabled": true,
+      "selected": false
+    },
+    {
+      "label": "Sydney 1 - 3 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "Sydney 2 - 3 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "All servers - 156 players",
+      "disabled": true,
+      "selected": false
+    }
+  ],
+  "playAt": 9878,
+  "socket": {
+    "host": "atlanta5.devast.io",
+    "createdAt": 14351
+  },
+  "closeAt": 13708,
+  "deathAt": 15284,
+  "finalConnection": {
+    "schema": 3,
+    "recoveryVersion": 5,
+    "auditBuild": "integrity-autoupdate-v1",
+    "build": {
+      "fingerprint": "fcf8bd2b59743023b48134e2841b543e7ffe848d9f39202c5ef2b07c7078559c",
+      "nativeSha256": "c68c7c8caf39d55f1602caebee51b62ce7d9eb2d6f8952139dd659d664ff7e8b"
+    },
+    "integrityCompatibility": true,
+    "legacySettingsMigration": {
+      "status": "not-needed",
+      "moved": 0
+    },
+    "integrityFlag": 0,
+    "state": 0,
+    "phase": "dead",
+    "sessionEnded": true,
+    "awaitingPlay": true,
+    "normalJoinRequired": true,
+    "automaticRecoveryBlocked": true,
+    "nativeReady": true,
+    "nativePending": false,
+    "adWaiting": false,
+    "socketState": 2,
+    "socketBufferedBytes": 8,
+    "transport": {
+      "id": 1,
+      "openForMs": 1363,
+      "receiveGapMs": 850,
+      "sentMessages": 2,
+      "sentBytes": 100,
+      "sendGapMs": 440,
+      "receivedMessages": 9,
+      "localCloseSource": null
+    },
+    "nativeWireTraffic": {
+      "scope": "native send calls returned without throwing; delivery is not confirmed and payloads are not recorded",
+      "totals": {
+        "packets": 2,
+        "bytes": 100
+      },
+      "recentSeconds": [
+        {
+          "at": 14000,
+          "socket": 1,
+          "packets": 1,
+          "bytes": 92
+        },
+        {
+          "at": 15000,
+          "socket": 1,
+          "packets": 1,
+          "bytes": 8
+        }
+      ],
+      "peakSecond": {
+        "at": 14000,
+        "socket": 1,
+        "packets": 1,
+        "bytes": 92
+      }
+    },
+    "pickupRequests": {
+      "scope": "mod pickup calls accepted by the native sender; delivery and server acceptance are not confirmed",
+      "retentionMs": 120000,
+      "maxEntries": 128,
+      "requests": []
+    },
+    "combatNow": {
+      "angle": 0,
+      "attack": 0,
+      "release": 0
+    },
+    "animationTiming": {
+      "samples": 120,
+      "meanGapMs": 30.69,
+      "p95GapMs": 33.4,
+      "fpsEstimate": 33,
+      "hidden": false
+    },
+    "modCommandsByOpcode": {},
+    "automationSettings": {
+      "autoBuild": false,
+      "fastLoot": false,
+      "slowLoot": false,
+      "autoTake": false,
+      "spamChat": false
+    },
+    "automationTransport": {
+      "deferred": {
+        "aim": 0,
+        "loot": 0,
+        "build": 0,
+        "take": 0,
+        "chat": 0,
+        "keepAlive": 0
+      },
+      "aimHighWaterBytes": 4096
+    },
+    "automationLimits": {
+      "fastLootIntervalMs": 25,
+      "fastLootBurst": 8,
+      "autoBuildIntervalMs": 50
+    },
+    "modTraffic": {
+      "scope": "mod-generated-commands-only",
+      "retentionMs": 1800000,
+      "maxSeconds": 1800,
+      "seconds": [],
+      "lifetimePeak": null,
+      "settingsChanges": [
+        {
+          "at": 1389,
+          "settings": {
+            "AimBotEnabled": false,
+            "AimbotSpearEnabled": false,
+            "AdaptiveAimEnabled": true,
+            "JitterEnabled": false,
+            "AntiAimbot": false,
+            "autoFire": false,
+            "hidePlayerAngle": false,
+            "hideAimbotAngle": false,
+            "FAutoLootEnabled": false,
+            "SAutoLootEnabled": false,
+            "AutoBuiledEnabled": false,
+            "AutoTakeEnabled": false,
+            "SpamChatEnabled": false,
+            "AntiKickEnabled": false
+          }
+        }
+      ],
+      "discardedSettingsChanges": 0
+    },
+    "connectionCallbacks": {
+      "wrapped": 5,
+      "accepted": 3,
+      "rejectedStale": 0,
+      "rejectedWhileConnected": 0,
+      "rejectedAfterDispose": 0,
+      "rejectedDuplicate": 0
+    },
+    "aimTransport": {
+      "cycles": 21,
+      "blockedCycles": 502,
+      "nativeYields": 0,
+      "invalidCycles": 0,
+      "lastInvalidReason": null,
+      "nativeSenderAvailable": true,
+      "sourceTickRateMs": 50,
+      "deduplicatedDirections": 0
+    },
+    "aimSettings": {
+      "enabled": false,
+      "spear": false,
+      "hidePlayerAngle": false,
+      "hideAimbotAngle": false,
+      "source": "message27-bby",
+      "adaptive": true,
+      "video": {
+        "enabled": false,
+        "avgPing": 400,
+        "currentPing": 400,
+        "deltaPing": 0,
+        "samples": 0,
+        "source": "network-estimate",
+        "leadMs": 400,
+        "totalDelayMs": 421,
+        "aimSteps": 2
+      },
+      "jitter": false,
+      "jitterSpeed": 360,
+      "strafe": false,
+      "autoFire": false,
+      "target": "players",
+      "lockId": -1,
+      "distanceCoefficient": 80,
+      "offsetCoefficient": 0.8
+    },
+    "lastFailureCode": 128,
+    "serverListRefreshFailures": 0,
+    "gatewayRecoveries": 0,
+    "initialHomeRecoveries": 0,
+    "stored": {
+      "token": true,
+      "tokenId": true,
+      "userId": true,
+      "accountToken": false
+    },
+    "modErrorCount": 0,
+    "browserFailures": {
+      "exceptions": 0,
+      "unhandledRejections": 0,
+      "resourceErrors": 1
+    },
+    "firstServerDeath": {
+      "type": "server-death",
+      "at": 14641,
+      "state": 1,
+      "integrityFlag": 0,
+      "aim": false,
+      "adaptiveAim": true,
+      "jitter": false,
+      "strafe": false,
+      "autoFire": false,
+      "spear": false,
+      "hidePlayerAngle": false,
+      "hideAimbotAngle": false,
+      "autoBuild": false,
+      "fastLoot": false,
+      "slowLoot": false,
+      "autoTake": false,
+      "spamChat": false,
+      "socketState": 1,
+      "socketBufferedBytes": 0,
+      "transport": {
+        "id": 1,
+        "openForMs": 516,
+        "receiveGapMs": 2,
+        "sentMessages": 1,
+        "sentBytes": 92,
+        "sendGapMs": 514,
+        "receivedMessages": 9,
+        "localCloseSource": null
+      },
+      "pageHidden": false,
+      "frameGapMs": 12,
+      "health": 255,
+      "commandsInLast2s": {
+        "angle": 0,
+        "attack": 0,
+        "release": 0
+      },
+      "browserFailures": {
+        "exceptions": 0,
+        "unhandledRejections": 0,
+        "resourceErrors": 1
+      },
+      "deathOpcode": 27,
+      "deathPacketLength": 3,
+      "deathPrefixHex": "1b 00 00"
+    },
+    "firstConnectionEnd": {
+      "type": "server-death",
+      "at": 14641,
+      "state": 1,
+      "integrityFlag": 0,
+      "aim": false,
+      "adaptiveAim": true,
+      "jitter": false,
+      "strafe": false,
+      "autoFire": false,
+      "spear": false,
+      "hidePlayerAngle": false,
+      "hideAimbotAngle": false,
+      "autoBuild": false,
+      "fastLoot": false,
+      "slowLoot": false,
+      "autoTake": false,
+      "spamChat": false,
+      "socketState": 1,
+      "socketBufferedBytes": 0,
+      "transport": {
+        "id": 1,
+        "openForMs": 516,
+        "receiveGapMs": 2,
+        "sentMessages": 1,
+        "sentBytes": 92,
+        "sendGapMs": 514,
+        "receivedMessages": 9,
+        "localCloseSource": null
+      },
+      "pageHidden": false,
+      "frameGapMs": 12,
+      "health": 255,
+      "commandsInLast2s": {
+        "angle": 0,
+        "attack": 0,
+        "release": 0
+      },
+      "browserFailures": {
+        "exceptions": 0,
+        "unhandledRejections": 0,
+        "resourceErrors": 1
+      },
+      "deathOpcode": 27,
+      "deathPacketLength": 3,
+      "deathPrefixHex": "1b 00 00"
+    },
+    "events": [
+      {
+        "type": "server-death",
+        "at": 14641,
+        "state": 1,
+        "integrityFlag": 0,
+        "aim": false,
+        "adaptiveAim": true,
+        "jitter": false,
+        "strafe": false,
+        "autoFire": false,
+        "spear": false,
+        "hidePlayerAngle": false,
+        "hideAimbotAngle": false,
+        "autoBuild": false,
+        "fastLoot": false,
+        "slowLoot": false,
+        "autoTake": false,
+        "spamChat": false,
+        "socketState": 1,
+        "socketBufferedBytes": 0,
+        "transport": {
+          "id": 1,
+          "openForMs": 516,
+          "receiveGapMs": 2,
+          "sentMessages": 1,
+          "sentBytes": 92,
+          "sendGapMs": 514,
+          "receivedMessages": 9,
+          "localCloseSource": null
+        },
+        "pageHidden": false,
+        "frameGapMs": 12,
+        "health": 255,
+        "commandsInLast2s": {
+          "angle": 0,
+          "attack": 0,
+          "release": 0
+        },
+        "browserFailures": {
+          "exceptions": 0,
+          "unhandledRejections": 0,
+          "resourceErrors": 1
+        },
+        "deathOpcode": 27,
+        "deathPacketLength": 3,
+        "deathPrefixHex": "1b 00 00"
+      },
+      {
+        "type": "native-network-error",
+        "at": 14645,
+        "state": 0,
+        "integrityFlag": 0,
+        "aim": false,
+        "adaptiveAim": true,
+        "jitter": false,
+        "strafe": false,
+        "autoFire": false,
+        "spear": false,
+        "hidePlayerAngle": false,
+        "hideAimbotAngle": false,
+        "autoBuild": false,
+        "fastLoot": false,
+        "slowLoot": false,
+        "autoTake": false,
+        "spamChat": false,
+        "socketState": 1,
+        "socketBufferedBytes": 0,
+        "transport": {
+          "id": 1,
+          "openForMs": 520,
+          "receiveGapMs": 6,
+          "sentMessages": 1,
+          "sentBytes": 92,
+          "sendGapMs": 518,
+          "receivedMessages": 9,
+          "localCloseSource": null
+        },
+        "pageHidden": false,
+        "frameGapMs": 16,
+        "health": 255,
+        "commandsInLast2s": {
+          "angle": 0,
+          "attack": 0,
+          "release": 0
+        },
+        "browserFailures": {
+          "exceptions": 0,
+          "unhandledRejections": 0,
+          "resourceErrors": 1
+        },
+        "failureCode": 128
+      }
+    ]
+  },
+  "result": "server-death-observed",
+  "finishedAt": "2026-12-01T11:27:08.195Z"
+}

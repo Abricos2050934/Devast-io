@@ -1,0 +1,808 @@
+{
+  "startedAt": "2026-12-01T11:27:38.022Z",
+  "mode": "clean",
+  "engine": "chromium",
+  "scope": "normal official survival UI join, fresh guest context, no IP or authentication changes",
+  "clientSha256": null,
+  "frames": [
+    {
+      "at": 17389,
+      "host": "atlanta2.devast.io",
+      "direction": "sent",
+      "bytes": 93
+    },
+    {
+      "at": 17449,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 320,
+      "jsonType": 2
+    },
+    {
+      "at": 17471,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 43,
+      "jsonType": 5
+    },
+    {
+      "at": 17526,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 38,
+      "opcode": 52
+    },
+    {
+      "at": 17526,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 25,
+      "opcode": 71
+    },
+    {
+      "at": 17526,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 15,
+      "jsonType": 7
+    },
+    {
+      "at": 17526,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 14,
+      "jsonType": 9
+    },
+    {
+      "at": 17526,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 10,
+      "jsonType": 14
+    },
+    {
+      "at": 17527,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 5,
+      "opcode": 47
+    },
+    {
+      "at": 17528,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 1122,
+      "opcode": 20
+    },
+    {
+      "at": 17561,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 17681,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 17801,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 18050,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 18103,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 18283,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 62,
+      "opcode": 20
+    },
+    {
+      "at": 18297,
+      "host": "atlanta2.devast.io",
+      "direction": "sent",
+      "bytes": 8
+    },
+    {
+      "at": 18405,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 18537,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 18651,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 18767,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 19016,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 19069,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 19138,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 19187,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 53
+    },
+    {
+      "at": 19250,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 19369,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 19580,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 19617,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 19886,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 19886,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 20033,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 20272,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 20397,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 20516,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 20702,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 20751,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 20939,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 21000,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 21053,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 21233,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 62,
+      "opcode": 20
+    },
+    {
+      "at": 21351,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 21471,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 21652,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 21718,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 82,
+      "opcode": 20
+    },
+    {
+      "at": 22017,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 22082,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 22201,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 1,
+      "opcode": 53
+    },
+    {
+      "at": 22201,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 22252,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 22500,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 22553,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 22683,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 22735,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 23035,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 23100,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 23153,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 23284,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 23518,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 23638,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 23702,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 23754,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 24054,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 24178,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 24301,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 24353,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 24418,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 24551,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 24606,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 24782,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 25090,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 25202,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 1,
+      "opcode": 53
+    },
+    {
+      "at": 25318,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 25436,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 1,
+      "opcode": 62
+    },
+    {
+      "at": 25566,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 25616,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 25800,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 26101,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 26283,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 26292,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 26346,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 26583,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 42,
+      "opcode": 20
+    },
+    {
+      "at": 26700,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 26818,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 27070,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 27124,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 27184,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 22,
+      "opcode": 20
+    },
+    {
+      "at": 27251,
+      "host": "atlanta2.devast.io",
+      "direction": "received",
+      "bytes": 3,
+      "opcode": 27,
+      "deathHex": "1b0000"
+    }
+  ],
+  "samples": [
+    {
+      "at": 11919,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 12937,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 14007,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 15711,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 17095,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 18102,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 19104,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 20119,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 21122,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 22135,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 23151,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 24178,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 25185,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 26300,
+      "rust": null,
+      "errors": []
+    },
+    {
+      "at": 27305,
+      "rust": null,
+      "errors": []
+    }
+  ],
+  "pageErrors": [],
+  "socketErrors": [],
+  "httpFailures": [
+    {
+      "at": 12375,
+      "host": "t.adx.opera.com",
+      "status": 424
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "homepageHttp": 200,
+  "serverOptions": [
+    {
+      "label": "Auto Select Server",
+      "disabled": false,
+      "selected": true
+    },
+    {
+      "label": "atlanta - 4 players",
+      "disabled": true,
+      "selected": false
+    },
+    {
+      "label": "Atlanta 1 - 1 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "Atlanta 2 - 3 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "frankfurt - 33 players",
+      "disabled": true,
+      "selected": false
+    },
+    {
+      "label": "Frankfurt 1 - 24 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "Frankfurt 2 - 9 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "losangeles - 2 players",
+      "disabled": true,
+      "selected": false
+    },
+    {
+      "label": "Losangeles 1 - 1 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "Losangeles 2 - 1 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "osaka - 4 players",
+      "disabled": true,
+      "selected": false
+    },
+    {
+      "label": "Osaka 1 - 2 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "Osaka 2 - 2 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "sydney - 6 players",
+      "disabled": true,
+      "selected": false
+    },
+    {
+      "label": "Sydney 1 - 3 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "Sydney 2 - 3 players",
+      "disabled": false,
+      "selected": false
+    },
+    {
+      "label": "All servers - 158 players",
+      "disabled": true,
+      "selected": false
+    }
+  ],
+  "playAt": 10867,
+  "socket": {
+    "host": "atlanta2.devast.io",
+    "createdAt": 17121
+  },
+  "deathAt": 27251,
+  "closeAt": 28300,
+  "result": "server-death-observed",
+  "finishedAt": "2026-12-01T11:28:06.940Z"
+}
