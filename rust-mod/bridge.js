@@ -75,13 +75,14 @@ var __devastRustOps = (() => {
     // The updater rewrites the placeholder keys to the current native field
     // names. The logical-name fallback keeps the canonical fixture build
     // usable without a native binding adaptation step.
-    const B=read(env,'B'),entities=B.entities,borders=entities.border,
-      groups=entities['__RUST_ENTITY_GROUPS__']??entities['ᴎ̂２'];
+    const B=read(env,'B'),entities=B.entities,borders=entities?.border,
+      groups=entities?.['__RUST_ENTITY_GROUPS__']??entities?.['ᴎ̂２'];
     const playerType=B.categories.player,records=read(env,'collectedRecords'),players=read(env,'playerRecords'),cache=read(env,'entityRecords');
     let count=0,playerCount=0;
-    for(let type=0;type<borders.length;type++){
+    for(let type=0;borders&&groups&&type<borders.length;type++){
       const border=borders[type],group=groups[type];if(!border||!group)continue;
       const indices=border['__RUST_BORDER_INDICES__']??border['ⲣᴑᴏ'];
+      if(!indices)continue;
       for(let i=0;i<border.border;i++){
         const entity=group[indices[i]];
         const state=entity?.['__RUST_ENTITY_STATE__']??entity?.['е̝ހ'];
@@ -117,7 +118,7 @@ var __devastRustOps = (() => {
       case 'ref_prop': return ['prop', a[0], a[1]];
       case 'deref': return deref(a[0]);
       case 'putref': return putref(a[0], a[1]);
-      case 'update': { let value = deref(a[0]); const old = value++; if (a[1] === '--') value = old - 1; putref(a[0], value); return a[2] ? value : old; }
+      case 'update': { let value = deref(a[0]); const old = a[1] === '--' ? value-- : value++; putref(a[0], value); return a[2] ? value : old; }
       case 'binary': return binary(a[0], a[1], a[2]);
       case 'unary': switch (a[0]) { case '+': return +a[1]; case '-': return -a[1]; case '~': return ~a[1]; case '!': return !a[1]; case 'typeof': return typeof a[1]; case 'void': return U; default: throw new Error('Unsupported unary operation'); }
       case 'delete': return a[0][0] === 'prop' ? delete a[0][1][a[0][2]] : false;
@@ -126,8 +127,29 @@ var __devastRustOps = (() => {
       case 'push': a[0].push(a[1]); return a[0];
       case 'hole': a[0].length++; return a[0];
       case 'spread': for (const v of a[1]) a[0].push(v); return a[0];
-      case 'object_spread': return Object.assign(a[0], a[1]);
-      case 'rest_object': { const out = {}, skip = new Set(a[1]); for (const k of Reflect.ownKeys(Object(a[0]))) if (!skip.has(k) && Object.prototype.propertyIsEnumerable.call(a[0], k)) out[k] = a[0][k]; return out; }
+      case 'object_spread': {
+        // Object spread uses CreateDataProperty, not assignment: target setters
+        // (including __proto__) must not run. Read each enumerable source value
+        // once, in own-key order, just as CopyDataProperties does.
+        if (a[1] == null) return a[0];
+        const source = Object(a[1]);
+        for (const key of Reflect.ownKeys(source)) {
+          if (Object.prototype.propertyIsEnumerable.call(source,key)) {
+            Object.defineProperty(a[0],key,{value:source[key],writable:true,enumerable:true,configurable:true});
+          }
+        }
+        return a[0];
+      }
+      case 'rest_object': {
+        if (a[0] == null) throw new TypeError('Cannot destructure null or undefined');
+        const source = Object(a[0]), out = {}, skip = new Set(a[1]);
+        for (const key of Reflect.ownKeys(source)) {
+          if (!skip.has(key) && Object.prototype.propertyIsEnumerable.call(source,key)) {
+            Object.defineProperty(out,key,{value:source[key],writable:true,enumerable:true,configurable:true});
+          }
+        }
+        return out;
+      }
       case 'array_from': return Array.from(a[0]);
       case 'slice': return a[0].slice(a[1]);
       case 'define': Object.defineProperty(a[0], a[1], a[2] === 'value' ? {value:a[3], writable:true, configurable:true, enumerable:a[4]} : {[a[2]]:a[3],configurable:true,enumerable:a[4]}); return a[0];
@@ -135,9 +157,24 @@ var __devastRustOps = (() => {
       case 'apply': return Reflect.apply(a[0], a[1], a[2]);
       case 'new': return Reflect.construct(a[0], a[1]);
       case 'regexp': return new RegExp(a[0], a[1]);
-      case 'iterator': return a[0][Symbol.iterator]();
-      case 'next': return a[0].next();
-      case 'close_iterator': if (typeof a[0].return === 'function') a[0].return(); return U;
+      case 'iterator': {
+        const iterator = a[0][Symbol.iterator]();
+        if (Object(iterator) !== iterator) throw new TypeError('Expected an iterator object');
+        return {iterator,next:iterator.next};
+      }
+      case 'next': {
+        const record = a[0];
+        const result = Reflect.apply(record.next,record.iterator,[]);
+        if (Object(result) !== result) throw new TypeError('Iterator next must produce an object');
+        return result;
+      }
+      case 'close_iterator': {
+        const iterator = a[0].iterator, close = iterator.return;
+        if (close == null) return U;
+        const result = Reflect.apply(close,iterator,[]);
+        if (Object(result) !== result) throw new TypeError('Iterator return must produce an object');
+        return U;
+      }
       case 'keys_in': { const out=[]; for (const k in a[0]) out.push(k); return out; }
       case 'error': return new Error(a[0]);
       default: throw new Error('Unknown Rust bridge operation ' + name);
