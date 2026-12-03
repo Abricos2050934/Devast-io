@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "release": "6328b6b5dbc78682d660119dcb40da9db8b0316a54b68983d07ba17d3eec4373",
+  "release": "07fad22e42995763b2e3896f1c441d38cb1f42893b00efe40dda0dd381b93404",
   "raw_sha256": "93c84bee47ce5b9e36122c21b697f652bb7d74fd7432437bf8fe895418518656",
-  "inputs_sha256": "40c14bc9544f6b0a61eb3f2f47e0314a616053f81d6cdc34d24b2936f2667fd0",
+  "inputs_sha256": "ec72497d8dd0f4cccdf97730bc004d38abe3d51b1c07554e61de337d23118a1b",
   "output_sha256": "7f8799d383b3c791efc14a9be2cc605a1e94f64fc38c50c80aad0e55ab4c1765",
-  "script": "versions/6328b6b5dbc78682d660119dcb40da9db8b0316a54b68983d07ba17d3eec4373/game.modded.js",
+  "script": "versions/07fad22e42995763b2e3896f1c441d38cb1f42893b00efe40dda0dd381b93404/game.modded.js",
   "source_url": "https://devast.io/js/u86nYlvtmJS6lWntVKCCO.js",
   "source_candidates": [
     "https://devast.io/js/u86nYlvtmJS6lWntVKCCO.js"
   ],
-  "activated_at": "2026-12-03T15:03:34.272089+00:00",
-  "previous_release": "bfa2cfdb62decbd5de3eb78dc8d559d6ee8effb03a9d30325320af51193a8545",
+  "activated_at": "2026-12-03T16:10:53.170565+00:00",
+  "previous_release": "6328b6b5dbc78682d660119dcb40da9db8b0316a54b68983d07ba17d3eec4373",
   "validation": "passed",
   "live_server": "not_tested",
   "publication": "github",
