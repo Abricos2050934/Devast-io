@@ -1,0 +1,42 @@
+name: Update Devast animation pack
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/motion-auto-update.yml'
+      - 'resource-override/motion-patches.json'
+      - 'tools/*motion*'
+      - 'tests/motion-auto-update.test.cjs'
+      - 'tools/update_client.py'
+      - 'tools/publish_update.py'
+      - 'auto-update.json'
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: devast-motion-updates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/motion-auto-update.test.cjs
+      - run: python3 tools/update_motion.py --publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devast-motion-auto-update
+          path: dist/motion-auto-update/
