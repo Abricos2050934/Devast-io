@@ -241,6 +241,26 @@ class PublicationTests(unittest.TestCase):
   self.assertEqual(old,b'first')
   self.assertEqual(p.publish(self.root,{'client.js':b'second','versions/second/game.modded.js':b'second'}),second)
 
+ def test_rejects_overwriting_versioned_assets_for_both_channels(self):
+  import subprocess
+  remote=self.root/'immutable.git'
+  subprocess.run(['git','init','--quiet','--bare',str(remote)],check=True)
+  subprocess.run(['git','init','--quiet',str(self.root)],check=True)
+  subprocess.run(['git','remote','add','origin',str(remote)],cwd=self.root,check=True)
+  for branch,latest,version in [
+      ('updates-js','client.js','versions/first/game.modded.js'),
+      ('updates-rust','rust/client.js','rust/versions/first/client.js')]:
+   with self.subTest(branch=branch):
+    original={latest:b'original',version:b'original'}
+    first=p.publish(self.root,original,branch)
+    self.assertEqual(p.publish(self.root,original,branch),first)
+    with self.assertRaisesRegex(ValueError,'Immutable release artifact'):
+     p.publish(self.root,{latest:b'changed',version:b'changed'},branch)
+    head=subprocess.check_output(['git','rev-parse','refs/heads/'+branch],cwd=remote,text=True).strip()
+    self.assertEqual(head,first)
+    for path in [latest,version]:
+     self.assertEqual(subprocess.check_output(['git','show',head+':'+path],cwd=remote),b'original')
+
  def test_last_source_check_runs_before_remote_write_and_can_reject_an_unchanged_tree(self):
   import subprocess
   remote=self.root/'source-guard.git'

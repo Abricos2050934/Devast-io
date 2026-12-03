@@ -282,6 +282,11 @@ def publish(root, entries, branch='updates', remote='origin', before_push=None):
             git('update-index', '--force-remove', '--', RETIRED_ALIAS, env=env)
         for name, data in sorted(entries.items()):
             blob = git('hash-object', '-w', '--stdin', data=data)
+            if parent and name.startswith(('versions/', 'rust/versions/')):
+                existing = git('--literal-pathspecs', 'ls-tree', '--format=%(objectmode) %(objectname)',
+                               parent, '--', name)
+                if existing and existing != '100644 ' + blob:
+                    raise ValueError('Immutable release artifact already exists with different content or mode: ' + name)
             git('update-index', '--add', '--cacheinfo', '100644', blob, name, env=env)
         tree = git('write-tree', env=env)
         if before_push is not None: before_push()
