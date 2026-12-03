@@ -1,10 +1,10 @@
 {
   "reference_sha256": "93c84bee47ce5b9e36122c21b697f652bb7d74fd7432437bf8fe895418518656",
-  "reference_output_sha256": "d59e2ab4f30da73334d6e6e484ba76cb0cb208bf73ae866d4f69dba3550a7d08",
+  "reference_output_sha256": "0ded79ed618b573003ff46c9b480b7c95f105e35df6db9442103e4ed0454b1c7",
   "patches": [
     {
       "before": " { іᄇ︀.ﾠࠃο-=(іᄇ︀.ﾠࠃο/ᴑ︎ᚄ) *ιᴎᚊ ; іᄇ︀.ࡀ٩͏-=ιᴎᚊ*(іᄇ︀.ࡀ٩͏/ᴑ︎ᚄ) ; }}іᄇ︀ [ Ꮷᄁߐ] =І̙ࠂ.еᏧ０(іᄇ︀[ⲥࠂ̉ ],іᄇ︀[ᴏ︋ߑ] +іᄇ︀.ﾠࠃο , οᄉⲟ);іᄇ︀ [ⲟ̂ࠂ]=І̙ࠂ.еᏧ０(іᄇ︀[ࡀ́６ ] ,іᄇ︀[ᴘᴇߓ]+іᄇ︀.ࡀ٩͏,οᄉⲟ)  ;іᄇ︀.ᴎᚂࡄ= Math [ ᴘ︉１]( 0x0 ,Math[ᴘ̷༢ ] ( ᅠ︍ܗ,Math[ᴌߎމ ] ( іᄇ︀[ⲟ̂ࠂ",
-      "after": " { іᄇ︀.ﾠࠃο-=(іᄇ︀.ﾠࠃο/ᴑ︎ᚄ) *ιᴎᚊ ; іᄇ︀.ࡀ٩͏-=ιᴎᚊ*(іᄇ︀.ࡀ٩͏/ᴑ︎ᚄ) ; }}const positionBlend = іᄇ︀[ε̅︂] === օހ︂ || іᄇ︀[ε̅︂] === ρࠄ͏\n  ? 1 - (1 - οᄉⲟ) ** 2.4 : οᄉⲟ;\nіᄇ︀ [ Ꮷᄁߐ] =І̙ࠂ.еᏧ０(іᄇ︀[ⲥࠂ̉ ],іᄇ︀[ᴏ︋ߑ] +іᄇ︀.ﾠࠃο , positionBlend);іᄇ︀ [ⲟ̂ࠂ]=І̙ࠂ.еᏧ０(іᄇ︀[ࡀ́６ ] ,іᄇ︀[ᴘᴇߓ]+іᄇ︀.ࡀ٩͏,positionBlend)  ;іᄇ︀.ᴎᚂࡄ= Math [ ᴘ︉１]( 0x0 ,Math[ᴘ̷༢ ] ( ᅠ︍ܗ,Math[ᴌߎމ ] ( іᄇ︀[ⲟ̂ࠂ"
+      "after": " { іᄇ︀.ﾠࠃο-=(іᄇ︀.ﾠࠃο/ᴑ︎ᚄ) *ιᴎᚊ ; іᄇ︀.ࡀ٩͏-=ιᴎᚊ*(іᄇ︀.ࡀ٩͏/ᴑ︎ᚄ) ; }}const positionBlend = іᄇ︀[ε̅︂] === օހ︂ || іᄇ︀[ε̅︂] === ρࠄ͏\n  ? 1 - (1 - οᄉⲟ) ** 3.4 : οᄉⲟ;\nіᄇ︀ [ Ꮷᄁߐ] =І̙ࠂ.еᏧ０(іᄇ︀[ⲥࠂ̉ ],іᄇ︀[ᴏ︋ߑ] +іᄇ︀.ﾠࠃο , positionBlend);іᄇ︀ [ⲟ̂ࠂ]=І̙ࠂ.еᏧ０(іᄇ︀[ࡀ́６ ] ,іᄇ︀[ᴘᴇߓ]+іᄇ︀.ࡀ٩͏,positionBlend)  ;іᄇ︀.ᴎᚂࡄ= Math [ ᴘ︉１]( 0x0 ,Math[ᴘ̷༢ ] ( ᅠ︍ܗ,Math[ᴌߎމ ] ( іᄇ︀[ⲟ̂ࠂ"
     },
     {
       "before": "[ р̸ᄃ ] ))іᄇ︀[ο̢ᄂ]=ⲅ٣ࡄ[ο̢ᄂ]  ;else if(іᄇ︀[ε̅︂]===ρࠄ͏) іᄇ︀[ε๗̜]= І̙ࠂ.еᏧ０(іᄇ︀ [ ρα๘] ,іᄇ︀.օᚄށ,аεߌ);else іᄇ︀[ο̢ᄂ] = І̙ࠂ.еᏧ０(іᄇ︀[ο̢ᄂ ],іᄇ︀.օᚄށ, ⲅ̸ܔ); } ;function ⲅ๖̵( ){ࡀ̜ރ(ᴀᚇо.ܐ༧ࡀ",
@@ -128,7 +128,7 @@
     },
     {
       "before": "function ᴏᚉᄃ(ܐᴎ४){ᴉᴀ︂",
-      "after": "function drawForegroundRound(ܐᴎ४) {\n  const alpha = ε͡︅[ܐᄉ︊];\n  ε͡︅[ܐᄉ︊] = 1;\n  try {\n    ᴌ༤༡.ԁ٥̊(ε‌５[օހ︂].ㅤ๐༩[ܐᴎ४.ᴀࡆࠃ][0],\n      ᴑ๙̀ + ܐᴎ४[Ꮷᄁߐ], ᴉ६‍ + ܐᴎ४[ⲟ̂ࠂ], ܐᴎ४[ρα๘], 0, 0, 1);\n  } finally {\n    ε͡︅[ܐᄉ︊] = alpha;\n  }\n} function ᴏᚉᄃ(ܐᴎ४, foregroundRounds){ᴉᴀ︂"
+      "after": "function drawForegroundRound(ܐᴎ४) {\n  if (ܐᴎ४.ᴀࡆࠃ === 7) {\n    const x = (ᴑ๙̀ + ܐᴎ४[Ꮷᄁߐ]) * ⲣ‌ᄈ;\n    const y = (ᴉ६‍ + ܐᴎ४[ⲟ̂ࠂ]) * ⲣ‌ᄈ;\n    const angle = ܐᴎ४[ρα๘];\n    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(angle)) return;\n    if (x < -48 || x > Іމ̷ + 48 || y < -48 || y > ρᄈ０ + 48) return;\n    const length = Math.max(14, Math.min(32, 20 * ⲣ‌ᄈ));\n    ε͡︅.save();\n    try {\n      ε͡︅.globalAlpha = 1;\n      ε͡︅.lineCap = \"round\";\n      ε͡︅.beginPath();\n      ε͡︅.moveTo(x - Math.cos(angle) * length, y - Math.sin(angle) * length);\n      ε͡︅.lineTo(x, y);\n      ε͡︅.lineWidth = Math.max(5, Math.min(10, 6 * ⲣ‌ᄈ));\n      ε͡︅.strokeStyle = \"#00bdff\";\n      ε͡︅.stroke();\n      ε͡︅.lineWidth *= 0.45;\n      ε͡︅.strokeStyle = \"#eaffff\";\n      ε͡︅.stroke();\n    } finally {\n      ε͡︅.restore();\n    }\n    return;\n  }\n  const alpha = ε͡︅[ܐᄉ︊];\n  ε͡︅[ܐᄉ︊] = 1;\n  try {\n    ᴌ༤༡.ԁ٥̊(ε‌５[օހ︂].ㅤ๐༩[ܐᴎ४.ᴀࡆࠃ][0],\n      ᴑ๙̀ + ܐᴎ४[Ꮷᄁߐ], ᴉ६‍ + ܐᴎ४[ⲟ̂ࠂ], ܐᴎ४[ρα๘], 0, 0, 1);\n  } finally {\n    ε͡︅[ܐᄉ︊] = alpha;\n  }\n} function ᴏᚉᄃ(ܐᴎ४, foregroundRounds){ᴉᴀ︂"
     },
     {
       "before": "var ρе︉=іࡃࠁ.ⲥ͠ᚈ ( ܐᴎ४.ѕρ́, ܐᴎ४.І٥̙,ܐᴎ४[ⲥࠂ̉], ܐᴎ४[ ᴎ͏３]);((ρе︉<400)",
