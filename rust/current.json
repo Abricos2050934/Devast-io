@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "release": "2acd156037e982865d7b7746cbd943b6b6eb37fcc0a1fe9201ec0d1323257a86",
-  "js_release": "454be8e38382c3d0fea51c7242faffae6f5f3658aa24969955dc1414ac628c93",
+  "release": "53ead6793a24c92945aea86d843ccbb2d4e1c25b78b54bc1ca0a55752dd8f879",
+  "js_release": "93712bf56b0071f30dedc12511585976ff1c3e638f69eac89e3a0536f4ff2d23",
   "source_url": "https://devast.io/js/u86nYlvtmJS6lWntVKCCO.js",
   "raw_sha256": "93c84bee47ce5b9e36122c21b697f652bb7d74fd7432437bf8fe895418518656",
   "rust_inputs_sha256": "1670eebbac466f047361c11e63aa44c805186b0f7f52b9170bf66d52d4a27427",
-  "output_sha256": "777e395429dee3b165be852937b6b3b069ea9c7cf79669efd731a789e85a333b",
-  "wasm_sha256": "a254ff1d44508103fca79f7f7a783740e2d86245722b3df6b36faf4b139f1718",
+  "output_sha256": "95c9a40f5cc320f70f435fa160d6803cdd71d26251fefba16f975b2aa9cdb4ad",
+  "wasm_sha256": "f2d9c314c931dea562fe32db3fc91e9d883cd11c2ae9a91760765b3d6a2235cc",
   "backend": "Rust/WebAssembly",
-  "script": "versions/2acd156037e982865d7b7746cbd943b6b6eb37fcc0a1fe9201ec0d1323257a86/client.js",
+  "script": "versions/53ead6793a24c92945aea86d843ccbb2d4e1c25b78b54bc1ca0a55752dd8f879/client.js",
   "validation": "passed",
-  "activated_at": "2026-12-03T16:43:56.662076+00:00",
+  "activated_at": "2026-12-03T17:33:01.072621+00:00",
   "publication": "github"
 }
