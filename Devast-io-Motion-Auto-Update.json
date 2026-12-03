@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "data": [
+    {
+      "id": "d1",
+      "matchUrl": "https://devast.io/*",
+      "on": true,
+      "rules": [
+        {
+          "type": "fileOverride",
+          "match": "**://devast.io/js/*.js",
+          "on": true,
+          "fileId": "f1",
+          "file": "/* Devast Motion auto-update loader */\n(function () {\n  const originalUrl = document.currentScript?.src;\n  if (!originalUrl) return;\n  function get(url) {\n    const request = new XMLHttpRequest();\n    request.open(\"GET\", url, false);\n    request.send(null);\n    if (request.status !== 200 || !request.responseText ||\n        new URL(request.responseURL).origin !== new URL(url).origin) {\n      throw new Error(\"HTTP \" + request.status);\n    }\n    return request.responseText;\n  }\n  function checksum(source) {\n  let hash = 2166136261;\n  for (let i = 0; i < source.length; i++) {\n    hash = Math.imul(hash ^ source.charCodeAt(i), 16777619);\n  }\n  return hash >>> 0;\n}\n  function applyPatches(source, patches) {\n  const edits = patches.map(({ before, after }) => {\n    const start = source.indexOf(before);\n    if (!before || start < 0 || source.indexOf(before, start + 1) !== -1) {\n      throw new Error('Motion patch anchor is missing or ambiguous');\n    }\n    return { start, end: start + before.length, after };\n  }).sort((a, b) => a.start - b.start);\n  const output = [];\n  let cursor = 0;\n  for (const edit of edits) {\n    if (edit.start < cursor) throw new Error('Motion patch anchors overlap');\n    output.push(source.slice(cursor, edit.start), edit.after);\n    cursor = edit.end;\n  }\n  output.push(source.slice(cursor));\n  return output.join('');\n}\n  let source;\n  try {\n    const nativeUrl = new URL(originalUrl);\n    nativeUrl.searchParams.set(\"devast-motion-source\", \"1\");\n    source = get(nativeUrl.href);\n    if (/^\\s*(?:<|\\/\\* Devast Motion auto-update loader)/.test(source)) {\n      throw new Error(\"The source request did not return the official script\");\n    }\n  } catch (error) {\n    console.error(\"[Devast Motion] Could not load the official script\", error);\n    return;\n  }\n  let code = source;\n  if (/^\\/js\\/[A-Za-z0-9]{16,}\\.js$/.test(new URL(originalUrl).pathname)) {\n    try {\n      const updateUrl = new URL(\"https://raw.githubusercontent.com/Abricos2050934/Devast-io/motion-updates/current.json\");\n      updateUrl.searchParams.set(\"t\", String(Date.now()));\n      const update = JSON.parse(get(updateUrl.href));\n      if (update.schema === 1 && update.source_url === originalUrl &&\n          update.source_length === source.length && update.source_checksum === checksum(source)) {\n        const candidate = applyPatches(source, update.patches);\n        if (checksum(candidate) !== update.output_checksum) throw new Error(\"Invalid update checksum\");\n        code = candidate;\n      }\n    } catch (error) {\n      console.warn(\"[Devast Motion] Using the official script\", error);\n    }\n  }\n  (0, eval)(code);\n})();"
+        }
+      ]
+    }
+  ]
+}
