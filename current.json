@@ -4,8 +4,8 @@
   "raw_sha256": "93c84bee47ce5b9e36122c21b697f652bb7d74fd7432437bf8fe895418518656",
   "source_length": 6329463,
   "source_checksum": 3295907538,
-  "output_sha256": "25acdd5f0d23eae133839fb4bdc842a23f64102821cf7f7f35601e72e97cc936",
-  "output_checksum": 410629473,
+  "output_sha256": "d59e2ab4f30da73334d6e6e484ba76cb0cb208bf73ae866d4f69dba3550a7d08",
+  "output_checksum": 876838283,
   "patches": [
     {
       "before": " { іᄇ︀.ﾠࠃο-=(іᄇ︀.ﾠࠃο/ᴑ︎ᚄ) *ιᴎᚊ ; іᄇ︀.ࡀ٩͏-=ιᴎᚊ*(іᄇ︀.ࡀ٩͏/ᴑ︎ᚄ) ; }}іᄇ︀ [ Ꮷᄁߐ] =І̙ࠂ.еᏧ０(іᄇ︀[ⲥࠂ̉ ],іᄇ︀[ᴏ︋ߑ] +іᄇ︀.ﾠࠃο , οᄉⲟ);іᄇ︀ [ⲟ̂ࠂ]=І̙ࠂ.еᏧ０(іᄇ︀[ࡀ́６ ] ,іᄇ︀[ᴘᴇߓ]+іᄇ︀.ࡀ٩͏,οᄉⲟ)  ;іᄇ︀.ᴎᚂࡄ= Math [ ᴘ︉１]( 0x0 ,Math[ᴘ̷༢ ] ( ᅠ︍ܗ,Math[ᴌߎމ ] ( іᄇ︀[ⲟ̂ࠂ",
@@ -110,6 +110,34 @@
     {
       "before": "७ ,ﾠ‍ᄀ) {іᄇ︀.ᅟ๗ܘ=ᅟ๗ܘ;іᄇ︀.оᚁᚁ= оᚁᚁ ;іᄇ︀[ո２̵ ] =ⲥ́︅;іᄇ︀.օᚄށ= І̙ࠂ.аރ༥(іᄇ︀[ρα๘] , ((і４ᴀ*02) *Math [ α٧٧])/ⲥ२५);іᄇ︀[ ᅟ︉ܞ]=і๖७; іᄇ︀.ѕρ́=ѕρ́;іᄇ︀.І٥̙= І٥̙;іᄇ︀.ᴀࡆࠃ=ᴀࡆࠃ;",
       "after": "७ ,ﾠ‍ᄀ) {іᄇ︀.ᅟ๗ܘ=ᅟ๗ܘ;іᄇ︀.оᚁᚁ= оᚁᚁ ;іᄇ︀[ո２̵ ] =ⲥ́︅;іᄇ︀.օᚄށ= І̙ࠂ.аރ༥(іᄇ︀[ρα๘] , ((і４ᴀ*02) *Math [ α٧٧])/ⲥ२५);if (ι️ⲣ === օހ︂ && ᅟ๗ܘ !== Іߍ️.ࡀܓ̌[сᴀ︁]) { іᄇ︀[ρα๘] = іᄇ︀.օᚄށ; }іᄇ︀[ ᅟ︉ܞ]=і๖७; іᄇ︀.ѕρ́=ѕρ́;іᄇ︀.І٥̙= І٥̙;іᄇ︀.ᴀࡆࠃ=ᴀࡆࠃ;"
+    },
+    {
+      "before": "ϲ５ᴏ: ϲ５ᴏ,Ꮷܕᚅ :Ꮷܕᚅ,ﾠޅ̜ :ﾠޅ̜ } ;} ) ();",
+      "after": "ϲ５ᴏ: ϲ５ᴏ,Ꮷܕᚅ :Ꮷܕᚅ,ﾠޅ̜ :ﾠޅ̜, motionDisplayedLevel } ; function motionDisplayedLevel() {\n  let level = ࡀܓ̌[ⲥᴄࡀ];\n  let remaining = ࡀܓ̌.ᴉᚆ٥;\n  let threshold = ࡀܓ̌.ⲥᚈ༣;\n  if (ᴀᚇо.ᴉᚆ٥[αᄄᚊ] === еߐ̊) level++;\n  if (!Number.isFinite(remaining)) return level;\n  while (threshold > 0 && remaining >= threshold) {\n    remaining -= threshold;\n    level++;\n    threshold = Math[ㅤ︋ᄀ](ᴑܚހ * threshold);\n  }\n  return level;\n} } ) ();"
+    },
+    {
+      "before": "((ᴏᴀр ===null )||( Іߍ️.ࡀܓ̌[ρᏧ̍]!==ᴎ̃１ ) )  && (ᴎ̃１= Іߍ️.ࡀܓ̌[ԁ๓７]",
+      "after": "const shownLevel = Іߍ️.motionDisplayedLevel();\n((ᴏᴀр ===null )||( shownLevel!==ᴎ̃１ ) )  && (ᴎ̃１= shownLevel"
+    },
+    {
+      "before": "function ࡀ３ⲣ( ᴘ̣३,ᅟ̙ߊ) { var ᴏ̴ᴇ=Іߍ️.ࡀܓ̌[ԁ๓７ ] ;",
+      "after": "function ࡀ３ⲣ( ᴘ̣३,ᅟ̙ߊ) { var ᴏ̴ᴇ=Іߍ️.motionDisplayedLevel() ;"
+    },
+    {
+      "before": "var ㅤ๐༩=ᴀࠄࡂ.ܐ᠍१ [ ᴘࡂ٠];var ㅤߓ१= ᴀࠄࡂ[ ԁ᠌ѕ][ᴘࡂ٠ ]  ; var օࡇ̎= ㅤߓ१[ѕ︊７];for( ᴎᚂࡄ=00; ᴎᚂࡄ< օࡇ̎;ᴎᚂࡄ++)ᴏᚉᄃ(ㅤ๐༩[ ㅤߓ१.еі͏[ᴎᚂࡄ] ] ) ;for(ᴎᚂࡄ=00;ᴎᚂࡄ < ɑܗߋ ; ᴎᚂࡄ++ ) {var ܐᴎ४ = ᴏ︍๕[ԁߏܖ.еі͏[ᴎᚂࡄ] ] ; ( ᴘࡂ٠===ܐᴎ४[іܓ᠋] ) && (ᴏᚉᄃ(ܐᴎ४) ); }",
+      "after": "const foregroundRounds = []; var ㅤ๐༩=ᴀࠄࡂ.ܐ᠍१ [ ᴘࡂ٠];var ㅤߓ१= ᴀࠄࡂ[ ԁ᠌ѕ][ᴘࡂ٠ ]  ; var օࡇ̎= ㅤߓ१[ѕ︊７];for( ᴎᚂࡄ=00; ᴎᚂࡄ< օࡇ̎;ᴎᚂࡄ++)ᴏᚉᄃ(ㅤ๐༩[ ㅤߓ१.еі͏[ᴎᚂࡄ] ], foregroundRounds ) ;for(ᴎᚂࡄ=00;ᴎᚂࡄ < ɑܗߋ ; ᴎᚂࡄ++ ) {var ܐᴎ४ = ᴏ︍๕[ԁߏܖ.еі͏[ᴎᚂࡄ] ] ; ( ᴘࡂ٠===ܐᴎ४[іܓ᠋] ) && (ᴏᚉᄃ(ܐᴎ४, foregroundRounds) ); }"
+    },
+    {
+      "before": "&&(ㅤ̉๐(ܐᴎ४ ) );}ﾠᴇᴄ= ᴀࠄࡂ.ܐ᠍१ [ᴌ००]",
+      "after": "&&(ㅤ̉๐(ܐᴎ४ ) );} for (const round of foregroundRounds) drawForegroundRound(round); ﾠᴇᴄ= ᴀࠄࡂ.ܐ᠍१ [ᴌ००]"
+    },
+    {
+      "before": "function ᴏᚉᄃ(ܐᴎ४){ᴉᴀ︂",
+      "after": "function drawForegroundRound(ܐᴎ४) {\n  const alpha = ε͡︅[ܐᄉ︊];\n  ε͡︅[ܐᄉ︊] = 1;\n  try {\n    ᴌ༤༡.ԁ٥̊(ε‌５[օހ︂].ㅤ๐༩[ܐᴎ४.ᴀࡆࠃ][0],\n      ᴑ๙̀ + ܐᴎ४[Ꮷᄁߐ], ᴉ६‍ + ܐᴎ४[ⲟ̂ࠂ], ܐᴎ४[ρα๘], 0, 0, 1);\n  } finally {\n    ε͡︅[ܐᄉ︊] = alpha;\n  }\n} function ᴏᚉᄃ(ܐᴎ४, foregroundRounds){ᴉᴀ︂"
+    },
+    {
+      "before": "var ρе︉=іࡃࠁ.ⲥ͠ᚈ ( ܐᴎ४.ѕρ́, ܐᴎ४.І٥̙,ܐᴎ४[ⲥࠂ̉], ܐᴎ४[ ᴎ͏３]);((ρе︉<400)",
+      "after": "if (foregroundRounds && ܐᴎ४.Ꮷ̢ᴉ === 0 && (ܐᴎ४.ᴀࡆࠃ === 1 || ܐᴎ४.ᴀࡆࠃ === 7)) { foregroundRounds.push(ܐᴎ४); return; }var ρе︉=іࡃࠁ.ⲥ͠ᚈ ( ܐᴎ४.ѕρ́, ܐᴎ४.І٥̙,ܐᴎ४[ⲥࠂ̉], ܐᴎ४[ ᴎ͏３]);((ρе︉<400)"
     }
   ]
 }
