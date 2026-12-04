@@ -4,8 +4,8 @@
   "raw_sha256": "93c84bee47ce5b9e36122c21b697f652bb7d74fd7432437bf8fe895418518656",
   "source_length": 6329463,
   "source_checksum": 3295907538,
-  "output_sha256": "d3f9d94193beeeef8ac9005ac0f75aeb7bf93feb48a5f0199cf76b674b7bf4d8",
-  "output_checksum": 841339647,
+  "output_sha256": "aac8bfa03642240827e22da069ee0f19f3ff815fc4b6af531949a154547875be",
+  "output_checksum": 2212167919,
   "patches": [
     {
       "before": " { іᄇ︀.ﾠࠃο-=(іᄇ︀.ﾠࠃο/ᴑ︎ᚄ) *ιᴎᚊ ; іᄇ︀.ࡀ٩͏-=ιᴎᚊ*(іᄇ︀.ࡀ٩͏/ᴑ︎ᚄ) ; }}іᄇ︀ [ Ꮷᄁߐ] =І̙ࠂ.еᏧ０(іᄇ︀[ⲥࠂ̉ ],іᄇ︀[ᴏ︋ߑ] +іᄇ︀.ﾠࠃο , οᄉⲟ);іᄇ︀ [ⲟ̂ࠂ]=І̙ࠂ.еᏧ０(іᄇ︀[ࡀ́６ ] ,іᄇ︀[ᴘᴇߓ]+іᄇ︀.ࡀ٩͏,οᄉⲟ)  ;іᄇ︀.ᴎᚂࡄ= Math [ ᴘ︉１]( 0x0 ,Math[ᴘ̷༢ ] ( ᅠ︍ܗ,Math[ᴌߎމ ] ( іᄇ︀[ⲟ̂ࠂ",
@@ -133,7 +133,7 @@
     },
     {
       "before": "function ᴏᚉᄃ(ܐᴎ४){ᴉᴀ︂",
-      "after": "function drawForegroundRound(ܐᴎ४) {\n  if (ܐᴎ४.ᴀࡆࠃ === 7) {\n    const x = (ᴑ๙̀ + ܐᴎ४[Ꮷᄁߐ]) * ⲣ‌ᄈ;\n    const y = (ᴉ६‍ + ܐᴎ४[ⲟ̂ࠂ]) * ⲣ‌ᄈ;\n    const angle = ܐᴎ४[ρα๘];\n    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(angle)) return;\n    if (x < -48 || x > Іމ̷ + 48 || y < -48 || y > ρᄈ０ + 48) return;\n    const length = Math.max(14, Math.min(32, 20 * ⲣ‌ᄈ));\n    ε͡︅.save();\n    try {\n      ε͡︅.globalAlpha = 1;\n      ε͡︅.lineCap = \"round\";\n      ε͡︅.beginPath();\n      ε͡︅.moveTo(x - Math.cos(angle) * length, y - Math.sin(angle) * length);\n      ε͡︅.lineTo(x, y);\n      ε͡︅.lineWidth = Math.max(5, Math.min(10, 6 * ⲣ‌ᄈ));\n      ε͡︅.strokeStyle = \"#00bdff\";\n      ε͡︅.stroke();\n      ε͡︅.lineWidth *= 0.45;\n      ε͡︅.strokeStyle = \"#eaffff\";\n      ε͡︅.stroke();\n    } finally {\n      ε͡︅.restore();\n    }\n    return;\n  }\n  const alpha = ε͡︅[ܐᄉ︊];\n  ε͡︅[ܐᄉ︊] = 1;\n  try {\n    ᴌ༤༡.ԁ٥̊(ε‌５[օހ︂].ㅤ๐༩[ܐᴎ४.ᴀࡆࠃ][0],\n      ᴑ๙̀ + ܐᴎ४[Ꮷᄁߐ], ᴉ६‍ + ܐᴎ४[ⲟ̂ࠂ], ܐᴎ४[ρα๘], 0, 0, 1);\n  } finally {\n    ε͡︅[ܐᄉ︊] = alpha;\n  }\n} function ᴏᚉᄃ(ܐᴎ४, foregroundRounds){ᴉᴀ︂"
+      "after": "const laserLaunches = new WeakMap();\n\nfunction laserTrailLength() {\n  return Math.max(14, Math.min(32, 20 * ⲣ‌ᄈ));\n}\n\nfunction strokeLaserTrail(startX, startY, endX, endY) {\n  ε͡︅.save();\n  try {\n    ε͡︅.globalAlpha = 1;\n    ε͡︅.lineCap = \"round\";\n    ε͡︅.beginPath();\n    ε͡︅.moveTo(startX, startY);\n    ε͡︅.lineTo(endX, endY);\n    ε͡︅.lineWidth = Math.max(5, Math.min(10, 6 * ⲣ‌ᄈ));\n    ε͡︅.strokeStyle = \"#00bdff\";\n    ε͡︅.stroke();\n    ε͡︅.lineWidth *= 0.45;\n    ε͡︅.strokeStyle = \"#eaffff\";\n    ε͡︅.stroke();\n  } finally {\n    ε͡︅.restore();\n  }\n}\n\nfunction recordLaserLaunch(player, weapon, x, y, scale) {\n  const sprite = weapon.օ༠๑;\n  const angle = player[ρα๘];\n  const muzzleX = sprite.x + Math.min(weapon.о๕４, (sprite.ᴌ๓̙.ᴑᚈ१ ?? weapon.о๕４) / 2) - 2;\n  const muzzleY = sprite.y;\n  const dx = Math.cos(angle);\n  const dy = Math.sin(angle);\n  if (!Number.isFinite(muzzleX) || !Number.isFinite(muzzleY) || !Number.isFinite(angle)) return;\n  laserLaunches.set(player, {\n    x: x - ᴑ๙̀ + (muzzleX * dx - muzzleY * dy) * scale,\n    y: y - ᴉ६‍ + (muzzleX * dy + muzzleY * dx) * scale,\n    dx, dy,\n    until: performance.now() + 48,\n  });\n}\n\nfunction drawLaserLaunch(player) {\n  const launch = laserLaunches.get(player);\n  if (!launch) return;\n  if (performance.now() >= launch.until) {\n    laserLaunches.delete(player);\n    return;\n  }\n  const x = (ᴑ๙̀ + launch.x) * ⲣ‌ᄈ;\n  const y = (ᴉ६‍ + launch.y) * ⲣ‌ᄈ;\n  const length = laserTrailLength();\n  strokeLaserTrail(x, y, x + launch.dx * length, y + launch.dy * length);\n}\n\nfunction drawForegroundRound(ܐᴎ४) {\n  if (ܐᴎ४.ᴀࡆࠃ === 7) {\n    const x = (ᴑ๙̀ + ܐᴎ४[Ꮷᄁߐ]) * ⲣ‌ᄈ;\n    const y = (ᴉ६‍ + ܐᴎ४[ⲟ̂ࠂ]) * ⲣ‌ᄈ;\n    const angle = ܐᴎ४[ρα๘];\n    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(angle)) return;\n    if (x < -48 || x > Іމ̷ + 48 || y < -48 || y > ρᄈ０ + 48) return;\n    const length = laserTrailLength();\n    strokeLaserTrail(x - Math.cos(angle) * length, y - Math.sin(angle) * length, x, y);\n    return;\n  }\n  const alpha = ε͡︅[ܐᄉ︊];\n  ε͡︅[ܐᄉ︊] = 1;\n  try {\n    ᴌ༤༡.ԁ٥̊(ε‌５[օހ︂].ㅤ๐༩[ܐᴎ४.ᴀࡆࠃ][0],\n      ᴑ๙̀ + ܐᴎ४[Ꮷᄁߐ], ᴉ६‍ + ܐᴎ४[ⲟ̂ࠂ], ܐᴎ४[ρα๘], 0, 0, 1);\n  } finally {\n    ε͡︅[ܐᄉ︊] = alpha;\n  }\n} function ᴏᚉᄃ(ܐᴎ४, foregroundRounds){ᴉᴀ︂"
     },
     {
       "before": "var ρе︉=іࡃࠁ.ⲥ͠ᚈ ( ܐᴎ४.ѕρ́, ܐᴎ४.І٥̙,ܐᴎ४[ⲥࠂ̉], ܐᴎ४[ ᴎ͏３]);((ρе︉<400)",
@@ -154,6 +154,14 @@
     {
       "before": "ar ܐᴎ४=ᴏ︍๕[ԁߏܖ.еі͏ [ᴎᚂࡄ]]; if( ܐᴎ४[ ε̅︂]===օހ︂){ⲥވࠅ(ܐᴎ४ )  ;var օᴑ︇ =Іߍ️.ιރ︅[ܐᴎ४.ᅟ๗ܘ].օᴑ︇;(օᴑ︇ ===ɑߓᄆ)?(α๘ᄃ(",
       "after": "ar ܐᴎ४=ᴏ︍๕[ԁߏܖ.еі͏ [ᴎᚂࡄ]]; if( ܐᴎ४[ ε̅︂]===օހ︂){var օᴑ︇ =Іߍ️.ιރ︅[ܐᴎ४.ᅟ๗ܘ].օᴑ︇;(օᴑ︇ ===ɑߓᄆ)?(α๘ᄃ("
+    },
+    {
+      "before": "if(р̄ܓ=== а๐ܜ ) { ܐᴎ४[ρᄂ︁]&=65281;",
+      "after": "if(р̄ܓ=== а๐ܜ ) { ܐᴎ४[ρᄂ︁]&=65281;\n  if (օ༠๑.і̆о === 7 && ܐᴎ४.Ꮷ̢ᴉ === 0) recordLaserLaunch(ܐᴎ४, օ༠๑, ᴘ̣३, ᅟ̙ߊ, рᴄі);\n  "
+    },
+    {
+      "before": "ᅟ̙ߊ) ;break ;  }  if (ⲅᄈᚅ!==ܐᴎ४.Ꮷ̢ᴉ )",
+      "after": "ᅟ̙ߊ) ;break ;  }\n  if (օ༠๑.і̆о === 7) drawLaserLaunch(ܐᴎ४);\n  if (ⲅᄈᚅ!==ܐᴎ४.Ꮷ̢ᴉ )"
     }
   ]
 }
