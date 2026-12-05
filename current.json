@@ -4,8 +4,8 @@
   "raw_sha256": "389f3f8e2d5a0c0e663501b47e4b556c19ab82a1a01621d6dfe8dd9722dbbd87",
   "source_length": 6250210,
   "source_checksum": 4117269036,
-  "output_sha256": "1433cd818d7c2e416c2e8b3301f1eb115146ce18d0d204f4eda5496f6a275a89",
-  "output_checksum": 3066860113,
+  "output_sha256": "62a6b04908a80612bc70b17c50a11e67dea5c4a8c23ebd23ab75b8c7867e4fc4",
+  "output_checksum": 1229053666,
   "patches": [
     {
       "before": "ܜ /ﾠ͠ࡅ);ﾠܙ︅.ᴏ̂９-=ܐ︋︅*(ﾠܙ︅.ᴏ̂９/ﾠ͠ࡅ); }}ﾠܙ︅[ϲ︁̅ ]=а༤̷.ο᠌ܛ(ﾠܙ︅[ﾠᄅܓ],ﾠܙ︅ [ Іᴀߓ ]+ﾠܙ︅.ᴏ２ܜ,ᴉ٧ܞ);ﾠܙ︅[ᅟ︀ᄉ]=а༤̷.ο᠌ܛ (ﾠܙ︅[аށߍ ] ,ﾠܙ︅ [ ᴇࡈ̍] +ﾠܙ︅.ᴏ̂９ ,ᴉ٧ܞ);ﾠܙ︅.ᴄᴉᴌ=Math[р̏ο] ( сߊ٠, Math[ɑ༧༢ ](ոߏ",
@@ -129,11 +129,27 @@
     },
     {
       "before": "function ⲅࡈ๗ (){if (ᅟࠀ︃()===ܐށ̃)return;ࡀѕᚊ ();",
-      "after": "let motionBuildingHud = {owner: null, nextRead: 0, count: 0};\n\nfunction countLoadedOwnedBuildings(owner, pools, borders, types) {\n  let count = 0;\n  for (const type of types) {\n    const entities = pools[type];\n    const active = borders[type];\n    if (!entities || !active) continue;\n    for (let index = 0; index < active.border; index++) {\n      const building = entities[active.ⲥᄅߓ[index]];\n      if (building && building.ոι５ === owner && building.о̙︁ === 0) count++;\n    }\n  }\n  return count;\n}\n\nfunction drawMotionBuildingHud() {\n  const owner = І̄︆.ⲅ̜ࡈ[ㅤ๐︅];\n  if (!Number.isInteger(owner) || owner <= 0) {\n    motionBuildingHud.owner = null;\n    return;\n  }\n  const now = performance.now();\n  if (owner !== motionBuildingHud.owner || now >= motionBuildingHud.nextRead) {\n    motionBuildingHud = {\n      owner,\n      nextRead: now + 250,\n      count: countLoadedOwnedBuildings(owner, ᴌрމ.ԁᚄ̆, ᴌрމ.border, [ᅟߓߑ, ᴀ༡ߋ, ࡀܜ̞, ᅟࡄމ]),\n    };\n  }\n  const rank = ᴘ̗އ.α᠌२()?.rank;\n  const limit = ᴘ̗އ.motionBuildingLimit(Number.isInteger(rank) ? rank : 0);\n  const title = \"Твои блоки в загруженной зоне\";\n  const values = motionBuildingHud.count + \" / \" + limit + \" по рангу\";\n  const ctx = сߏ٩;\n  ctx.save();\n  try {\n    ctx.globalAlpha = 1;\n    ctx.font = \"600 13px system-ui, sans-serif\";\n    ctx.textAlign = \"left\";\n    ctx.textBaseline = \"top\";\n    const width = Math.ceil(Math.max(ctx.measureText(title).width, ctx.measureText(values).width)) + 24;\n    const left = Math.max(8, α１ࡉ - width - 12);\n    const top = Math.max(8, ⲣބᚂ - 60);\n    ctx.fillStyle = \"rgba(25, 30, 34, 0.94)\";\n    ctx.fillRect(left, top, width, 48);\n    ctx.strokeStyle = \"#637478\";\n    ctx.strokeRect(left, top, width, 48);\n    ctx.fillStyle = \"#e4ecee\";\n    ctx.fillText(title, left + 12, top + 6);\n    ctx.font = \"700 15px system-ui, sans-serif\";\n    ctx.fillStyle = \"#d4eaa6\";\n    ctx.fillText(values, left + 12, top + 24);\n  } finally {\n    ctx.restore();\n  }\n}\n\nfunction ⲅࡈ๗ (){if (ᅟࠀ︃()===ܐށ̃)return;ࡀѕᚊ ();"
+      "after": "let motionBuildingHud = {owner: null, nextRead: 0, count: 0};\n\nfunction countLoadedOwnedBuildings(owner, pools, borders, types) {\n  let count = 0;\n  for (const type of types) {\n    const entities = pools[type];\n    const active = borders[type];\n    if (!entities || !active) continue;\n    for (let index = 0; index < active.border; index++) {\n      const building = entities[active.ⲥᄅߓ[index]];\n      if (building && building.ոι５ === owner && building.о̙︁ === 0) count++;\n    }\n  }\n  return count;\n}\n\nfunction drawMotionBuildingHud() {\n  const owner = І̄︆.ⲅ̜ࡈ[ㅤ๐︅];\n  if (owner !== motionBuildingOwner || owner === null) {\n    motionBuildingHud.owner = null;\n    return;\n  }\n  const now = performance.now();\n  if (owner !== motionBuildingHud.owner || now >= motionBuildingHud.nextRead) {\n    motionBuildingHud = {\n      owner,\n      nextRead: now + 250,\n      count: countLoadedOwnedBuildings(owner, ᴌрމ.ԁᚄ̆, ᴌрމ.border, [ᅟߓߑ, ᴀ༡ߋ, ࡀܜ̞, ᅟࡄމ]),\n    };\n  }\n  const rank = ᴘ̗އ.α᠌२()?.rank;\n  const limit = ᴘ̗އ.motionBuildingLimit(Number.isInteger(rank) ? rank : 0);\n  const total = \"Учтено на карте · \" + motionMapBuildings.size + \" / \" + limit;\n  const nearby = \"В загруженной зоне · \" + motionBuildingHud.count;\n  const ctx = сߏ٩;\n  ctx.save();\n  try {\n    ctx.globalAlpha = 1;\n    ctx.textAlign = \"left\";\n    ctx.textBaseline = \"top\";\n    ctx.font = \"600 13px system-ui, sans-serif\";\n    const nearbyWidth = ctx.measureText(nearby).width;\n    ctx.font = \"700 15px system-ui, sans-serif\";\n    const width = Math.ceil(Math.max(ctx.measureText(total).width, nearbyWidth)) + 24;\n    const left = Math.max(8, α１ࡉ - width - 12);\n    const top = Math.max(8, ⲣބᚂ - 60);\n    ctx.fillStyle = \"rgba(25, 30, 34, 0.94)\";\n    ctx.fillRect(left, top, width, 48);\n    ctx.strokeStyle = \"#637478\";\n    ctx.strokeRect(left, top, width, 48);\n    ctx.fillStyle = \"#d4eaa6\";\n    ctx.fillText(total, left + 12, top + 6);\n    ctx.font = \"600 13px system-ui, sans-serif\";\n    ctx.fillStyle = \"#e4ecee\";\n    ctx.fillText(nearby, left + 12, top + 26);\n  } finally {\n    ctx.restore();\n  }\n}\n\nfunction ⲅࡈ๗ (){if (ᅟࠀ︃()===ܐށ̃)return;ࡀѕᚊ ();"
     },
     {
       "before": "ⲟ２༣ [ᴘ︈ԁ ] (ㅤࡀࠅ);ᴌϲ︃.рᚂܙ() ;};function ᅟ６︀()",
       "after": "ⲟ２༣ [ᴘ︈ԁ ] (ㅤࡀࠅ);ᴌϲ︃.рᚂܙ() ; drawMotionBuildingHud();};function ᅟ６︀()"
+    },
+    {
+      "before": "function ѕᄁᄇ(ﾠܙ︅,ոι５ ,ᅟс̜,ᴉ︄ߊ,ⲟߋܜ , с̉७",
+      "after": "let motionBuildingOwner = null;\nconst motionMapBuildings = new Map();\n\nfunction resetMotionMapBuildings(owner) {\n  motionBuildingOwner = Number.isInteger(owner) && owner > 0 ? owner : null;\n  motionMapBuildings.clear();\n}\n\nfunction rememberMotionMapBuilding(owner, id, generation, type) {\n  if (owner !== motionBuildingOwner) return;\n  const previous = motionMapBuildings.get(id);\n  if (previous?.generation === generation && previous.type === type) return;\n  if (type === ᅟߓߑ || type === ᴀ༡ߋ || type === ࡀܜ̞ || type === ᅟࡄމ) {\n    motionMapBuildings.set(id, { generation, type });\n  } else if (previous) {\n    motionMapBuildings.delete(id);\n  }\n}\n\nfunction forgetDestroyedMotionMapBuilding(owner, id, generation, type) {\n  if (owner !== motionBuildingOwner) return;\n  const previous = motionMapBuildings.get(id);\n  if (previous?.generation === generation && previous.type === type) motionMapBuildings.delete(id);\n}\n\nfunction ѕᄁᄇ(ﾠܙ︅,ոι５ ,ᅟс̜,ᴉ︄ߊ,ⲟߋܜ , с̉७"
+    },
+    {
+      "before": "І̄︆.ⲅ̜ࡈ[ ㅤ๐︅] = оᄆ٤[оᚂᄂ ];var іᴇ२=new Uint16Array (ε༩༥);",
+      "after": "І̄︆.ⲅ̜ࡈ[ ㅤ๐︅] = оᄆ٤[оᚂᄂ ]; resetMotionMapBuildings(І̄︆.ⲅ̜ࡈ[ㅤ๐︅]); var іᴇ२=new Uint16Array (ε༩༥);"
+    },
+    {
+      "before": "if(00===Ꮷ١︃){ ᴌрމ[ϲ̂ߌ](ոι５,ᴉ︄ߊ,ᅟс̜ ,ⲟߋܜ,о༨̇);continue;}",
+      "after": "if(00===Ꮷ١︃){ if (о༨̇ === οᚇᚃ) forgetDestroyedMotionMapBuilding(ոι５, ᴉ︄ߊ, ᅟс̜, ⲟߋܜ); ᴌрމ[ϲ̂ߌ](ոι５,ᴉ︄ߊ,ᅟс̜ ,ⲟߋܜ,о༨̇);continue;}"
+    },
+    {
+      "before": "оᄆ٤[ᴇ３ѕ + 02] ,Ꮷ١︃,ⲣ̶̗ ) ;var ᴘ３ࠅ=ρ︃︍[ⲟߋܜ].ᴘ３ࠅ;",
+      "after": "оᄆ٤[ᴇ３ѕ + 02] ,Ꮷ١︃,ⲣ̶̗ ) ; rememberMotionMapBuilding(ոι５, ᴉ︄ߊ, ᅟс̜, ⲟߋܜ); var ᴘ３ࠅ=ρ︃︍[ⲟߋܜ].ᴘ３ࠅ;"
     }
   ]
 }
