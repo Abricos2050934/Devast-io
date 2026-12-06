@@ -1,6 +1,6 @@
 {
   "reference_sha256": "389f3f8e2d5a0c0e663501b47e4b556c19ab82a1a01621d6dfe8dd9722dbbd87",
-  "reference_output_sha256": "749c8f68e356fe0700a57c80d48ba7eb8773300e9ffb45ee95c06390f6f49785",
+  "reference_output_sha256": "4be8a89d79165901323060382f4c3253856d6cbb52b39442998fb7136e569b0b",
   "patches": [
     {
       "before": "ܜ /ﾠ͠ࡅ);ﾠܙ︅.ᴏ̂９-=ܐ︋︅*(ﾠܙ︅.ᴏ̂９/ﾠ͠ࡅ); }}ﾠܙ︅[ϲ︁̅ ]=а༤̷.ο᠌ܛ(ﾠܙ︅[ﾠᄅܓ],ﾠܙ︅ [ Іᴀߓ ]+ﾠܙ︅.ᴏ２ܜ,ᴉ٧ܞ);ﾠܙ︅[ᅟ︀ᄉ]=а༤̷.ο᠌ܛ (ﾠܙ︅[аށߍ ] ,ﾠܙ︅ [ ᴇࡈ̍] +ﾠܙ︅.ᴏ̂９ ,ᴉ٧ܞ);ﾠܙ︅.ᴄᴉᴌ=Math[р̏ο] ( сߊ٠, Math[ɑ༧༢ ](ոߏ",
@@ -145,6 +145,10 @@
     {
       "before": "оᄆ٤[ᴇ３ѕ + 02] ,Ꮷ١︃,ⲣ̶̗ ) ;var ᴘ３ࠅ=ρ︃︍[ⲟߋܜ].ᴘ３ࠅ;",
       "after": "оᄆ٤[ᴇ３ѕ + 02] ,Ꮷ١︃,ⲣ̶̗ ) ; rememberMotionMapBuilding(ոι５, ᴉ︄ߊ, ᅟс̜, ⲟߋܜ); var ᴘ３ࠅ=ρ︃︍[ⲟߋܜ].ᴘ３ࠅ;"
+    },
+    {
+      "before": "function ⲥ̡ࠁ(ᴀ́༡,ѕޅᚊ ,с̉७, р༧ܔ, ᴉ̷̖,ⲣ̝ϲ)  {var ιᴉс=0X0 ;",
+      "after": "function drawMotionLandmine(descriptor, mine, offsetX, offsetY, rotation, scale) {\n  const owner = І̄︆.ⲅ̜ࡈ[ⲥ๐８];\n  if (motionBuildingOwner === null || owner !== motionBuildingOwner || mine.о̙︁ !== 0) return false;\n\n  const x = ԁ̝ᴑ + mine[ϲ︁̅] + offsetX;\n  const y = ࡀᴌ̈ + mine[аށߍ] + offsetY;\n  const sprite = descriptor.а९̀[mine[ⲥ๐８] % 3];\n  const ctx = сߏ٩;\n  ctx.save();\n  try {\n    ctx.globalAlpha = 1;\n    аࡈࡂ.ࡀ४ށ(sprite, x, y, rotation * ⲣ๘і, 0, 0, scale);\n    if (mine.ոι５ !== owner) {\n      const radius = Math.max(7, 26 * scale * ԁࡄރ);\n      const screenX = x * ԁࡄރ;\n      const screenY = y * ԁࡄރ;\n      if (screenX >= -radius && screenY >= -radius &&\n          screenX <= α１ࡉ + radius && screenY <= ⲣބᚂ + radius) {\n        ctx.beginPath();\n        ctx.arc(screenX, screenY, radius, 0, Math.PI * 2);\n        ctx.strokeStyle = \"#251118\";\n        ctx.lineWidth = 4;\n        ctx.stroke();\n        ctx.strokeStyle = \"#ff453a\";\n        ctx.lineWidth = 2;\n        ctx.stroke();\n      }\n    }\n  } finally {\n    ctx.restore();\n  }\n  return true;\n}\nfunction ⲥ̡ࠁ(ᴀ́༡,ѕޅᚊ ,с̉७, р༧ܔ, ᴉ̷̖,ⲣ̝ϲ)  { if (drawMotionLandmine(ᴀ́༡, ѕޅᚊ, с̉७, р༧ܔ, ᴉ̷̖, ⲣ̝ϲ)) return; var ιᴉс=0X0 ;"
     }
   ]
 }
