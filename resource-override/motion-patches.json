@@ -1,6 +1,6 @@
 {
   "reference_sha256": "389f3f8e2d5a0c0e663501b47e4b556c19ab82a1a01621d6dfe8dd9722dbbd87",
-  "reference_output_sha256": "4be8a89d79165901323060382f4c3253856d6cbb52b39442998fb7136e569b0b",
+  "reference_output_sha256": "d7b55383b00c7d1b14c074363779a4304cb324d66c2571a279b230cafd07a1a1",
   "patches": [
     {
       "before": "ܜ /ﾠ͠ࡅ);ﾠܙ︅.ᴏ̂９-=ܐ︋︅*(ﾠܙ︅.ᴏ̂９/ﾠ͠ࡅ); }}ﾠܙ︅[ϲ︁̅ ]=а༤̷.ο᠌ܛ(ﾠܙ︅[ﾠᄅܓ],ﾠܙ︅ [ Іᴀߓ ]+ﾠܙ︅.ᴏ２ܜ,ᴉ٧ܞ);ﾠܙ︅[ᅟ︀ᄉ]=а༤̷.ο᠌ܛ (ﾠܙ︅[аށߍ ] ,ﾠܙ︅ [ ᴇࡈ̍] +ﾠܙ︅.ᴏ̂９ ,ᴉ٧ܞ);ﾠܙ︅.ᴄᴉᴌ=Math[р̏ο] ( сߊ٠, Math[ɑ༧༢ ](ոߏ",
@@ -132,11 +132,11 @@
     },
     {
       "before": "function ѕᄁᄇ(ﾠܙ︅,ոι５ ,ᅟс̜,ᴉ︄ߊ,ⲟߋܜ , с̉७",
-      "after": "let motionBuildingOwner = null;\nconst motionMapBuildings = new Map();\n\nfunction resetMotionMapBuildings(owner) {\n  motionBuildingOwner = Number.isInteger(owner) && owner > 0 ? owner : null;\n  motionMapBuildings.clear();\n}\n\nfunction rememberMotionMapBuilding(owner, id, generation, type) {\n  if (owner !== motionBuildingOwner) return;\n  const previous = motionMapBuildings.get(id);\n  if (previous?.generation === generation && previous.type === type) return;\n  if (type === ᅟߓߑ || type === ᴀ༡ߋ || type === ࡀܜ̞ || type === ᅟࡄމ) {\n    motionMapBuildings.set(id, { generation, type });\n  } else if (previous) {\n    motionMapBuildings.delete(id);\n  }\n}\n\nfunction forgetDestroyedMotionMapBuilding(owner, id, generation, type) {\n  if (owner !== motionBuildingOwner) return;\n  const previous = motionMapBuildings.get(id);\n  if (previous?.generation === generation && previous.type === type) motionMapBuildings.delete(id);\n}\n\nfunction ѕᄁᄇ(ﾠܙ︅,ոι５ ,ᅟс̜,ᴉ︄ߊ,ⲟߋܜ , с̉७"
+      "after": "let motionBuildingOwner = null;\nconst motionMapBuildings = new Map();\n\nfunction resetMotionMapBuildings(owner) {\n  motionBuildingOwner = Number.isInteger(owner) && owner > 0 ? owner : null;\n  motionMapBuildings.clear();\n}\n\nfunction rememberMotionMapBuilding(owner, id, generation, type) {\n  if (owner !== motionBuildingOwner) return;\n  const previous = motionMapBuildings.get(id);\n  if (previous?.generation === generation && previous.type === type) return;\n  if (type === ᅟߓߑ || type === ᴀ༡ߋ || type === ࡀܜ̞ || type === ᅟࡄމ) {\n    motionMapBuildings.set(id, { generation, type });\n  } else if (previous) {\n    motionMapBuildings.delete(id);\n  }\n}\n\nfunction forgetDestroyedMotionMapBuilding(owner, id, generation, type) {\n  if (owner !== motionBuildingOwner) return;\n  const previous = motionMapBuildings.get(id);\n  if (previous?.generation === generation && previous.type === type) motionMapBuildings.delete(id);\n}\n\nfunction preloadMotionTeslaArmor() {\n  const teslaArmorIndex = 15;\n  for (const palette of [ρ︃︍, ι༢ࡈ]) {\n    const armor = palette[ᴎ٣‌]?.ᴄᚄᴇ?.[teslaArmorIndex];\n    for (const sprite of [armor?.head, armor?.ⲅ̄ⲟ, armor?.ᴏᴘ̂]) {\n      if (sprite?.εᏧ̈?.І̃މ === 0) {\n        sprite.εᏧ̈ = аࡈࡂ.ᴀ１٠(sprite.src, sprite.εᏧ̈);\n      }\n    }\n  }\n}\n\nfunction ѕᄁᄇ(ﾠܙ︅,ոι５ ,ᅟс̜,ᴉ︄ߊ,ⲟߋܜ , с̉७"
     },
     {
       "before": "І̄︆.ⲅ̜ࡈ[ ㅤ๐︅] = оᄆ٤[оᚂᄂ ];var іᴇ२=new Uint16Array (ε༩༥);",
-      "after": "І̄︆.ⲅ̜ࡈ[ ㅤ๐︅] = оᄆ٤[оᚂᄂ ]; resetMotionMapBuildings(І̄︆.ⲅ̜ࡈ[ㅤ๐︅]); var іᴇ२=new Uint16Array (ε༩༥);"
+      "after": "І̄︆.ⲅ̜ࡈ[ ㅤ๐︅] = оᄆ٤[оᚂᄂ ]; resetMotionMapBuildings(І̄︆.ⲅ̜ࡈ[ㅤ๐︅]); preloadMotionTeslaArmor(); var іᴇ२=new Uint16Array (ε༩༥);"
     },
     {
       "before": "if(00===Ꮷ١︃){ ᴌрމ[ϲ̂ߌ](ոι５,ᴉ︄ߊ,ᅟс̜ ,ⲟߋܜ,о༨̇);continue;}",
@@ -149,6 +149,10 @@
     {
       "before": "function ⲥ̡ࠁ(ᴀ́༡,ѕޅᚊ ,с̉७, р༧ܔ, ᴉ̷̖,ⲣ̝ϲ)  {var ιᴉс=0X0 ;",
       "after": "function drawMotionLandmine(descriptor, mine, offsetX, offsetY, rotation, scale) {\n  const owner = І̄︆.ⲅ̜ࡈ[ⲥ๐８];\n  if (motionBuildingOwner === null || owner !== motionBuildingOwner || mine.о̙︁ !== 0) return false;\n\n  const x = ԁ̝ᴑ + mine[ϲ︁̅] + offsetX;\n  const y = ࡀᴌ̈ + mine[аށߍ] + offsetY;\n  const sprite = descriptor.а९̀[mine[ⲥ๐８] % 3];\n  const ctx = сߏ٩;\n  ctx.save();\n  try {\n    ctx.globalAlpha = 1;\n    аࡈࡂ.ࡀ४ށ(sprite, x, y, rotation * ⲣ๘і, 0, 0, scale);\n    if (mine.ոι５ !== owner) {\n      const radius = Math.max(7, 26 * scale * ԁࡄރ);\n      const screenX = x * ԁࡄރ;\n      const screenY = y * ԁࡄރ;\n      if (screenX >= -radius && screenY >= -radius &&\n          screenX <= α１ࡉ + radius && screenY <= ⲣބᚂ + radius) {\n        ctx.beginPath();\n        ctx.arc(screenX, screenY, radius, 0, Math.PI * 2);\n        ctx.strokeStyle = \"#251118\";\n        ctx.lineWidth = 4;\n        ctx.stroke();\n        ctx.strokeStyle = \"#ff453a\";\n        ctx.lineWidth = 2;\n        ctx.stroke();\n      }\n    }\n  } finally {\n    ctx.restore();\n  }\n  return true;\n}\nfunction ⲥ̡ࠁ(ᴀ́༡,ѕޅᚊ ,с̉७, р༧ܔ, ᴉ̷̖,ⲣ̝ϲ)  { if (drawMotionLandmine(ᴀ́༡, ѕޅᚊ, с̉७, р༧ܔ, ᴉ̷̖, ⲣ̝ϲ)) return; var ιᴉс=0X0 ;"
+    },
+    {
+      "before": "else if(ѕޅᚊ.ɑѕѕ<0x1F4) {var Іࡅ༥=Math [ᴀ༤ࠃ](0x1,а༤̷.ⲟɑހ.аᴎᴇ(ѕޅᚊ.ɑѕѕ/0764)); сߏ٩[ᴌ︀о ] =Іࡅ༥;}",
+      "after": "else if (ѕޅᚊ.ɑѕѕ < 500) { сߏ٩[ᴌ︀о] = 1; }"
     }
   ]
 }
