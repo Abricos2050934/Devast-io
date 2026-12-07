@@ -24,3 +24,14 @@ test('unreviewed compound assignment forms still stop the signature port',()=>{
  const old=analyze(fixture());
  assert.throws(()=>surfaceOperations(old,analyze(fixture('flag*=nativeDelta();')),reviewed),/changed|ambiguous/);
 });
+
+test('native XOR-assignment writers retain their expression during signature port',()=>{
+ const old=analyze(fixture()),source=fixture('flag^=(nativeDelta()&255);'),cur=analyze(source);
+ const result=surfaceOperations(old,cur,reviewed);
+ assert.equal(result.operations.length,3);
+ let output=source;
+ for(const op of result.operations)output=output.replace(op.before,op.after);
+ assert.ok(output.includes('flag^=(nativeDelta()&255);'));
+ assert.equal(output.split('return false?0:x;').length,4);
+ assert.throws(()=>surfaceOperations(old,analyze(fixture('flag^=nativeDelta();','consume(flag);')),reviewed),/changed|ambiguous/);
+});
