@@ -1,4 +1,4 @@
-// Standalone input/selection with the exact prediction source used by the Rust build.
+// Standalone input/selection with an independent, explicitly timestamped engine.
 (async () => {
   'use strict';
   globalThis.__standaloneVisualAim?.dispose();
@@ -7,24 +7,21 @@
   const config = Object.freeze({key:'Space', interval:20, acquireRadius:36});
   const settings = Object.freeze(/*__PREDICTION_SETTINGS__*/);
   const createPrediction = /*__PREDICTION_FACTORY__*/;
-  let predictionClock=0, afterSequence=0, feedEpoch=null, fallbackAt=-Infinity;
+  let afterSequence=0, feedEpoch=null, fallbackAt=-Infinity;
   const inactivePlayers=new Set(),serverObservedIds=new Set();
-  const predictor=createPrediction(settings,()=>predictionClock);
+  const predictor=createPrediction(settings);
   if (globalThis[bootKey] !== owner) return;
   function acceptObservation(row,meta){
     if(row.sequence<=afterSequence)return;
-    if(feedEpoch!==meta.feedEpoch){predictor.reset();inactivePlayers.clear();serverObservedIds.clear();feedEpoch=meta.feedEpoch;}
-    const previousClock=predictionClock;predictionClock=row.at;
-    try{
+    if(feedEpoch!==meta.feedEpoch){predictor.clearSession();inactivePlayers.clear();serverObservedIds.clear();feedEpoch=meta.feedEpoch;}
       if(row.type===0){
         if(row.active){inactivePlayers.delete(row.id);serverObservedIds.add(row.id);}else{inactivePlayers.add(row.id);serverObservedIds.delete(row.id);}
-        predictor.track('p:'+row.id,row.x,row.y,row.active,{generation:row.generation,weapon:row.weapon});
+        predictor.observe('p:'+row.id,{x:row.x,y:row.y,time:row.at,alive:row.active,generation:row.generation,weapon:row.weapon});
       }else if(row.type===2&&row.active&&row.id===meta.ownId){
-        const self=predictor.motion('p:'+meta.ownId);
-        if(self)predictor.projectile(row.id+':'+row.generation+':'+row.entityId,self.weapon,(row.state>>>8)*10,meta.profiles?.[self.weapon]?.speed||0);
+        const self=predictor.snapshot('p:'+meta.ownId,row.at);
+        if(self)predictor.calibrate({key:row.id+':'+row.generation+':'+row.entityId,weapon:self.weapon,speed:(row.state>>>8)*10,nominal:meta.profiles?.[self.weapon]?.speed||0,time:row.at});
       }
       afterSequence=row.sequence;
-    }finally{predictionClock=previousClock;}
   }
   const observationOwner=(row,meta)=>{if(globalThis[bootKey]===owner)acceptObservation(row,meta);};
   globalThis.__standaloneAimOnObservation=observationOwner;
@@ -136,26 +133,25 @@
       const solveAt=Math.max(at,performance.now());
       const serverFeed=Array.isArray(native.observations);
       if(serverFeed){
-        if(feedEpoch!==native.feedEpoch){predictor.reset();inactivePlayers.clear();serverObservedIds.clear();feedEpoch=native.feedEpoch;}
+        if(feedEpoch!==native.feedEpoch){predictor.clearSession();inactivePlayers.clear();serverObservedIds.clear();feedEpoch=native.feedEpoch;}
         for(const row of native.observations)acceptObservation(row,native);
         afterSequence=Math.max(afterSequence,native.packetSequence);
       }else{
         const observedAt=Number.isFinite(native.at)?Math.min(solveAt,native.at):solveAt;
         if(observedAt>fallbackAt){
-          predictionClock=observedAt;fallbackAt=observedAt;
-          predictor.track('p:'+ownId,native.ownX,native.ownY,true,{weapon:native.weapon});
-          for(const p of native.players)predictor.track('p:'+p.id,p.x,p.y,true,{generation:p.generation});
+          fallbackAt=observedAt;
+          predictor.observe('p:'+ownId,{x:native.ownX,y:native.ownY,time:observedAt,alive:true,weapon:native.weapon});
+          for(const p of native.players)predictor.observe('p:'+p.id,{x:p.x,y:p.y,time:observedAt,alive:true,generation:p.generation});
         }
       }
-      predictionClock=solveAt;
       function retain(id,actor){
         if(inactivePlayers.has(id))return null;
-        let motion=predictor.motion('p:'+id);
+        let motion=predictor.snapshot('p:'+id,solveAt);
         if(!motion&&serverFeed&&solveAt-native.lastReceiveAt<=750){
           const last=native.serverPlayers?.find(p=>p.id===id);
-          if(last&&(id===ownId||!actor||last.generation===actor.generation))predictor.track('p:'+id,last.x,last.y,true,{generation:last.generation,weapon:last.weapon});
-          else if(!last&&actor)predictor.track('p:'+id,actor.x,actor.y,true,{generation:actor.generation,weapon:id===ownId?native.weapon:undefined});
-          motion=predictor.motion('p:'+id);
+          if(last&&(id===ownId||!actor||last.generation===actor.generation))predictor.observe('p:'+id,{x:last.x,y:last.y,time:solveAt,alive:true,generation:last.generation,weapon:last.weapon});
+          else if(!last&&actor)predictor.observe('p:'+id,{x:actor.x,y:actor.y,time:solveAt,alive:true,generation:actor.generation,weapon:id===ownId?native.weapon:undefined});
+          motion=predictor.snapshot('p:'+id,solveAt);
         }
         return motion;
       }
@@ -186,7 +182,7 @@
       const weapon=selfMotion?.weapon??native.weapon;
       const profile=native.profiles?.[weapon]||{speed:native.speed,range:native.range};
       const projectile=Number.isFinite(profile.speed)&&profile.speed>0&&Number.isFinite(profile.range)&&profile.range>0;
-      const solution=projectile?predictor.resolve('p:'+ownId,'p:'+target.id,profile):null;
+      const solution=projectile?predictor.aim({shooter:'p:'+ownId,target:'p:'+target.id,profile,time:solveAt}):null;
       if(projectile&&!solution?.valid){
         status=solution?.status||'stale-position';clearCommand();drawGuides(rect,measured,measured,origin,origin);return;
       }

@@ -26,12 +26,12 @@ function build({compatibility=false}={}) {
   const name=compatibility?'Devast-io-Aim-Session-Candidate.json':'Devast-io-Aim-Restored.json';
   fs.writeFileSync(path.join(out,'client.js'),client);
   fs.writeFileSync(path.join(out,name),JSON.stringify(override,null,2)+'\n');
-  const report={version:'0.9.0-rust-prediction-source',status:compatibility?'candidate; live survival not yet verified':'restored; live survival not yet verified',
+  const report={version:'0.10.0-independent-engine',status:compatibility?'candidate; live survival not yet verified':'restored; live survival not yet verified',
     original_sha256:sha(original),client_sha256:sha(client),file_sha256:sha(fs.readFileSync(path.join(out,name))),client_bytes:client.length,
     original_recovered_byte_identical:true,native_patches:patches.map(p=>({id:p.id,original_offset:p.original_offset,inserted_chars:p.text.length,sha256:sha(p.text)})),
     prediction_core_sha256:sha(fs.readFileSync(path.join(root,'prediction-core.js'))),signature_compatibility:compatibility,
     packing:{parts:files.length-1,max_redirect_bytes:Math.max(...files.map(f=>4*Math.ceil(Buffer.byteLength(f)/3)+60)),inflater:'pako 1.0.11',inflater_sha256:sha(inflater)},
-    restoration:'Pinned native game with recoverable insertions. Prediction source intentionally shared with the Rust build; input and observations are standalone.'};
+    restoration:'Pinned native game with recoverable insertions. Independent timestamped trajectory engine with standalone native observation and input hooks.'};
   fs.writeFileSync(path.join(out,'build.json'),JSON.stringify(report,null,2)+'\n');
   return {out,name,report};
 }

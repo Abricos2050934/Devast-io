@@ -3,7 +3,7 @@ const root=__dirname;
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium';assert.ok(['chromium','firefox'].includes(name));
  const browser=await (name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
- const report={status:'failed',browser:name,browserVersion:browser.version(),mode:'real shared predictor and canvas; synthetic world/camera; no live game server',cases:[]};
+ const report={status:'failed',browser:name,browserVersion:browser.version(),mode:'real independent predictor and canvas; synthetic world/camera; no live game server',cases:[]};
  try{
   for(const dpr of[1,2]){
    const context=await browser.newContext({viewport:{width:640,height:400},deviceScaleFactor:dpr}),page=await context.newPage();
@@ -15,7 +15,7 @@ const root=__dirname;
     globalThis.__standaloneAimSetVector=()=>{};
     globalThis.__standaloneAimSyncAngle=(x,y)=>{state.angle=Math.atan2(y,x);return state.angle};canvas.addEventListener('mousemove',()=>state.moves++);
     function draw(){
-     const now=performance.now();if(state.moving)state.ownX+=(now-state.last)*0.1;state.last=now;
+     const now=performance.now();if(state.moving)state.ownX=1000+60*Math.sin((now-state.motionStart)/1000);state.last=now;
      ctx.fillStyle='#38513d';ctx.fillRect(0,0,640,400);
      const x=Math.round(state.targetX+320-state.ownX),y=160;
      for(let row=-4;row<=4;row++)for(let col=-4;col<=4;col++){const v=((row+4)*31+(col+4)*73)%256;ctx.fillStyle=`rgb(${v},${255-v},${(v*3)%256})`;ctx.fillRect(x+col,y+row,1,1)}
@@ -28,7 +28,7 @@ const root=__dirname;
    await page.evaluate(()=>{fixture.active=true;fixture.last=performance.now()});
    await page.keyboard.press('Space');
    await page.waitForFunction(()=>__standaloneVisualAim.shot&&__standaloneVisualAim.status==='tracking');
-   await page.evaluate(()=>{fixture.moving=true;fixture.last=performance.now()});
+   await page.evaluate(()=>{fixture.moving=true;fixture.last=performance.now();fixture.motionStart=fixture.last});
    await page.waitForTimeout(1000);
    const observed=await page.evaluate(()=>({enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error,shot:__standaloneVisualAim.shot,ownX:fixture.ownX,moves:fixture.moves,overlays:[...document.querySelectorAll('[data-visual-aim-guides]')].map(e=>({width:e.width,height:e.height,bg:getComputedStyle(e).backgroundColor,pointer:getComputedStyle(e).pointerEvents}))}));
    report.observed=observed;

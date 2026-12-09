@@ -1,11 +1,11 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto'),assert=require('assert/strict');
 const root=__dirname,bytes=fs.readFileSync(path.join(root,'prediction-core.js')),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),golden=JSON.parse(fs.readFileSync(path.join(root,'tests/rust-golden.json')));
-assert.equal(sha(bytes),golden.prediction_core_sha256,'Rebuild the Rust reference before accepting a new prediction source');
+assert.notEqual(sha(bytes),golden.prediction_core_sha256,'Standalone implementation must differ from the frozen Rust source');
 const context=vm.createContext({});vm.runInContext(bytes.toString(),context);const models=new Set();let worst=0;
 for(const scene of golden.cases){
- let now=0;const engine=context.__createBallisticAim({...scene.settings},()=>now);
- for(const event of scene.events){now=event.at;engine.track(event.id,event.x,event.y,true,event.meta);}
- now=scene.at;const actual=engine.resolve('self','target',scene.profile),expected=scene.expected;
+ const engine=context.createStandaloneTrajectoryEngine({...scene.settings});
+ for(const event of scene.events)engine.observe(event.id,{x:event.x,y:event.y,time:event.at,alive:true,...event.meta});
+ const actual=engine.aim({shooter:'self',target:'target',profile:scene.profile,time:scene.at}),expected=scene.expected;
  assert.equal(actual.valid,expected.valid,scene.name);assert.equal(actual.status,expected.status,scene.name);assert.equal(actual.motionModel,expected.motionModel,scene.name);
  if(actual.valid){models.add(actual.motionModel);for(const field of ['x','y','ox','oy','angle','flight','speed']){const error=Math.abs(actual[field]-expected[field]);worst=Math.max(worst,error);assert.ok(error<1e-7,scene.name+' '+field+': '+error);}}
 }

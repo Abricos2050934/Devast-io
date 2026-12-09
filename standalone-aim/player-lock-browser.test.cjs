@@ -3,7 +3,7 @@ const root=__dirname;
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium';
  const browser=await(name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
- const report={status:'failed',browser:name,browserVersion:browser.version(),mode:'actual controller/shared prediction source; simulated players and ballistics, no live server',controller_sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'controller.js'))).digest('hex'),prediction_core_sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'prediction-core.js'))).digest('hex'),payload_sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'dist/standalone-visual-aim.user.js'))).digest('hex'),cases:[]};
+ const report={status:'failed',browser:name,browserVersion:browser.version(),mode:'actual controller/independent trajectory engine; simulated players and ballistics, no live server',controller_sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'controller.js'))).digest('hex'),prediction_core_sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'prediction-core.js'))).digest('hex'),payload_sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'dist/standalone-visual-aim.user.js'))).digest('hex'),cases:[]};
  try{
   for(const dpr of[1,2]){
    const context=await browser.newContext({viewport:{width:800,height:500},deviceScaleFactor:dpr}),page=await context.newPage();

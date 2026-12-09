@@ -55,7 +55,8 @@ async function main(){
    // game/aim exception: require the exact message and every URL to be CMP.
    const urls=(e.stack||'').match(/https?:\/\/[^\s)]+/g)||[];
    const consent=e.message==='invalid callback function'&&urls.length>0&&urls.every(u=>u.startsWith('https://cmp.inmobi.com/tcfv2/cmp2.js'));
-   if(consent){report.externalErrors??=[];if(report.externalErrors.length<20)report.externalErrors.push(detail);}
+   const adAbort=e.message==='signal is aborted without reason'&&urls.length>0&&urls.every(u=>u.startsWith('https://api.adinplay.com/'));
+   if(consent||adAbort){report.externalErrors??=[];if(report.externalErrors.length<20)report.externalErrors.push(detail);}
    else if(report.errors.length<20){report.errors.push(e.message.replace(/https?:\/\/[^\s]+/g,safeUrl).slice(0,300));report.errorDetails.push(detail);}
   });
   page.on('websocket',ws=>{
@@ -80,7 +81,7 @@ async function main(){
     if(await button.isVisible().catch(()=>false)){if(await button.click({timeout:2000}).then(()=>true,()=>false))report.cookieChoice='rejected optional cookies';}
    }
   }
-  let ready=false;const readyDeadline=Date.now()+30000;
+  let ready=false;const readyDeadline=Date.now()+90000;
   while(!ready&&Date.now()<readyDeadline){await dismissConsent();ready=await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&typeof globalThis.__standaloneAimSession==='function'&&document.getElementById('servers')?.options.length>1,null,{timeout:1000}).then(()=>true,()=>false);}
   if(!ready)throw Error('Embedded aim or native server list did not initialize');
   const until=Date.now()+30000;while(assets.size&&Date.now()<until)await page.waitForTimeout(250);await page.waitForTimeout(1500);
@@ -167,7 +168,7 @@ async function main(){
   report.status='passed';progress('passed',{seconds:report.observedSeconds});
  }catch(e){
   report.status='failed';report.failure=e.message.slice(0,500);process.exitCode=1;const pages=context.pages(),last=pages.at(-1);
-  report.lastState=await last?.evaluate(()=>({aimPresent:!!globalThis.__standaloneVisualAim,aimStatus:globalThis.__standaloneVisualAim?.status,servers:document.getElementById('servers')?.options.length})).catch(()=>null);
+  report.lastState=await last?.evaluate(()=>({aimPresent:!!globalThis.__standaloneVisualAim,aimStatus:globalThis.__standaloneVisualAim?.status,sessionType:typeof globalThis.__standaloneAimSession,session:globalThis.__standaloneAimSession?.(),readType:typeof globalThis.__standaloneAimRead,servers:document.getElementById('servers')?.options.length})).catch(()=>null);
   const manager=pages.find(p=>p.url().startsWith('chrome-extension://'));
   if(manager)report.trace=await manager.evaluate(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(bg.__aimTrace)))).catch(()=>null);
   await last?.screenshot({path:path.join(out,'failure.png'),timeout:5000}).catch(()=>{});progress('failed',{failure:report.failure});

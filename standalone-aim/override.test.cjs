@@ -18,7 +18,7 @@ for(const [folder,name]of[['resource-override','Devast-io-Aim-Restored.json'],['
     }
     const source=JSON.parse(fs.readFileSync(path.join(root,'game/source.json')));
     assert.equal(code,client+'\n//# sourceURL='+source.script_url);assert.equal(scope.__standaloneAimPacked,undefined);assert.equal(scope.pako,undefined);
-    assert.ok(client.includes('function __createBallisticAim'));assert.ok(!client.includes('/*__PREDICTION_FACTORY__*/'));
+    assert.ok(client.includes('function createStandaloneTrajectoryEngine'));assert.ok(!client.includes('function __createBallisticAim'));assert.ok(!client.includes('/*__PREDICTION_FACTORY__*/'));
   });
   test(folder+': every byte of native game can be recovered after removing insertions',()=>{
     let recovered=client.slice(0,original.length+build.native_patches.reduce((s,p)=>s+p.inserted_chars,0));

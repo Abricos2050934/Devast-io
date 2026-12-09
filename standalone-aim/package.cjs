@@ -8,6 +8,8 @@ const lockCheck=JSON.parse(fs.readFileSync(path.join(dist,'player-lock-verificat
 if(lockCheck.status!=='passed'||lockCheck.controller_sha256!==sha(fs.readFileSync(path.join(root,'controller.js')))||lockCheck.prediction_core_sha256!==sha(fs.readFileSync(path.join(root,'prediction-core.js'))))throw Error('Missing matching player-lock regression');
 const predictionCheck=JSON.parse(fs.readFileSync(path.join(dist,'prediction-verification.json')));
 if(predictionCheck.settings_sha256!==sha(fs.readFileSync(path.join(root,'prediction-settings.json')))||predictionCheck.status!=='passed'||predictionCheck.prediction_core_sha256!==sha(fs.readFileSync(path.join(root,'prediction-core.js'))))throw Error('Missing matching prediction regression');
+const independenceCheck=JSON.parse(fs.readFileSync(path.join(dist,'comparison.json')));
+if(independenceCheck.status!=='passed'||independenceCheck.reference_matches||independenceCheck.prediction_shared_intentionally||independenceCheck.prediction_core_sha256!==predictionCheck.prediction_core_sha256)throw Error('Missing independent-engine integration audit');
 for(const browser of ['chromium','firefox']){
  const check=JSON.parse(fs.readFileSync(path.join(dist,'prediction-browser-'+browser+'.json')));
  if(check.status!=='passed'||check.payload_sha256!==sha(fs.readFileSync(path.join(dist,'standalone-visual-aim.user.js')))||check.controller_sha256!==lockCheck.controller_sha256||check.prediction_core_sha256!==lockCheck.prediction_core_sha256)throw Error('Missing matching prediction browser regression: '+browser);
@@ -20,7 +22,7 @@ for(const name of aliases)fs.copyFileSync(final,path.join(dist,'resource-overrid
 const files=[];
 function collect(dir){for(const item of fs.readdirSync(dir,{withFileTypes:true})){if(['dist','target','node_modules'].includes(item.name))continue;const full=path.join(dir,item.name);if(item.isDirectory())collect(full);else if(item.name!=='original.js'&&item.name!=='RESTORATION-MANIFEST.json')files.push({path:path.relative(root,full),bytes:fs.statSync(full).size,sha256:sha(fs.readFileSync(full))});}}
 collect(root);
-const manifest={version:'0.9.0-rust-prediction-source',created_at:new Date().toISOString(),derivation:'Shared prediction source verified against actual Rust/WebAssembly; standalone selection, observation and input integration.',
+const manifest={version:'0.10.0-independent-engine',created_at:new Date().toISOString(),derivation:'Independent trajectory implementation checked against frozen Rust/WebAssembly results; standalone timestamped observation, selection and input integration.',
   source_files:files,distribution_sha256:sha(fs.readFileSync(final)),client_sha256:sha(fs.readFileSync(path.join(dist,'session-candidate/client.js'))),legacy_json_aliases:aliases,
   live:{report:path.relative(root,path.join(verified.dir,'report.json')),seconds:verified.report.observedSeconds,server:verified.report.sockets.find(s=>s.host.endsWith('.devast.io'))?.host,same_socket:true,same_own_id:true,exact_json_verified:true},
   limits:'Live test establishes connection lifetime and Space switching in one guest session, not hit accuracy or immunity to server restrictions.'};

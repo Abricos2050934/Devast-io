@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=__dirname,sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium',browser=await(name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
- const report={status:'failed',browser:name,mode:'real controller/shared prediction source; deterministic clock, synthetic spear scene; no server hit-rate claim',controller_sha256:sha(fs.readFileSync(path.join(root,'controller.js'))),prediction_core_sha256:sha(fs.readFileSync(path.join(root,'prediction-core.js'))),payload_sha256:sha(fs.readFileSync(path.join(root,'dist/standalone-visual-aim.user.js')))};
+ const report={status:'failed',browser:name,mode:'real controller/independent trajectory engine; deterministic clock, synthetic spear scene; no server hit-rate claim',controller_sha256:sha(fs.readFileSync(path.join(root,'controller.js'))),prediction_core_sha256:sha(fs.readFileSync(path.join(root,'prediction-core.js'))),payload_sha256:sha(fs.readFileSync(path.join(root,'dist/standalone-visual-aim.user.js')))};
  try{
   const page=await browser.newPage({viewport:{width:640,height:400}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.setContent('<style>body{margin:0}canvas{display:block;width:640px;height:400px}</style><canvas id="can" width="640" height="400"></canvas>');
