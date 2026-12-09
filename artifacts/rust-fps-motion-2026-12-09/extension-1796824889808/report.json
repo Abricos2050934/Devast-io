@@ -1,0 +1,1047 @@
+{
+  "status": "failed",
+  "mode": "actual Resource Override; official homepage; optional routes replace only GitHub update responses",
+  "errors": [
+    {
+      "message": "Cannot read properties of undefined (reading 'coreConfig')",
+      "stack": "Uncaught TypeError: Cannot read properties of undefined (reading 'coreConfig')\n    at e (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at n (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at n (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)"
+    },
+    {
+      "message": "Cannot read properties of undefined (reading 'coreConfig')",
+      "stack": "Uncaught TypeError: Cannot read properties of undefined (reading 'coreConfig')\n    at e (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at n (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at n (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)"
+    }
+  ],
+  "externalErrors": [],
+  "sockets": [
+    {
+      "host": "127.0.0.1",
+      "closed": true,
+      "received": 0,
+      "sent": 0
+    },
+    {
+      "host": "losangeles3.devast.io",
+      "closed": false,
+      "received": 342,
+      "sent": 3
+    }
+  ],
+  "samples": [
+    {
+      "elapsed": 1.048,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 111.25,
+        "p95GapMs": 250,
+        "fpsEstimate": 9,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 2.247,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 111.38,
+        "p95GapMs": 216.7,
+        "fpsEstimate": 9,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 3.336,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 111.94,
+        "p95GapMs": 216.7,
+        "fpsEstimate": 9,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 4.837,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 116.66,
+        "p95GapMs": 250.1,
+        "fpsEstimate": 9,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 5.973,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 130.55,
+        "p95GapMs": 333.3,
+        "fpsEstimate": 8,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 7.04,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 133.75,
+        "p95GapMs": 333.3,
+        "fpsEstimate": 7,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 8.129,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 87.36,
+        "p95GapMs": 216.6,
+        "fpsEstimate": 11,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 9.145,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 89.86,
+        "p95GapMs": 216.6,
+        "fpsEstimate": 11,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 10.155,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 72.08,
+        "p95GapMs": 150,
+        "fpsEstimate": 14,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 11.163,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 64.03,
+        "p95GapMs": 133.3,
+        "fpsEstimate": 16,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 12.198,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 41.8,
+        "p95GapMs": 83.4,
+        "fpsEstimate": 24,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 13.263,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 42.08,
+        "p95GapMs": 100,
+        "fpsEstimate": 24,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 14.283,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 42.5,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 24,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 15.335,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 40.14,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 25,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 16.356,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 40.83,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 24,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 17.374,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 40.83,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 24,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 18.435,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 36.11,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 28,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 19.469,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 36.53,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 27,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 20.483,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 35,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 29,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 21.526,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 33.47,
+        "p95GapMs": 83.2,
+        "fpsEstimate": 30,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 22.548,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 32.92,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 30,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 23.57,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 28.89,
+        "p95GapMs": 50,
+        "fpsEstimate": 35,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 24.636,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 26.67,
+        "p95GapMs": 50,
+        "fpsEstimate": 38,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 25.648,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 28.75,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 35,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 26.667,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 28.05,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 36,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 27.679,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 29.03,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 34,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 28.768,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 29.72,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 34,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 29.837,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 31.39,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 32,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 30.884,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 35,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 29,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 32.054,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 39.86,
+        "p95GapMs": 99.9,
+        "fpsEstimate": 25,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 33.093,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 47.22,
+        "p95GapMs": 116.6,
+        "fpsEstimate": 21,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 34.131,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 48.61,
+        "p95GapMs": 116.6,
+        "fpsEstimate": 21,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 35.162,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 49.58,
+        "p95GapMs": 100.1,
+        "fpsEstimate": 20,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 36.196,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 47.08,
+        "p95GapMs": 100.1,
+        "fpsEstimate": 21,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 37.236,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 41.67,
+        "p95GapMs": 100,
+        "fpsEstimate": 24,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 38.249,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 37.91,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 26,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 39.296,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 39.3,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 25,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 40.348,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 37.78,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 26,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 41.362,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 37.92,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 26,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 42.38,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 35.97,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 28,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 43.472,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 34.86,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 29,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 44.489,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 33.19,
+        "p95GapMs": 66.8,
+        "fpsEstimate": 30,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 45.545,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 32.64,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 31,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 46.58,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 32.22,
+        "p95GapMs": 66.6,
+        "fpsEstimate": 31,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 47.65,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 33.19,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 30,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 48.672,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 37.64,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 27,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 49.743,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 39.58,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 25,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 50.839,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 38.19,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 26,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 51.871,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 32.92,
+        "p95GapMs": 83.2,
+        "fpsEstimate": 30,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 52.898,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 30.28,
+        "p95GapMs": 66.6,
+        "fpsEstimate": 33,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 53.939,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 30.28,
+        "p95GapMs": 66.6,
+        "fpsEstimate": 33,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 54.948,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 31.11,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 32,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 55.974,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 32.36,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 31,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 57.044,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 33.47,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 30,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 58.076,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 32.5,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 31,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 59.096,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 35.97,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 28,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 60.137,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 37.08,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 27,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 61.151,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 36.67,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 27,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 62.182,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 37.08,
+        "p95GapMs": 66.7,
+        "fpsEstimate": 27,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 63.231,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 35.14,
+        "p95GapMs": 66.6,
+        "fpsEstimate": 28,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 64.36,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 33.47,
+        "p95GapMs": 66.6,
+        "fpsEstimate": 30,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 65.372,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 34.72,
+        "p95GapMs": 66.6,
+        "fpsEstimate": 29,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 66.387,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 33.47,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 30,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 67.432,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 34.3,
+        "p95GapMs": 50.1,
+        "fpsEstimate": 29,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 68.487,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 37.5,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 27,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 69.539,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 39.17,
+        "p95GapMs": 83.3,
+        "fpsEstimate": 26,
+        "hidden": false
+      }
+    },
+    {
+      "elapsed": 70.567,
+      "state": 1,
+      "socket": 1,
+      "ended": false,
+      "errors": 0,
+      "motion": "applied",
+      "fps": {
+        "samples": 120,
+        "meanGapMs": 40.83,
+        "p95GapMs": 83.4,
+        "fpsEstimate": 24,
+        "hidden": false
+      }
+    }
+  ],
+  "extension": {
+    "version": "1.3.2"
+  },
+  "loaded": {
+    "backend": "Rust/WebAssembly",
+    "wasm": "64740f666f1165b346f94ee50680130d5e468f1f45adf1c83863ed12e189688c",
+    "motion": "applied"
+  },
+  "observedSeconds": 70.567,
+  "sameSocket": true,
+  "failure": "Page exceptions were observed"
+}

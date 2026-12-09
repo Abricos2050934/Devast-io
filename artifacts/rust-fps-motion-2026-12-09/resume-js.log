@@ -1,0 +1,48 @@
+Resuming npm test with all earlier byte-matched proofs retained
+Traceback (most recent call last):
+  File "/workspace/Devast-io-rust-fps/artifacts/rust-fps-motion-2026-12-09/resume-js-verification.py", line 24, in <module>
+    u.run(['npm','test'],ROOT,work/'regression.log',timeout=1200)
+  File "/workspace/Devast-io-rust-fps/tools/update_client.py", line 182, in run
+    raise UpdateError('Command failed: ' + ' '.join(command[:2]) + '\n' + tail)
+update_client.UpdateError: Command failed: npm test
+ests:
+
+test at tests/private-updates.test.cjs:1:1
+✖ tests/private-updates.test.cjs (58.468295ms)
+  'test failed'
+
+test at tests/published-typescript.test.cjs:7:1
+✖ published mod preserves every function and every emitted byte, including native game and loader (3.098623ms)
+  Error: ENOENT: no such file or directory, open '/workspace/Devast-io-rust-fps/published-mod/source.json'
+      at Object.readFileSync (node:fs:483:20)
+      at read (/workspace/Devast-io-rust-fps/tools/build_published_mod.cjs:45:22)
+      at build (/workspace/Devast-io-rust-fps/tools/build_published_mod.cjs:46:28)
+      at TestContext.<anonymous> (/workspace/Devast-io-rust-fps/tests/published-typescript.test.cjs:8:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/workspace/Devast-io-rust-fps/published-mod/source.json'
+  }
+
+test at tests/published-typescript.test.cjs:25:1
+✖ type errors, suppressed checks, changed runtime and missing functions leave existing output untouched (2.527375ms)
+  Error: ENOENT: no such file or directory, lstat 'published-mod'
+      at cpSyncFn (node:internal/fs/cp/cp-sync:56:13)
+      at Object.cpSync (node:fs:3252:3)
+      at TestContext.<anonymous> (/workspace/Devast-io-rust-fps/tests/published-typescript.test.cjs:28:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: 'published-mod'
+  }
+

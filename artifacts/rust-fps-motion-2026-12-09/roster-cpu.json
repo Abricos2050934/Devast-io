@@ -1,0 +1,41 @@
+{
+  "scope": "actual Rust overlay and roster with all metadata present; CPU replay only, not device/GPU FPS",
+  "rows": [
+    {
+      "dir": "/tmp/rust-fps-baseline",
+      "players": 30,
+      "buildings": 600,
+      "frames": 180,
+      "rosterEnabled": true,
+      "cpuMsPerFrame": 9.641616666666666,
+      "wallMsPerFrame": 11.648326966666668
+    },
+    {
+      "dir": "/tmp/rust-fps-baseline",
+      "players": 90,
+      "buildings": 2000,
+      "frames": 180,
+      "rosterEnabled": true,
+      "cpuMsPerFrame": 25.779727777777776,
+      "wallMsPerFrame": 31.457414238888887
+    },
+    {
+      "dir": "rust-mod",
+      "players": 30,
+      "buildings": 600,
+      "frames": 180,
+      "rosterEnabled": true,
+      "cpuMsPerFrame": 3.580077777777778,
+      "wallMsPerFrame": 3.922734049999993
+    },
+    {
+      "dir": "rust-mod",
+      "players": 90,
+      "buildings": 2000,
+      "frames": 180,
+      "rosterEnabled": true,
+      "cpuMsPerFrame": 6.508422222222222,
+      "wallMsPerFrame": 7.719716049999998
+    }
+  ]
+}

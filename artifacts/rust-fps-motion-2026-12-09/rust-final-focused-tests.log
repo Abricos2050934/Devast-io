@@ -1,0 +1,30 @@
+✔ frame collection clears stale rows while entity tables are incomplete (6.188646ms)
+✔ object rest preserves own proto data and rejects nullish inputs (14.958567ms)
+✔ iterator close resolves return once and validates its result (2.452428ms)
+✔ iteration captures next once and rejects malformed iterators and steps (8.348316ms)
+✔ fast scope bindings preserve TDZ, shadowing, const and outer var assignment (4.414939ms)
+✔ direct property operations and aliases preserve getters, setters and thrown errors (1.746519ms)
+✔ fused calls preserve receivers, ordered arguments, callback reentry and exceptions (17.338458ms)
+✔ fast unary operations preserve signed zero and native coercion errors (4.586098ms)
+✔ update uses ToNumeric once and preserves BigInt, prefix and postfix semantics (6.829862ms)
+✔ object spread creates data properties without invoking target setters or changing prototype (9.033936ms)
+✔ an open roster refreshes metadata without forcing another world scan every native frame (255.731826ms)
+✔ one override composes Rust and animations before running the game exactly once (5.868423ms)
+✔ stale or broken motion updates retain a working Rust client (7.958386ms)
+✔ numeric Rust strafe fits retain source models and intercepts across seeded motion histories (1291.354648ms)
+✔ rebased motion preserves Rust handshake, packet tracking, mine control and configured zoom (22.405499ms)
+✔ an unsupported native layout stops composition instead of dropping a Rust hook (3.875011ms)
+✔ Rust roster cache observes in-place names, clans, colors, hiding and reopening (300.357338ms)
+✔ optimized Rust eligibility matches source across activity, metadata and clan changes (685.364864ms)
+✔ lazy Rust player projection and colors preserve labels, hitboxes and karma drawing (285.493529ms)
+✔ Rust scoring retains source range, floored-distance ties, stick and hold choices (468.78717ms)
+✔ sparse high UIDs retain numeric tie order without changing target results (205.994773ms)
+✔ Rust batch tracking preserves coalescing, circle confirmation and every history reset (2787.590394ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7628.50329

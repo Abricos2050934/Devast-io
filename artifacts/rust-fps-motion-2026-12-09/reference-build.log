@@ -1,0 +1,170 @@
+
+> devast-io-recovery@0.1.0 build
+> node tools/build_client.cjs
+
+Decoding native block 1/30
+Decoding native block 2/30
+Decoding native block 3/30
+Decoding native block 4/30
+Decoding native block 5/30
+Decoding native block 6/30
+Decoding native block 7/30
+Decoding native block 8/30
+Decoding native block 9/30
+Decoding native block 10/30
+Decoding native block 11/30
+Decoding native block 12/30
+Decoding native block 13/30
+Decoding native block 14/30
+Decoding native block 15/30
+Decoding native block 16/30
+Decoding native block 17/30
+Decoding native block 18/30
+Decoding native block 19/30
+Decoding native block 20/30
+Decoding native block 21/30
+Decoding native block 22/30
+Decoding native block 23/30
+Decoding native block 24/30
+Decoding native block 25/30
+Decoding native block 26/30
+Decoding native block 27/30
+Decoding native block 28/30
+Decoding native block 29/30
+Decoding native block 30/30
+{
+  "status": "static_checks_passed",
+  "source_url": "https://devast.io/js/ZfEmnNKOgaFxkz1h9KeG.js",
+  "raw_sha256": "f9f94b979a4f597d0de2686cf5c41f2d65687b03476072b1b32802f82c92f214",
+  "game_version": "0.35.3026",
+  "baseline_sha256": "16f43d533be8304f009fe172b56e8d40826be494e6634820e919c3bcf6b2fc33",
+  "output_sha256": "150c738f1417ccfff891f0e51b69cd2b4ea29aac5c682f6a3e910f55d9c469c5",
+  "output_bytes": 4948673,
+  "bindings": {
+    "ᴎᚂρ": "օߒࡆ",
+    "ѕ᠋༢": "оρߌ",
+    "ρ٨٨": "οᴘ๓",
+    "x": "x",
+    "y": "y",
+    "id": "id",
+    "ᅠᏧ‍": "ᴑބ７",
+    "а༤̘": "ᅠ９ᴌ",
+    "ᴌ̗ⲟ": "ոօ̉",
+    "ﾠࡅ‍": "рᄄ̅",
+    "ոᚄރ": "ᅠࠁ̗",
+    "angle": "angle",
+    "curveWeapons": "ᴎ̷ܘ",
+    "curveBulletSpeed": "ㅤ१͢",
+    "reset": "reset",
+    "create": "create",
+    "get": "get",
+    "Іࡈ５": "ࡀ︎८",
+    "І๔︊": "ρ̊︂",
+    "ιᄁ८": "ᴑ７с",
+    "state": "state",
+    "options": "options",
+    "ᴎ︃ᄉ": "օ८ᚈ",
+    "ο̏︇": "αߎ๗",
+    "а༠٥": "ܐ̶ߐ",
+    "ᴘ๒︅": "ⲟ５̟",
+    "ᴑܓօ": "ο̏︄",
+    "ᴌ५ᚂ": "ᴉ४ܐ",
+    "border": "border",
+    "ᴎ̂２": "ᴄ᠍ᚉ",
+    "ⲣᴑᴏ": "ο᠌︌",
+    "е̝ހ": "εކ१",
+    "ᴘ४１": "і٠͠",
+    "ratio": "ratio",
+    "еߎ༢": "ⲥ̇８",
+    "scale": "scale",
+    "ᴉᄁ͏": "р०๐",
+    "ᴘϲ๓": "ᴏ๒６",
+    "ᅠܓ̃": "ㅤ᠍ܙ",
+    "ε︁ᚂ": "ո५٤",
+    "օⲥᚁ": "ᴀ̈ࠁ",
+    "α०ᚂ": "ⲟ٠๔",
+    "ρⲅ️": "ᴎ̇‌",
+    "ᴎ︆ࡉ": "Іࡀ̅",
+    "іߐ̸": "ⲣߐ́",
+    "ࡀ︂̄": "ϲᄉ᠍",
+    "αބ̞": "Іᄆᴉ",
+    "ᴀܛ٤": "Ꮷᴌ༡",
+    "ⲟܐ༠": "ι᠋༥",
+    "с̣ߏ": "ρᄉބ",
+    "size": "size",
+    "line": "line",
+    "click": "click",
+    "rect": "rect",
+    "ᴑᴄ̉": "ᅟ︁ο",
+    "ᴑ̸ᴘ": "ࡀ︎̶",
+    "ⲅ︊ᄃ": "ᅟᴘܕ",
+    "ԁᴄࡃ": "р︈ᚄ",
+    "ոߒ४": "εࡄ๙",
+    "remove": "remove",
+    "а०̅": "ϲ︀α",
+    "εᚇ๓": "ᴌ︍ε",
+    "еܞ︌": "ᴉ̋᠍",
+    "о̃༩": "ⲟ๓ߊ",
+    "ρ̃५": "ﾠᚁр",
+    "ι‌̵": "ᴄߌࡁ",
+    "ᴇ️̅": "ᅠр̷",
+    "ιᄅᴄ": "ѕᄆ︇",
+    "ᴘᚉ٦": "ᅠρ̋",
+    "ᴉ२ߋ": "е︄︎",
+    "ᅠϲ᠍": "ࡀօе",
+    "е̅ܙ": "Іᄃѕ",
+    "εܖᴏ": "ܐ̢ᄁ",
+    "ι︃２": "ο͠７",
+    "ϲІ̗": "ⲣ༠ᴉ",
+    "nativeIntegrityFlag": "ᅟ༩ܖ",
+    "ᴘρࡀ": "ᅟࡁⲟ",
+    "ᴇ༤ᚆ": "ᴑ̄ܐ",
+    "ᴎߌ๕": "οܓߌ",
+    "օ̠̄": "ﾠᄂކ",
+    "ɑᚆᴏ": "οаᴏ",
+    "ϲ१༧": "ⲅ͢ރ",
+    "nativeHomeEnter": "ᴎ︁ࡉ",
+    "ⲟࠀᄀ": "օ༩३"
+  },
+  "applied_patches": [
+    "camera-world-view",
+    "packet-position-history",
+    "packet-removal-history",
+    "native-view-scale",
+    "mine-visibility",
+    "building-opacity",
+    "native-disconnect-without-socket",
+    "native-invalid-session-id-guard",
+    "ilm-native-player-nickname-id",
+    "ilm-native-self-server-angle",
+    "ilm-native-initial-nickname-id",
+    "ilm-native-clan-colors",
+    "native-preserve-token-across-version-init",
+    "ilm-native-synchronized-render",
+    "ilm-native-angle-bookkeeping-primary",
+    "ilm-native-angle-bookkeeping-secondary",
+    "native-observe-connection-socket",
+    "native-guard-stale-preflight-response",
+    "native-observe-server-death",
+    "jitter-native-fire-priority",
+    "native-nickname-head-color",
+    "native-nickname-leader-color",
+    "native-player-list-leave",
+    "native-play-preparation-recovery",
+    "landmine-visibility",
+    "wire-visibility",
+    "native-receive-timeout-diagnostics",
+    "native-entry-timeout-diagnostics",
+    "native-integrity-signature-0",
+    "native-integrity-signature-1",
+    "native-integrity-signature-2",
+    "message15-native-afterRelease",
+    "message15-native-onMove",
+    "message15-handshake",
+    "message15-session-start",
+    "message15-native-aim-transport",
+    "native-wire-send-diagnostics"
+  ],
+  "live_server_test": "see build/browser-report.json",
+  "publication": "not_published"
+}

@@ -1,0 +1,25 @@
+✔ frame collection clears stale rows while entity tables are incomplete (39.638141ms)
+✔ object rest preserves own proto data and rejects nullish inputs (10.780911ms)
+✔ iterator close resolves return once and validates its result (2.804599ms)
+✔ iteration captures next once and rejects malformed iterators and steps (4.178544ms)
+✔ fast scope bindings preserve TDZ, shadowing, const and outer var assignment (3.230737ms)
+✔ direct property operations and aliases preserve getters, setters and thrown errors (3.189518ms)
+✔ fused calls preserve receivers, ordered arguments, callback reentry and exceptions (6.442256ms)
+✔ fast unary operations preserve signed zero and native coercion errors (2.476035ms)
+✔ update uses ToNumeric once and preserves BigInt, prefix and postfix semantics (4.102577ms)
+✔ object spread creates data properties without invoking target setters or changing prototype (3.131999ms)
+✔ numeric Rust strafe fits retain source models and intercepts across seeded motion histories (3220.879072ms)
+✔ Rust roster cache observes in-place names, clans, colors, hiding and reopening (703.045275ms)
+✔ optimized Rust eligibility matches source across activity, metadata and clan changes (1448.824974ms)
+✔ lazy Rust player projection and colors preserve labels, hitboxes and karma drawing (575.749817ms)
+✔ Rust scoring retains source range, floored-distance ties, stick and hold choices (2347.354987ms)
+✔ sparse high UIDs retain numeric tie order without changing target results (854.825368ms)
+✔ Rust batch tracking preserves coalescing, circle confirmation and every history reset (6151.135214ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16904.563077

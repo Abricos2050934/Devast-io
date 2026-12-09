@@ -1,0 +1,726 @@
+
+> devast-io-recovery@0.1.0 test
+> python3 -m unittest discover -s tests -v && npm run check && node --test tests/*.test.cjs
+
+test_304_reuses_only_hash_verified_cache (test_auto_update.DownloadTests.test_304_reuses_only_hash_verified_cache) ... ok
+test_corrupt_cache_body_cannot_be_accepted_on_304 (test_auto_update.DownloadTests.test_corrupt_cache_body_cannot_be_accepted_on_304) ... ok
+test_download_size_and_redirect_destination_are_checked (test_auto_update.DownloadTests.test_download_size_and_redirect_destination_are_checked) ... ok
+test_html_is_unconditional_and_must_not_accept_an_unexpected_304 (test_auto_update.DownloadTests.test_html_is_unconditional_and_must_not_accept_an_unexpected_304) ... ok
+test_server_503_retries_are_bounded_and_403_is_not_retried (test_auto_update.DownloadTests.test_server_503_retries_are_bounded_and_403_is_not_retried) ... ok
+test_both_browsers_are_required_for_the_same_candidate (test_auto_update.PipelineBrowserTests.test_both_browsers_are_required_for_the_same_candidate) ... ok
+test_firefox_failure_stops_the_pipeline (test_auto_update.PipelineBrowserTests.test_firefox_failure_stops_the_pipeline) ... ok
+test_missing_one_signature_in_firefox_stops_the_pipeline (test_auto_update.PipelineBrowserTests.test_missing_one_signature_in_firefox_stops_the_pipeline) ... ok
+test_stale_firefox_report_is_rejected (test_auto_update.PipelineBrowserTests.test_stale_firefox_report_is_rejected) ... ok
+test_changed_build_inputs_before_activation_preserve_current (test_auto_update.UpdaterTests.test_changed_build_inputs_before_activation_preserve_current) ... ok
+test_concurrent_update_lock_has_no_stale_pid_problem (test_auto_update.UpdaterTests.test_concurrent_update_lock_has_no_stale_pid_problem) ... ok
+test_corrupted_active_release_is_not_called_unchanged (test_auto_update.UpdaterTests.test_corrupted_active_release_is_not_called_unchanged) ... ok
+test_failed_port_does_not_change_current_or_its_file (test_auto_update.UpdaterTests.test_failed_port_does_not_change_current_or_its_file) ... ok
+test_failed_source_recheck_does_not_activate_a_validated_candidate (test_auto_update.UpdaterTests.test_failed_source_recheck_does_not_activate_a_validated_candidate) ... ok
+test_failed_type_preparation_does_not_replace_the_active_release (test_auto_update.UpdaterTests.test_failed_type_preparation_does_not_replace_the_active_release) ... ok
+test_first_update_and_same_content_do_not_rebuild (test_auto_update.UpdaterTests.test_first_update_and_same_content_do_not_rebuild) ... ok
+test_invalid_official_candidate_preserves_active_snapshot (test_auto_update.UpdaterTests.test_invalid_official_candidate_preserves_active_snapshot) ... ok
+test_local_server_serves_current_etag_and_blocks_path_traversal (test_auto_update.UpdaterTests.test_local_server_serves_current_etag_and_blocks_path_traversal) ... ok
+test_mod_change_rebuilds_same_native_js (test_auto_update.UpdaterTests.test_mod_change_rebuilds_same_native_js) ... ok
+test_multiple_compatible_clients_are_rejected (test_auto_update.UpdaterTests.test_multiple_compatible_clients_are_rejected) ... ok
+test_network_403_preserves_current (test_auto_update.UpdaterTests.test_network_403_preserves_current) ... ok
+test_official_rotation_keeps_original_bytes_and_separate_pointer (test_auto_update.UpdaterTests.test_official_rotation_keeps_original_bytes_and_separate_pointer) ... ok
+test_renamed_url_same_bytes_refreshes_pointer_without_rebuild (test_auto_update.UpdaterTests.test_renamed_url_same_bytes_refreshes_pointer_without_rebuild) ... ok
+test_same_url_new_bytes_builds_new_version_and_rolls_back (test_auto_update.UpdaterTests.test_same_url_new_bytes_builds_new_version_and_rolls_back) ... ok
+test_script_bytes_changed_during_build_are_not_activated (test_auto_update.UpdaterTests.test_script_bytes_changed_during_build_are_not_activated) ... ok
+test_script_selection_and_redirect_trust (test_auto_update.UpdaterTests.test_script_selection_and_redirect_trust) ... ok
+test_script_url_changed_during_build_is_not_activated (test_auto_update.UpdaterTests.test_script_url_changed_during_build_is_not_activated) ... ok
+test_source_check_detects_rotation_without_building_or_activating (test_auto_update.UpdaterTests.test_source_check_detects_rotation_without_building_or_activating) ... ok
+test_source_check_rejects_html_with_bom (test_auto_update.UpdaterTests.test_source_check_rejects_html_with_bom) ... ok
+test_type_preparation_finishes_before_the_build_input_fingerprint (test_auto_update.UpdaterTests.test_type_preparation_finishes_before_the_build_input_fingerprint) ... ok
+test_type_sources_and_compiler_config_invalidate_the_update_fingerprint (test_auto_update.UpdaterTests.test_type_sources_and_compiler_config_invalidate_the_update_fingerprint) ... ok
+test_validation_hash_mismatch_is_not_activated (test_auto_update.UpdaterTests.test_validation_hash_mismatch_is_not_activated) ... ok
+test_adaptive_aim_requires_native_packet_speed_and_shot_evidence_in_both_browsers (test_publish_update.PublicationTests.test_adaptive_aim_requires_native_packet_speed_and_shot_evidence_in_both_browsers) ... ok
+test_aim_backpressure_requires_native_verification_in_both_browsers (test_publish_update.PublicationTests.test_aim_backpressure_requires_native_verification_in_both_browsers) ... ok
+test_aim_ownership_resync_requires_both_native_browsers (test_publish_update.PublicationTests.test_aim_ownership_resync_requires_both_native_browsers) ... ok
+test_automation_backpressure_requires_browser_verification (test_publish_update.PublicationTests.test_automation_backpressure_requires_browser_verification) ... ok
+test_browser_report_from_another_build_cannot_publish (test_publish_update.PublicationTests.test_browser_report_from_another_build_cannot_publish) ... ok
+test_builds_only_verified_current_mod_and_matching_zip (test_publish_update.PublicationTests.test_builds_only_verified_current_mod_and_matching_zip) ... ok
+test_cadence_prediction_requires_both_native_browsers (test_publish_update.PublicationTests.test_cadence_prediction_requires_both_native_browsers) ... ok
+test_candidate_function_failures_cannot_publish (test_publish_update.PublicationTests.test_candidate_function_failures_cannot_publish) ... ok
+test_canonical_angles_require_both_orbit_directions_and_explicit_normalized_reference_proof (test_publish_update.PublicationTests.test_canonical_angles_require_both_orbit_directions_and_explicit_normalized_reference_proof) ... ok
+test_changed_mod_after_validation_cannot_publish (test_publish_update.PublicationTests.test_changed_mod_after_validation_cannot_publish) ... ok
+test_changed_override_after_validation_cannot_publish (test_publish_update.PublicationTests.test_changed_override_after_validation_cannot_publish) ... ok
+test_close_origin_diagnostics_require_both_browsers (test_publish_update.PublicationTests.test_close_origin_diagnostics_require_both_browsers) ... ok
+test_coalesced_directions_require_native_idle_ping_verification (test_publish_update.PublicationTests.test_coalesced_directions_require_native_idle_ping_verification) ... ok
+test_corrupted_client_cannot_publish (test_publish_update.PublicationTests.test_corrupted_client_cannot_publish) ... ok
+test_curved_chasing_requires_native_verification_in_both_browsers (test_publish_update.PublicationTests.test_curved_chasing_requires_native_verification_in_both_browsers) ... ok
+test_death_opcode_diagnostics_require_a_mapped_byte_in_both_browsers (test_publish_update.PublicationTests.test_death_opcode_diagnostics_require_a_mapped_byte_in_both_browsers) ... ok
+test_door_without_prompt_requires_real_mouse_verification (test_publish_update.PublicationTests.test_door_without_prompt_requires_real_mouse_verification) ... ok
+test_efficient_target_search_requires_both_native_browsers (test_publish_update.PublicationTests.test_efficient_target_search_requires_both_native_browsers) ... ok
+test_fast_loot_mid_burst_backpressure_requires_both_browsers (test_publish_update.PublicationTests.test_fast_loot_mid_burst_backpressure_requires_both_browsers) ... ok
+test_feature_contract_changes_cannot_publish_an_old_release (test_publish_update.PublicationTests.test_feature_contract_changes_cannot_publish_an_old_release) ... ok
+test_first_server_death_requires_both_browsers (test_publish_update.PublicationTests.test_first_server_death_requires_both_browsers) ... ok
+test_immediate_message15_directions_are_required_in_each_browser (test_publish_update.PublicationTests.test_immediate_message15_directions_are_required_in_each_browser) ... ok
+test_independent_door_control_requires_state_feedback_verification (test_publish_update.PublicationTests.test_independent_door_control_requires_state_feedback_verification) ... ok
+test_jitter_shot_priority_requires_both_native_browsers (test_publish_update.PublicationTests.test_jitter_shot_priority_requires_both_native_browsers) ... ok
+test_last_source_check_runs_before_remote_write_and_can_reject_an_unchanged_tree (test_publish_update.PublicationTests.test_last_source_check_runs_before_remote_write_and_can_reject_an_unchanged_tree) ... To /tmp/tmp1zyzn1gu/source-guard.git
+ * [new branch]      ce2b805dd031c6da7d4801b277d7202c391ff3af -> updates
+From /tmp/tmp1zyzn1gu/source-guard
+ * branch            updates    -> FETCH_HEAD
+From /tmp/tmp1zyzn1gu/source-guard
+ * branch            updates    -> FETCH_HEAD
+ok
+test_legacy_storage_retirement_requires_native_positive_control_and_clean_current_mod (test_publish_update.PublicationTests.test_legacy_storage_retirement_requires_native_positive_control_and_clean_current_mod) ... ok
+test_line_projection_live_settings_and_saved_values_require_both_browsers (test_publish_update.PublicationTests.test_line_projection_live_settings_and_saved_values_require_both_browsers) ... ok
+test_loot_budget_and_session_history_require_both_browsers (test_publish_update.PublicationTests.test_loot_budget_and_session_history_require_both_browsers) ... ok
+test_message15_source_and_numeric_proofs_are_required_in_both_browsers (test_publish_update.PublicationTests.test_message15_source_and_numeric_proofs_are_required_in_both_browsers) ... ok
+test_missing_integrity_check_in_one_browser_cannot_publish (test_publish_update.PublicationTests.test_missing_integrity_check_in_one_browser_cannot_publish) ... ok
+test_native_aim_transport_requires_heartbeat_checks_in_each_browser (test_publish_update.PublicationTests.test_native_aim_transport_requires_heartbeat_checks_in_each_browser) ... ok
+test_native_rejection_recovery_requires_no_retries_and_manual_play_in_both_browsers (test_publish_update.PublicationTests.test_native_rejection_recovery_requires_no_retries_and_manual_play_in_both_browsers) ... ok
+test_native_shot_and_render_sync_require_both_browsers (test_publish_update.PublicationTests.test_native_shot_and_render_sync_require_both_browsers) ... ok
+test_native_wire_diagnostics_require_both_browsers (test_publish_update.PublicationTests.test_native_wire_diagnostics_require_both_browsers) ... ok
+test_original_ilm_mechanics_require_both_native_browsers (test_publish_update.PublicationTests.test_original_ilm_mechanics_require_both_native_browsers) ... ok
+test_original_ilm_menu_requires_matching_controls_and_source_line_in_both_browsers (test_publish_update.PublicationTests.test_original_ilm_menu_requires_matching_controls_and_source_line_in_both_browsers) ... ok
+test_original_ilm_mouse_and_server_angle_require_both_browsers (test_publish_update.PublicationTests.test_original_ilm_mouse_and_server_angle_require_both_browsers) ... ok
+test_original_ilm_pointer_ownership_during_target_loss_is_required (test_publish_update.PublicationTests.test_original_ilm_pointer_ownership_during_target_loss_is_required) ... ok
+test_original_ilm_requires_full_source_and_native_lifecycle_in_each_browser (test_publish_update.PublicationTests.test_original_ilm_requires_full_source_and_native_lifecycle_in_each_browser) ... ok
+test_publication_retires_old_link_and_preserves_immutable_versions (test_publish_update.PublicationTests.test_publication_retires_old_link_and_preserves_immutable_versions) ... To /tmp/tmpki2jp8fs/remote.git
+ * [new branch]      9f42857abd92c3c58a7af64c7115cc7989a0c12c -> updates
+From /tmp/tmpki2jp8fs/remote
+ * branch            updates    -> FETCH_HEAD
+To /tmp/tmpki2jp8fs/remote.git
+   9f42857..cfcea30  cfcea300addd5f55feb81f178115c6cd4610c5d3 -> updates
+From /tmp/tmpki2jp8fs/remote
+ * branch            updates    -> FETCH_HEAD
+ok
+test_required_firefox_failure_cannot_publish (test_publish_update.PublicationTests.test_required_firefox_failure_cannot_publish) ... ok
+test_restored_spin_requires_speed_and_non_jitter_burst_evidence (test_publish_update.PublicationTests.test_restored_spin_requires_speed_and_non_jitter_burst_evidence) ... ok
+test_right_click_door_requires_native_verification_in_each_browser (test_publish_update.PublicationTests.test_right_click_door_requires_native_verification_in_each_browser) ... ok
+test_small_queue_admission_is_required_in_both_browsers (test_publish_update.PublicationTests.test_small_queue_admission_is_required_in_both_browsers) ... ok
+test_stale_native_errors_cannot_close_the_current_socket_but_current_errors_remain_enabled (test_publish_update.PublicationTests.test_stale_native_errors_cannot_close_the_current_socket_but_current_errors_remain_enabled) ... ok
+test_strafe_restoration_is_verified_in_both_browsers (test_publish_update.PublicationTests.test_strafe_restoration_is_verified_in_both_browsers) ... ok
+test_type_verification_must_match_the_current_sources_in_both_browsers (test_publish_update.PublicationTests.test_type_verification_must_match_the_current_sources_in_both_browsers) ... ok
+test_unpatched_integrity_build_cannot_publish (test_publish_update.PublicationTests.test_unpatched_integrity_build_cannot_publish) ... ok
+test_uploaded_message27_requires_source_menu_and_native_pipeline_in_both_browsers (test_publish_update.PublicationTests.test_uploaded_message27_requires_source_menu_and_native_pipeline_in_both_browsers) ... ok
+test_uploaded_untitled_source_requires_complete_comparison_in_each_browser (test_publish_update.PublicationTests.test_uploaded_untitled_source_requires_complete_comparison_in_each_browser) ... ok
+test_valid_targets_and_death_handling_require_both_native_browsers (test_publish_update.PublicationTests.test_valid_targets_and_death_handling_require_both_native_browsers) ... ok
+test_world_visibility_requires_three_native_renderers_in_each_browser (test_publish_update.PublicationTests.test_world_visibility_requires_three_native_renderers_in_each_browser) ... ok
+test_corrupted_source_is_rejected (test_recovery.RecoveryTests.test_corrupted_source_is_rejected) ... ok
+test_original_archive_remains_available (test_recovery.RecoveryTests.test_original_archive_remains_available) ... ok
+test_round_trip_is_byte_identical (test_recovery.RecoveryTests.test_round_trip_is_byte_identical) ... ok
+test_current_channels_need_no_build (test_update_channels.ChannelFreshnessTests.test_current_channels_need_no_build) ... ok
+test_detects_same_url_game_change_and_independently_stale_rust (test_update_channels.ChannelFreshnessTests.test_detects_same_url_game_change_and_independently_stale_rust) ... ok
+test_missing_or_failed_metadata_requires_an_update (test_update_channels.ChannelFreshnessTests.test_missing_or_failed_metadata_requires_an_update) ... ok
+test_a_new_main_revision_hands_off_before_using_stale_sources (test_update_channels.MonitorTests.test_a_new_main_revision_hands_off_before_using_stale_sources) ... ok
+test_advertised_missing_asset_waits_without_dispatching_a_broken_build (test_update_channels.MonitorTests.test_advertised_missing_asset_waits_without_dispatching_a_broken_build) ... ok
+test_checks_continue_after_a_transient_failure_and_session_is_bounded (test_update_channels.MonitorTests.test_checks_continue_after_a_transient_failure_and_session_is_bounded) ... ok
+test_invalid_duration_cannot_create_an_immediate_handoff_loop (test_update_channels.MonitorTests.test_invalid_duration_cannot_create_an_immediate_handoff_loop) ... ok
+test_slow_checks_do_not_create_a_catchup_burst (test_update_channels.MonitorTests.test_slow_checks_do_not_create_a_catchup_burst) ... ok
+test_browser_proof_rejects_stale_failed_and_non_rust_clients (test_update_rust.RustProofTests.test_browser_proof_rejects_stale_failed_and_non_rust_clients) ... ok
+test_rust_fingerprint_tracks_sources_and_not_compiler_outputs (test_update_rust.RustProofTests.test_rust_fingerprint_tracks_sources_and_not_compiler_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 97 tests in 4.199s
+
+OK
+
+> devast-io-recovery@0.1.0 check
+> node tools/check_client.cjs
+
+AST OK: full client, one installer, one bootstrap; extracted payload matches
+Uploaded aim AST OK: active override, lifecycle, menu, source calculations; retired engines absent
+✔ legacy smoothing and sent directions follow the shortest arc for three full turns: -1/0.05 (136.609596ms)
+✔ legacy smoothing and sent directions follow the shortest arc for three full turns: -1/0.74 (102.718454ms)
+✔ legacy smoothing and sent directions follow the shortest arc for three full turns: -1/1 (78.495054ms)
+✔ legacy smoothing and sent directions follow the shortest arc for three full turns: 1/0.05 (155.616577ms)
+✔ legacy smoothing and sent directions follow the shortest arc for three full turns: 1/0.74 (91.555814ms)
+✔ legacy smoothing and sent directions follow the shortest arc for three full turns: 1/1 (104.15337ms)
+✔ every source angle is canonical at the wire boundary without quantizing valid fractional angles (13.945706ms)
+✔ full browser oracle also verifies the installed source at the codec boundary (421.044176ms)
+✔ aim line shares native player coordinates across graphics ratios, zoom and camera offsets (124.71918ms)
+✔ old movement does not return on later packets after turn (10.931513ms)
+✔ old movement does not return on later packets after reversal (2.276325ms)
+✔ old movement does not return on later packets after restart (6.514483ms)
+✔ a teleport received in the same event-loop timestamp cannot create a huge velocity (1.611205ms)
+✔ aim matches the restored baseline except for explicitly reviewed motion fixes (132.845942ms)
+✔ gun auto fire and spear auto throw are independent and persist separately (49.424597ms)
+✔ old shared auto-fire preference migrates once and remains independently editable (12.329795ms)
+✔ unknown or removed self ID is dead and cannot crash afterFire (7.088896ms)
+✔ line reset and character death retain finite hidden coordinates (9.782554ms)
+✔ native fire before the first self position cannot crash the source resolver (14.413899ms)
+✔ repeated key selection uses one handler and Escape cancels without changing a binding (20.464324ms)
+✔ Strafe coefficient changes phase advance at the same timer cadence (39.537992ms)
+✔ adaptive packet bursts defer target searches to the existing refresh cycle (18.897953ms)
+✔ spear automatic attack responds only to its own toggle (14.002623ms)
+✔ line range flag is retained and clears on the next normal update (9.046374ms)
+✔ a second finger or menu touch cannot steal the active aiming finger (30.037954ms)
+✔ invalid captured keys retain capture and a later valid key uses conflict swapping (8.493371ms)
+✔ real aim GUI controls change the intended computations and modes (74.58613ms)
+✔ explicit saved aim values are not reinterpreted as legacy defaults on reload (26.601248ms)
+✔ removed target stops auto attacks and returns the source native fallback (35.30343ms)
+✔ missing self coordinates, self locks and server death emit no automated combat (40.181878ms)
+✔ rapid reconnect clears histories and reused IDs start without previous positions (12.642252ms)
+✔ a ghoul with self numeric UID remains a distinct target (14.580031ms)
+✔ a live socket retains a stationary target through a manual shot, but not after receive traffic stops (11.604252ms)
+✔ cursor selection uses the game canvas rectangle instead of raw viewport coordinates (28.334217ms)
+✔ fast loot stops when its own request fills the queue and resumes at the unsent drop (28.762701ms)
+✔ Uploaded aim still computes on position refresh while queued and non-open sockets suppress its sends (13.400645ms)
+✔ fast loot and native auto-build pause together and resume one current frame (19.914153ms)
+✔ slow loot, container take, chat and keepalive wait for writable transport without retry bursts (11.37484ms)
+✔ saving settings cannot bypass the existing fast-loot interval (16.391963ms)
+✔ confirmed death stops chat before the native handler clears the playing state (11.856244ms)
+✔ a stationary target is intercepted at distance divided by speed (12.40949ms)
+✔ transverse motion uses the actual interception time, rather than distance / speed alone (2.883205ms)
+✔ approaching and receding targets have different physical flight times (4.455695ms)
+✔ movement of the shooter changes the launch origin during packet age and network delay (2.456238ms)
+✔ the same path sampled at different server rates gives the same angle (6.87477ms)
+✔ a stable circular path predicts the curved interception rather than its old tangent (5.653773ms)
+✔ coalesced packets cannot confirm a circular path at 0ms (3.646327ms)
+✔ coalesced packets cannot confirm a circular path at 1ms (3.859616ms)
+✔ coalesced packets cannot confirm a circular path at 7ms (7.723547ms)
+✔ zero-time duplicate packets do not manufacture an infinite velocity (2.224496ms)
+✔ a continuous dense packet stream still accumulates timed motion observations (4.270406ms)
+✔ a stop and a reversal discard the obsolete motion direction immediately (2.574478ms)
+✔ teleports, generation reuse and long gaps restart velocity estimation (1.24586ms)
+✔ stale, removed and reset targets are not reported as valid intercepts (3.248189ms)
+✔ a target faster than the bullet and moving away is unreachable (1.871136ms)
+✔ quadratic degeneracy, tangency and negative intercept times remain finite (1.441496ms)
+✔ projectile speed averages distinct server projectiles and keeps weapons separate (1.528526ms)
+✔ old speed calibration expires and manual speed takes effect when automatic calibration is disabled (1.005091ms)
+✔ the installed adaptive default uses native weapon speed and range immediately (23.132776ms)
+✔ actual GUI controls change speed, delay, automatic calibration and mode, and persist (20.150379ms)
+✔ native packed projectile speed calibrates only our distinct projectiles, separately by equipped weapon (12.210464ms)
+✔ adaptive position tracking uses server coordinates while preserving the source endpoint history (11.449954ms)
+✔ fresh physical direction precedes manual attack with Jitter=false (34.564387ms)
+✔ fresh physical direction precedes manual attack with Jitter=true (9.18521ms)
+✔ stale targets cannot emit automatic attacks or keep direction ownership (11.49753ms)
+✔ physical aim keeps native backpressure and identity protections (13.499642ms)
+✔ a dense packet batch cannot multiply adaptive idle aim traffic beyond 20 directions per second (164.708279ms)
+✔ portable native browser fixture also verifies the installed adapter (31.906483ms)
+✔ independent projectile simulation measures interception error across distance, walk speed and direction (105.101382ms)
+✔ quantized projectile simulation improves over both current BBY defaults and its tuned profile (4077.566758ms)
+✔ renamed initializer property retains the independently matched allocator and original startup arguments (18.451921ms)
+✔ changed allocation arguments, missing method proof or duplicate startup calls stop the bootstrap adaptation (8.077369ms)
+✔ translation changes own identifiers and binding strings, preserving comments and unrelated text (4.057699ms)
+✔ build preserves previous JS and status on unknown-baseline (14086.243333ms)
+✔ build preserves previous JS and status on unknown-snapshot (13412.80527ms)
+✔ build preserves previous JS and status on ambiguous-anchor (158925.782531ms)
+✔ native disconnect before a WebSocket exists does not throw, and closes an existing socket once (12.123458ms)
+✔ a replaced socket cannot send a second login or change the current socket timer (7.741573ms)
+✔ build fingerprints identify different assembled inputs reproducibly (16.190783ms)
+✔ native receive watchdog observation retains its original close threshold and never suppresses a close (3.913633ms)
+✔ entry timeout is observed before its first native socket close, including the final attempt (6.173151ms)
+✔ native malformed saved session ID reaches its intended finite fallback without changing stored identity (8.46348ms)
+✔ native marker fixture preserves computed server selection and detects the historical storage marker (22.750603ms)
+✔ native marker fixture keeps a prologue and nested branch before the result (4.538493ms)
+✔ an ambiguous native marker result is still rejected (4.635182ms)
+✔ a mutated 0/1 loop state is not confused with the stable native result (9.392048ms)
+✔ server rejection 8 cannot turn into automatic restoration after native close (33.285775ms)
+✔ server rejection 16 cannot turn into automatic restoration after native close (8.127141ms)
+✔ server rejection 512 cannot turn into automatic restoration after native close (14.845871ms)
+✔ server rejection 1024 cannot turn into automatic restoration after native close (11.817396ms)
+✔ an ordinary transport loss still permits the existing bounded restoration (9.759209ms)
+✔ stale entry deadlines never close an already active playable socket (68.352056ms)
+✔ an entry timeout retains its close event but a replaced socket cannot contaminate the report (8.711168ms)
+✔ a replacement socket gets a new entry deadline without an intervening state change (28.278271ms)
+✔ an earlier socket closing does not prevent a stalled login from unlocking Play (8.346662ms)
+✔ disposed native preflight cannot start an old connection (10.113537ms)
+✔ nested native preflights keep ownership and reject a stale second stage (18.625926ms)
+✔ fresh recovery bounds server-list failure: missing-server (14.260383ms)
+✔ fresh recovery bounds server-list failure: throw (14.141136ms)
+✔ fresh recovery bounds server-list failure: timeout (15.561123ms)
+✔ normal join remains possible after earlier restore attempts (9.55276ms)
+✔ native network failure codes are recorded without account contents (11.854785ms)
+✔ a slow transport open gets a full application-handshake deadline (8.820575ms)
+✔ a duplicate transport open cannot keep extending the handshake deadline (5.225466ms)
+✔ an old transport open cannot postpone the current socket deadline (8.653219ms)
+✔ isolated data decoding supports a new cipher, non-BMP alphabets, filler and array swaps (257.297257ms)
+✔ a familiar sixteen-symbol alphabet with a different byte cipher uses the isolated decoder (138.601538ms)
+✔ isolated data dependencies cannot acquire host capabilities or access prototypes (200.707772ms)
+✔ data-table values do not leak into a shadowed local table (146.02545ms)
+✔ data decoding does not initialize a local constant before its declaration (9.556038ms)
+✔ death diagnostics follow the actual incoming opcode 5 (38.343201ms)
+✔ death diagnostics follow the actual incoming opcode 27 (10.672722ms)
+✔ death diagnostics follow the actual incoming opcode 203 (15.00295ms)
+✔ dynamic, mismatched, missing and ambiguous death dispatches stop generation (4.917878ms)
+✔ the mapped prefix excludes unrelated packet contents and invalid expected opcodes (14.447812ms)
+✔ native decoder cache retains parsed output and its input/recipe evidence (22.195984ms)
+✔ corrupt decoded bytes, wrong input hash and stale recipes are rebuilt from the native input (12.66494ms)
+✔ right click opens the hovered door over a selected container, once, using click coordinates and zoom (36.183058ms)
+✔ right click ignores UI, typing, disabled controls and other tiles (14.474941ms)
+✔ door request is independent of E, nearest selection, client range and owner filtering (13.806331ms)
+✔ cursor picks the second adjacent door rather than the door with the E prompt (8.130118ms)
+✔ door control defaults on independently of a disabled saved generic interaction setting (12.473557ms)
+✔ door feedback waits for the requested entity state instead of faking an open door (14.170319ms)
+✔ a different door update cannot confirm the request; timeout is visible and sends nothing again (11.385808ms)
+✔ door clicks wait for the socket to be open, readyState=0 (12.803153ms)
+✔ door clicks wait for the socket to be open, readyState=2 (9.552367ms)
+✔ door clicks wait for the socket to be open, readyState=3 (6.619168ms)
+✔ a confirmed death blocks door requests while the native state is still being cleared (11.599693ms)
+✔ renamed native home entry retains the full implementation including one new binary-state reset (28.670401ms)
+✔ home entry refuses changed actions, non-binary resets and executable reset expressions (8.857953ms)
+✔ home entry requires a unique native export (4.162735ms)
+✔ AutoBuild sends the latest native cursor cell and rotation independently of player position (24.412938ms)
+✔ high-FPS AutoBuild is bounded, uses current preview, and does not replay skipped frames (17.45849ms)
+✔ AutoBuild honors preview validity, selected building, session, and toggle across transitions (10.743384ms)
+✔ AutoBuild GUI and KeyB binding change the next native frame (14.582455ms)
+✔ standalone fallback builds on its bounded step and never adds a sender in overlay render (10.21095ms)
+✔ AutoBuild rejects nonfinite preview data and stops outside a living session or after disposal (8.300534ms)
+✔ runtime generation reproduces the committed source blocks and host bindings exactly (79.891393ms)
+✔ active source calculations, lifecycle, spear, jitter and menu survive verbatim (103.695259ms)
+✔ state and commands match the upload with canonical angle representation (575.800835ms)
+✔ changed positions refresh immediately; repeated coordinates do not manufacture velocity samples (9.259422ms)
+✔ original rotation and aim loops retain 50ms cadence and all timers/listeners are disposed (5.805686ms)
+✔ previous engines cannot replace source defaults or overwrite identity (7.545437ms)
+✔ aim menu order, numeric ranges and options match the uploaded menu (8.808665ms)
+✔ source touch input uses the changed finger and native document mouse state (10.16646ms)
+✔ source key capture retains conflict swaps, persists bindings and cleans up an unfinished capture (10.021152ms)
+✔ raw and automatically decoded native direction hooks preserve ILM timing and angle bookkeeping (5869.443718ms)
+✔ uploaded direction adaptation retains the native fallback and changes only the primary angle argument (3152.794711ms)
+✔ native packetAngle uses the exact source floor and hidden fallback (24.905161ms)
+✔ source receiver skips unused zero position and removal slots (6.753483ms)
+✔ native weapon metadata activates imported spear calculations (12.637906ms)
+✔ integrity mapping follows native identifier rotation and preserves the rest of each signer (22.309767ms)
+✔ a changed native signature contract or unknown flag reader blocks the port (8.089317ms)
+✔ missing reviewed predicates do not silently produce an unpatched update (1.615906ms)
+✔ a separate reviewed reference can name its native flag and three signers without relaxing contracts (4.215079ms)
+✔ opaque native signer rotation retains new formulas and rejects an extra flag reader (8.602529ms)
+✔ a named IIFE around a flag read retains the outer native signature owner (4.713458ms)
+✔ our original rotation has configurable speed and protects manual and automatic shots (57.731494ms)
+✔ our Jitter menu, saved speed, and J binding replace the imported modes (34.257807ms)
+✔ rotation leaves native movement and pointer untouched and sends at most 20Hz (14.9674ms)
+✔ legacy settings are retired only after verified current copies and an exact archive (32.220017ms)
+✔ existing current settings win and old settings are archived unchanged (8.042325ms)
+✔ migration keeps original data if writing DevastILM:settings:v3:legacy-backup:v1 fails (19.159591ms)
+✔ migration keeps original data if writing DevastILM:settings:v3 fails (5.989843ms)
+✔ migration keeps original data if writing DevastILM:settings:v3:loot fails (9.739865ms)
+✔ malformed historical settings are retained instead of replacing current data (29.087083ms)
+✔ session hook retains the native guard and action order: if(ready){save(name);save(skin);connect();} (29.52689ms)
+✔ session hook retains the native guard and action order: ready&&(save(name),save(skin),connect()); (9.668031ms)
+✔ session hook rejects an unguarded or unsupported native start body (7.184836ms)
+✔ uploaded packetAngle transforms both native send sites while preserving timing and codec call count (5.526012ms)
+[Devast mod] Native drawing fixture failure
+✔ fast loot bounds unsuccessful scans and reaches later drops without scanning every frame (62.46668ms)
+✔ removed HUD text and AIM BOT label cannot return from old saved settings (28.542385ms)
+✔ building owner labels read cursor layout once per frame even with hundreds of buildings (7.910542ms)
+✔ frame entity collection reuses records while preserving removal, replacement and pooled type changes (8.577151ms)
+✔ movement report separates browser frame timing from automation traffic and ignores hidden-tab gaps (22.862312ms)
+✔ owner overlay resolves item metadata only for the hovered tile, while preserving the label (20.83007ms)
+✔ status HUD avoids rewriting unchanged layout styles but responds to resizing (9.244937ms)
+✔ loot without building tile coordinates does not add owner-overlay layout reads (9.233928ms)
+✔ native frame drawing uses the game canvas without a second full-screen canvas or clearing the game (21.47669ms)
+✔ a failed native drawing call restores the host canvas state and standalone mode retains its separate surface (15.786324ms)
+✔ fast loot caps a dense high-FPS scene, rotates fairly, and never replays delayed cycles (71.155623ms)
+✔ session report retains earlier aim activity after the two-second combat window and redacts payloads (15.246955ms)
+✔ traffic retention stays bounded over forty minutes and idle reads expire old buckets (40.660532ms)
+✔ automated chat contributes opcode counts without recording message contents or rejected sends (10.140655ms)
+✔ pickup evidence identifies repeated drops without changing packet order or logging account data (13.473854ms)
+✔ death preserves pickup evidence after expiry and later sessions cannot overwrite the first snapshot (10.298827ms)
+✔ pickup evidence stays bounded, separates reused IDs and sockets, and excludes blocked sends (20.355769ms)
+✔ settings persist, transient account fields are excluded, loot modes exclude each other (27.314827ms)
+✔ disabled aim and disconnected state send no aim packets (13.069626ms)
+✔ hotkeys ignore text input and toggle outside text fields (13.776309ms)
+✔ dispose removes timers, frame callbacks and registered event handlers (8.40708ms)
+✔ fast loot visits in-range drops on bounded cycles without the native selected-item restriction (13.980929ms)
+✔ fast loot applies filter changes on its next scheduled scan, independently of cursor interaction (18.363366ms)
+✔ zoom persists across reload; invalid ranges and choices are rejected; conflicting key bindings swap (16.365732ms)
+✔ mouse wheel updates the saved zoom setting through the same setter (6.182879ms)
+✔ map names, ID 120, clan/name colors, gauges, hitboxes and real-angle display use real fixture data (11.00508ms)
+✔ Uploaded auto fire sends a complete clear-shot cycle on each explicit tick (21.014749ms)
+✔ container take sends only when enabled, with native permission flags and nonempty slots (14.593711ms)
+✔ cursor interaction uses camera coordinates and requires the native eligible target; never fakes a door state (9.235015ms)
+✔ chat obeys native cooldown, stops when disabled, and pauses during typing (7.283251ms)
+✔ nickname copy uses the requested ID and reports clipboard refusal or missing player (25.911089ms)
+✔ reconnect preserves a newly selected server and uses a fresh deadline after an asynchronous refresh (10.530178ms)
+✔ all exposed action paths stop after dispose (12.271064ms)
+✔ restore rejection falls back to a normal join once while cookies and stored identity remain unchanged (12.697174ms)
+✔ manual Play calls are serialized before the native asynchronous handshake starts (5.91311ms)
+✔ ordinary version or authorization rejections never trigger cookie clearing or automatic fresh joins (27.418203ms)
+✔ changing the selected server cancels a delayed automatic retry until Play is pressed again (5.63528ms)
+✔ a stale native login preflight callback cannot start a second connection after a newer Play attempt (7.490112ms)
+✔ native decorated names copy raw names with internal hashes preserved and never duplicate own overlay IDs (7.100454ms)
+✔ legacy settings migrate separately from account storage and preserve customized aim and loot (17.753372ms)
+✔ position refresh precedes native fire and Jitter aligns before the attack (7.973848ms)
+✔ native synchronized fast loot respects its interval without a second RAF scan (7.962721ms)
+✔ late native callbacks after disposal leave no timers and permit ordinary native firing (6.321675ms)
+✔ runs the matching animation update exactly once (5.349373ms)
+✔ keeps the official script on missing, stale or corrupt updates (8.558047ms)
+✔ passes through auxiliary scripts without asking for a motion update (2.325784ms)
+✔ rebases unique anchors and rejects ambiguous or overlapping patches (1.131999ms)
+✔ disabling strafe restores physical movement 0 exactly once (41.150665ms)
+✔ disabling strafe restores physical movement 1 exactly once (11.26892ms)
+✔ disabling strafe restores physical movement 5 exactly once (7.92674ms)
+✔ disabling strafe restores physical movement 10 exactly once (9.052265ms)
+✔ native movement supersedes strafe and needs no extra restoration packet (7.394725ms)
+✔ direct setting reset restores movement on the next step without repeating it (8.064832ms)
+✔ disposal releases owned movement while retaining ordinary native firing (5.498598ms)
+✔ disabling unused strafe produces no movement command (12.567165ms)
+✔ death and a replaced socket cannot restore an earlier session movement (15.344309ms)
+✔ restoration skips non-open socket 0 (9.097496ms)
+✔ restoration skips non-open socket 2 (9.425733ms)
+✔ restoration skips non-open socket 3 (12.033712ms)
+✔ GUI toggle restores movement even though the controller already wrote false (11.641092ms)
+✔ reobserving the same socket retains owned movement until the toggle is disabled (8.703664ms)
+✔ invalid physical masks restore a valid stationary command (7.883404ms)
+✔ reviewed combat bridge preserves codec/socket arguments while keeping native input activity separate (14.288254ms)
+✔ changed native transport contracts stop generation (7.685848ms)
+✔ installed aim uses the dedicated bridge; other features retain the ordinary sender (23.094439ms)
+✔ native fixture has exact source hashes and full-client patch rejects other versions (3.490067ms)
+✔ reproduces the native caps animation overwriting a newer authoritative balance (2.363779ms)
+✔ caps fix preserves normal animation and the authoritative balance (40.735082ms)
+✔ caps fix discards stale callbacks before or during animation, including in-place account updates (25.962848ms)
+✔ caps fix does not overwrite logout or another account with the same balance (9.727008ms)
+✔ caps fix keeps only the current gain animation after consecutive account refreshes (4.765074ms)
+✔ shadow cache preserves image identity, lazy creation, cached null, readiness and retry after throw (4.237824ms)
+✔ late failure of a timed-out login cannot close a newer active session (21.47303ms)
+✔ failure of the current attempt still reaches its native error handler (7.821058ms)
+✔ a pending entry failure cannot close the socket between native entry and the next frame (9.730107ms)
+✔ an error callback remains owned when it starts another asynchronous stage (5.683113ms)
+✔ disposal rejects a pending error callback (5.088723ms)
+✔ a failure-only request is guarded even without a success callback (5.92788ms)
+✔ each ordering of repeated terminal HTTP callbacks accepts exactly one result (722.955591ms)
+✔ late failure cannot close a socket while a successful request is still connecting (7.821369ms)
+✔ nested requests with the same URL keep independent terminal ownership (7.426644ms)
+✔ throwing terminal callbacks stay settled and preserve the receiver and arguments (8.034894ms)
+✔ all reviewed native profiles guard both terminal callbacks before running the request body (67.825093ms)
+✔ a preflight scheduled after the login stack returns cannot close an active socket (29.573839ms)
+✔ a deferred success from an old entry cannot overwrite the current connection state (12.94946ms)
+✔ a current deferred error still reaches its native handler exactly once (16.989094ms)
+✔ ordinary native HTTP callbacks remain usable outside an entry attempt (13.070159ms)
+✔ login skin compatibility accepts the native nickname and preflight shape only (16.370884ms)
+✔ native namespace discovery uses lexical export identities despite repeated local names (6.673917ms)
+✔ shared export names or a changed export table cannot select an ambiguous native namespace (1.471605ms)
+✔ decoded sloppy block functions retain their unique function-scope namespace exports (0.989662ms)
+✔ hover owner label stays on the pointed block across pixel density, camera, zoom and canvas offsets (100.24347ms)
+✔ native Play callback additions survive the reviewed wrapper without borrowing the old callback body (17.320242ms)
+✔ native Play changes outside the callback, a changed prefix/login, or ambiguity stop adaptation (10.773335ms)
+✔ player list uses the full metadata roster including distant players and empty nicknames with IDs (22.895524ms)
+✔ nickname and clan colors remain independent and change through real GUI callbacks (16.680615ms)
+✔ nickname color invalidates both native name canvases and the leaderboard without rebuilding an unchanged color (7.351143ms)
+✔ departed players disappear and reused or replaced metadata rejoins the roster (9.15671ms)
+✔ native suffix is displayed as a separate ID and copying preserves hashes inside the actual nickname (11.7441ms)
+✔ the player list preserves row nodes between frames and closes through L or its close button (15.113362ms)
+✔ player list clicks do not arm gameplay mouse input and stale clans are excluded (6.999529ms)
+✔ rejoin nickname mapping preserves the new native animation reset and every old statement (7.509551ms)
+✔ changed rejoin packets, animation behavior, table, owner and ambiguous handlers block the adaptation (24.745936ms)
+✔ rejoin retains the native skin validation added in November 19 and rejects different packet semantics (16.171236ms)
+✔ constructor mapping retains six new scalar initializers and rejects changed existing fields (9.698218ms)
+node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module '../private-updates/issue-key.cjs'
+Require stack:
+- /workspace/Devast-io-rust-fps/tests/private-updates.test.cjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1341:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/Devast-io-rust-fps/tests/private-updates.test.cjs:3:25)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/workspace/Devast-io-rust-fps/tests/private-updates.test.cjs' ]
+}
+
+Node.js v24.22.3
+✖ tests/private-updates.test.cjs (58.468295ms)
+✔ confirmed circular motion survives 80 ms packet intervals and quantization (12.874617ms)
+✔ confirmed circular motion survives 100 ms packet intervals and quantization (2.763568ms)
+✔ duplicate same-time observations cannot confirm an unconfirmed circle (3.602885ms)
+✔ tight fast circle radius 50 survives arc length and position rounding (2.957433ms)
+✔ tight fast circle radius 60 survives arc length and position rounding (2.067761ms)
+✔ rounding a straight diagonal path does not manufacture a curved target (2.10318ms)
+✔ several off-axis strafes are intercepted through late and missing packets (16.105166ms)
+✔ forward travel and sideways reversals remain predictable through packet jitter and loss (6.061832ms)
+✔ the slower projectile uses the first intersection with the curved path and respects range (5.750847ms)
+✔ a confirmed curve remains continuous across a gap until the position is stale (2.383183ms)
+✔ fixed independent suites improve overall and circular accuracy without dropping opportunities (2247.05027ms)
+✖ published mod preserves every function and every emitted byte, including native game and loader (3.098623ms)
+✔ migration erases only types and added parentheses while preserving original arrow and class layout (85.635899ms)
+✖ type errors, suppressed checks, changed runtime and missing functions leave existing output untouched (2.527375ms)
+✔ the actual native Play gateway hangs on an SDK failure with saved data, and recovers with the fix (55.555733ms)
+✔ rejected preroll cannot leave the native Play callback blocked with existing account data (6.408149ms)
+✔ synchronous SDK failure completes the newly registered native callback once (10.337927ms)
+✔ a successful preroll waits for the SDK and does not start a second login (13.576955ms)
+✔ a missing ad completion callback recovers after a deadline, preserving storage (8.390457ms)
+✔ hidden tabs and disposal do not force a pending ad callback (27.382287ms)
+✔ a stalled preflight releases the native busy flag and ignores its late result (8.094389ms)
+✔ a timed out Webgames preflight returns to native Play once and keeps saved identity (31.331779ms)
+✔ hidden tabs keep their pending preflight instead of returning to the menu (8.333003ms)
+✔ a stalled initial service screen opens native Play once only after servers are available (7.66882ms)
+✔ initial recovery leaves a visible menu and a hidden browser tab alone (23.421266ms)
+✔ an immediate native login exception does not leave Play locked (8.260867ms)
+✔ an unacknowledged socket closes once and can retry without clearing identity (7.943972ms)
+✔ a socket opened after a slow preflight gets its own time to complete entry (7.962286ms)
+✔ the native error callback releases Play while retaining its original behavior (27.15815ms)
+✔ late preflight responses cannot overwrite the newer connection key before starting a socket (6.010619ms)
+✔ preflight ownership follows a second HTTP round created asynchronously by the first response (5.093347ms)
+✔ the connection report contains presence flags, without exposing stored credentials (5.805141ms)
+✔ server death captures combat and health before the native handler resets the player (13.635445ms)
+✔ socket observers preserve native callbacks and exclude close reasons and credentials (7.177309ms)
+✔ observing the same socket twice retains its connection timings and listeners (8.03983ms)
+✔ a late socket observation after disposal cannot reinstall event handlers (7.112579ms)
+✔ the report counts browser exceptions, failed resources and rejected promises separately (8.514267ms)
+✔ receive timing distinguishes a quiet socket from a client close without retaining packet contents (10.201119ms)
+✔ combat snapshots expire idle commands and cannot be changed by the report consumer (7.867804ms)
+✔ the native death prefix is captured without logging arbitrary packet bodies (7.003152ms)
+✔ Play preparation timeout releases the pre-login busy flag and ignores stale resource callbacks (5.136573ms)
+✔ native Play works without Widget and can retry a stalled resource load with the same saved identity (16.02851ms)
+✔ partially loaded Widget cannot set an advertising wait with no usable completion method (34.855613ms)
+✔ disposing recovery leaves native Play usable while canceling old preparation callbacks (7.391865ms)
+✔ reported 05 00 02 death stops restoration retries and Play keeps identity while starting a normal join (8.946987ms)
+✔ death invalidates a pending handshake callback without deleting stored login (6.217498ms)
+✔ failed normal joins after death stay normal, are bounded and keep the same account (7.468361ms)
+✔ handshake diagnostics distinguish discarded replies during play without logging request URLs (5.687868ms)
+✔ the actual Resource Override importer accepts our generated Rust JSON and retains Unicode payload (5.797926ms)
+✔ the actual importer rejects the former domain and file IDs independently (1.887177ms)
+✔ the ready Rust JSON imports successfully and contains the exact verified client (0.331013ms)
+✔ Resource Override v1 schema and embedded loader match the supplied format (5.815735ms)
+✔ loader fetches our current stable JS synchronously with cache busting, and starts it once (9.373526ms)
+✔ same JSON loads a newly published client after a fresh page load (14.449228ms)
+✔ HTTP errors, network failures and HTML do not execute a game client (7.156328ms)
+✔ a failed request can retry, but an already running client is never loaded twice (3.239231ms)
+✔ Rust loader uses the separate cache-busted synchronous URL and installs once (3.836405ms)
+✔ Rust loader rejects HTTP errors, HTML and JS clients, then permits retry (3.165495ms)
+✔ the same loader imports a new remote version on the next page load (2.432061ms)
+✔ frame collection clears stale rows while entity tables are incomplete (4.227936ms)
+✔ object rest preserves own proto data and rejects nullish inputs (4.359568ms)
+✔ iterator close resolves return once and validates its result (1.49753ms)
+✔ iteration captures next once and rejects malformed iterators and steps (1.934285ms)
+✔ fast scope bindings preserve TDZ, shadowing, const and outer var assignment (1.352881ms)
+✔ direct property operations and aliases preserve getters, setters and thrown errors (1.789891ms)
+✔ fused calls preserve receivers, ordered arguments, callback reentry and exceptions (5.563372ms)
+✔ fast unary operations preserve signed zero and native coercion errors (2.51445ms)
+✔ update uses ToNumeric once and preserves BigInt, prefix and postfix semantics (3.343467ms)
+✔ object spread creates data properties without invoking target setters or changing prototype (2.456469ms)
+✔ an open roster refreshes metadata without forcing another world scan every native frame (278.989869ms)
+✔ one override composes Rust and animations before running the game exactly once (5.884449ms)
+✔ stale or broken motion updates retain a working Rust client (6.783076ms)
+✔ numeric Rust strafe fits retain source models and intercepts across seeded motion histories (1288.280163ms)
+✔ rebased motion preserves Rust handshake, packet tracking, mine control and configured zoom (22.969885ms)
+✔ an unsupported native layout stops composition instead of dropping a Rust hook (5.157872ms)
+✔ Rust roster cache observes in-place names, clans, colors, hiding and reopening (347.346979ms)
+✔ Rust migration includes every owned function and all four runtime modules (1189.301656ms)
+﹣ the Rust runtime handles settings, target tracking and cleanup through actual WebAssembly dispatch (0.24671ms) # SKIP
+✔ optimized Rust eligibility matches source across activity, metadata and clan changes (1608.801202ms)
+✔ lazy Rust player projection and colors preserve labels, hitboxes and karma drawing (290.416371ms)
+✔ Rust scoring retains source range, floored-distance ties, stick and hold choices (467.496594ms)
+✔ sparse high UIDs retain numeric tie order without changing target results (241.861518ms)
+✔ Rust batch tracking preserves coalescing, circle confirmation and every history reset (3578.980263ms)
+✔ new native type predicate is preserved while the self-angle assignment is mapped (30.553029ms)
+✔ changed interpolation, unexpected category and duplicate candidates stop automatic mapping (24.749503ms)
+✔ PNG optimization preserves the exact image scanlines, dimensions and colour metadata (5.325484ms)
+✔ only equivalent public GitHub asset URLs are canonicalized (2.969963ms)
+✔ all owned TypeScript fragments pass strict checking and reproduce the JS used by the game (16776.907859ms)
+✔ type erasure preserves conditional operators, optional parameters and runtime token boundaries (3.803499ms)
+✔ public mod types reject invalid settings, packets and failed prediction use (1236.820246ms)
+✔ type errors and disabled checks preserve all previous generated JavaScript (24239.770906ms)
+✔ native subtract-assignment writers retain their original expression during signature port (75.148415ms)
+✔ additional native flag reads still stop the signature port (26.425015ms)
+✔ unreviewed compound assignment forms still stop the signature port (22.776187ms)
+✔ native XOR-assignment writers retain their expression during signature port (32.487497ms)
+Decoding native block 1/30
+Decoding native block 2/30
+Decoding native block 3/30
+Decoding native block 4/30
+Decoding native block 5/30
+Decoding native block 6/30
+Decoding native block 7/30
+Decoding native block 8/30
+Decoding native block 9/30
+Decoding native block 10/30
+Decoding native block 11/30
+Decoding native block 12/30
+Decoding native block 13/30
+Decoding native block 14/30
+Decoding native block 15/30
+Decoding native block 16/30
+Decoding native block 17/30
+Decoding native block 18/30
+Decoding native block 19/30
+Decoding native block 20/30
+Decoding native block 21/30
+Decoding native block 22/30
+Decoding native block 23/30
+Decoding native block 24/30
+Decoding native block 25/30
+Decoding native block 26/30
+Decoding native block 27/30
+Decoding native block 28/30
+Decoding native block 29/30
+Decoding native block 30/30
+Decoding native block 1/30
+Decoding native block 2/30
+Decoding native block 3/30
+Decoding native block 4/30
+Decoding native block 5/30
+Decoding native block 6/30
+Decoding native block 7/30
+Decoding native block 8/30
+Decoding native block 9/30
+Decoding native block 10/30
+Decoding native block 11/30
+Decoding native block 12/30
+Decoding native block 13/30
+Decoding native block 14/30
+Decoding native block 15/30
+Decoding native block 16/30
+Decoding native block 17/30
+Decoding native block 18/30
+Decoding native block 19/30
+Decoding native block 20/30
+Decoding native block 21/30
+Decoding native block 22/30
+Decoding native block 23/30
+Decoding native block 24/30
+Decoding native block 25/30
+Decoding native block 26/30
+Decoding native block 27/30
+Decoding native block 28/30
+Decoding native block 29/30
+Decoding native block 30/30
+Decoding native block 1/30
+Decoding native block 2/30
+Decoding native block 3/30
+Decoding native block 4/30
+Decoding native block 5/30
+Decoding native block 6/30
+Decoding native block 7/30
+Decoding native block 8/30
+Decoding native block 9/30
+Decoding native block 10/30
+Decoding native block 11/30
+Decoding native block 12/30
+Decoding native block 13/30
+Decoding native block 14/30
+Decoding native block 15/30
+Decoding native block 16/30
+Decoding native block 17/30
+Decoding native block 18/30
+Decoding native block 19/30
+Decoding native block 20/30
+Decoding native block 21/30
+Decoding native block 22/30
+Decoding native block 23/30
+Decoding native block 24/30
+Decoding native block 25/30
+Decoding native block 26/30
+Decoding native block 27/30
+Decoding native block 28/30
+Decoding native block 29/30
+Decoding native block 30/30
+✔ rotation-2026-11-06.js.gz ports without registering a new baseline (81498.967697ms)
+✔ rotation-2026-11-08.js.gz ports without registering a new baseline (77039.972825ms)
+✔ rotation-2026-11-08b.js.gz ports without registering a new baseline (85386.433939ms)
+✔ rotation-2026-11-11.js.gz ports without registering a new baseline (119642.515644ms)
+✔ native-2026-11-19.js.gz ports without registering a new baseline (129287.678733ms)
+✔ rotation-2026-11-22.js.gz ports without registering a new baseline (119497.105987ms)
+✔ native correspondence handles block/sequence conditionals and immutable aliases (20.710589ms)
+✔ native loop initializers may rotate without losing stride or opcode checks (13.575872ms)
+✔ mutable aliases and reads preceding initialization are not constants (2.010012ms)
+✔ projection retains candidate getter order and leaves both native ASTs untouched (13.296747ms)
+✔ native server-list interface rejects changed lobby indices or JSON fields (12.345615ms)
+✔ native fingerprints survive identifier rotation, escape spelling and immutable aliases (16.191017ms)
+✔ a changed packet stride, opcode or comparison changes the native contract (2.587086ms)
+✔ mutable and shadowed bindings are not folded as global constants (0.904502ms)
+✔ bounded decoder captures text rather than executing it (1.920511ms)
+✔ rotated native symbol alphabets decode string aliases as data, including executable-looking text (641.107066ms)
+✔ native string tables reject duplicate and out-of-range byte substitutions (21.885138ms)
+✔ a shadowed string-table name never borrows decoded values from the outer table (10.959107ms)
+✔ affine alphabets decode rotated ranges and offsets without executing the decoder function (41.135204ms)
+✔ identical direction handlers retain their distinct read-only native timers (11.825962ms)
+✔ network discovery includes appended exports and excludes other namespaces and unknown computed keys (1.812563ms)
+✔ native idle timer discovery accepts reversed operands with the same strict inequality (1.330494ms)
+✔ decoder rejects host capabilities and prototype access (0.712692ms)
+✔ automatic port refuses a modified reference baseline before changing any file (11.219817ms)
+✔ reference selection preserves the historical client and uses the latest reviewed client for a new rotation (655.482676ms)
+✔ automatic browser RTT estimate updates avgPing and is labelled as an estimate (24.505357ms)
+✔ real RTT samples take priority and expiration returns to the current network estimate (7.08223ms)
+✔ unavailable, denied or invalid network RTT preserves the configured fallback (10.887459ms)
+✔ the left HUD shows configured ping honestly before any measurements exist (22.941074ms)
+✔ measured values replace the configured label and update the displayed delta (14.590191ms)
+✔ HUD visibility is saved and no statistics are drawn after death, disconnect or disposal (13.931022ms)
+✔ the full-height HUD remains fixed in screen space and preserves the native canvas transform (13.072561ms)
+✔ video aim switches to the player under or near the cursor while the old target is still in FOV (60.792373ms)
+✔ explicit target ID has priority over cursor switching until the user releases the lock (14.611956ms)
+✔ cursor mode retains the only eligible nearby target and clears it outside FOV (12.190629ms)
+✔ screenshot defaults remain explicit configured values until genuine RTT samples exist (11.878267ms)
+✔ the RTT window keeps the latest 125 samples and reflects a changed window immediately (2.230768ms)
+✔ invalid, stale and previous-clock RTT data cannot become measured lead (2.675574ms)
+✔ receipt age and user compensation are counted exactly once in the launch time (3.47322ms)
+✔ video prediction intercepts independent motion at 500 units/s (3.709876ms)
+✔ video prediction intercepts independent motion at 1400 units/s (1.34712ms)
+✔ video prediction intercepts independent motion at 1450 units/s (1.878341ms)
+✔ measured latency reduces the miss in a delayed crossing compared with uncompensated aim (4.542608ms)
+✔ step count controls actual refinement work; an insufficient approximation uses the exact fallback (4.628077ms)
+✔ spear lateral launch geometry intersects the target along the actual projectile ray (2.883133ms)
+✔ a negative spear hand offset remains a signed launch offset rather than being clamped away (1.914922ms)
+✔ unreachable, stale and invalid profiles never manufacture a shot (2.663084ms)
+✔ the installed spear path uses the video model and sends its corrected angle before native fire (30.944584ms)
+✔ video mode holds a valid target, obeys explicit lock and releases removed targets (20.221909ms)
+✔ automatic spear throws retain exactly the calibrated manual direction (18.051577ms)
+✔ a removed or stale video spear target clears both lines and cannot auto throw (24.129667ms)
+✔ switching prediction modes drops the old target and forecast without changing saved controls (13.986735ms)
+✔ RTT ingestion adds no packets and resets on a new socket or session (14.892934ms)
+✔ video settings are editable through the menu, bounded and saved (14.20154ms)
+✔ the portable browser verifier exercises the installed video mode (32.076191ms)
+✔ wire observer runs after a successful send and never changes bytes or propagates diagnostic errors (17.199213ms)
+✔ ambiguous or structurally changed native wire send contracts stop generation (9.167812ms)
+✔ wire reports include native traffic with automation off, split sockets, retain close snapshots and contain no payloads (27.587791ms)
+✔ wire history remains bounded and expires while lifetime totals remain available (15.797761ms)
+✔ reports record independent spear and hidden angle settings that can affect native control with gun aim disabled (11.034442ms)
+✔ first server death survives repeated joins and returned reports cannot overwrite its metadata (15.060818ms)
+✔ an earlier native network rejection is retained separately from a later character death (11.360386ms)
+✔ hover owner labels include walls, floors and sleeping bags without interaction opcodes (44.61066ms)
+✔ mine markers use camera/zoom and preserve canvas state (17.196403ms)
+✔ native landmine-visibility reveals distant received objects without changing entity state (4919.931886ms)
+✔ native wire-visibility reveals distant received objects without changing entity state (33.263234ms)
+✔ native mine-visibility reveals distant received objects without changing entity state (39.419397ms)
+ℹ tests 438
+ℹ suites 0
+ℹ pass 434
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 893910.217117
+
+✖ failing tests:
+
+test at tests/private-updates.test.cjs:1:1
+✖ tests/private-updates.test.cjs (58.468295ms)
+  'test failed'
+
+test at tests/published-typescript.test.cjs:7:1
+✖ published mod preserves every function and every emitted byte, including native game and loader (3.098623ms)
+  Error: ENOENT: no such file or directory, open '/workspace/Devast-io-rust-fps/published-mod/source.json'
+      at Object.readFileSync (node:fs:483:20)
+      at read (/workspace/Devast-io-rust-fps/tools/build_published_mod.cjs:45:22)
+      at build (/workspace/Devast-io-rust-fps/tools/build_published_mod.cjs:46:28)
+      at TestContext.<anonymous> (/workspace/Devast-io-rust-fps/tests/published-typescript.test.cjs:8:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/workspace/Devast-io-rust-fps/published-mod/source.json'
+  }
+
+test at tests/published-typescript.test.cjs:25:1
+✖ type errors, suppressed checks, changed runtime and missing functions leave existing output untouched (2.527375ms)
+  Error: ENOENT: no such file or directory, lstat 'published-mod'
+      at cpSyncFn (node:internal/fs/cp/cp-sync:56:13)
+      at Object.cpSync (node:fs:3252:3)
+      at TestContext.<anonymous> (/workspace/Devast-io-rust-fps/tests/published-typescript.test.cjs:28:6)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: 'published-mod'
+  }

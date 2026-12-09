@@ -1,0 +1,77 @@
+{
+  "scope": "3000 actual Rust track operations per sample; no frame or GPU claim",
+  "rows": [
+    {
+      "dir": "/tmp/rust-fps-baseline",
+      "kind": "linear",
+      "samples": [
+        {
+          "cpuMs": 223.733,
+          "wallMs": 199.89949199999995
+        },
+        {
+          "cpuMs": 193.793,
+          "wallMs": 160.80377399999998
+        },
+        {
+          "cpuMs": 182.895,
+          "wallMs": 154.73708399999998
+        }
+      ]
+    },
+    {
+      "dir": "/tmp/rust-fps-baseline",
+      "kind": "circle",
+      "samples": [
+        {
+          "cpuMs": 227.277,
+          "wallMs": 221.36435499999993
+        },
+        {
+          "cpuMs": 147.983,
+          "wallMs": 141.65777200000002
+        },
+        {
+          "cpuMs": 192.066,
+          "wallMs": 179.90927399999987
+        }
+      ]
+    },
+    {
+      "dir": "rust-mod",
+      "kind": "linear",
+      "samples": [
+        {
+          "cpuMs": 166.798,
+          "wallMs": 145.25350200000025
+        },
+        {
+          "cpuMs": 145.931,
+          "wallMs": 117.52563599999985
+        },
+        {
+          "cpuMs": 156.993,
+          "wallMs": 130.15472999999974
+        }
+      ]
+    },
+    {
+      "dir": "rust-mod",
+      "kind": "circle",
+      "samples": [
+        {
+          "cpuMs": 143.082,
+          "wallMs": 129.90448500000002
+        },
+        {
+          "cpuMs": 186.198,
+          "wallMs": 177.0670839999998
+        },
+        {
+          "cpuMs": 146.314,
+          "wallMs": 130.6266959999998
+        }
+      ]
+    }
+  ]
+}

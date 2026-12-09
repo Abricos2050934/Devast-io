@@ -1,0 +1,8 @@
+{"phase":"menu","backend":"Rust/WebAssembly","wasm":"0b7957a2ff6d73f1334d3c8af105f7ef2eb6441340ce03293f02df1b4074b1a8","motion":"applied"}
+{"phase":"observing","seconds":10.472}
+{"phase":"observing","seconds":20.94}
+{"phase":"observing","seconds":31.253}
+{"phase":"observing","seconds":41.715}
+{"phase":"observing","seconds":51.937}
+{"phase":"observing","seconds":63.185}
+{"out":"/workspace/Devast-io-rust-fps/artifacts/rust-fps-motion-2026-12-09/extension-1796827855273","status":"passed","seconds":70.304}

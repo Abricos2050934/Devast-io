@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "release": "3cabb3a9a0d6b012f91a851762823d3300ebaa7a3a485686907812271418eb6c",
+  "output_sha256": "b073e261148ed7106298a4b270962a7338eee47eb3b5423f64845a10d5142819",
+  "wasm_sha256": "0b7957a2ff6d73f1334d3c8af105f7ef2eb6441340ce03293f02df1b4074b1a8",
+  "motion_available": true,
+  "motion_patches": 38,
+  "config_sha256": "24ec9a59ec657ab78bc53335423c562ebd3b92de68cdf382a8a39d96563da77b"
+}

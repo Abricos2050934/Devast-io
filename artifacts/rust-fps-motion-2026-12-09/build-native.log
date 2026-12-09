@@ -1,0 +1,17 @@
+   Compiling wasm-bindgen-shared v0.2.105
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling rustversion v1.0.23
+   Compiling syn v2.0.119
+   Compiling bumpalo v3.20.4
+   Compiling wasm-bindgen v0.2.105
+   Compiling once_cell v1.21.4
+   Compiling cfg-if v1.0.5
+   Compiling wasm-bindgen-macro-support v0.2.105
+   Compiling wasm-bindgen-macro v0.2.105
+   Compiling js-sys v0.3.82
+   Compiling wasm-bindgen-futures v0.4.55
+   Compiling devast-owned-mod v0.1.0 (/workspace/Devast-io-rust-fps/rust-mod/.native-build)
+    Finished `release` profile [optimized] target(s) in 2m 42s
+{"status":"built-not-browser-verified","owned_functions":406,"native_language":"JavaScript","owned_backend":"Rust/WebAssembly","native_source":"https://devast.io/js/rQB3c3ka82zrO6gW2.js","native_input_sha256":"93b9a40269ce41ae645838d60f6958c0d8f33dab486f4e5f51b4a72ca1d54ad6","output_sha256":"520b32594b3e86fe050727609bbd37bcff115b76bf54a12bc0784f6236a9bc95","wasm_sha256":"64740f666f1165b346f94ee50680130d5e468f1f45adf1c83863ed12e189688c","bytes":8779568,"native_outside_owned_modules":"byte-identical","publication":"not_published","live_server":"not_tested","dir":"/workspace/Devast-io-rust-fps/build/rust-fps-client"}

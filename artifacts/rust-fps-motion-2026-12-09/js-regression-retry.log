@@ -1,0 +1,19 @@
+✔ anonymous and query-string keys cannot fetch private files or reach GitHub (86.736182ms)
+✔ revoked, expired, malformed-expiry and unknown keys are rejected before any upstream call (17.941061ms)
+✔ valid key gets the exact verified client; secrets stay upstream and responses cannot be cached publicly (12.682507ms)
+✔ CORS preflight enables the private Authorization header but never downloads code (3.127131ms)
+✔ tampered, unverified and unavailable upstream updates fail closed without leaking upstream errors (12.912673ms)
+✔ private manifest exposes only the client release and checksum, with no repository URLs (10.950034ms)
+✔ issued imports get different keys, store only their hashes on the server, and can be revoked individually (15.142757ms)
+✔ private loader sends a per-recipient key, executes authorized code and never falls back to a public URL (9.967298ms)
+✔ published mod preserves every function and every emitted byte, including native game and loader (7667.337365ms)
+✔ migration erases only types and added parentheses while preserving original arrow and class layout (4.31041ms)
+✔ type errors, suppressed checks, changed runtime and missing functions leave existing output untouched (20205.303036ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28952.801242
