@@ -1,17 +1,8 @@
-const fs=require('node:fs'),path=require('node:path'),{sha}=require('./pack-override.cjs'),parser=require('./parser.cjs');
-const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const jsFiles=['standalone-aim/controller.js','standalone-aim/native-read.js','standalone-aim/native-camera-hook.js','standalone-aim/native-input-hook.js','standalone-aim/session-signatures.cjs'];
-const rsFiles=['standalone-aim/src/lib.rs','standalone-aim/src/ballistics.rs','standalone-aim/src/motion.rs'];
-const oldJS=['rust-mod/bridge.js','mod/ilm-aim.js','mod/responsive.js'];
-const oldRS=['rust-mod/src/lib.rs','rust-mod/src/generated.rs','rust-mod/src/targeting.rs','rust-mod/src/tracking.rs','rust-mod/src/motion.rs','rust-mod/src/frame.rs','rust-mod/src/latency.rs'];
-const jsTokens=s=>[...parser.tokenizer(s,{ecmaVersion:'latest'})].map(t=>t.type.label+':'+String(t.value??''));
-const rsTokens=s=>[...s.matchAll(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|[A-Za-z_][A-Za-z_0-9]*|\d+(?:\.\d+)?|[^\s]/g)].map(m=>m[0]).filter(t=>!t.startsWith('//')&&!t.startsWith('/*'));
-function compare(tokens,files,tokenize){const windows=new Set();for(let i=0;i+40<=tokens.length;i++)windows.add(tokens.slice(i,i+40).join('\0'));return files.map(file=>{const source=read(file),ts=tokenize(source),matches=new Set();for(let i=0;i+40<=ts.length;i++){const w=ts.slice(i,i+40).join('\0');if(windows.has(w))matches.add(w)}return {file,sha256:sha(source),matched40TokenWindows:matches.size};});}
-const source=jsFiles.map(read).join('\n'),tokens=jsTokens(source),identifiers=new Set(tokens.filter(t=>t.startsWith('name:')).map(t=>t.slice(5)));
-const forbidden=['__devastRustOps','__responsiveMod','wasm_bindgen','dispatch','run_program','nativePacketAngle','controlsAimDirection','__autoPortAimbotPacketTransport','WebSocket','XMLHttpRequest','fetch'];
-const wasm=fs.readFileSync(path.join(__dirname,'dist/standalone_visual_aim.wasm')),module_=new WebAssembly.Module(wasm);
-const report={method:'Exact contiguous 40-token windows, ignoring whitespace/comments; direct identifiers and Wasm imports.',limits:'Shorter and semantic overlaps are not excluded. Native game and protocol are shared and are outside the independent aim comparison.',
- sourceHashes:[...jsFiles,...rsFiles].map(file=>({file,sha256:sha(read(file))})),wasmSha256:sha(wasm),wasmImports:WebAssembly.Module.imports(module_),
- forbiddenInterfaces:forbidden.filter(x=>identifiers.has(x)),js:compare(tokens,oldJS,jsTokens),rust:compare(rsTokens(rsFiles.map(read).join('\n')),oldRS,rsTokens)};
-report.status=!report.forbiddenInterfaces.length&&!report.wasmImports.length&&![...report.js,...report.rust].some(x=>x.matched40TokenWindows)?'passed':'review_required';
-fs.writeFileSync(path.join(__dirname,'dist/comparison.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(report.status!=='passed')process.exitCode=1;
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),parser=require('./parser.cjs');
+const root=__dirname,sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const files=['controller.js','native-read.js','native-camera-hook.js','native-input-hook.js','native-observations.cjs','session-signatures.cjs','prediction-core.js'];
+const tokens=files.flatMap(f=>[...parser.tokenizer(fs.readFileSync(path.join(root,f),'utf8'),{ecmaVersion:'latest'})]).filter(t=>t.type.label==='name').map(t=>t.value);
+const forbidden=['__devastRustOps','__responsiveMod','wasm_bindgen','run_program','__autoPortAimbotPacketTransport','WebSocket','XMLHttpRequest','fetch'];
+const actual=fs.readFileSync(path.join(root,'prediction-core.js')),golden=JSON.parse(fs.readFileSync(path.join(root,'tests/rust-golden.json')));
+const report={method:'Integration interface audit; prediction-source checksum against the verified Rust reference',prediction_shared_intentionally:true,prediction_core_sha256:sha(actual),reference_matches:sha(actual)===golden.prediction_core_sha256,forbidden_runtime_interfaces:forbidden.filter(x=>tokens.includes(x)),files:files.map(f=>({path:f,sha256:sha(fs.readFileSync(path.join(root,f)))})),limits:'The numerical predictor is intentionally shared at the user request. The game/protocol are common. No claim of mathematical or code dissimilarity is made.'};
+report.status=report.reference_matches&&!report.forbidden_runtime_interfaces.length?'passed':'failed';fs.writeFileSync(path.join(root,'dist/comparison.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));if(report.status!=='passed')process.exitCode=1;

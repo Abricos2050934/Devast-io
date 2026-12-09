@@ -1,14 +1,33 @@
-// Player identity lock plus independent numeric interception; no old aim runtime is used.
+// Standalone input/selection with the exact prediction source used by the Rust build.
 (async () => {
   'use strict';
   globalThis.__standaloneVisualAim?.dispose();
   const bootKey = Symbol.for('standalone.visual-aim.boot'), owner = {};
   globalThis[bootKey] = owner;
-  const config = Object.freeze({key: 'Space', interval: 20, acquireRadius: 36, delaySeconds: 0.08});
-  const bytes = Uint8Array.from(atob('/*__WASM__*/'), c => c.charCodeAt(0));
-  const {instance} = await WebAssembly.instantiate(bytes, {});
+  const config = Object.freeze({key:'Space', interval:20, acquireRadius:36});
+  const settings = Object.freeze(/*__PREDICTION_SETTINGS__*/);
+  const createPrediction = /*__PREDICTION_FACTORY__*/;
+  let predictionClock=0, afterSequence=0, feedEpoch=null, fallbackAt=-Infinity;
+  const inactivePlayers=new Set(),serverObservedIds=new Set();
+  const predictor=createPrediction(settings,()=>predictionClock);
   if (globalThis[bootKey] !== owner) return;
-  const core = instance.exports;
+  function acceptObservation(row,meta){
+    if(row.sequence<=afterSequence)return;
+    if(feedEpoch!==meta.feedEpoch){predictor.reset();inactivePlayers.clear();serverObservedIds.clear();feedEpoch=meta.feedEpoch;}
+    const previousClock=predictionClock;predictionClock=row.at;
+    try{
+      if(row.type===0){
+        if(row.active){inactivePlayers.delete(row.id);serverObservedIds.add(row.id);}else{inactivePlayers.add(row.id);serverObservedIds.delete(row.id);}
+        predictor.track('p:'+row.id,row.x,row.y,row.active,{generation:row.generation,weapon:row.weapon});
+      }else if(row.type===2&&row.active&&row.id===meta.ownId){
+        const self=predictor.motion('p:'+meta.ownId);
+        if(self)predictor.projectile(row.id+':'+row.generation+':'+row.entityId,self.weapon,(row.state>>>8)*10,meta.profiles?.[self.weapon]?.speed||0);
+      }
+      afterSequence=row.sequence;
+    }finally{predictionClock=previousClock;}
+  }
+  const observationOwner=(row,meta)=>{if(globalThis[bootKey]===owner)acceptObservation(row,meta);};
+  globalThis.__standaloneAimOnObservation=observationOwner;
   const subscriptions = new AbortController();
   const capture = {capture: true, signal: subscriptions.signal};
   let canvas = null, pointer = null, enabled = false, disposed = false;
@@ -38,7 +57,7 @@
     }
     segment(origin, target, '#38bdf8', [4, 4]); segment(launch, aim, '#4ade80'); segment(target, aim, '#fbbf24', [3, 3]);
     ctx.setLineDash([]); ctx.strokeStyle = '#38bdf8';
-    ctx.beginPath(); ctx.arc(target.x, target.y, 5, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(target.x, target.y, 9, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = '#fbbf24'; ctx.beginPath();
     ctx.moveTo(aim.x, aim.y - 7); ctx.lineTo(aim.x + 7, aim.y);
     ctx.lineTo(aim.x, aim.y + 7); ctx.lineTo(aim.x - 7, aim.y); ctx.closePath(); ctx.stroke();
@@ -54,10 +73,10 @@
   }
   function release(reason = 'idle') {
     enabled = false; locked = null; ownId = null; status = reason;
-    core.reset(); cancelFrame(); clearCommand(); clearGuides();
+    cancelFrame(); clearCommand(); clearGuides();
   }
   function dropTarget(reason = 'waiting-target') {
-    locked = null; status = reason; core.reset(); clearCommand(); clearGuides();
+    locked = null; status = reason; clearCommand(); clearGuides();
   }
   function move(clientX, clientY, direction) {
     globalThis.__standaloneAimSetVector?.(direction?.x, direction?.y);
@@ -81,12 +100,12 @@
     if (event.repeat) { if (spaceClaimed) claim(event); return; }
     if (enabled) { spaceClaimed = true; claim(event); release(); return; }
     if (document.hidden || document.pointerLockElement) return;
-    let session; try { session = globalThis.__standaloneAimRead?.(); } catch { return; }
+    let session; try { const state=globalThis.__standaloneAimSession?.();session=state?(state.active?state:null):globalThis.__standaloneAimRead?.(); } catch { return; }
     if (!session || !Number.isInteger(session.ownId) || session.ownId <= 0) return;
     const under = (pointer && document.elementFromPoint(pointer.x, pointer.y)) || document.getElementById('can');
     if (!(under instanceof HTMLCanvasElement) || !under.width || !under.height) return;
     spaceClaimed = true; claim(event);
-    canvas = under; enabled = true; locked = null; ownId = session.ownId; core.reset(); selectedRevision = -1;
+    canvas = under; enabled = true; locked = null; ownId = session.ownId; selectedRevision = -1;
     lastAt = -Infinity; error = null; status = 'waiting-target';
     frame = requestAnimationFrame(tick);
   }, capture);
@@ -105,10 +124,41 @@
     const rect = canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) { release('outside-canvas'); return; }
     try {
-      const native = globalThis.__standaloneAimRead?.();
+      const native = globalThis.__standaloneAimRead?.(afterSequence);
       const fields = ['ownX', 'ownY', 'cameraX', 'cameraY', 'scale', 'viewWidth', 'viewHeight', 'inputOriginX', 'inputOriginY', 'inputRatioX', 'inputRatioY'];
-      if (!native || native.ownId !== ownId) { release('session-ended'); return; }
+      if(!native||native.ownId!==ownId){
+        const session=globalThis.__standaloneAimSession?.();
+        if(session?.active&&session.ownId===ownId){status='waiting-frame';clearCommand();clearGuides();return;}
+        release('session-ended');return;
+      }
       if (!fields.every(key => Number.isFinite(native[key])) || native.scale <= 0 || native.viewWidth <= 0 || native.viewHeight <= 0 || native.inputRatioX <= 0 || native.inputRatioY <= 0 || !Array.isArray(native.players)) { dropTarget('native-data-unavailable'); return; }
+      if(native.observerError)throw Error(native.observerError);
+      const solveAt=Math.max(at,performance.now());
+      const serverFeed=Array.isArray(native.observations);
+      if(serverFeed){
+        if(feedEpoch!==native.feedEpoch){predictor.reset();inactivePlayers.clear();serverObservedIds.clear();feedEpoch=native.feedEpoch;}
+        for(const row of native.observations)acceptObservation(row,native);
+        afterSequence=Math.max(afterSequence,native.packetSequence);
+      }else{
+        const observedAt=Number.isFinite(native.at)?Math.min(solveAt,native.at):solveAt;
+        if(observedAt>fallbackAt){
+          predictionClock=observedAt;fallbackAt=observedAt;
+          predictor.track('p:'+ownId,native.ownX,native.ownY,true,{weapon:native.weapon});
+          for(const p of native.players)predictor.track('p:'+p.id,p.x,p.y,true,{generation:p.generation});
+        }
+      }
+      predictionClock=solveAt;
+      function retain(id,actor){
+        if(inactivePlayers.has(id))return null;
+        let motion=predictor.motion('p:'+id);
+        if(!motion&&serverFeed&&solveAt-native.lastReceiveAt<=750){
+          const last=native.serverPlayers?.find(p=>p.id===id);
+          if(last&&(id===ownId||!actor||last.generation===actor.generation))predictor.track('p:'+id,last.x,last.y,true,{generation:last.generation,weapon:last.weapon});
+          else if(!last&&actor)predictor.track('p:'+id,actor.x,actor.y,true,{generation:actor.generation,weapon:id===ownId?native.weapon:undefined});
+          motion=predictor.motion('p:'+id);
+        }
+        return motion;
+      }
       const scaleX = native.scale * rect.width / native.viewWidth, scaleY = native.scale * rect.height / native.viewHeight;
       const project = p => ({x: (p.x + native.cameraX) * scaleX, y: (p.y + native.cameraY) * scaleY});
       const players = native.players.filter(p => Number.isInteger(p.id) && p.id > 0 && p.id !== ownId &&
@@ -126,38 +176,35 @@
           }
         }
         if (hovered) {
-          if (!locked || hovered.id !== locked.id || hovered.entityId !== locked.entityId || hovered.generation !== locked.generation) core.reset();
           locked = {id: hovered.id, entityId: hovered.entityId, generation: hovered.generation}; target = hovered;
         }
         selectedRevision = pointerRevision;
       }
       if (!target) { status = 'waiting-target'; return; }
       const measured = project(target), origin = project({x: native.ownX, y: native.ownY});
-      const projectile = Number.isFinite(native.speed) && native.speed > 0 && Number.isFinite(native.range) && native.range > 0;
-      const observedAt = Number.isFinite(native.at) ? Math.min(at, native.at) : at;
-      const snapshotAge = Math.max(0, at - observedAt) / 1000;
-      const delaySeconds = config.delaySeconds + snapshotAge;
-      const solved = core.process_world(observedAt, ownId, native.ownX, native.ownY, target.x, target.y,
-        projectile ? native.speed : 0, projectile ? native.range : 0, delaySeconds);
-      if (projectile && !solved) {
-        status = 'unreachable'; clearCommand(); drawGuides(rect, measured, measured, origin, origin); return;
+      const selfMotion=retain(ownId,{x:native.ownX,y:native.ownY}),targetMotion=retain(target.id,target);
+      const weapon=selfMotion?.weapon??native.weapon;
+      const profile=native.profiles?.[weapon]||{speed:native.speed,range:native.range};
+      const projectile=Number.isFinite(profile.speed)&&profile.speed>0&&Number.isFinite(profile.range)&&profile.range>0;
+      const solution=projectile?predictor.resolve('p:'+ownId,'p:'+target.id,profile):null;
+      if(projectile&&!solution?.valid){
+        status=solution?.status||'stale-position';clearCommand();drawGuides(rect,measured,measured,origin,origin);return;
       }
-      // Melee still faces the selected player. Do not invent projectile physics
-      // for fists or tools; the ballistic marker is used only for a real profile.
-      const impactWorld = solved ? {x: core.aim_x(), y: core.aim_y()} : {x: target.x, y: target.y};
-      const launchWorld = solved ? {x: core.launch_x(), y: core.launch_y()} : {x: native.ownX, y: native.ownY};
+      const impactWorld=solution?{x:solution.x,y:solution.y}:{x:target.x,y:target.y};
+      const launchWorld=solution?{x:solution.ox,y:solution.oy}:{x:native.ownX,y:native.ownY};
       const impact = project(impactWorld), launch = project(launchWorld);
       if (![impact.x, impact.y, launch.x, launch.y].every(Number.isFinite)) { dropTarget('invalid-solution'); return; }
       const input = {x: (native.inputOriginX + impactWorld.x - launchWorld.x) * native.scale / native.inputRatioX,
         y: (native.inputOriginY + impactWorld.y - launchWorld.y) * native.scale / native.inputRatioY};
       const nativeAngle = move(rect.left + input.x, rect.top + input.y,
         {x: impactWorld.x - launchWorld.x, y: impactWorld.y - launchWorld.y});
-      commanding = true; status = solved ? 'tracking' : 'tracking-direct';
-      lastShot = {target: {...locked}, mode: solved ? 'projectile' : 'direct', origin, launch, impact, input,
-        launchWorld, impactWorld, nativeAngle, flightSeconds: solved ? core.flight_seconds() : null,
-        weapon: native.weapon, speed: projectile ? native.speed : null, at,
-        prediction: {model: core.motion_kind() ? 'turn' : 'linear', vx: core.target_vx(), vy: core.target_vy(),
-          delaySeconds, snapshotAgeSeconds: snapshotAge}};
+      commanding = true; status = solution ? 'tracking' : 'tracking-direct';
+      lastShot = {target: {...locked}, mode: solution ? 'projectile' : 'direct', origin, launch, impact, input,
+        launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
+        weapon,speed:solution?solution.speed:null,at,
+        prediction:{model:solution?.motionModel||'direct',vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
+          delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
+          snapshotAgeSeconds:targetMotion?.age??0,source:serverFeed&&serverObservedIds.has(ownId)&&serverObservedIds.has(target.id)?'native-packets':'render-fallback',speedSource:solution?.source}};
       drawGuides(rect, measured, impact, origin, launch);
     } catch (failure) { error = String(failure); release('aim-failed'); }
   }
@@ -169,6 +216,7 @@
       if (disposed) return; release('disposed'); disposed = true; subscriptions.abort();
       if (globalThis.__standaloneVisualAim === api) delete globalThis.__standaloneVisualAim;
       if (globalThis[bootKey] === owner) delete globalThis[bootKey];
+      if (globalThis.__standaloneAimOnObservation===observationOwner)delete globalThis.__standaloneAimOnObservation;
     }
   };
   globalThis.__standaloneVisualAim = api;

@@ -7,7 +7,7 @@ const out=path.resolve(process.env.AIM_TEST_OUT||path.join(root,'dist/real-exten
 const extension=process.env.RO_EXTENSION_DIR||'/workspace/.aim-resource-override';
 const executable=process.env.RO_CHROME||'/workspace/.aim-chrome138/chrome-linux64/chrome';
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
-const safeUrl=s=>{try{const u=new URL(s);return u.origin+(u.hostname==='token.devast.io'?'/[redacted]':u.pathname)}catch{return '[unavailable]'}};
+const safeUrl=s=>{try{const u=new URL(s);return u.origin+(u.hostname==='token.devast.io'?'/[redacted]':u.hostname==='devast.io'||u.hostname.endsWith('.devast.io')?u.pathname:'/[external-resource]')}catch{return '[unavailable]'}};
 const report={file,file_sha256:hash(fs.readFileSync(file)),status:'running',transport:'actual Resource Override UI import and webRequest redirects; no Playwright response replacement',errors:[],failedRequests:[],httpErrors:[],sockets:[],samples:[]};
 const save=()=>fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
 function progress(phase,extra={}){report.phase=phase;save();console.log(JSON.stringify({phase,...extra}));}
@@ -24,8 +24,19 @@ async function main(){
   const item=items.find(i=>i.name==='Resource Override');if(!item||item.state!=='ENABLED')throw Error('Resource Override is not enabled');
   report.extension={id:item.id,version:item.version};await manager.goto(item.optionsPage.url);
   await manager.waitForFunction(()=>typeof app?.import==='function');await manager.waitForTimeout(1000);
+  report.disabledOlderGroups=await manager.evaluate(()=>new Promise(resolve=>chrome.runtime.getBackgroundPage(bg=>{
+   const old=Object.values(bg.bgapp.ruleDomains).filter(d=>d.on&&d.rules?.some(r=>r.file?.includes('__standaloneAimPacked')));
+   for(const d of old)chrome.runtime.sendMessage({action:'saveDomain',data:{...d,on:false}});
+   resolve(old.map(d=>d.id));
+  })));
+  await manager.waitForFunction(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(!Object.values(bg.bgapp.ruleDomains).some(d=>d.on&&d.rules?.some(rule=>rule.file?.includes('__standaloneAimPacked')))))));
+  const expectedConfig=JSON.parse(fs.readFileSync(file)),expectedBootstrap=expectedConfig.data[0].rules[0].file;
   await manager.locator('#loadRulesInput').setInputFiles(file);
-  await manager.waitForFunction(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(Object.values(bg.bgapp.ruleDomains).some(d=>d.rules?.some(rule=>rule.file?.includes('__standaloneAimPacked')))))));
+  await manager.waitForFunction(expected=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>{
+   const active=Object.values(bg.bgapp.ruleDomains).filter(d=>d.on&&d.rules?.some(rule=>rule.file?.includes('__standaloneAimPacked')));
+   r(active.length===1&&active[0].rules[0].file===expected);
+  })),expectedBootstrap);
+  report.exactBootstrapVerified=true;
   await manager.waitForTimeout(1000);
   await manager.evaluate(()=>new Promise(resolve=>chrome.runtime.getBackgroundPage(bg=>{
    bg.__aimTrace=[];const original=bg.bgapp.handleRequest;
@@ -70,7 +81,7 @@ async function main(){
    }
   }
   let ready=false;const readyDeadline=Date.now()+30000;
-  while(!ready&&Date.now()<readyDeadline){await dismissConsent();ready=await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&document.getElementById('servers')?.options.length>1,null,{timeout:1000}).then(()=>true,()=>false);}
+  while(!ready&&Date.now()<readyDeadline){await dismissConsent();ready=await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&typeof globalThis.__standaloneAimSession==='function'&&document.getElementById('servers')?.options.length>1,null,{timeout:1000}).then(()=>true,()=>false);}
   if(!ready)throw Error('Embedded aim or native server list did not initialize');
   const until=Date.now()+30000;while(assets.size&&Date.now()<until)await page.waitForTimeout(250);await page.waitForTimeout(1500);
   await dismissConsent();
@@ -78,13 +89,31 @@ async function main(){
   if(process.env.DEVAST_SERVER){const selected=await page.locator('#servers option').evaluateAll((opts,s)=>opts.find(o=>!o.disabled&&o.textContent.toLowerCase().includes(s.toLowerCase()))?.value,process.env.DEVAST_SERVER);if(selected===undefined)throw Error('Requested server unavailable');await page.locator('#servers').selectOption(selected);}
   await page.locator('#nicknameInput').fill('AimCheck');const box=await page.locator('#nicknameInput').boundingBox();
   await page.mouse.click(box.x+box.width/2,box.y+box.height+80);progress('play-clicked');
-  await page.waitForFunction(()=>!!globalThis.__standaloneAimRead?.()?.ownId,null,{timeout:60000});
+  let entered=false;const enterDeadline=Date.now()+120000;
+  while(!entered&&Date.now()<enterDeadline){
+   await dismissConsent();
+   for(const frame of page.frames()){
+    const prompt=frame.getByText('Click the play icon to continue',{exact:true});
+    if(!report.prerollPlayClicked&&await prompt.isVisible().catch(()=>false)){
+     await page.screenshot({path:path.join(out,'ad-continue.png')});
+     await page.mouse.click(640,384);report.prerollPlayClicked=true;progress('ad-play-clicked');
+    }
+    for(const text of ['Skip Ad','Skip ad']){const skip=frame.getByText(text,{exact:true});if(await skip.isVisible().catch(()=>false))await skip.click({timeout:2000}).catch(()=>{});}
+   }
+   entered=await page.waitForFunction(()=>!!globalThis.__standaloneAimRead?.()?.ownId,null,{timeout:1000}).then(()=>true,()=>false);
+  }
+  if(!entered)throw Error('Native play/ad flow did not finish before join deadline');
   const joinedAt=Date.now(),own=await page.evaluate(()=>__standaloneAimRead()),server=report.sockets.findLast(s=>s.host.endsWith('.devast.io')&&!s.closed);
   if(!server)throw Error('Own actor without an open game socket');report.joined=true;report.initialOwnId=own.ownId;report.joinedAt=joinedAt;
   await dismissConsent();await page.waitForTimeout(200);
-  const point=await page.evaluate(()=>{
-   for(const [x,y]of[[850,400],[650,450],[450,350],[640,400]])if(document.elementFromPoint(x,y) instanceof HTMLCanvasElement)return {x,y};return null;
-  });
+  let point=null;const canvasDeadline=Date.now()+20000;
+  while(!point&&Date.now()<canvasDeadline){
+   await dismissConsent();
+   point=await page.evaluate(()=>{
+    for(const [x,y]of[[850,400],[650,450],[450,350],[640,400]])if(document.elementFromPoint(x,y) instanceof HTMLCanvasElement)return {x,y};return null;
+   });
+   if(!point)await page.waitForTimeout(250);
+  }
   report.inputSurface=await page.evaluate(()=>[[850,400],[650,450],[450,350],[640,400]].map(([x,y])=>{const el=document.elementFromPoint(x,y);return {x,y,tag:el?.tagName,id:el?.id}}));
   if(!point)throw Error('Native canvas is covered by another element');
   await page.mouse.move(point.x,point.y);await page.keyboard.press('Space');await page.waitForTimeout(100);
@@ -115,13 +144,15 @@ async function main(){
   while(Date.now()-soakAt<seconds*1000){
    await page.waitForTimeout(1000);
    await acquireVisiblePlayer();
-   const state=await page.evaluate(()=>({physics:globalThis.__standaloneAimRead?.(),aim:{enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error,target:__standaloneVisualAim.target,angle:__standaloneVisualAim.shot?.nativeAngle}}));
-   const sample={elapsedSeconds:(Date.now()-soakAt)/1000,ownId:state.physics?.ownId??null,aim:state.aim,socketClosed:server.closed,incoming:server.incoming,outgoing:server.outgoing,visiblePlayers:state.physics?.players?.length??0};report.samples.push(sample);
+   const state=await page.evaluate(()=>({physics:globalThis.__standaloneAimRead?.(),session:globalThis.__standaloneAimSession?.(),aim:{enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error,target:__standaloneVisualAim.target,angle:__standaloneVisualAim.shot?.nativeAngle}}));
+   const sample={elapsedSeconds:(Date.now()-soakAt)/1000,ownId:state.physics?.ownId??(state.session?.active?state.session.ownId:null),aim:state.aim,socketClosed:server.closed,incoming:server.incoming,outgoing:server.outgoing,visiblePlayers:state.physics?.players?.length??0,nativeFeed:state.physics?{sequence:state.physics.packetSequence,epoch:state.physics.feedEpoch,own:state.physics.serverPlayers?.find(p=>p.id===own.ownId),observerError:state.physics.observerError}:null};report.samples.push(sample);
    if(report.samples.length%10===1)progress('observing',sample);
    if(server.closed||server.death||sample.ownId!==own.ownId)throw Error('Original game session ended before observation deadline');
    if(sample.aim.error)throw Error('Aim error during live session');
+   if(!sample.aim.enabled)throw Error('Aim switched off during live observation');
    if(report.samples.length%10===5){const key=['d','s','a','w'][Math.floor(report.samples.length/10)%4];await page.keyboard.down(key);await page.waitForTimeout(500);await page.keyboard.up(key);}
   }
+  if(!report.samples.some(s=>s.nativeFeed?.sequence>0&&s.nativeFeed?.own))throw Error('Decoded native player observations were not received');
   report.observedSeconds=(Date.now()-soakAt)/1000;report.sameSocket=true;report.sameOwnId=true;
   await page.screenshot({path:path.join(out,'after-70-seconds.png')});
   if(await page.evaluate(()=>__standaloneVisualAim.enabled))await page.keyboard.press('Space');
@@ -129,6 +160,9 @@ async function main(){
   report.trace=await manager.evaluate(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(bg.__aimTrace))));
   const expected=JSON.parse(fs.readFileSync(file)).data[0].rules.length;
   if(report.trace.filter(t=>t.redirectLength>0).length<expected)throw Error('Extension did not serve every embedded script part');
+  const expectedPaths=expectedConfig.data[0].rules.map(r=>r.match.replace('**://devast.io','').replace(/\*$/,''));
+  if(expectedPaths.some(p=>!report.trace.some(t=>t.url===p&&t.redirectLength>0)))throw Error('Extension served a stale payload instead of the expected client hash');
+  report.exactPartPathsVerified=true;
   if(!report.toggledOff||report.errors.length)throw Error('Browser errors or failed Space release');
   report.status='passed';progress('passed',{seconds:report.observedSeconds});
  }catch(e){

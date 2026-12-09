@@ -3,7 +3,7 @@ const root=__dirname;
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium';assert.ok(['chromium','firefox'].includes(name));
  const browser=await (name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
- const report={status:'failed',browser:name,browserVersion:browser.version(),mode:'real Wasm and canvas; synthetic world/camera; no live game server',cases:[]};
+ const report={status:'failed',browser:name,browserVersion:browser.version(),mode:'real shared predictor and canvas; synthetic world/camera; no live game server',cases:[]};
  try{
   for(const dpr of[1,2]){
    const context=await browser.newContext({viewport:{width:640,height:400},deviceScaleFactor:dpr}),page=await context.newPage();
@@ -38,11 +38,12 @@ const root=__dirname;
     for(let i=0;i<data.length;i+=4)if(data[i+3]>64)for(const [key,rgb]of Object.entries(expected))if(rgb.every((v,k)=>Math.abs(data[i+k]-v)<8))counts[key]++;
     return counts;
    });
+   report.guidePixels=colors;
    for(const count of Object.values(colors))assert.ok(count>3,'all guide colors are actually drawn');
    assert.equal(observed.status,'tracking');assert.equal(observed.error,null);assert.ok(observed.moves>5);
    assert.ok(Math.abs(observed.shot.impactWorld.x-1130)<2,'camera movement must not create target world velocity');
    assert.ok(Math.abs(observed.shot.impactWorld.y-960)<1);
-   assert.ok(Math.abs(observed.shot.launchWorld.x-observed.ownX-8)<6,'own movement shifts launch during delay');
+   assert.ok(Math.abs(observed.shot.launchWorld.x-observed.ownX-100*observed.shot.prediction.delaySeconds)<6,'own movement shifts launch during delay');
    assert.ok(Math.abs(observed.shot.nativeAngle-Math.atan2(observed.shot.impactWorld.y-observed.shot.launchWorld.y,observed.shot.impactWorld.x-observed.shot.launchWorld.x))<1e-8);
    assert.equal(observed.overlays.length,1);assert.equal(observed.overlays[0].width,640*dpr);assert.equal(observed.overlays[0].pointer,'none');assert.equal(observed.overlays[0].bg,'rgba(0, 0, 0, 0)');
    await page.screenshot({path:path.join(root,'dist/aim-guides-'+name+'-dpr'+dpr+'.png')});

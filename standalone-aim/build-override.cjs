@@ -13,6 +13,7 @@ function build({compatibility=false}={}) {
   const patches=[{id:'input-direction',original_offset:headers[0].index+headers[0][0].length,text:'\n'+fs.readFileSync(path.join(root,'native-input-hook.js'),'utf8')+'\n'},
     {id:'camera-snapshot',original_offset:returns[0].start,text:'\n'+fs.readFileSync(path.join(root,'native-camera-hook.js'),'utf8')+'\n'},
     {id:'native-snapshot',original_offset:insertion,text:'\n/* Standalone numeric physics snapshot */\n'+fs.readFileSync(path.join(root,'native-read.js'),'utf8')+'\n'}];
+  patches.push(...require("./native-observations.cjs").patches(tree,text));
   if(compatibility)patches.push(...require('./session-signatures.cjs').signaturePatches(text,tree));
   patches.sort((a,b)=>a.original_offset-b.original_offset);
   let native=text;for(const p of [...patches].reverse())native=native.slice(0,p.original_offset)+p.text+native.slice(p.original_offset);
@@ -25,12 +26,12 @@ function build({compatibility=false}={}) {
   const name=compatibility?'Devast-io-Aim-Session-Candidate.json':'Devast-io-Aim-Restored.json';
   fs.writeFileSync(path.join(out,'client.js'),client);
   fs.writeFileSync(path.join(out,name),JSON.stringify(override,null,2)+'\n');
-  const report={version:'0.8.0-responsive-prediction',status:compatibility?'candidate; live survival not yet verified':'restored; live survival not yet verified',
+  const report={version:'0.9.0-rust-prediction-source',status:compatibility?'candidate; live survival not yet verified':'restored; live survival not yet verified',
     original_sha256:sha(original),client_sha256:sha(client),file_sha256:sha(fs.readFileSync(path.join(out,name))),client_bytes:client.length,
     original_recovered_byte_identical:true,native_patches:patches.map(p=>({id:p.id,original_offset:p.original_offset,inserted_chars:p.text.length,sha256:sha(p.text)})),
-    wasm_sha256:sha(fs.readFileSync(path.join(root,'dist/standalone_visual_aim.wasm'))),signature_compatibility:compatibility,
+    prediction_core_sha256:sha(fs.readFileSync(path.join(root,'prediction-core.js'))),signature_compatibility:compatibility,
     packing:{parts:files.length-1,max_redirect_bytes:Math.max(...files.map(f=>4*Math.ceil(Buffer.byteLength(f)/3)+60)),inflater:'pako 1.0.11',inflater_sha256:sha(inflater)},
-    restoration:'Controller, host hooks and builders reconstructed from conversation. Rust kernel reimplemented from documented design; old kernel bytes unavailable.'};
+    restoration:'Pinned native game with recoverable insertions. Prediction source intentionally shared with the Rust build; input and observations are standalone.'};
   fs.writeFileSync(path.join(out,'build.json'),JSON.stringify(report,null,2)+'\n');
   return {out,name,report};
 }

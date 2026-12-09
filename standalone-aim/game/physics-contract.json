@@ -14,8 +14,7 @@
     "speed": 1400,
     "range": 900
   },
-  "delay_seconds": 0.08,
-  "limits": "The fixed delay is not measured RTT. Muzzle offsets, spread and server corrections are not established.",
+  "limits": "Native speed/range and decoded server positions are used. Player spread and obstacles are not solved. Actual server projectile observations may calibrate native nominal speed.",
   "active_players": "ᴌрމ.ԁᚄ̆[ᴎ٣‌] indexed by ᴌрމ.border[ᴎ٣‌].ⲥᄅߓ[0..border)",
   "player_identity": {
     "id": "actor.ոι５",
@@ -28,7 +27,7 @@
     "speed": 500,
     "range": 600
   },
-  "delay_model": "80ms unmeasured baseline plus age of the native renderer snapshot",
+  "delay_model": "Rust adaptive defaults: predictionLatencyMs=0; observed position age is extrapolated independently for shooter and target",
   "reviewed_projectiles": [
     {
       "weapon": 5,

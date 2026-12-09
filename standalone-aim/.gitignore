@@ -2,3 +2,5 @@
 /dist/
 /game/original.js
 /node_modules/
+
+/legacy-0.8/target/

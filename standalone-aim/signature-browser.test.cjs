@@ -15,6 +15,7 @@ globalThis.__signatureProbe=()=>{
   cases.push({changedWithoutFix:nativeClear!==nativeFlagged,scopedEqualsNativeClear:nativeClear===snapshot(),flagRestored:${flag}===1});
  }return cases;}finally{restore();${flag}=savedFlag;}
 };
+globalThis.__physicsContractReady=()=>[ɑεߍ,ⲅࡀ༠,аࡈࡂ.options.рނ︆,аࡈࡂ.options.ܐ̣ࠄ].every(Number.isFinite)&&аࡈࡂ.options.рނ︆>0&&аࡈࡂ.options.ܐ̣ࠄ>0;
 globalThis.__physicsContractProbe=()=>{
  const rows=ρ︃︍[ᴎ٣‌].ﾠࡂс;
  const weapon=rows.findIndex(p=>Array.isArray(p?.е̎ᚁ)&&p.е̎ᚁ.includes('audio/ak47-shot.mp3'));
@@ -49,6 +50,7 @@ const client=base.replace(marker,marker+probe).replace('function ρᚃ︋()',cam
   const context=await browser.newContext();await context.routeWebSocket('**/*',ws=>ws.close());const page=await context.newPage();
   await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.href===source.page_url)return r.fulfill({status:200,contentType:'text/html',body:zlib.gunzipSync(fs.readFileSync(path.join(root,'game/page.html.gz')))});if(u.href===source.script_url)return r.fulfill({status:200,contentType:'text/javascript',body:client});if(u.hostname==='webgames.io'&&u.pathname==='/js/widget.min.js')return r.fulfill({status:200,contentType:'text/javascript',body:'window.Widget={init(){},filter:v=>v,isBlocked:0};'});return r.fulfill({status:204,body:''});});
   await page.goto(source.page_url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!globalThis.__signatureProbe&&!!globalThis.__standaloneVisualAim);
+  await page.waitForFunction(()=>__physicsContractReady());
   report.cases=await page.evaluate(()=>__signatureProbe());assert.equal(report.cases.length,3);
   for(const c of report.cases){assert.equal(c.changedWithoutFix,true);assert.equal(c.scopedEqualsNativeClear,true);assert.equal(c.flagRestored,true);}
   report.physics=await page.evaluate(()=>__physicsContractProbe());assert.ok(report.physics.weapon>=0);assert.equal(report.physics.speed,1400);assert.equal(report.physics.range,900);
