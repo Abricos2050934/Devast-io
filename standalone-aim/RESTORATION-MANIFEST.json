@@ -1,7 +1,7 @@
 {
-  "version": "0.9.0-rust-prediction-source",
-  "created_at": "2026-12-09T19:21:33.105Z",
-  "derivation": "Shared prediction source verified against actual Rust/WebAssembly; standalone selection, observation and input integration.",
+  "version": "0.10.0-independent-engine",
+  "created_at": "2026-12-09T19:42:08.984Z",
+  "derivation": "Independent trajectory implementation checked against frozen Rust/WebAssembly results; standalone timestamped observation, selection and input integration.",
   "source_files": [
     {
       "path": ".gitignore",
@@ -10,23 +10,23 @@
     },
     {
       "path": "COMPARISON.md",
-      "bytes": 1754,
-      "sha256": "079b8f20e1d47a733c6b4352a50ce0a8f9d8d8f099ba9652c832fce542b9f71e"
+      "bytes": 2794,
+      "sha256": "5d37c8dca2ffd01e28d34e636fb6980620c91a65d093c824e8387cd90e8edd21"
     },
     {
       "path": "README.md",
-      "bytes": 8248,
-      "sha256": "cdc6b32caae96638e465d511275aef119f081e90e4886459ba667240dcd3ba7a"
+      "bytes": 8668,
+      "sha256": "24d74aa3a6f7ac2df95fb14381200c9d7e05c1f30c4e958ae040dd415f070d03"
     },
     {
       "path": "browser.test.cjs",
-      "bytes": 5664,
-      "sha256": "fead04452d740b61705c1c31dea40d4cdefa8e5f2609153a0ab160496fa8481d"
+      "bytes": 5727,
+      "sha256": "bcfba30c1f4a0b98294c22b7cdd782c59af5c8b097b5d6d59228199ae69f20ed"
     },
     {
       "path": "build-override.cjs",
-      "bytes": 4157,
-      "sha256": "3b2a77cfdccb1a6f6d82c7a2cc456f2960b718b18199132442deb328987c1806"
+      "bytes": 4149,
+      "sha256": "2c4982f2ef622a23e1b61b5b6a00c28e7abed1b150f03f4ccaf0a956680c8d59"
     },
     {
       "path": "build-session-candidate.cjs",
@@ -35,18 +35,18 @@
     },
     {
       "path": "build.cjs",
-      "bytes": 1142,
-      "sha256": "5d40e53ef24d4c772307a0c53827cd2de39246659ab1a0f457bfa548baca96b3"
+      "bytes": 1176,
+      "sha256": "05508367c7c847762d9f5082d3914ae5e24d8303e3edc8b74b8fa2b0c6827a10"
     },
     {
       "path": "compare.cjs",
-      "bytes": 1658,
-      "sha256": "83fd625db835fcc5bf98f89f34678dd607265dc3d6a115d8c4a57f767b14e216"
+      "bytes": 2266,
+      "sha256": "0604a1a51a7792e850ba047ef09bc27dd4cf04f6587a4eccdb0f8e3cb7140c25"
     },
     {
       "path": "controller.js",
-      "bytes": 15316,
-      "sha256": "dbb47125785e29b68993243340c8024e377452d8c3169800ce51b2eb23244ab4"
+      "bytes": 15333,
+      "sha256": "5b0fc14096366bf0227e66394852d51e3a9aca0c82a2e5165e52113d72818a2e"
     },
     {
       "path": "diagnose-entry.cjs",
@@ -130,8 +130,8 @@
     },
     {
       "path": "override.test.cjs",
-      "bytes": 6227,
-      "sha256": "e2138b8e8c5837f2d939b310a827b44aebb98234e09be377a86087e1668074d4"
+      "bytes": 6300,
+      "sha256": "0ae3fdf5571ecc66f7c660ad5226f4646aa6de0476ebb402545bad811bfb21d1"
     },
     {
       "path": "pack-override.cjs",
@@ -140,18 +140,18 @@
     },
     {
       "path": "package-lock.json",
-      "bytes": 1226,
-      "sha256": "ccdfb7267d00dc7912b4d64ef12d0eb9001e528a3f1cb57449eb5036acc9f0e7"
+      "bytes": 1228,
+      "sha256": "d06557ba765eb3d016251dd3a5370ccd95ad447f139cf02ec0e7fd6ea51b95bc"
     },
     {
       "path": "package.cjs",
-      "bytes": 6488,
-      "sha256": "4b41bf99f039492010ef14086606d680e821239afd7398a5fd201ffe4f848783"
+      "bytes": 6876,
+      "sha256": "5f79795c5fff19c3fcf2f6a72605dd164d592cd1f5f1d73088a33eb48a774877"
     },
     {
       "path": "package.json",
-      "bytes": 647,
-      "sha256": "59b4b28c7b3feaa9154b7a12781bd7022c527f38fde4cb35c202c117116f9a67"
+      "bytes": 664,
+      "sha256": "3ed48b9f7a82434b6ed8f9979283712d84a95bd4fef3bfd47a002b3d8113a806"
     },
     {
       "path": "parser.cjs",
@@ -160,18 +160,18 @@
     },
     {
       "path": "player-lock-browser.test.cjs",
-      "bytes": 9485,
-      "sha256": "b446e75bc3a4e774f5857455733747c093bdb98cb90df4a789ee564d74344b7f"
+      "bytes": 9490,
+      "sha256": "934fb9a78e85be8756f04143f08748b5f3a9482edecdc56a6887a3fff0da1eec"
     },
     {
       "path": "prediction-browser.test.cjs",
-      "bytes": 9251,
-      "sha256": "afa69b922805d23c6d908f0eb72a74d139ca7ab143452a447b58b24a9fe1f149"
+      "bytes": 9256,
+      "sha256": "0f1502b7ba6b01ca9b03d37dc6b4d48d60346dde0dc9623e2b0275067a311d70"
     },
     {
       "path": "prediction-core.js",
-      "bytes": 25841,
-      "sha256": "88f8923e4f059001d636abaf89053c9a2e044ec00e0e648e9db8bcc99a178b94"
+      "bytes": 20721,
+      "sha256": "33da51c47ada8390b4061875256bb75c568456cc49fac26ce60946cb5b4b1098"
     },
     {
       "path": "prediction-settings.json",
@@ -180,13 +180,13 @@
     },
     {
       "path": "prediction.test.cjs",
-      "bytes": 1958,
-      "sha256": "a29fac3bdaab1e5f95f87ca5357fe155d2bdbf32fdaa9509f06893fcb1c0fd7f"
+      "bytes": 1991,
+      "sha256": "c48c71f37059fe6d90aeab0a78db11be19371fceaffa2585aa4dfb9d5b049549"
     },
     {
       "path": "real-extension-test.cjs",
-      "bytes": 16362,
-      "sha256": "5626e685ed8ca35594eb130f339cd60cd54814d1e92974acbc3efa958b10c62f"
+      "bytes": 16655,
+      "sha256": "21bc71bb33331300a64ad5cc988970e1240373639620a9ae5b6aa3735f7909c0"
     },
     {
       "path": "session-signatures.cjs",
@@ -234,8 +234,8 @@
       "sha256": "b709cc4f945b3c6e50b94451930c6299adb15909742205b40ae9f85789d0ce1d"
     }
   ],
-  "distribution_sha256": "401aed0df08da085411b0dd5dcf97be5843bc78de76aae20ec2461a3479ffc59",
-  "client_sha256": "2426740e2e2352e62f7ce1b5c7ebd5d16bb1c4c00470f8ea5af81e1297b90fcd",
+  "distribution_sha256": "4e38fb51cc6521e377aab52d1c8a14f84675f9401535b1a080581d385edc8ef4",
+  "client_sha256": "70a32df22d4166e0b7538ac8ce38bf4612e964113546435d5f40a7720c949b35",
   "legacy_json_aliases": [
     "Devast-io-Aim-Prediction.json",
     "Devast-io-Aim-Player-Lock.json",
@@ -245,9 +245,9 @@
     "Devast-io-Visual-Aim-Space-Lines.json"
   ],
   "live": {
-    "report": "dist/real-extension/1796843654825/report.json",
-    "seconds": 70.63,
-    "server": "losangeles1.devast.io",
+    "report": "dist/real-extension/1796845117394/report.json",
+    "seconds": 71.065,
+    "server": "losangeles2.devast.io",
     "same_socket": true,
     "same_own_id": true,
     "exact_json_verified": true

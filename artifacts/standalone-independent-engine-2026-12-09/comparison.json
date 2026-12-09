@@ -1,0 +1,46 @@
+{
+  "method": "Independent source and runtime-interface audit; numerical behavior is tested separately against frozen Rust outputs",
+  "prediction_shared_intentionally": false,
+  "prediction_core_sha256": "33da51c47ada8390b4061875256bb75c568456cc49fac26ce60946cb5b4b1098",
+  "reference_source_sha256": "88f8923e4f059001d636abaf89053c9a2e044ec00e0e648e9db8bcc99a178b94",
+  "reference_matches": false,
+  "forbidden_runtime_interfaces": [],
+  "architecture": [
+    "explicitly timestamped observe/aim API",
+    "ActorHistory per actor",
+    "MotionEstimator with general QR least-squares fitting",
+    "FlightSearch separate from game integration"
+  ],
+  "files": [
+    {
+      "path": "controller.js",
+      "sha256": "5b0fc14096366bf0227e66394852d51e3a9aca0c82a2e5165e52113d72818a2e"
+    },
+    {
+      "path": "native-read.js",
+      "sha256": "0eedb19b247723e8f1df553fec50b44e1b7a864b8f9a85645229f36c3c411844"
+    },
+    {
+      "path": "native-camera-hook.js",
+      "sha256": "62edab3fc7eba31b3ea550022ab0add888b42504cac1e5c1f3bc44abfd25d62f"
+    },
+    {
+      "path": "native-input-hook.js",
+      "sha256": "411066bf5731ff16b9aa9a80ce3423b0c6d8cf9943b39a43f382c95f06fdeaef"
+    },
+    {
+      "path": "native-observations.cjs",
+      "sha256": "b6cfe33da9551d94182c83ee6189ac23e7e1fed7a35033e838806517a92442fb"
+    },
+    {
+      "path": "session-signatures.cjs",
+      "sha256": "195a76c4d06c3a48427da5dd7b7f8b054197de29b93ad0e0e6d20730ba9ddd4b"
+    },
+    {
+      "path": "prediction-core.js",
+      "sha256": "33da51c47ada8390b4061875256bb75c568456cc49fac26ce60946cb5b4b1098"
+    }
+  ],
+  "limits": "This verifies that the shared Rust module/runtime is not used. Physical equations, motion assumptions, reviewed thresholds and the underlying game remain common. It does not certify zero common tokens, undetectability or hit accuracy.",
+  "status": "passed"
+}

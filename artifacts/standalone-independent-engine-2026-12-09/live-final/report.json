@@ -1,0 +1,2086 @@
+{
+  "file": "/workspace/Devast-io-standalone-prediction/standalone-aim/dist/session-candidate/Devast-io-Aim-Session-Candidate.json",
+  "file_sha256": "4e38fb51cc6521e377aab52d1c8a14f84675f9401535b1a080581d385edc8ef4",
+  "status": "passed",
+  "transport": "actual Resource Override UI import and webRequest redirects; no Playwright response replacement",
+  "errors": [],
+  "failedRequests": [
+    {
+      "url": "https://losangeles2.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://atlanta3.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://frankfurt1.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://sydney1.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://osaka2.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://hb.vntsm.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://analytics.google.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://sync.intentiq.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://sync.intentiq.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://idx.liadm.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://fastlane.rubiconproject.com/[external-resource]",
+      "error": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+      "url": "https://prebid-server.rubiconproject.com/[external-resource]",
+      "error": "net::ERR_SOCKET_NOT_CONNECTED"
+    },
+    {
+      "url": "https://prebid.a-mo.net/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://ups.analytics.yahoo.com/[external-resource]",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://ib.adnxs.com/[external-resource]",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://visitor.omnitagjs.com/[external-resource]",
+      "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://ib.adnxs.com/[external-resource]",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://ut.pubmatic.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://pagead2.googlesyndication.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://pagead2.googlesyndication.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://htlb.casalemedia.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://prebid-server.rubiconproject.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://tlx.3lift.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://elb.the-ozone-project.com/[external-resource]",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://1x1.a-mo.net/[external-resource]",
+      "error": "net::ERR_FAILED"
+    }
+  ],
+  "httpErrors": [
+    {
+      "url": "https://dsp.360yield.com/[external-resource]",
+      "status": 400
+    }
+  ],
+  "sockets": [
+    {
+      "host": "127.0.0.1",
+      "createdAt": 1796845218841,
+      "incoming": 0,
+      "outgoing": 0,
+      "incomingBytes": 0,
+      "outgoingBytes": 0,
+      "closed": true,
+      "error": true,
+      "closedAt": 1796845220074
+    },
+    {
+      "host": "losangeles2.devast.io",
+      "createdAt": 1796845230586,
+      "incoming": 339,
+      "outgoing": 15,
+      "incomingBytes": 8954,
+      "outgoingBytes": 175,
+      "closed": false,
+      "handshakeStatus": 101,
+      "openedAt": 1796845231211
+    }
+  ],
+  "samples": [
+    {
+      "elapsedSeconds": 1.308,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 73,
+      "outgoing": 3,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 3,
+        "epoch": 1,
+        "own": {
+          "sequence": 3,
+          "at": 111757,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1050,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 2.394,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 79,
+      "outgoing": 3,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 3,
+        "epoch": 1,
+        "own": {
+          "sequence": 3,
+          "at": 111757,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1050,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 3.719,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 83,
+      "outgoing": 3,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 3,
+        "epoch": 1,
+        "own": {
+          "sequence": 3,
+          "at": 111757,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1050,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 4.853,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 88,
+      "outgoing": 3,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 3,
+        "epoch": 1,
+        "own": {
+          "sequence": 3,
+          "at": 111757,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1050,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 5.978,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 91,
+      "outgoing": 3,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 3,
+        "epoch": 1,
+        "own": {
+          "sequence": 3,
+          "at": 111757,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1050,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 7.868,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 101,
+      "outgoing": 5,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 8,
+        "epoch": 1,
+        "own": {
+          "sequence": 8,
+          "at": 120014.70000000298,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1174,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 8.968,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 104,
+      "outgoing": 5,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 8,
+        "epoch": 1,
+        "own": {
+          "sequence": 8,
+          "at": 120014.70000000298,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1174,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 10.087,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 107,
+      "outgoing": 5,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 8,
+        "epoch": 1,
+        "own": {
+          "sequence": 8,
+          "at": 120014.70000000298,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1174,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 11.177,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 111,
+      "outgoing": 5,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 8,
+        "epoch": 1,
+        "own": {
+          "sequence": 8,
+          "at": 120014.70000000298,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1174,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 12.678,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 115,
+      "outgoing": 5,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 8,
+        "epoch": 1,
+        "own": {
+          "sequence": 8,
+          "at": 120014.70000000298,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1174,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 14.07,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 122,
+      "outgoing": 5,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 8,
+        "epoch": 1,
+        "own": {
+          "sequence": 8,
+          "at": 120014.70000000298,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1174,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 15.377,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 129,
+      "outgoing": 5,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 8,
+        "epoch": 1,
+        "own": {
+          "sequence": 8,
+          "at": 120014.70000000298,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1174,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 16.527,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 135,
+      "outgoing": 5,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 8,
+        "epoch": 1,
+        "own": {
+          "sequence": 8,
+          "at": 120014.70000000298,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1174,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 17.636,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 140,
+      "outgoing": 5,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 8,
+        "epoch": 1,
+        "own": {
+          "sequence": 8,
+          "at": 120014.70000000298,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1174,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 18.738,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 144,
+      "outgoing": 5,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 8,
+        "epoch": 1,
+        "own": {
+          "sequence": 8,
+          "at": 120014.70000000298,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1174,
+          "y": 2450,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 20.56,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 154,
+      "outgoing": 7,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 13,
+        "epoch": 1,
+        "own": {
+          "sequence": 13,
+          "at": 132806.6000000015,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1190,
+          "y": 2574,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 21.639,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 157,
+      "outgoing": 7,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 13,
+        "epoch": 1,
+        "own": {
+          "sequence": 13,
+          "at": 132806.6000000015,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1190,
+          "y": 2574,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 23.162,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 163,
+      "outgoing": 7,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 13,
+        "epoch": 1,
+        "own": {
+          "sequence": 13,
+          "at": 132806.6000000015,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1190,
+          "y": 2574,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 24.259,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 171,
+      "outgoing": 7,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 13,
+        "epoch": 1,
+        "own": {
+          "sequence": 13,
+          "at": 132806.6000000015,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1190,
+          "y": 2574,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 25.377,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 179,
+      "outgoing": 7,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 13,
+        "epoch": 1,
+        "own": {
+          "sequence": 13,
+          "at": 132806.6000000015,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1190,
+          "y": 2574,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 26.5,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 188,
+      "outgoing": 7,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 13,
+        "epoch": 1,
+        "own": {
+          "sequence": 13,
+          "at": 132806.6000000015,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1190,
+          "y": 2574,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 27.564,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 194,
+      "outgoing": 7,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 13,
+        "epoch": 1,
+        "own": {
+          "sequence": 13,
+          "at": 132806.6000000015,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1190,
+          "y": 2574,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 28.658,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 201,
+      "outgoing": 7,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 13,
+        "epoch": 1,
+        "own": {
+          "sequence": 13,
+          "at": 132806.6000000015,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1190,
+          "y": 2574,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 29.75,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 206,
+      "outgoing": 7,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 13,
+        "epoch": 1,
+        "own": {
+          "sequence": 13,
+          "at": 132806.6000000015,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1190,
+          "y": 2574,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 30.886,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 210,
+      "outgoing": 7,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 13,
+        "epoch": 1,
+        "own": {
+          "sequence": 13,
+          "at": 132806.6000000015,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1190,
+          "y": 2574,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 32.6,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 222,
+      "outgoing": 9,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 17,
+        "epoch": 1,
+        "own": {
+          "sequence": 17,
+          "at": 144884.8999999985,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1093,
+          "y": 2590,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 33.914,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 227,
+      "outgoing": 9,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 17,
+        "epoch": 1,
+        "own": {
+          "sequence": 17,
+          "at": 144884.8999999985,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1093,
+          "y": 2590,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 35.096,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 233,
+      "outgoing": 9,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 17,
+        "epoch": 1,
+        "own": {
+          "sequence": 17,
+          "at": 144884.8999999985,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1093,
+          "y": 2590,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 36.178,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 236,
+      "outgoing": 9,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 17,
+        "epoch": 1,
+        "own": {
+          "sequence": 17,
+          "at": 144884.8999999985,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1093,
+          "y": 2590,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 37.274,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 239,
+      "outgoing": 9,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 17,
+        "epoch": 1,
+        "own": {
+          "sequence": 17,
+          "at": 144884.8999999985,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1093,
+          "y": 2590,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 38.341,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 244,
+      "outgoing": 9,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 17,
+        "epoch": 1,
+        "own": {
+          "sequence": 17,
+          "at": 144884.8999999985,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1093,
+          "y": 2590,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 39.406,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 250,
+      "outgoing": 9,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 17,
+        "epoch": 1,
+        "own": {
+          "sequence": 17,
+          "at": 144884.8999999985,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1093,
+          "y": 2590,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 40.475,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 258,
+      "outgoing": 9,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 17,
+        "epoch": 1,
+        "own": {
+          "sequence": 17,
+          "at": 144884.8999999985,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1093,
+          "y": 2590,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 41.571,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 267,
+      "outgoing": 9,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 17,
+        "epoch": 1,
+        "own": {
+          "sequence": 17,
+          "at": 144884.8999999985,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1093,
+          "y": 2590,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 42.65,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 272,
+      "outgoing": 9,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 17,
+        "epoch": 1,
+        "own": {
+          "sequence": 17,
+          "at": 144884.8999999985,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1093,
+          "y": 2590,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 44.286,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 284,
+      "outgoing": 11,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 22,
+        "epoch": 1,
+        "own": {
+          "sequence": 22,
+          "at": 156657.80000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1077,
+          "y": 2466,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 45.321,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 287,
+      "outgoing": 11,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 22,
+        "epoch": 1,
+        "own": {
+          "sequence": 22,
+          "at": 156657.80000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1077,
+          "y": 2466,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 46.427,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 287,
+      "outgoing": 11,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 22,
+        "epoch": 1,
+        "own": {
+          "sequence": 22,
+          "at": 156657.80000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1077,
+          "y": 2466,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 47.9,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 289,
+      "outgoing": 11,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 22,
+        "epoch": 1,
+        "own": {
+          "sequence": 22,
+          "at": 156657.80000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1077,
+          "y": 2466,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 49.018,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 293,
+      "outgoing": 11,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 22,
+        "epoch": 1,
+        "own": {
+          "sequence": 22,
+          "at": 156657.80000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1077,
+          "y": 2466,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 50.154,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 296,
+      "outgoing": 11,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 22,
+        "epoch": 1,
+        "own": {
+          "sequence": 22,
+          "at": 156657.80000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1077,
+          "y": 2466,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 51.319,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 296,
+      "outgoing": 11,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 22,
+        "epoch": 1,
+        "own": {
+          "sequence": 22,
+          "at": 156657.80000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1077,
+          "y": 2466,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 52.426,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 296,
+      "outgoing": 11,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 22,
+        "epoch": 1,
+        "own": {
+          "sequence": 22,
+          "at": 156657.80000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1077,
+          "y": 2466,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 53.579,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 297,
+      "outgoing": 11,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 22,
+        "epoch": 1,
+        "own": {
+          "sequence": 22,
+          "at": 156657.80000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1077,
+          "y": 2466,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 54.743,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 297,
+      "outgoing": 11,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 22,
+        "epoch": 1,
+        "own": {
+          "sequence": 22,
+          "at": 156657.80000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1077,
+          "y": 2466,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 56.864,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 308,
+      "outgoing": 13,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 27,
+        "epoch": 1,
+        "own": {
+          "sequence": 27,
+          "at": 169178.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1201,
+          "y": 2449,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 57.943,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 309,
+      "outgoing": 13,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 27,
+        "epoch": 1,
+        "own": {
+          "sequence": 27,
+          "at": 169178.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1201,
+          "y": 2449,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 59.175,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 314,
+      "outgoing": 13,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 27,
+        "epoch": 1,
+        "own": {
+          "sequence": 27,
+          "at": 169178.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1201,
+          "y": 2449,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 60.32,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 317,
+      "outgoing": 13,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 27,
+        "epoch": 1,
+        "own": {
+          "sequence": 27,
+          "at": 169178.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1201,
+          "y": 2449,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 61.476,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 317,
+      "outgoing": 13,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 27,
+        "epoch": 1,
+        "own": {
+          "sequence": 27,
+          "at": 169178.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1201,
+          "y": 2449,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 62.578,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 318,
+      "outgoing": 13,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 27,
+        "epoch": 1,
+        "own": {
+          "sequence": 27,
+          "at": 169178.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1201,
+          "y": 2449,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 63.734,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 318,
+      "outgoing": 13,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 27,
+        "epoch": 1,
+        "own": {
+          "sequence": 27,
+          "at": 169178.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1201,
+          "y": 2449,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 64.822,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 319,
+      "outgoing": 13,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 27,
+        "epoch": 1,
+        "own": {
+          "sequence": 27,
+          "at": 169178.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1201,
+          "y": 2449,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 65.967,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 319,
+      "outgoing": 13,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 27,
+        "epoch": 1,
+        "own": {
+          "sequence": 27,
+          "at": 169178.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1201,
+          "y": 2449,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 67.079,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 319,
+      "outgoing": 13,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 27,
+        "epoch": 1,
+        "own": {
+          "sequence": 27,
+          "at": 169178.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1201,
+          "y": 2449,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 68.808,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 331,
+      "outgoing": 15,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 32,
+        "epoch": 1,
+        "own": {
+          "sequence": 32,
+          "at": 181078.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1217,
+          "y": 2573,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 69.946,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 332,
+      "outgoing": 15,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 32,
+        "epoch": 1,
+        "own": {
+          "sequence": 32,
+          "at": 181078.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1217,
+          "y": 2573,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    },
+    {
+      "elapsedSeconds": 71.065,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 336,
+      "outgoing": 15,
+      "visiblePlayers": 0,
+      "nativeFeed": {
+        "sequence": 32,
+        "epoch": 1,
+        "own": {
+          "sequence": 32,
+          "at": 181078.30000000447,
+          "type": 0,
+          "id": 7,
+          "generation": 29,
+          "entityId": 0,
+          "x": 1217,
+          "y": 2573,
+          "state": 5889,
+          "weapon": 0,
+          "active": true
+        },
+        "observerError": null
+      }
+    }
+  ],
+  "browser": "138.0.7204.183",
+  "profile": "/tmp/aim-rust-model-check",
+  "extension": {
+    "id": "mjkbomfgklhlagbhogboagfhnooolfij",
+    "version": "1.3.2"
+  },
+  "disabledOlderGroups": [
+    "d5"
+  ],
+  "exactBootstrapVerified": true,
+  "phase": "passed",
+  "errorDetails": [],
+  "homepageHttp": 200,
+  "pendingAssets": 0,
+  "joined": true,
+  "initialOwnId": 7,
+  "joinedAt": 1796845239124,
+  "inputSurface": [
+    {
+      "x": 850,
+      "y": 400,
+      "tag": "CANVAS",
+      "id": "can"
+    },
+    {
+      "x": 650,
+      "y": 450,
+      "tag": "CANVAS",
+      "id": "can"
+    },
+    {
+      "x": 450,
+      "y": 350,
+      "tag": "CANVAS",
+      "id": "can"
+    },
+    {
+      "x": 640,
+      "y": 400,
+      "tag": "CANVAS",
+      "id": "can"
+    }
+  ],
+  "toggledOn": {
+    "enabled": true,
+    "status": "waiting-target",
+    "error": null
+  },
+  "observedSeconds": 71.065,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "toggledOff": true,
+  "trace": [
+    {
+      "url": "/js/rQB3c3ka82zrO6gW2.js",
+      "redirectLength": 878
+    },
+    {
+      "url": "/js/standalone-aim-70a32df22d4166e0.part0.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-70a32df22d4166e0.part1.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-70a32df22d4166e0.part2.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-70a32df22d4166e0.part3.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-70a32df22d4166e0.part4.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-70a32df22d4166e0.part5.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-70a32df22d4166e0.part6.js",
+      "redirectLength": 77682
+    }
+  ],
+  "exactPartPathsVerified": true,
+  "testComplete": true,
+  "finishedAt": "2026-12-09T19:41:56.193Z"
+}
