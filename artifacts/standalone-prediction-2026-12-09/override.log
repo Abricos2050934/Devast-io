@@ -1,0 +1,15 @@
+✔ resource-override: real upstream importer accepts the complete package (31.173736ms)
+✔ resource-override: bounded redirects reconstruct exact full JS with embedded Wasm (1107.546818ms)
+✔ resource-override: every byte of native game can be recovered after removing insertions (41.612184ms)
+✔ session-candidate: real upstream importer accepts the complete package (20.185386ms)
+✔ session-candidate: bounded redirects reconstruct exact full JS with embedded Wasm (737.912057ms)
+✔ session-candidate: every byte of native game can be recovered after removing insertions (75.173055ms)
+✔ native read adapter is session-bound, fresh and does not invent weapon physics (1.733097ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2193.196876

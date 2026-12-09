@@ -1,0 +1,14 @@
+{"phase":"imported"}
+{"phase":"menu-ready"}
+{"phase":"play-clicked"}
+{"phase":"socket-closed","host":"127.0.0.1"}
+{"phase":"joined","host":"losangeles1.devast.io","ownId":7}
+{"phase":"observing","elapsedSeconds":1.007,"ownId":7,"aim":{"enabled":true,"status":"waiting-target","error":null,"target":null},"socketClosed":false,"incoming":9,"outgoing":3,"visiblePlayers":0}
+{"phase":"observing","elapsedSeconds":11.731,"ownId":7,"aim":{"enabled":true,"status":"waiting-target","error":null,"target":null},"socketClosed":false,"incoming":21,"outgoing":5,"visiblePlayers":0}
+{"phase":"observing","elapsedSeconds":22.511,"ownId":7,"aim":{"enabled":true,"status":"waiting-target","error":null,"target":null},"socketClosed":false,"incoming":30,"outgoing":7,"visiblePlayers":0}
+{"phase":"observing","elapsedSeconds":33.298,"ownId":7,"aim":{"enabled":true,"status":"waiting-target","error":null,"target":null},"socketClosed":false,"incoming":37,"outgoing":9,"visiblePlayers":0}
+{"phase":"observing","elapsedSeconds":43.93,"ownId":7,"aim":{"enabled":true,"status":"waiting-target","error":null,"target":null},"socketClosed":false,"incoming":46,"outgoing":11,"visiblePlayers":0}
+{"phase":"observing","elapsedSeconds":54.754,"ownId":7,"aim":{"enabled":true,"status":"waiting-target","error":null,"target":null},"socketClosed":false,"incoming":56,"outgoing":13,"visiblePlayers":0}
+{"phase":"observing","elapsedSeconds":65.622,"ownId":7,"aim":{"enabled":true,"status":"waiting-target","error":null,"target":null},"socketClosed":false,"incoming":68,"outgoing":15,"visiblePlayers":0}
+{"phase":"passed","seconds":70.272}
+{"out":"/workspace/Devast-io-standalone-prediction/standalone-aim/dist/real-extension/1796839571547","status":"passed","observedSeconds":70.272}

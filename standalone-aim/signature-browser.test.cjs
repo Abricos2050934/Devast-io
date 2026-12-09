@@ -22,15 +22,16 @@ globalThis.__physicsContractProbe=()=>{
  ᴌсࡈ.ᴌ६ࡂ(new MouseEvent('mousemove',{clientX:0,clientY:0}),ᴌсࡈ.ⲣᚁ̝);ᴌсࡈ.а９ߎ();const held=ᴌсࡈ.angle;
  globalThis.__standaloneAimSetVector();
  ᴌсࡈ.ᴌ६ࡂ(new MouseEvent('mousemove',{clientX:0,clientY:0}),ᴌсࡈ.ⲣᚁ̝);ᴌсࡈ.а９ߎ();
- return {weapon,speed:rows[weapon]?.і༩ܖ*1000,range:rows[weapon]?.path,angleError:Math.abs(actual-desired),heldError:Math.abs(held-desired),releaseError:Math.abs(ᴌсࡈ.angle-Math.atan2(-ⲅࡀ༠,-ɑεߍ-1))};
+ const spear=rows.findIndex(p=>Array.isArray(p?.е̎ᚁ)&&p.е̎ᚁ.includes('audio/spear-shot.mp3'));
+ return {weapon,speed:rows[weapon]?.і༩ܖ*1000,range:rows[weapon]?.path,spear:{weapon:spear,speed:rows[spear]?.і༩ܖ*1000,range:rows[spear]?.path},angleError:Math.abs(actual-desired),heldError:Math.abs(held-desired),releaseError:Math.abs(ᴌсࡈ.angle-Math.atan2(-ⲅࡀ༠,-ɑεߍ-1))};
 };
 `;
 const marker='/* Standalone numeric physics snapshot */';assert.equal(base.split(marker).length,2);
 const cameraProbe=`
-globalThis.__cameraContractProbe=()=>{
+globalThis.__cameraContractProbe=(weapon=10)=>{
  const actors=ᴌрމ.ԁᚄ̆[ᴎ٣‌],active=ᴌрމ[ᴌᄉ٢][ᴎ٣‌],savedOwn={...І̄︆.ⲅ̜ࡈ};
  try{
-  const own={ոι５:7,id:0,ᅟс̜:1,x:1000,y:1000,о༨̇:10<<8};
+  const own={ոι５:7,id:0,ᅟс̜:1,x:1000,y:1000,о༨̇:weapon<<8};
   const enemy={ոι５:9,id:0,ᅟс̜:2,x:1130,y:960};
   // The inactive pooled actor must never become a selectable target.
   ᴌрމ.ԁᚄ̆[ᴎ٣‌]=[own,enemy,{ոι５:99,id:0,ᅟс̜:1,x:1131,y:960}];
@@ -51,10 +52,14 @@ const client=base.replace(marker,marker+probe).replace('function ρᚃ︋()',cam
   report.cases=await page.evaluate(()=>__signatureProbe());assert.equal(report.cases.length,3);
   for(const c of report.cases){assert.equal(c.changedWithoutFix,true);assert.equal(c.scopedEqualsNativeClear,true);assert.equal(c.flagRestored,true);}
   report.physics=await page.evaluate(()=>__physicsContractProbe());assert.ok(report.physics.weapon>=0);assert.equal(report.physics.speed,1400);assert.equal(report.physics.range,900);
+  assert.deepEqual(report.physics.spear,{weapon:5,speed:500,range:600});
   for(const key of['angleError','heldError','releaseError'])assert.ok(report.physics[key]<1e-10,key);
   report.camera=await page.evaluate(()=>__cameraContractProbe());
   assert.deepEqual(report.camera.players,[{id:9,entityId:0,generation:2,x:1130,y:960}]);
   assert.equal(report.camera.ownId,7);assert.equal(report.camera.ownX,1000);assert.equal(report.camera.speed,1400);assert.equal(report.camera.range,900);
+  const profiles=JSON.parse(fs.readFileSync(path.join(root,'game/physics-contract.json'))).reviewed_projectiles;
+  report.projectiles=[];
+  for(const expected of profiles){const frame=await page.evaluate(id=>__cameraContractProbe(id),expected.weapon);assert.equal(frame.weapon,expected.weapon);assert.equal(frame.speed,expected.speed);assert.equal(frame.range,expected.range);report.projectiles.push(expected);}
   report.status='passed';
  }catch(e){report.failure=e.message.slice(0,1000);process.exitCode=1;}
  finally{fs.writeFileSync(path.join(root,'dist/session-candidate/signature-verification-'+name+'.json'),JSON.stringify(report,null,2));if(name==='chromium')fs.writeFileSync(path.join(root,'dist/session-candidate/signature-verification.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));await browser.close()}

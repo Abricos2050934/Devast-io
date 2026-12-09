@@ -14,6 +14,7 @@
   let canvas = null, pointer = null, enabled = false, disposed = false;
   let frame = null, lastAt = -Infinity, status = 'idle', error = null, spaceClaimed = false;
   let locked = null, ownId = null, lastShot = null, commanding = false;
+  let pointerRevision = 0, selectedRevision = -1;
   let overlay = null, overlayContext = null;
   function clearGuides() { overlay?.remove(); overlay = null; overlayContext = null; }
   function drawGuides(rect, target, aim, origin, launch) {
@@ -64,10 +65,15 @@
     return globalThis.__standaloneAimSyncAngle?.(direction?.x, direction?.y);
   }
   function editable(target) { return target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName || ''); }
-  document.addEventListener('pointermove', event => { pointer = {x: event.clientX, y: event.clientY, buttons: event.buttons}; }, capture);
+  document.addEventListener('pointermove', event => {
+    pointer = {x: event.clientX, y: event.clientY, buttons: event.buttons}; pointerRevision++;
+  }, capture);
   for (const type of ['pointerdown', 'pointerup']) document.addEventListener(type, event => {
+    if (!pointer || pointer.x !== event.clientX || pointer.y !== event.clientY) pointerRevision++;
     pointer = {x: event.clientX, y: event.clientY, buttons: event.buttons};
-    if (type === 'pointerdown' && event.button === 0 && enabled && locked) updateAim(performance.now());
+    // A thrown weapon may release on pointerup. Both native input edges must
+    // see a freshly calculated direction; no click or throw is synthesized.
+    if (event.button === 0 && enabled && locked) updateAim(performance.now());
   }, capture);
   function claim(event) { event.preventDefault(); event.stopImmediatePropagation(); }
   document.addEventListener('keydown', event => {
@@ -80,7 +86,7 @@
     const under = (pointer && document.elementFromPoint(pointer.x, pointer.y)) || document.getElementById('can');
     if (!(under instanceof HTMLCanvasElement) || !under.width || !under.height) return;
     spaceClaimed = true; claim(event);
-    canvas = under; enabled = true; locked = null; ownId = session.ownId; core.reset();
+    canvas = under; enabled = true; locked = null; ownId = session.ownId; core.reset(); selectedRevision = -1;
     lastAt = -Infinity; error = null; status = 'waiting-target';
     frame = requestAnimationFrame(tick);
   }, capture);
@@ -108,23 +114,31 @@
       const players = native.players.filter(p => Number.isInteger(p.id) && p.id > 0 && p.id !== ownId &&
         Number.isInteger(p.entityId) && Number.isInteger(p.generation) && Number.isFinite(p.x) && Number.isFinite(p.y));
       let target = locked && players.find(p => p.id === locked.id && p.entityId === locked.entityId && p.generation === locked.generation);
-      if (locked && !target) { dropTarget('target-lost'); return; }
-      if (!target && pointer) {
+      if (locked && !target) { dropTarget('target-lost'); }
+      if (pointer && (!locked || selectedRevision !== pointerRevision)) {
         const point = {x: pointer.x - rect.left, y: pointer.y - rect.top};
+        let hovered = null;
         if (point.x >= 0 && point.y >= 0 && point.x < rect.width && point.y < rect.height) {
           let distance = config.acquireRadius;
           for (const player of players) {
             const screen = project(player), gap = Math.hypot(screen.x - point.x, screen.y - point.y);
-            if (screen.x >= 0 && screen.y >= 0 && screen.x < rect.width && screen.y < rect.height && gap <= distance) { target = player; distance = gap; }
+            if (screen.x >= 0 && screen.y >= 0 && screen.x < rect.width && screen.y < rect.height && gap <= distance) { hovered = player; distance = gap; }
           }
         }
-        if (target) { core.reset(); locked = {id: target.id, entityId: target.entityId, generation: target.generation}; }
+        if (hovered) {
+          if (!locked || hovered.id !== locked.id || hovered.entityId !== locked.entityId || hovered.generation !== locked.generation) core.reset();
+          locked = {id: hovered.id, entityId: hovered.entityId, generation: hovered.generation}; target = hovered;
+        }
+        selectedRevision = pointerRevision;
       }
       if (!target) { status = 'waiting-target'; return; }
       const measured = project(target), origin = project({x: native.ownX, y: native.ownY});
       const projectile = Number.isFinite(native.speed) && native.speed > 0 && Number.isFinite(native.range) && native.range > 0;
-      const solved = core.process_world(at, ownId, native.ownX, native.ownY, target.x, target.y,
-        projectile ? native.speed : 0, projectile ? native.range : 0, config.delaySeconds);
+      const observedAt = Number.isFinite(native.at) ? Math.min(at, native.at) : at;
+      const snapshotAge = Math.max(0, at - observedAt) / 1000;
+      const delaySeconds = config.delaySeconds + snapshotAge;
+      const solved = core.process_world(observedAt, ownId, native.ownX, native.ownY, target.x, target.y,
+        projectile ? native.speed : 0, projectile ? native.range : 0, delaySeconds);
       if (projectile && !solved) {
         status = 'unreachable'; clearCommand(); drawGuides(rect, measured, measured, origin, origin); return;
       }
@@ -141,7 +155,9 @@
       commanding = true; status = solved ? 'tracking' : 'tracking-direct';
       lastShot = {target: {...locked}, mode: solved ? 'projectile' : 'direct', origin, launch, impact, input,
         launchWorld, impactWorld, nativeAngle, flightSeconds: solved ? core.flight_seconds() : null,
-        weapon: native.weapon, speed: projectile ? native.speed : null, at};
+        weapon: native.weapon, speed: projectile ? native.speed : null, at,
+        prediction: {model: core.motion_kind() ? 'turn' : 'linear', vx: core.target_vx(), vy: core.target_vy(),
+          delaySeconds, snapshotAgeSeconds: snapshotAge}};
       drawGuides(rect, measured, impact, origin, launch);
     } catch (failure) { error = String(failure); release('aim-failed'); }
   }

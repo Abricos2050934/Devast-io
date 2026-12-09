@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),{sha}=require('./pack-override.cjs'),parser=require('./parser.cjs');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const jsFiles=['standalone-aim/controller.js','standalone-aim/native-read.js','standalone-aim/native-camera-hook.js','standalone-aim/native-input-hook.js','standalone-aim/session-signatures.cjs'];
-const rsFiles=['standalone-aim/src/lib.rs','standalone-aim/src/ballistics.rs'];
+const rsFiles=['standalone-aim/src/lib.rs','standalone-aim/src/ballistics.rs','standalone-aim/src/motion.rs'];
 const oldJS=['rust-mod/bridge.js','mod/ilm-aim.js','mod/responsive.js'];
 const oldRS=['rust-mod/src/lib.rs','rust-mod/src/generated.rs','rust-mod/src/targeting.rs','rust-mod/src/tracking.rs','rust-mod/src/motion.rs','rust-mod/src/frame.rs','rust-mod/src/latency.rs'];
 const jsTokens=s=>[...parser.tokenizer(s,{ecmaVersion:'latest'})].map(t=>t.type.label+':'+String(t.value??''));

@@ -1,0 +1,30 @@
+   Compiling standalone_visual_aim v0.8.0 (/workspace/Devast-io-standalone-prediction/standalone-aim)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.95s
+     Running unittests src/lib.rs (standalone-aim/target/debug/build/standalone_visual_aim/65ed473f46b7a324/out/standalone_visual_aim-65ed473f46b7a324)
+
+running 16 tests
+test ballistics::tests::approaching_fast_uses_first_root ... ok
+test ballistics::tests::does_not_inherit_walk_speed ... ok
+test ballistics::tests::finite_range ... ok
+test ballistics::tests::invalid_input ... ok
+test ballistics::tests::receding_too_fast ... ok
+test ballistics::tests::independent_time_step_simulation ... ok
+test ballistics::tests::shooter_changes_launch ... ok
+test ballistics::tests::stationary ... ok
+test motion::tests::learns_speed_without_position_lag ... ok
+test motion::tests::corner_and_noise_do_not_invent_an_orbit ... ok
+test motion::tests::rejects_teleport_history ... ok
+test motion::tests::responds_to_reversal_within_eighty_ms ... ok
+test motion::tests::stable_turn_predicts_arc ... ok
+test motion::tests::stops_and_keeps_repeated_frame_velocity ... ok
+test tests::session_and_clock_reset_history ... ok
+test tests::curved_intercept_matches_independent_motion ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests standalone_visual_aim
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

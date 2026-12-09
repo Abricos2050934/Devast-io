@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "file": "Devast-io-Aim-Prediction-0.8.json",
+  "bytes": 3988063,
+  "sha256": "8a51bb3c803d8da3effd608b47997eca6340b6880fa08c8a28fb8ad606c97595",
+  "rules": 8,
+  "same_as_live_test": true,
+  "live_seconds": 70.272,
+  "wasm_sha256": "e1c826aa644aa1fda089534f041b078bf9c2a6185f628d5020ea1492cceb9bb0"
+}

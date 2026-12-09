@@ -25,7 +25,7 @@ function build({compatibility=false}={}) {
   const name=compatibility?'Devast-io-Aim-Session-Candidate.json':'Devast-io-Aim-Restored.json';
   fs.writeFileSync(path.join(out,'client.js'),client);
   fs.writeFileSync(path.join(out,name),JSON.stringify(override,null,2)+'\n');
-  const report={version:'0.7.0-player-lock',status:compatibility?'candidate; live survival not yet verified':'restored; live survival not yet verified',
+  const report={version:'0.8.0-responsive-prediction',status:compatibility?'candidate; live survival not yet verified':'restored; live survival not yet verified',
     original_sha256:sha(original),client_sha256:sha(client),file_sha256:sha(fs.readFileSync(path.join(out,name))),client_bytes:client.length,
     original_recovered_byte_identical:true,native_patches:patches.map(p=>({id:p.id,original_offset:p.original_offset,inserted_chars:p.text.length,sha256:sha(p.text)})),
     wasm_sha256:sha(fs.readFileSync(path.join(root,'dist/standalone_visual_aim.wasm'))),signature_compatibility:compatibility,

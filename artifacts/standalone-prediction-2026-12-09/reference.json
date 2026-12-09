@@ -1,0 +1,11 @@
+{
+  "reference_sha256": "e6723217e26590cd232c00f23e432a35d2ca997db9f2808167606e7ffe0ffec2",
+  "duration_seconds": 174.827392,
+  "dimensions": [
+    1280,
+    576
+  ],
+  "analysis": "Montage of close spear fights, player direction changes and target changes. Native internal calculations and RTT are not visible. No per-frame ground-truth world coordinates or hit-rate measurements were extracted.",
+  "source_revision": "b6ef675483d8a352e26f4000fd1f151cc279af71",
+  "scope": "Standalone aim only; existing Rust assembly unchanged."
+}

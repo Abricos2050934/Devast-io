@@ -4,7 +4,7 @@ impl Point {
     pub fn advance(self, velocity: Self, seconds: f64) -> Self {
         Self { x: self.x + velocity.x * seconds, y: self.y + velocity.y * seconds }
     }
-    fn distance(self, other: Self) -> f64 { (self.x-other.x).hypot(self.y-other.y) }
+    pub fn distance(self, other: Self) -> f64 { (self.x-other.x).hypot(self.y-other.y) }
 }
 #[derive(Clone, Copy, Debug)]
 pub struct Intercept { pub launch: Point, pub impact: Point, pub seconds: f64 }
@@ -37,6 +37,25 @@ pub fn solve(shooter: Point, shooter_velocity: Point, target: Point,
         if gap(middle) > 0.0 { lower=middle; } else { upper=middle; }
     }
     Some(Intercept {launch, impact:target.advance(target_velocity,delay+upper), seconds:upper})
+}
+
+pub fn forecast_intercept(own: crate::motion::Forecast, target: crate::motion::Forecast,
+                          speed: f64, range: f64, delay: f64) -> Option<Intercept> {
+    if ![speed,range,delay].iter().all(|v|v.is_finite()) || speed<=0.0 || range<=0.0 || delay<0.0 { return None; }
+    let launch=own.at(delay);
+    if target.turn.is_none() || target.speed()>=speed {
+        return solve(launch,Point::default(),target.position,target.velocity,speed,range,delay);
+    }
+    // With target speed below projectile speed, distance minus travel strictly
+    // decreases, including the bounded turn's tangent continuation.
+    let gap=|t:f64|target.at(delay+t).distance(launch)-speed*t;
+    let (mut lo,mut hi)=(0.0,range/speed);
+    if gap(hi)>0.0 { return None; }
+    for _ in 0..80 {
+        let middle=(lo+hi)*0.5;
+        if gap(middle)>0.0 {lo=middle;}else{hi=middle;}
+    }
+    Some(Intercept{launch,impact:target.at(delay+hi),seconds:hi})
 }
 
 #[cfg(test)]

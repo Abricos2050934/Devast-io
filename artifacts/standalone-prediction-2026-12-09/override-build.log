@@ -1,0 +1,42 @@
+{
+  "out": "/workspace/Devast-io-standalone-prediction/standalone-aim/dist/resource-override",
+  "name": "Devast-io-Aim-Restored.json",
+  "report": {
+    "version": "0.8.0-responsive-prediction",
+    "status": "restored; live survival not yet verified",
+    "original_sha256": "389f3f8e2d5a0c0e663501b47e4b556c19ab82a1a01621d6dfe8dd9722dbbd87",
+    "client_sha256": "72684a89e45b178b1f3c9db0192fdcc6de57c5dd324a9ae3722296eef70ba241",
+    "file_sha256": "3127db60fae52c04537397730a52f3fcacad53d5b30a08e9584e4263d668fe87",
+    "client_bytes": 7382533,
+    "original_recovered_byte_identical": true,
+    "native_patches": [
+      {
+        "id": "input-direction",
+        "original_offset": 1271917,
+        "inserted_chars": 406,
+        "sha256": "a2ed143f6aa1b9d193a9258a19f22f694209da1074e572ae3b9b7c61a74a1ad9"
+      },
+      {
+        "id": "camera-snapshot",
+        "original_offset": 4091975,
+        "inserted_chars": 991,
+        "sha256": "15cd2958f06d142b622800a3032da4bd2488cc2ab8cfe40c662db5c4b8a82837"
+      },
+      {
+        "id": "native-snapshot",
+        "original_offset": 6250205,
+        "inserted_chars": 881,
+        "sha256": "95a2137ad4641022aad74a7177bf20c1b856e337eeb2871b71a489af9746e097"
+      }
+    ],
+    "wasm_sha256": "e1c826aa644aa1fda089534f041b078bf9c2a6185f628d5020ea1492cceb9bb0",
+    "signature_compatibility": false,
+    "packing": {
+      "parts": 7,
+      "max_redirect_bytes": 866796,
+      "inflater": "pako 1.0.11",
+      "inflater_sha256": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04"
+    },
+    "restoration": "Controller, host hooks and builders reconstructed from conversation. Rust kernel reimplemented from documented design; old kernel bytes unavailable."
+  }
+}

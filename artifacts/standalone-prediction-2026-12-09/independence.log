@@ -1,0 +1,96 @@
+{
+  "method": "Exact contiguous 40-token windows, ignoring whitespace/comments; direct identifiers and Wasm imports.",
+  "limits": "Shorter and semantic overlaps are not excluded. Native game and protocol are shared and are outside the independent aim comparison.",
+  "sourceHashes": [
+    {
+      "file": "standalone-aim/controller.js",
+      "sha256": "3f653d743a670fd8a76a7e7e27158c3b970bd495a48d729639f0437b0e62972d"
+    },
+    {
+      "file": "standalone-aim/native-read.js",
+      "sha256": "5af7918e48de2d8d874c9da7a80cbd36aa922a23db7565f9b425b1a47353f3cd"
+    },
+    {
+      "file": "standalone-aim/native-camera-hook.js",
+      "sha256": "62edab3fc7eba31b3ea550022ab0add888b42504cac1e5c1f3bc44abfd25d62f"
+    },
+    {
+      "file": "standalone-aim/native-input-hook.js",
+      "sha256": "411066bf5731ff16b9aa9a80ce3423b0c6d8cf9943b39a43f382c95f06fdeaef"
+    },
+    {
+      "file": "standalone-aim/session-signatures.cjs",
+      "sha256": "195a76c4d06c3a48427da5dd7b7f8b054197de29b93ad0e0e6d20730ba9ddd4b"
+    },
+    {
+      "file": "standalone-aim/src/lib.rs",
+      "sha256": "99dae5cfa616b2a20f600e729f9799e80b44e473493600c7445bf6d0b9cbe6e4"
+    },
+    {
+      "file": "standalone-aim/src/ballistics.rs",
+      "sha256": "c78792f963e643e7d28e61aad057f050efaf6e5a77df3310ab67cf3522b7af4c"
+    },
+    {
+      "file": "standalone-aim/src/motion.rs",
+      "sha256": "702e697764eb66209c69d21fb717c795cbdab110ebe11d5ef30cc973ba2b96f2"
+    }
+  ],
+  "wasmSha256": "e1c826aa644aa1fda089534f041b078bf9c2a6185f628d5020ea1492cceb9bb0",
+  "wasmImports": [],
+  "forbiddenInterfaces": [],
+  "js": [
+    {
+      "file": "rust-mod/bridge.js",
+      "sha256": "cc688ce56223d6ac0a6cad27b4424e274b7016d24ab4522ab02a33887634d16f",
+      "matched40TokenWindows": 0
+    },
+    {
+      "file": "mod/ilm-aim.js",
+      "sha256": "3b09ceb2c72c559fc564e7702f34923c2cfb32fdb410b2e5039d382769f388ff",
+      "matched40TokenWindows": 0
+    },
+    {
+      "file": "mod/responsive.js",
+      "sha256": "76c94660c99fe25928831a3c57d33b0f72b7e68160299f53d3cc96d7b0b678e8",
+      "matched40TokenWindows": 0
+    }
+  ],
+  "rust": [
+    {
+      "file": "rust-mod/src/lib.rs",
+      "sha256": "aaed7f4c0c42db48486885370236b7ad1473bd20dfef17d63a74c098a2d1d1a8",
+      "matched40TokenWindows": 0
+    },
+    {
+      "file": "rust-mod/src/generated.rs",
+      "sha256": "e779f7b5af3bdcd70057f7ab7b11da724bb25676bfd0ac9837d4af517eff3e1d",
+      "matched40TokenWindows": 0
+    },
+    {
+      "file": "rust-mod/src/targeting.rs",
+      "sha256": "6b2ca2d2fcdb8e8872f5f34ef0eac196d6088669231132f0cfeff2d40d488fad",
+      "matched40TokenWindows": 0
+    },
+    {
+      "file": "rust-mod/src/tracking.rs",
+      "sha256": "8f9a3f9c902edc504c79c99bbda3c8f9c151dc7f3456c3e6680623aee9a55156",
+      "matched40TokenWindows": 0
+    },
+    {
+      "file": "rust-mod/src/motion.rs",
+      "sha256": "951a32035e2f459a4e511b18dbc72ae905be648ad1faf8e94de297fa53fa445b",
+      "matched40TokenWindows": 0
+    },
+    {
+      "file": "rust-mod/src/frame.rs",
+      "sha256": "484fc409f4b6a7ccaaeeec738bc093733ba16be9df8baab998533443dffbcaa5",
+      "matched40TokenWindows": 0
+    },
+    {
+      "file": "rust-mod/src/latency.rs",
+      "sha256": "b91de99bf1b3ac20321d4d0c3b2093b5445f94a5036a12af04afc486b5630b00",
+      "matched40TokenWindows": 0
+    }
+  ],
+  "status": "passed"
+}

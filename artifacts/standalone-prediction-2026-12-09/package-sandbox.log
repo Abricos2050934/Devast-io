@@ -1,0 +1,55 @@
+node:child_process:982
+    throw err;
+    ^
+
+<ref *1> Error: spawnSync python3 EPERM
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at Object.<anonymous> (/workspace/Devast-io-standalone-prediction/standalone-aim/package.cjs:47:13)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5) {
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'spawnSync python3',
+  path: 'python3',
+  spawnargs: [
+    '-c',
+    '\n' +
+      'import pathlib,zipfile,sys,json\n' +
+      "root=pathlib.Path(sys.argv[1]);dist=root/'dist';verified=pathlib.Path(sys.argv[2])\n" +
+      "source=dist/'Devast-io-Standalone-Aim-Restored-source.zip'\n" +
+      "with zipfile.ZipFile(source,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:\n" +
+      " for p in root.rglob('*'):\n" +
+      "  if p.is_file() and not any(x in ['dist','target','node_modules'] for x in p.relative_to(root).parts) and p.name!='original.js':z.write(p,'standalone-aim/'+str(p.relative_to(root)))\n" +
+      " for name in ['standalone_visual_aim.wasm','standalone-visual-aim.user.js']:\n" +
+      "  z.write(dist/name,'standalone-aim/dist/'+name)\n" +
+      "bundle=dist/'Devast-io-Aim-Restored.zip'\n" +
+      "with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:\n" +
+      " for p,name in [(dist/'Devast-io-Aim-Restored.json','Devast-io-Aim-Restored.json'),(dist/'session-candidate/client.js','client.js'),(source,source.name),(root/'README.md','README.md'),(root/'RESTORATION-MANIFEST.json','RESTORATION-MANIFEST.json'),(dist/'SHA256SUMS.txt','SHA256SUMS.txt'),(root/'vendor/pako/LICENSE','LICENSE-pako.txt'),(root/'vendor/resource-override/LICENSE','LICENSE-Resource-Override.txt')]:z.write(p,name)\n" +
+      ' for p in verified.iterdir():\n' +
+      "  if p.is_file():z.write(p,'verification/live/'+p.name)\n" +
+      " for p in [*dist.glob('player-lock-verification-*.json'),*dist.glob('player-lock-*-dpr*.png'),dist/'prediction-verification.json',*dist.glob('prediction-browser-*.json'),dist/'comparison.json',dist/'browser-verification.json',*dist.glob('browser-verification-*.json'),* (dist/'session-candidate').glob('signature-verification*.json')]:\n" +
+      "  if p.exists():z.write(p,'verification/'+p.name)\n" +
+      "print(json.dumps({'bundle':str(bundle),'source':str(source),'bundle_bytes':bundle.stat().st_size}))\n",
+    '/workspace/Devast-io-standalone-prediction/standalone-aim',
+    '/workspace/Devast-io-standalone-prediction/standalone-aim/dist/real-extension/1796839571547'
+  ],
+  error: [Circular *1],
+  status: 0,
+  signal: null,
+  output: [
+    null,
+    '{"bundle": "/workspace/Devast-io-standalone-prediction/standalone-aim/dist/Devast-io-Aim-Restored.zip", "source": "/workspace/Devast-io-standalone-prediction/standalone-aim/dist/Devast-io-Standalone-Aim-Restored-source.zip", "bundle_bytes": 10349806}\n',
+    ''
+  ],
+  pid: 31643,
+  stdout: '{"bundle": "/workspace/Devast-io-standalone-prediction/standalone-aim/dist/Devast-io-Aim-Restored.zip", "source": "/workspace/Devast-io-standalone-prediction/standalone-aim/dist/Devast-io-Standalone-Aim-Restored-source.zip", "bundle_bytes": 10349806}\n',
+  stderr: ''
+}
+
+Node.js v24.22.3

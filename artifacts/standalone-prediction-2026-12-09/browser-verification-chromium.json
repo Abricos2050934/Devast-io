@@ -1,0 +1,173 @@
+{
+  "status": "passed",
+  "browser": "chromium",
+  "browserVersion": "156.0.8078.79",
+  "mode": "real Wasm and canvas; synthetic world/camera; no live game server",
+  "cases": [
+    {
+      "dpr": 1,
+      "status": "passed",
+      "shot": {
+        "target": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 1
+        },
+        "mode": "projectile",
+        "origin": {
+          "x": 320,
+          "y": 200
+        },
+        "launch": {
+          "x": 327.75975975993856,
+          "y": 200
+        },
+        "impact": {
+          "x": 350.73999999985017,
+          "y": 160
+        },
+        "input": {
+          "x": 343.9802402399116,
+          "y": 160
+        },
+        "launchWorld": {
+          "x": 1107.0197597600884,
+          "y": 1000
+        },
+        "impactWorld": {
+          "x": 1130,
+          "y": 960
+        },
+        "nativeAngle": -1.0493333758328562,
+        "flightSeconds": 0.03295088677915482,
+        "weapon": 10,
+        "speed": 1400,
+        "at": 2068.5,
+        "prediction": {
+          "model": "linear",
+          "vx": 0,
+          "vy": 0,
+          "delaySeconds": 0.08,
+          "snapshotAgeSeconds": 0
+        }
+      },
+      "guidePixels": {
+        "cyan": 60,
+        "amber": 46,
+        "green": 95
+      }
+    },
+    {
+      "dpr": 2,
+      "status": "passed",
+      "shot": {
+        "target": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 1
+        },
+        "mode": "projectile",
+        "origin": {
+          "x": 320,
+          "y": 200
+        },
+        "launch": {
+          "x": 327.88011999934406,
+          "y": 200
+        },
+        "impact": {
+          "x": 349.5600000001484,
+          "y": 160
+        },
+        "input": {
+          "x": 342.67988000080436,
+          "y": 160
+        },
+        "launchWorld": {
+          "x": 1108.3201199991956,
+          "y": 1000
+        },
+        "impactWorld": {
+          "x": 1130,
+          "y": 960
+        },
+        "nativeAngle": -1.0741182100495075,
+        "flightSeconds": 0.03249817260835268,
+        "weapon": 10,
+        "speed": 1400,
+        "at": 1889.7,
+        "prediction": {
+          "model": "linear",
+          "vx": 0,
+          "vy": 0,
+          "delaySeconds": 0.08,
+          "snapshotAgeSeconds": 0
+        }
+      },
+      "guidePixels": {
+        "cyan": 251,
+        "amber": 208,
+        "green": 378
+      }
+    }
+  ],
+  "observed": {
+    "enabled": true,
+    "status": "tracking",
+    "error": null,
+    "shot": {
+      "target": {
+        "id": 9,
+        "entityId": 0,
+        "generation": 1
+      },
+      "mode": "projectile",
+      "origin": {
+        "x": 320,
+        "y": 200
+      },
+      "launch": {
+        "x": 327.88011999934406,
+        "y": 200
+      },
+      "impact": {
+        "x": 349.5600000001484,
+        "y": 160
+      },
+      "input": {
+        "x": 342.67988000080436,
+        "y": 160
+      },
+      "launchWorld": {
+        "x": 1108.3201199991956,
+        "y": 1000
+      },
+      "impactWorld": {
+        "x": 1130,
+        "y": 960
+      },
+      "nativeAngle": -1.0741182100495075,
+      "flightSeconds": 0.03249817260835268,
+      "weapon": 10,
+      "speed": 1400,
+      "at": 1889.7,
+      "prediction": {
+        "model": "linear",
+        "vx": 0,
+        "vy": 0,
+        "delaySeconds": 0.08,
+        "snapshotAgeSeconds": 0
+      }
+    },
+    "ownX": 1100.4399999998516,
+    "moves": 34,
+    "overlays": [
+      {
+        "width": 1280,
+        "height": 800,
+        "bg": "rgba(0, 0, 0, 0)",
+        "pointer": "none"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "version": "0.7.0-player-lock",
-  "created_at": "2026-12-09T12:55:34.135Z",
+  "version": "0.8.0-responsive-prediction",
+  "created_at": "2026-12-09T18:09:34.700Z",
   "restoration": "Functional reconstruction; prior source/binary byte identity is not claimed.",
   "source_files": [
     {
@@ -16,17 +16,17 @@
     {
       "path": "Cargo.lock",
       "bytes": 165,
-      "sha256": "4d10a28b32fe98d9912aee07da786fa37ebf3004fcd30cf176fd2d469ce8dac7"
+      "sha256": "ecdb7f3e961c50fcfefa3be385e1e41015b65f75534941a2a145f6ff32494b1c"
     },
     {
       "path": "Cargo.toml",
       "bytes": 195,
-      "sha256": "d04e4e6a5d8af6ae8dec94f05896c443b003bae45ff6a9273bf3ee4264dcc557"
+      "sha256": "a2acb2c8b3cbd87151a3edc2fe451f914b80fbab4bc6b29f5512b663dcbccbd7"
     },
     {
       "path": "README.md",
-      "bytes": 12696,
-      "sha256": "2184ee99a00a89c6f543507912f8a8dee5c11a375229fab0b6cf5459355838d0"
+      "bytes": 16428,
+      "sha256": "c1b89db36d6083cbaa1af4adaf09daa67f5f1ecd6d1c3aa3755ce20d75654401"
     },
     {
       "path": "browser.test.cjs",
@@ -35,8 +35,8 @@
     },
     {
       "path": "build-override.cjs",
-      "bytes": 4074,
-      "sha256": "9707b8b663cc958736999dafcfbb667fee1db73a5944e4257c3a4840cc8527e1"
+      "bytes": 4084,
+      "sha256": "5f1aefceb456b437b8cd4b3ae6dbdb501ca716111dc7386dfa53d7e3b7a19d62"
     },
     {
       "path": "build-session-candidate.cjs",
@@ -50,13 +50,13 @@
     },
     {
       "path": "compare.cjs",
-      "bytes": 2883,
-      "sha256": "6dd99bf070be239971c2efa6244653bb1324997ae76741c7c9732f5a4208ca3f"
+      "bytes": 2914,
+      "sha256": "5c7be59a924b352d87bfcb4579d468d209af7c5f5b60b9b92269b3f2d23b9f54"
     },
     {
       "path": "controller.js",
-      "bytes": 11321,
-      "sha256": "08057c9e3da375466a6e301759fc94d1d48c053bbe01b2a570f48fd3a73599e9"
+      "bytes": 12309,
+      "sha256": "3f653d743a670fd8a76a7e7e27158c3b970bd495a48d729639f0437b0e62972d"
     },
     {
       "path": "diagnose-entry.cjs",
@@ -75,8 +75,8 @@
     },
     {
       "path": "game/physics-contract.json",
-      "bytes": 953,
-      "sha256": "f6f90d799cb7ddde9d06982568e7b4650aa0c72a2d8a8196cc32f642cde186f2"
+      "bytes": 2266,
+      "sha256": "f4ac74e1070b0e5f82f94fe8d1e32c320a67b0fb107f13ff65d783cc6cc78a34"
     },
     {
       "path": "game/source.json",
@@ -116,17 +116,17 @@
     {
       "path": "package-lock.json",
       "bytes": 1226,
-      "sha256": "1bf128c1d44a3c16deca30c2ad2355633f654d61fc18ecb9897230793d20a354"
+      "sha256": "94b14c98dbc0c4c83cadea5dee872658c776e9e69036929df1695ef44a92afff"
     },
     {
       "path": "package.cjs",
-      "bytes": 5271,
-      "sha256": "c927b9c794fb97c22842183c9d5441362d1942740c08ef50aea37bedb988261c"
+      "bytes": 6127,
+      "sha256": "aa37bd49be1dec987d0bbcbdc8c346b35e91a32a1652337ba46a328a0f7a9566"
     },
     {
       "path": "package.json",
-      "bytes": 583,
-      "sha256": "559cd4f7f32680e493ffe9c9a2578a44eced398055c5ec134fb3f58589ea0b62"
+      "bytes": 647,
+      "sha256": "cf85c433f367be9df1e968a6e1fef4cb34495e308e6214f9a5a531994b79608e"
     },
     {
       "path": "parser.cjs",
@@ -135,8 +135,18 @@
     },
     {
       "path": "player-lock-browser.test.cjs",
-      "bytes": 7767,
-      "sha256": "ed834abd3fd7908fb8839d9abf70f17ec2ac33a5a3cada3a092e75915b53a88d"
+      "bytes": 8510,
+      "sha256": "56179faa5a144e99d92d19cbec7065c0db1ab37e6882810db816c1280bb957ec"
+    },
+    {
+      "path": "prediction-browser.test.cjs",
+      "bytes": 5042,
+      "sha256": "2984fe3584029f0d027ae644e901b7d502c56bf7626fc2129b26a907f9521ee7"
+    },
+    {
+      "path": "prediction.test.cjs",
+      "bytes": 4266,
+      "sha256": "bb89fa0a7c45052735a91d919b78756b801315e43568f95b61dda60c35ca37c8"
     },
     {
       "path": "real-extension-test.cjs",
@@ -150,18 +160,23 @@
     },
     {
       "path": "signature-browser.test.cjs",
-      "bytes": 5678,
-      "sha256": "1a55e7c610f6e17e5989f69d4fec6c693325b9f99aa6d895461bbcee0d9cfeb8"
+      "bytes": 6356,
+      "sha256": "74229e4c156947477db4e36827f66bac9f89b1b0719dfa15bf8c7768bc031e66"
     },
     {
       "path": "src/ballistics.rs",
-      "bytes": 3971,
-      "sha256": "5cb2f27d6c1ec623145740451132bc9c08a9c8bd26e9b876f57a1ec05db02c4a"
+      "bytes": 4929,
+      "sha256": "c78792f963e643e7d28e61aad057f050efaf6e5a77df3310ab67cf3522b7af4c"
     },
     {
       "path": "src/lib.rs",
-      "bytes": 2852,
-      "sha256": "9a3db0bd7123d17f2283f2c3eb5a80c35d3b87fff1b67f6083a76dc812780bd8"
+      "bytes": 3538,
+      "sha256": "99dae5cfa616b2a20f600e729f9799e80b44e473493600c7445bf6d0b9cbe6e4"
+    },
+    {
+      "path": "src/motion.rs",
+      "bytes": 9008,
+      "sha256": "702e697764eb66209c69d21fb717c795cbdab110ebe11d5ef30cc973ba2b96f2"
     },
     {
       "path": "vendor/pako/LICENSE",
@@ -194,9 +209,10 @@
       "sha256": "b709cc4f945b3c6e50b94451930c6299adb15909742205b40ae9f85789d0ce1d"
     }
   ],
-  "distribution_sha256": "f3794e83edf6478abcf908c971c6df883169b257d248584a574ea1bacc1c9d10",
-  "client_sha256": "c74310c201cce6fecd25c863d8afac55b9308a1402d2419bdff7c02ec681f53e",
+  "distribution_sha256": "8a51bb3c803d8da3effd608b47997eca6340b6880fa08c8a28fb8ad606c97595",
+  "client_sha256": "016021c67d40a9f89fcb8bb21219526186c0944fae7165239509b6ca11e36fc6",
   "legacy_json_aliases": [
+    "Devast-io-Aim-Prediction.json",
     "Devast-io-Aim-Player-Lock.json",
     "Devast-io-Aim-Chunked-Load.json",
     "Devast-io-Aim-Entry-Safe-Intercept.json",
@@ -204,9 +220,9 @@
     "Devast-io-Visual-Aim-Space-Lines.json"
   ],
   "live": {
-    "report": "dist/real-extension/1796820787113/report.json",
-    "seconds": 70.275,
-    "server": "losangeles3.devast.io",
+    "report": "dist/real-extension/1796839571547/report.json",
+    "seconds": 70.272,
+    "server": "losangeles1.devast.io",
     "same_socket": true,
     "same_own_id": true,
     "exact_json_verified": true

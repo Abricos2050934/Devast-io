@@ -22,5 +22,88 @@
     "entityId": "actor.id",
     "generation": "actor.ᅟс̜"
   },
-  "melee": "Direct facing without a fabricated projectile profile"
+  "melee": "Direct facing without a fabricated projectile profile",
+  "reviewed_spear": {
+    "weapon": 5,
+    "speed": 500,
+    "range": 600
+  },
+  "delay_model": "80ms unmeasured baseline plus age of the native renderer snapshot",
+  "reviewed_projectiles": [
+    {
+      "weapon": 5,
+      "speed": 500.0,
+      "range": 600
+    },
+    {
+      "weapon": 6,
+      "speed": 750.0,
+      "range": 800
+    },
+    {
+      "weapon": 7,
+      "speed": 1100.0,
+      "range": 600
+    },
+    {
+      "weapon": 8,
+      "speed": 1200.0,
+      "range": 800
+    },
+    {
+      "weapon": 9,
+      "speed": 1400.0,
+      "range": 900
+    },
+    {
+      "weapon": 10,
+      "speed": 1400.0,
+      "range": 900
+    },
+    {
+      "weapon": 11,
+      "speed": 1500.0,
+      "range": 1100
+    },
+    {
+      "weapon": 20,
+      "speed": 1200.0,
+      "range": 900
+    },
+    {
+      "weapon": 29,
+      "speed": 950.0,
+      "range": 800
+    },
+    {
+      "weapon": 30,
+      "speed": 1000,
+      "range": 500
+    },
+    {
+      "weapon": 31,
+      "speed": 1110.0,
+      "range": 400
+    },
+    {
+      "weapon": 34,
+      "speed": 1450.0,
+      "range": 900
+    },
+    {
+      "weapon": 37,
+      "speed": 1450.0,
+      "range": 900
+    },
+    {
+      "weapon": 38,
+      "speed": 400.0,
+      "range": 380
+    },
+    {
+      "weapon": 53,
+      "speed": 1500.0,
+      "range": 1100
+    }
+  ]
 }

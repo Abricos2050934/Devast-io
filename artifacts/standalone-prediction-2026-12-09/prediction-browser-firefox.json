@@ -1,0 +1,188 @@
+{
+  "status": "passed",
+  "browser": "firefox",
+  "mode": "real controller/Wasm; deterministic clock, synthetic spear scene; no server hit-rate claim",
+  "controller_sha256": "3f653d743a670fd8a76a7e7e27158c3b970bd495a48d729639f0437b0e62972d",
+  "wasm_sha256": "e1c826aa644aa1fda089534f041b078bf9c2a6185f628d5020ea1492cceb9bb0",
+  "reversal": {
+    "status": "tracking",
+    "shot": {
+      "target": {
+        "id": 9,
+        "entityId": 0,
+        "generation": 1
+      },
+      "mode": "projectile",
+      "origin": {
+        "x": 320,
+        "y": 200
+      },
+      "launch": {
+        "x": 324.79999999999995,
+        "y": 198.39999999999998
+      },
+      "impact": {
+        "x": 404,
+        "y": 245.5640684009419
+      },
+      "input": {
+        "x": 400.20000000000005,
+        "y": 247.1640684009418
+      },
+      "launchWorld": {
+        "x": 1070.8,
+        "y": 976.4
+      },
+      "impactWorld": {
+        "x": 1150,
+        "y": 1023.5640684009419
+      },
+      "nativeAngle": 0.5371084727344582,
+      "flightSeconds": 0.1843593159905811,
+      "weapon": 5,
+      "speed": 500,
+      "at": 2100,
+      "prediction": {
+        "model": "linear",
+        "vx": 0,
+        "vy": -99.99999999999991,
+        "delaySeconds": 0.08,
+        "snapshotAgeSeconds": 0
+      }
+    },
+    "expected": {
+      "x": 1150,
+      "y": 1023.5640684009419
+    },
+    "launch": {
+      "x": 1070.8,
+      "y": 976.4
+    },
+    "vector": {
+      "x": 79.20000000000005,
+      "y": 47.164068400941915
+    }
+  },
+  "agedSnapshot": {
+    "status": "tracking",
+    "shot": {
+      "target": {
+        "id": 9,
+        "entityId": 0,
+        "generation": 1
+      },
+      "mode": "projectile",
+      "origin": {
+        "x": 320,
+        "y": 200
+      },
+      "launch": {
+        "x": 328.39999999999986,
+        "y": 197.19999999999993
+      },
+      "impact": {
+        "x": 393.20000000000005,
+        "y": 229.15027975823796
+      },
+      "input": {
+        "x": 385.8000000000002,
+        "y": 231.95027975823814
+      },
+      "launchWorld": {
+        "x": 1085.1999999999998,
+        "y": 971.5999999999999
+      },
+      "impactWorld": {
+        "x": 1150,
+        "y": 1003.5502797582379
+      },
+      "nativeAngle": 0.45808010895366896,
+      "flightSeconds": 0.1444972024176205,
+      "weapon": 5,
+      "speed": 500,
+      "at": 2340,
+      "prediction": {
+        "model": "linear",
+        "vx": 0,
+        "vy": -99.99999999999991,
+        "delaySeconds": 0.14,
+        "snapshotAgeSeconds": 0.06
+      }
+    },
+    "expected": {
+      "x": 1150,
+      "y": 1003.5502797582379
+    },
+    "launch": {
+      "x": 1085.2,
+      "y": 971.6
+    },
+    "vector": {
+      "x": 64.80000000000018,
+      "y": 31.950279758238025
+    }
+  },
+  "duplicateFrame": {
+    "status": "tracking",
+    "shot": {
+      "target": {
+        "id": 9,
+        "entityId": 0,
+        "generation": 1
+      },
+      "mode": "projectile",
+      "origin": {
+        "x": 320,
+        "y": 200
+      },
+      "launch": {
+        "x": 331.9999999999998,
+        "y": 195.9999999999999
+      },
+      "impact": {
+        "x": 393.20000000000005,
+        "y": 224.1290210795314
+      },
+      "input": {
+        "x": 382.2000000000003,
+        "y": 228.12902107953164
+      },
+      "launchWorld": {
+        "x": 1088.7999999999997,
+        "y": 970.3999999999999
+      },
+      "impactWorld": {
+        "x": 1150,
+        "y": 998.5290210795314
+      },
+      "nativeAngle": 0.4308287984300135,
+      "flightSeconds": 0.1347097892046864,
+      "weapon": 5,
+      "speed": 500,
+      "at": 2400,
+      "prediction": {
+        "model": "linear",
+        "vx": 0,
+        "vy": -99.99999999999991,
+        "delaySeconds": 0.2,
+        "snapshotAgeSeconds": 0.12
+      }
+    },
+    "expected": {
+      "x": 1150,
+      "y": 998.5290210795314
+    },
+    "launch": {
+      "x": 1088.8,
+      "y": 970.4
+    },
+    "vector": {
+      "x": 61.20000000000027,
+      "y": 28.129021079531526
+    }
+  },
+  "release": {
+    "at": 2410,
+    "clock": 2410
+  }
+}

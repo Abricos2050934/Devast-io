@@ -1,0 +1,326 @@
+{
+  "status": "passed",
+  "mode": "deterministic real Wasm, analytic world trajectories; not hit rates measured from the reference video",
+  "before": {
+    "sha256": "981418b046ecf4137361f38dc05bbb4477f187a11c03c10066ee94e94acb600f",
+    "rows": [
+      {
+        "name": "spear straight",
+        "samples": 21,
+        "meanError": 0.020340188471986237,
+        "maxError": 0.02758143231327255,
+        "turnSamples": 0
+      },
+      {
+        "name": "spear reversal after 80ms",
+        "samples": 17,
+        "meanError": 177.18776118207768,
+        "maxError": 327.1857073525196,
+        "turnSamples": 0
+      },
+      {
+        "name": "spear stop after 100ms",
+        "samples": 21,
+        "meanError": 78.28386652208248,
+        "maxError": 163.43760351194857,
+        "turnSamples": 0
+      },
+      {
+        "name": "spear corner after 80ms",
+        "samples": 17,
+        "meanError": 98.55949363220171,
+        "maxError": 165.08430384137037,
+        "turnSamples": 0
+      },
+      {
+        "name": "spear established curved motion",
+        "samples": 21,
+        "meanError": 63.656233564975786,
+        "maxError": 70.9730864718758,
+        "turnSamples": 0
+      },
+      {
+        "name": "AK47 straight",
+        "samples": 21,
+        "meanError": 0.011256562728151776,
+        "maxError": 0.016353404357350016,
+        "turnSamples": 0
+      },
+      {
+        "name": "noisy straight is not an orbit",
+        "samples": 21,
+        "meanError": 0.09362623018624312,
+        "maxError": 0.1286922529289805,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 5",
+        "samples": 21,
+        "meanError": 0.005593388834994936,
+        "maxError": 0.007504726639338595,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 6",
+        "samples": 21,
+        "meanError": 0.0041643145158671725,
+        "maxError": 0.006793252034703136,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 7",
+        "samples": 21,
+        "meanError": 0.0033527675331596306,
+        "maxError": 0.006643812725252257,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 8",
+        "samples": 21,
+        "meanError": 0.0032147375665302143,
+        "maxError": 0.006617643442602254,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 9",
+        "samples": 21,
+        "meanError": 0.003000625647703755,
+        "maxError": 0.0065768272163922005,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 10",
+        "samples": 21,
+        "meanError": 0.003000625647703755,
+        "maxError": 0.0065768272163922005,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 11",
+        "samples": 21,
+        "meanError": 0.002925289568733595,
+        "maxError": 0.006560604572469112,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 20",
+        "samples": 21,
+        "meanError": 0.0032147375665302143,
+        "maxError": 0.006617643442602254,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 29",
+        "samples": 21,
+        "meanError": 0.0036166417479326376,
+        "maxError": 0.006693819959198676,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 30",
+        "samples": 21,
+        "meanError": 0.003519528815166657,
+        "maxError": 0.006675419117610509,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 31",
+        "samples": 21,
+        "meanError": 0.0033378044659156266,
+        "maxError": 0.006640976225001908,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 34",
+        "samples": 21,
+        "meanError": 0.002961622666047425,
+        "maxError": 0.006568428834791373,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 37",
+        "samples": 21,
+        "meanError": 0.002961622666047425,
+        "maxError": 0.006568428834791373,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 38",
+        "samples": 21,
+        "meanError": 0.006794850108324156,
+        "maxError": 0.009151877048812247,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 53",
+        "samples": 21,
+        "meanError": 0.002925289568733595,
+        "maxError": 0.006560604572469112,
+        "turnSamples": 0
+      }
+    ]
+  },
+  "after": {
+    "sha256": "e1c826aa644aa1fda089534f041b078bf9c2a6185f628d5020ea1492cceb9bb0",
+    "rows": [
+      {
+        "name": "spear straight",
+        "samples": 21,
+        "meanError": 3.057683576227146e-13,
+        "maxError": 6.148555841259604e-13,
+        "turnSamples": 0
+      },
+      {
+        "name": "spear reversal after 80ms",
+        "samples": 17,
+        "meanError": 1.2330006297013502e-13,
+        "maxError": 3.2152058793144533e-13,
+        "turnSamples": 0
+      },
+      {
+        "name": "spear stop after 100ms",
+        "samples": 21,
+        "meanError": 0,
+        "maxError": 0,
+        "turnSamples": 0
+      },
+      {
+        "name": "spear corner after 80ms",
+        "samples": 17,
+        "meanError": 8.777292618213003e-14,
+        "maxError": 3.694822225952521e-13,
+        "turnSamples": 0
+      },
+      {
+        "name": "spear established curved motion",
+        "samples": 21,
+        "meanError": 2.387987975932714e-12,
+        "maxError": 7.88251657345346e-12,
+        "turnSamples": 21
+      },
+      {
+        "name": "AK47 straight",
+        "samples": 21,
+        "meanError": 1.4341598287431864e-13,
+        "maxError": 2.3437142008433856e-13,
+        "turnSamples": 0
+      },
+      {
+        "name": "noisy straight is not an orbit",
+        "samples": 21,
+        "meanError": 0.24999999999998918,
+        "maxError": 0.2500000000002842,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 5",
+        "samples": 21,
+        "meanError": 7.759236211407594e-14,
+        "maxError": 1.6572562045795678e-13,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 6",
+        "samples": 21,
+        "meanError": 5.57268149968295e-14,
+        "maxError": 1.2710574864626038e-13,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 7",
+        "samples": 21,
+        "meanError": 4.1067406074306894e-14,
+        "maxError": 9.532931148469529e-14,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 8",
+        "samples": 21,
+        "meanError": 4.311900405958466e-14,
+        "maxError": 9.532931148469529e-14,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 9",
+        "samples": 21,
+        "meanError": 3.8794442623311016e-14,
+        "maxError": 9.532931148469529e-14,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 10",
+        "samples": 21,
+        "meanError": 3.8794442623311016e-14,
+        "maxError": 9.532931148469529e-14,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 11",
+        "samples": 21,
+        "meanError": 3.637775188412653e-14,
+        "maxError": 8.987733679556355e-14,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 20",
+        "samples": 21,
+        "meanError": 4.311900405958466e-14,
+        "maxError": 9.532931148469529e-14,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 29",
+        "samples": 21,
+        "meanError": 4.8281159079802706e-14,
+        "maxError": 1.214175959108492e-13,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 30",
+        "samples": 21,
+        "meanError": 4.400039667917978e-14,
+        "maxError": 1.0247593068766007e-13,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 31",
+        "samples": 21,
+        "meanError": 4.385262856352364e-14,
+        "maxError": 9.532931148469529e-14,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 34",
+        "samples": 21,
+        "meanError": 3.4686466010717585e-14,
+        "maxError": 8.987733679556355e-14,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 37",
+        "samples": 21,
+        "meanError": 3.4686466010717585e-14,
+        "maxError": 8.987733679556355e-14,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 38",
+        "samples": 21,
+        "meanError": 9.654577060917662e-14,
+        "maxError": 2.1125954315434834e-13,
+        "turnSamples": 0
+      },
+      {
+        "name": "native weapon 53",
+        "samples": 21,
+        "meanError": 3.637775188412653e-14,
+        "maxError": 8.987733679556355e-14,
+        "turnSamples": 0
+      },
+      {
+        "name": "100ms packet staircase",
+        "maxError": 29.466794077354194
+      }
+    ]
+  }
+}
