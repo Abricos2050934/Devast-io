@@ -25,11 +25,16 @@ async function main(){
   report.extension={id:item.id,version:item.version};await manager.goto(item.optionsPage.url);
   await manager.waitForFunction(()=>typeof app?.import==='function');await manager.waitForTimeout(1000);
   report.disabledOlderGroups=await manager.evaluate(()=>new Promise(resolve=>chrome.runtime.getBackgroundPage(bg=>{
-   const old=Object.values(bg.bgapp.ruleDomains).filter(d=>d.on&&d.rules?.some(r=>r.file?.includes('__standaloneAimPacked')));
+   const old=Object.values(bg.bgapp.ruleDomains).filter(d=>d.on&&d.rules?.some(r=>r.file?.includes('__standaloneAimPacked')||r.file?.includes('Standalone RO compatibility fixture')));
    for(const d of old)chrome.runtime.sendMessage({action:'saveDomain',data:{...d,on:false}});
    resolve(old.map(d=>d.id));
   })));
   await manager.waitForFunction(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(!Object.values(bg.bgapp.ruleDomains).some(d=>d.on&&d.rules?.some(rule=>rule.file?.includes('__standaloneAimPacked')))))));
+  if(process.env.RO_COMPANION_CONFIG){
+   await manager.locator('#loadRulesInput').setInputFiles(path.resolve(process.env.RO_COMPANION_CONFIG));
+   await manager.waitForFunction(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(Object.values(bg.bgapp.ruleDomains).some(d=>d.on&&d.rules?.some(rule=>rule.file?.includes('Standalone RO compatibility fixture')))))));
+   report.companionImportedBeforeAim=true;
+  }
   const expectedConfig=JSON.parse(fs.readFileSync(file)),expectedBootstrap=expectedConfig.data[0].rules[0].file;
   await manager.locator('#loadRulesInput').setInputFiles(file);
   await manager.waitForFunction(expected=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>{
@@ -40,7 +45,7 @@ async function main(){
   await manager.waitForTimeout(1000);
   await manager.evaluate(()=>new Promise(resolve=>chrome.runtime.getBackgroundPage(bg=>{
    bg.__aimTrace=[];const original=bg.bgapp.handleRequest;
-   bg.bgapp.handleRequest=function(url,...args){const result=original.call(this,url,...args);if(url.startsWith('https://devast.io/js/'))bg.__aimTrace.push({url:new URL(url).pathname,redirectLength:result?.redirectUrl?.length});return result};resolve();
+   bg.bgapp.handleRequest=function(url,...args){const result=original.call(this,url,...args);if(url.startsWith('https://devast.io/js/')||url.startsWith('https://devast.io/__standalone_aim/')||url.startsWith('https://devast.io/compat-'))bg.__aimTrace.push({url:new URL(url).pathname,redirectLength:result?.redirectUrl?.length});return result};resolve();
   })));
   progress('imported');
   const page=await context.newPage(),assets=new Set();
@@ -84,6 +89,22 @@ async function main(){
   let ready=false;const readyDeadline=Date.now()+90000;
   while(!ready&&Date.now()<readyDeadline){await dismissConsent();ready=await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&typeof globalThis.__standaloneAimSession==='function'&&document.getElementById('servers')?.options.length>1,null,{timeout:1000}).then(()=>true,()=>false);}
   if(!ready)throw Error('Embedded aim or native server list did not initialize');
+  report.composedFeatures=await page.evaluate(()=>({motion:globalThis.__standaloneMotionInfo,loader:globalThis.__standaloneAimLoadState?{state:__standaloneAimLoadState.state,client:__standaloneAimLoadState.client,error:__standaloneAimLoadState.error}:null}));
+  if(process.env.EXPECT_MOTION&&(!report.composedFeatures.motion||report.composedFeatures.motion.patches!==37||report.composedFeatures.loader?.state!=='loaded'))throw Error('Composed motion/isolated loader did not initialize');
+  if(process.env.RO_COMPANION_CONFIG){
+   report.companionResources=await page.evaluate(async()=>{
+    const canvas=document.getElementById('can'),body=document.body;
+    const script=document.createElement('script');script.src='/js/compat-skin-helper.js';
+    const helper=new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;});document.head.appendChild(script);await helper;
+    const link=document.createElement('link');link.rel='stylesheet';link.href='/compat-styles/custom-theme.css';
+    const style=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});document.head.appendChild(link);await style;
+    const image=new Image();image.src='/compat-textures/custom-skin.svg';await image.decode();
+    const pixels=document.createElement('canvas');pixels.width=pixels.height=2;const ctx=pixels.getContext('2d');ctx.drawImage(image,0,0);
+    return {helperRuns:globalThis.__standaloneROCompanion,theme:getComputedStyle(document.documentElement).getPropertyValue('--standalone-ro-theme').trim(),texturePixel:Array.from(ctx.getImageData(0,0,1,1).data),canvasRetained:canvas===document.getElementById('can'),bodyRetained:body===document.body};
+   });
+   const c=report.companionResources;
+   if(c.helperRuns!==1||c.theme!=='skin-theme-ok'||JSON.stringify(c.texturePixel)!=='[209,43,137,255]'||!c.canvasRetained||!c.bodyRetained)throw Error('Companion texture/style/script overrides failed');
+  }
   const until=Date.now()+30000;while(assets.size&&Date.now()<until)await page.waitForTimeout(250);await page.waitForTimeout(1500);
   await dismissConsent();
   report.pendingAssets=assets.size;await page.screenshot({path:path.join(out,'menu.png')});progress('menu-ready');

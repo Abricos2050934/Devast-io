@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),{chromium,firefox}=require('playwright-core');
 const {prefix,suffix,signers,flag}=require('./session-signatures.cjs');
-const root=__dirname,source=JSON.parse(fs.readFileSync(path.join(root,'game/source.json')));
-const base=fs.readFileSync(path.join(root,'dist/resource-override/client.js'),'utf8');
+const root=__dirname,outputDir=process.env.AIM_TEST_OUT||path.join(root,'dist/session-candidate'),source=JSON.parse(fs.readFileSync(path.join(root,'game/source.json')));
+const base=fs.readFileSync(process.env.AIM_CLIENT||path.join(root,'dist/resource-override/client.js'),'utf8');
 const probe=`
 globalThis.__signatureProbe=()=>{
  const savedFlag=${flag},savedNetwork={...е͏٠};
@@ -41,7 +41,14 @@ globalThis.__cameraContractProbe=(weapon=10)=>{
  }finally{ᴌрމ.ԁᚄ̆[ᴎ٣‌]=actors;ᴌрމ[ᴌᄉ٢][ᴎ٣‌]=active;Object.assign(І̄︆.ⲅ̜ࡈ,savedOwn);}
 };
 `;
-const client=base.replace(marker,marker+probe).replace('function ρᚃ︋()',cameraProbe+'function ρᚃ︋()');
+const motionProbe=process.env.EXPECT_MOTION?`
+globalThis.__motionContractProbe=()=>{
+ const owner=motionBuildingOwner,entries=[...motionMapBuildings];
+ try{resetMotionMapBuildings(7);rememberMotionMapBuilding(7,12,1,ᅟߓߑ);rememberMotionMapBuilding(8,13,1,ᅟߓߑ);const added=motionMapBuildings.size;forgetDestroyedMotionMapBuilding(7,12,2,ᅟߓߑ);const wrongGeneration=motionMapBuildings.size;forgetDestroyedMotionMapBuilding(7,12,1,ᅟߓߑ);const removed=motionMapBuildings.size;rememberMotionMapBuilding(7,14,1,ᅟߓߑ);resetMotionMapBuildings(8);return {added,wrongGeneration,removed,reset:motionMapBuildings.size,levelHelper:typeof І̄︆.motionDisplayedLevel};}
+ finally{motionBuildingOwner=owner;motionMapBuildings.clear();for(const [k,v]of entries)motionMapBuildings.set(k,v);}
+};
+`:'';
+const client=base.replace(marker,marker+probe+motionProbe).replace('function ρᚃ︋()',cameraProbe+'function ρᚃ︋()');
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium';assert.ok(['chromium','firefox'].includes(name));
  const browser=await (name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
@@ -62,7 +69,8 @@ const client=base.replace(marker,marker+probe).replace('function ρᚃ︋()',cam
   const profiles=JSON.parse(fs.readFileSync(path.join(root,'game/physics-contract.json'))).reviewed_projectiles;
   report.projectiles=[];
   for(const expected of profiles){const frame=await page.evaluate(id=>__cameraContractProbe(id),expected.weapon);assert.equal(frame.weapon,expected.weapon);assert.equal(frame.speed,expected.speed);assert.equal(frame.range,expected.range);report.projectiles.push(expected);}
+  if(process.env.EXPECT_MOTION){report.motion=await page.evaluate(()=>__motionContractProbe());assert.deepEqual(report.motion,{added:1,wrongGeneration:1,removed:0,reset:0,levelHelper:'function'});}
   report.status='passed';
  }catch(e){report.failure=e.message.slice(0,1000);process.exitCode=1;}
- finally{fs.writeFileSync(path.join(root,'dist/session-candidate/signature-verification-'+name+'.json'),JSON.stringify(report,null,2));if(name==='chromium')fs.writeFileSync(path.join(root,'dist/session-candidate/signature-verification.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));await browser.close()}
+ finally{fs.writeFileSync(path.join(outputDir,'signature-verification-'+name+'.json'),JSON.stringify(report,null,2));if(name==='chromium')fs.writeFileSync(path.join(outputDir,'signature-verification.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));await browser.close()}
 })().catch(e=>{console.error(e.message.slice(0,1000));process.exitCode=1});

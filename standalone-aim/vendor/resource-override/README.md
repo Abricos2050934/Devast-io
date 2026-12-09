@@ -3,3 +3,7 @@ Pinned Resource Override 1.3.2 importer from the upstream commit
 https://github.com/kylepaulsen/ResourceOverride
 
 Used only by the import-format regression test. Upstream license is included.
+
+The compatibility tests additionally vendor src/background/{match.js,
+requestHandling.js,extractMime.js} from the same Resource Override checkout and
+license, to exercise actual rule dispatch and MIME handling.

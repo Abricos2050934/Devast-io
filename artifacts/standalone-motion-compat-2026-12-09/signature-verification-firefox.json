@@ -1,0 +1,143 @@
+{
+  "browser": "firefox",
+  "browserVersion": "153.0",
+  "mode": "actual native signature and angle functions; isolated browser fixture; no live server",
+  "status": "passed",
+  "cases": [
+    {
+      "changedWithoutFix": true,
+      "scopedEqualsNativeClear": true,
+      "flagRestored": true
+    },
+    {
+      "changedWithoutFix": true,
+      "scopedEqualsNativeClear": true,
+      "flagRestored": true
+    },
+    {
+      "changedWithoutFix": true,
+      "scopedEqualsNativeClear": true,
+      "flagRestored": true
+    }
+  ],
+  "physics": {
+    "weapon": 10,
+    "speed": 1400,
+    "range": 900,
+    "spear": {
+      "weapon": 5,
+      "speed": 500,
+      "range": 600
+    },
+    "angleError": 0,
+    "heldError": 0,
+    "releaseError": 0
+  },
+  "camera": {
+    "at": 3745,
+    "ownId": 7,
+    "ownX": 1000,
+    "ownY": 1000,
+    "weapon": 10,
+    "cameraX": -360,
+    "cameraY": -640,
+    "scale": 1,
+    "viewWidth": 1280,
+    "viewHeight": 720,
+    "speed": 1400,
+    "range": 900,
+    "players": [
+      {
+        "id": 9,
+        "entityId": 0,
+        "generation": 2,
+        "x": 1130,
+        "y": 960
+      }
+    ]
+  },
+  "projectiles": [
+    {
+      "weapon": 5,
+      "speed": 500,
+      "range": 600
+    },
+    {
+      "weapon": 6,
+      "speed": 750,
+      "range": 800
+    },
+    {
+      "weapon": 7,
+      "speed": 1100,
+      "range": 600
+    },
+    {
+      "weapon": 8,
+      "speed": 1200,
+      "range": 800
+    },
+    {
+      "weapon": 9,
+      "speed": 1400,
+      "range": 900
+    },
+    {
+      "weapon": 10,
+      "speed": 1400,
+      "range": 900
+    },
+    {
+      "weapon": 11,
+      "speed": 1500,
+      "range": 1100
+    },
+    {
+      "weapon": 20,
+      "speed": 1200,
+      "range": 900
+    },
+    {
+      "weapon": 29,
+      "speed": 950,
+      "range": 800
+    },
+    {
+      "weapon": 30,
+      "speed": 1000,
+      "range": 500
+    },
+    {
+      "weapon": 31,
+      "speed": 1110,
+      "range": 400
+    },
+    {
+      "weapon": 34,
+      "speed": 1450,
+      "range": 900
+    },
+    {
+      "weapon": 37,
+      "speed": 1450,
+      "range": 900
+    },
+    {
+      "weapon": 38,
+      "speed": 400,
+      "range": 380
+    },
+    {
+      "weapon": 53,
+      "speed": 1500,
+      "range": 1100
+    }
+  ],
+  "motion": {
+    "added": 1,
+    "wrongGeneration": 1,
+    "removed": 0,
+    "reset": 0,
+    "levelHelper": "function"
+  }
+}

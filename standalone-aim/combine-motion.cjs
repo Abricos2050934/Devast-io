@@ -1,0 +1,87 @@
+// Build-time composition: retain 0.9 prediction and native hooks; update its UI.
+// This tool never executes game/loader code while reading an existing package.
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),vm=require('node:vm');
+const parser=require('./parser.cjs'),{packClient,sha}=require('./pack-override.cjs');
+const {applyPatches}=require('../tools/motion_auto_loader.cjs');
+const profile=require('../resource-override/motion-patches.json');
+const boundary='\n;/* Standalone Visual Aim: embedded after the original game */\n';
+function unpack(config){
+ assert.equal(config.v,1);assert.equal(config.data.length,1);
+ const rules=config.data[0].rules;assert.ok(rules.length>1&&rules.length<20);
+ assert.ok(rules[0].file.includes('__standaloneAimPacked'));
+ const chunks=rules.slice(1).map(rule=>{
+  const match=rule.file.match(/^globalThis\.__standaloneAimPacked\.chunks\.push\(("[A-Za-z0-9+/=]+")\);/);
+  assert.ok(match,'Expected the original bounded embedded package');return JSON.parse(match[1]);
+ });
+ const client=zlib.gunzipSync(Buffer.from(chunks.join(''),'base64'),{maxOutputLength:16*1024*1024}).toString();
+ const key=sha(client).slice(0,16);
+ for(let i=1;i<rules.length;i++)assert.equal(rules[i].match,'**://devast.io/js/standalone-aim-'+key+'.part'+(i-1)+'.js*');
+ assert.equal(client.split(boundary).length,2);
+ const [native,payload]=client.split(boundary);assert.ok(native.includes('/* Standalone numeric physics snapshot */'));
+ return {client,native,payload};
+}
+function motionPatches(native){
+ assert.ok(!native.includes('function resetMotionMapBuildings('),'Motion is already composed');
+ const needsAst=profile.patches.some(p=>native.indexOf(p.before)<0),nodes=[];
+ if(needsAst){
+  function scan(n){if(!n?.type)return;nodes.push(n);for(const v of Object.values(n))if(Array.isArray(v))v.forEach(scan);else if(v?.type)scan(v);}
+  scan(parser.parse(native,{ecmaVersion:'latest'}));
+ }
+ const unique=(list,label)=>{assert.equal(list.length,1,'Unique standalone motion anchor required: '+label);return list[0];};
+ const edits=[],review=[];
+ for(let i=0;i<profile.patches.length;i++){
+  const p=profile.patches[i],start=native.indexOf(p.before);
+  if(start>=0){edits.push({...p});review.push({patch:i,mode:'exact'});continue;}
+  let node,after;
+  if(i===33){
+   node=unique(nodes.filter(n=>n.type==='AssignmentExpression'&&n.left.type==='MemberExpression'&&n.left.object.type==='MemberExpression'&&n.left.object.object.name==='І̄︆'&&n.left.object.property.name==='ⲅ̜ࡈ'&&n.right.type==='MemberExpression'&&n.right.object.name==='оᄆ٤'),'handshake');
+   after='('+native.slice(node.start,node.end)+',resetMotionMapBuildings(І̄︆.ⲅ̜ࡈ[ㅤ๐︅]))';
+  }else if(i===34){
+   node=unique(nodes.filter(n=>n.type==='CallExpression'&&n.arguments.length===5&&n.arguments[0].name==='ոι５'&&n.arguments[1].name==='ᴉ︄ߊ'&&n.arguments[2].name==='ᅟс̜'),'removal');
+   after='(о༨̇===οᚇᚃ&&forgetDestroyedMotionMapBuilding(ոι５,ᴉ︄ߊ,ᅟс̜,ⲟߋܜ),'+native.slice(node.start,node.end)+')';
+  }else if(i===35){
+   const decoder=unique(nodes.filter(n=>n.type==='FunctionDeclaration'&&n.id?.name==='ᴑߌ͢'),'packet decoder');
+   node=unique(nodes.filter(n=>n.start>decoder.start&&n.end<decoder.end&&n.type==='VariableDeclaration'&&n.declarations.some(d=>d.id.name==='ᴘ３ࠅ'&&d.init?.type==='MemberExpression'&&d.init.object.type==='MemberExpression'&&d.init.object.object.name==='ρ︃︍')),'spawn');
+   after='rememberMotionMapBuilding(ոι５,ᴉ︄ߊ,ᅟс̜,ⲟߋܜ);'+native.slice(node.start,node.end);
+  }else throw Error('Unsupported motion anchor '+i);
+  edits.push({before:native.slice(node.start,node.end),after});review.push({patch:i,mode:'rebased-with-aim-hooks-retained'});
+ }
+ return {patches:edits,review};
+}
+function compose(config){
+ const {native,payload:oldPayload,client:input}=unpack(config),{patches,review}=motionPatches(native);
+ const {payload,factory,settings}=updateController(oldPayload);
+ const motion=applyPatches(native,patches);
+ // Reversibility proves that the original aim/game hooks were not removed.
+ const reverse=patches.map(p=>({before:p.after,after:p.before}));assert.equal(applyPatches(motion,reverse),native);
+ const info={version:'0.9.2-motion-nearest-optimized',patches:patches.length,profile_sha256:sha(JSON.stringify(profile)),aim_payload_sha256:sha(payload)};
+ const client=motion+'\n;globalThis.__standaloneMotionInfo=Object.freeze('+JSON.stringify(info)+');'+boundary+payload;
+ new vm.Script(client);
+ const script=require('./game/source.json').script_url,packed=packClient(Buffer.from(client),new URL(script),920,{isolated:true});
+ return {client,payload,factory,override:packed.override,report:{version:info.version,input_client_sha256:sha(input),client_sha256:sha(client),aim_payload_sha256:sha(payload),original_aim_payload_sha256:sha(oldPayload),prediction_factory_sha256:sha(factory),prediction_factory_preserved_byte_identical:true,prediction_settings:settings,selection:'nearest visible actor to physical cursor every update',guides:'cached geometry; dirty-area clearing; 30 Hz cap; 1.5 DPR cap; reuse while enabled',motion_patches:patches.length,motion_reversible:true,review,isolated_loader:true,exact_resource_matches:true,document_write:false,parts:packed.rules.length-1}};
+}
+function predictionParts(payload){
+ const declarations=[];
+ function scan(n){if(!n?.type)return;if(n.type==='VariableDeclarator')declarations.push(n);for(const v of Object.values(n))if(Array.isArray(v))v.forEach(scan);else if(v?.type)scan(v);}
+ scan(parser.parse(payload,{ecmaVersion:'latest'}));
+ const one=name=>{const found=declarations.filter(n=>n.id.name===name);assert.equal(found.length,1,name);return found[0].init;};
+ const factory=one('createPrediction'),settings=one('settings');assert.equal(factory.type,'FunctionExpression');assert.equal(factory.id.name,'__createBallisticAim');
+ assert.equal(settings.type,'CallExpression');assert.equal(settings.arguments.length,1);
+ return {factory:payload.slice(factory.start,factory.end),settings:JSON.parse(payload.slice(settings.arguments[0].start,settings.arguments[0].end))};
+}
+function updateController(oldPayload){
+ const {factory,settings}=predictionParts(oldPayload);
+ let payload=fs.readFileSync(path.join(__dirname,'compat-0.9/controller.js'),'utf8');
+ for(const [marker,value] of [['/*__PREDICTION_FACTORY__*/',factory],['/*__PREDICTION_SETTINGS__*/',JSON.stringify(settings)]]){assert.equal(payload.split(marker).length,2);payload=payload.replace(marker,()=>value);}
+ const check=predictionParts(payload);assert.equal(check.factory,factory);assert.deepEqual(check.settings,settings);
+ return {payload,factory,settings};
+}
+module.exports={unpack,motionPatches,compose,boundary,predictionParts};
+if(require.main===module){
+ const [input,output]=process.argv.slice(2);assert.ok(input&&output,'Usage: node combine-motion.cjs input.json output-directory');
+ const result=compose(JSON.parse(fs.readFileSync(input)));fs.mkdirSync(output,{recursive:true});
+ const file=path.join(output,'Devast-io-Aim-0.9-Motion-Compatible.json');fs.writeFileSync(file,JSON.stringify(result.override,null,2)+'\n');
+ fs.writeFileSync(path.join(output,'client.js'),result.client);result.report.file_sha256=sha(fs.readFileSync(file));
+ fs.writeFileSync(path.join(output,'aim-payload.js'),result.payload);fs.writeFileSync(path.join(output,'prediction-factory.js'),result.factory);
+ fs.writeFileSync(path.join(output,'build.json'),JSON.stringify(result.report,null,2)+'\n');console.log(JSON.stringify({file,...result.report}));
+}

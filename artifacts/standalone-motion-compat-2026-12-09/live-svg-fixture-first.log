@@ -1,0 +1,3 @@
+{"phase":"imported"}
+{"phase":"failed","failure":"page.evaluate: EncodingError: The source image cannot be decoded."}
+{"out":"/workspace/Devast-io-standalone-prediction/artifacts/standalone-motion-compat-2026-12-09/live-final","status":"failed","failure":"page.evaluate: EncodingError: The source image cannot be decoded."}

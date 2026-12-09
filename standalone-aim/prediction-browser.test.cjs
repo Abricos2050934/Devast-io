@@ -1,8 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{chromium,firefox}=require('playwright-core');
-const root=__dirname,sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const root=__dirname,payloadFile=process.env.AIM_PAYLOAD||path.join(root,'dist/standalone-visual-aim.user.js'),outputDir=process.env.AIM_TEST_OUT||path.join(root,'dist'),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium',browser=await(name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
- const report={status:'failed',browser:name,mode:'real controller/independent trajectory engine; deterministic clock, synthetic spear scene; no server hit-rate claim',controller_sha256:sha(fs.readFileSync(path.join(root,'controller.js'))),prediction_core_sha256:sha(fs.readFileSync(path.join(root,'prediction-core.js'))),payload_sha256:sha(fs.readFileSync(path.join(root,'dist/standalone-visual-aim.user.js')))};
+ const report={status:'failed',browser:name,mode:'real selected controller/predictor; deterministic clock, synthetic spear scene; no server hit-rate claim',controller_sha256:sha(fs.readFileSync(process.env.AIM_CONTROLLER||path.join(root,'controller.js'))),prediction_core_sha256:sha(fs.readFileSync(process.env.AIM_PREDICTION_FACTORY||path.join(root,'prediction-core.js'))),payload_sha256:sha(fs.readFileSync(payloadFile))};
  try{
   const page=await browser.newPage({viewport:{width:640,height:400}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.setContent('<style>body{margin:0}canvas{display:block;width:640px;height:400px}</style><canvas id="can" width="640" height="400"></canvas>');
@@ -28,9 +28,9 @@ const root=__dirname,sha=b=>crypto.createHash('sha256').update(b).digest('hex');
     const shift=state.packetFeed?50:0;return{at,ownId:7,ownX:own.x+shift,ownY:own.y,cameraX:320-own.x-shift,cameraY:200-own.y,scale:1,viewWidth:640,viewHeight:400,inputOriginX:321,inputOriginY:200,inputRatioX:1,inputRatioY:1,speed:500,range:600,weapon:5,players:[{id:9,entityId:0,generation:1,...target,x:target.x+shift}],...(state.packetFeed?{feedEpoch:state.epoch,packetSequence:state.sequence,observations:state.events.filter(p=>p.sequence>after),serverPlayers:[...state.latest.values()],lastReceiveAt:state.packetAt,profiles:{5:{speed:500,range:600}}}:{})};
    };
    globalThis.__standaloneAimSetVector=(x,y)=>state.vector=Number.isFinite(x)?{x,y}:null;
-   globalThis.__standaloneAimSyncAngle=(x,y)=>state.angle=Math.atan2(y,x);
+   globalThis.__standaloneAimSyncAngle=(x,y)=>{globalThis.__standaloneAimSetVector(x,y);return state.angle=Math.atan2(y,x);};
   });
-  await page.addScriptTag({content:fs.readFileSync(path.join(root,'dist/standalone-visual-aim.user.js'),'utf8')});await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim);
+  await page.addScriptTag({content:fs.readFileSync(payloadFile,'utf8')});await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim);
   await page.mouse.move(470,160);await page.keyboard.press('Space');
   await page.evaluate(()=>{for(let i=0;i<55;i++)fixture.step(20);});
   async function check(expectedSpeed=500){
@@ -67,5 +67,5 @@ const root=__dirname,sha=b=>crypto.createHash('sha256').update(b).digest('hex');
   await page.evaluate(()=>{fixture.stale=true;fixture.sessionEnded=true;fixture.step(20);});assert.equal(await page.evaluate(()=>__standaloneVisualAim.enabled),false,'a genuinely ended native session releases the aim');
   report.status='passed';
  }catch(e){report.failure=e.stack;process.exitCode=1;}
- finally{fs.writeFileSync(path.join(root,'dist/prediction-browser-'+name+'.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:report.status,browser:name,failure:report.failure}));await browser.close();}
+ finally{fs.writeFileSync(path.join(outputDir,'prediction-browser-'+name+'.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:report.status,browser:name,failure:report.failure}));await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

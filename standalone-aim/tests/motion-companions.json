@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "data": [
+    {
+      "id": "d918",
+      "matchUrl": "https://devast.io/*",
+      "on": true,
+      "rules": [
+        {
+          "type": "normalOverride",
+          "match": "**://devast.io/compat-textures/custom-skin.svg",
+          "on": true,
+          "replace": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%222%22%20height%3D%222%22%3E%3Cpath%20fill%3D%22%23d12b89%22%20d%3D%22M0%200h2v2H0z%22%2F%3E%3C%2Fsvg%3E"
+        },
+        {
+          "type": "fileOverride",
+          "match": "**://devast.io/compat-styles/custom-theme.css",
+          "on": true,
+          "fileId": "f919",
+          "file": "/* Standalone RO compatibility fixture */\nhtml{--standalone-ro-theme:skin-theme-ok}"
+        },
+        {
+          "type": "fileOverride",
+          "match": "**://devast.io/js/compat-skin-helper.js",
+          "on": true,
+          "fileId": "f920",
+          "file": "/* Standalone RO compatibility fixture */\nglobalThis.__standaloneROCompanion=(globalThis.__standaloneROCompanion||0)+1;"
+        }
+      ]
+    }
+  ]
+}
