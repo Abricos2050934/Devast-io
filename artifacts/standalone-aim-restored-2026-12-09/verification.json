@@ -1,0 +1,25 @@
+{
+  "version": "0.6.0-restored",
+  "restoration": "functional reconstruction, not old Wasm byte identity",
+  "checks": {
+    "chromium": "passed",
+    "firefox": "passed",
+    "native_chromium": "passed",
+    "native_firefox": "passed",
+    "comparison": "passed"
+  },
+  "rust_tests": 11,
+  "node_import_and_pack_tests": 7,
+  "independent_source_archive_build": "passed",
+  "verified_source_files": 37,
+  "live": {
+    "report": "dist/real-extension/1796791784956/report.json",
+    "seconds": 70.691,
+    "server": "losangeles1.devast.io",
+    "same_socket": true,
+    "same_own_id": true,
+    "exact_json_verified": true
+  },
+  "limits": "Guest had no firearm; hit accuracy is not established by this connection test.",
+  "independent_build_same_client_sha256": true
+}

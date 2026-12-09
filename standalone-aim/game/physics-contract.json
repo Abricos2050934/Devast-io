@@ -1,0 +1,15 @@
+{
+  "original_sha256": "389f3f8e2d5a0c0e663501b47e4b556c19ab82a1a01621d6dfe8dd9722dbbd87",
+  "camera_function": "ρᚃ︋",
+  "input_function": "а９ߎ",
+  "network_state": "е͏٠.state",
+  "own_id": "І̄︆.ⲅ̜ࡈ.id",
+  "camera_actor": "ⲅ̜ࡈ",
+  "weapon_index": "(ⲅ̜ࡈ.о༨̇ >>> 8) & 255",
+  "profiles": "ρ︃︍[ᴎ٣‌].ﾠࡂс",
+  "projectile_speed": "profile.і༩ܖ * 1000",
+  "projectile_range": "profile.path",
+  "reviewed_AK47": {"weapon": 10, "speed": 1400, "range": 900},
+  "delay_seconds": 0.08,
+  "limits": "The fixed delay is not measured RTT. Muzzle offsets, spread and server corrections are not established."
+}

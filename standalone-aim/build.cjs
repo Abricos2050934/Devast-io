@@ -1,0 +1,11 @@
+const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const root=__dirname,out=path.join(root,'dist');fs.mkdirSync(out,{recursive:true});
+const cargo=process.env.AIM_CARGO||'cargo';
+execFileSync(cargo,['build','--manifest-path',path.join(root,'Cargo.toml'),'--locked','--release','--target','wasm32-unknown-unknown'],{stdio:'inherit'});
+const wasm=fs.readFileSync(path.join(root,'target/wasm32-unknown-unknown/release/standalone_visual_aim.wasm'));
+if(WebAssembly.Module.imports(new WebAssembly.Module(wasm)).length)throw Error('Kernel must have no host imports');
+fs.writeFileSync(path.join(out,'standalone_visual_aim.wasm'),wasm);
+const controller=fs.readFileSync(path.join(root,'controller.js'),'utf8');
+if(controller.split('/*__WASM__*/').length!==2)throw Error('Wasm placeholder');
+fs.writeFileSync(path.join(out,'standalone-visual-aim.user.js'),controller.replace('/*__WASM__*/',wasm.toString('base64')));
+console.log('Built standalone Wasm:',wasm.length,'bytes');

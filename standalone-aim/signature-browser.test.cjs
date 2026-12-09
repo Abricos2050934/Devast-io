@@ -1,0 +1,45 @@
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),{chromium,firefox}=require('playwright-core');
+const {prefix,suffix,signers,flag}=require('./session-signatures.cjs');
+const root=__dirname,source=JSON.parse(fs.readFileSync(path.join(root,'game/source.json')));
+const base=fs.readFileSync(path.join(root,'dist/resource-override/client.js'),'utf8');
+const probe=`
+globalThis.__signatureProbe=()=>{
+ const savedFlag=${flag},savedNetwork={...е͏٠};
+ function restore(){for(const k of Object.keys(е͏٠))if(!Object.hasOwn(savedNetwork,k))delete е͏٠[k];Object.assign(е͏٠,savedNetwork);}
+ function snapshot(){return JSON.stringify(Object.fromEntries(Object.entries(е͏٠).filter(([,v])=>['number','string','boolean'].includes(typeof v))));}
+ const cases=[];
+ try{for(const fn of[${signers.join(',')}]){
+  restore();${flag}=0;fn('__signature_fixture__');const nativeClear=snapshot();
+  restore();${flag}=1;fn('__signature_fixture__');const nativeFlagged=snapshot();
+  restore();${flag}=1;${prefix}fn('__signature_fixture__')${suffix};
+  cases.push({changedWithoutFix:nativeClear!==nativeFlagged,scopedEqualsNativeClear:nativeClear===snapshot(),flagRestored:${flag}===1});
+ }return cases;}finally{restore();${flag}=savedFlag;}
+};
+globalThis.__physicsContractProbe=()=>{
+ const rows=ρ︃︍[ᴎ٣‌].ﾠࡂс;
+ const weapon=rows.findIndex(p=>Array.isArray(p?.е̎ᚁ)&&p.е̎ᚁ.includes('audio/ak47-shot.mp3'));
+ const desired=Math.atan2(120,450),actual=globalThis.__standaloneAimSyncAngle(450,120);
+ ᴌсࡈ.ᴌ६ࡂ(new MouseEvent('mousemove',{clientX:0,clientY:0}),ᴌсࡈ.ⲣᚁ̝);ᴌсࡈ.а９ߎ();const held=ᴌсࡈ.angle;
+ globalThis.__standaloneAimSetVector();
+ ᴌсࡈ.ᴌ६ࡂ(new MouseEvent('mousemove',{clientX:0,clientY:0}),ᴌсࡈ.ⲣᚁ̝);ᴌсࡈ.а９ߎ();
+ return {weapon,speed:rows[weapon]?.і༩ܖ*1000,range:rows[weapon]?.path,angleError:Math.abs(actual-desired),heldError:Math.abs(held-desired),releaseError:Math.abs(ᴌсࡈ.angle-Math.atan2(-ⲅࡀ༠,-ɑεߍ-1))};
+};
+`;
+const marker='/* Standalone numeric physics snapshot */';assert.equal(base.split(marker).length,2);
+const client=base.replace(marker,marker+probe);
+(async()=>{
+ const name=process.env.AIM_BROWSER||'chromium';assert.ok(['chromium','firefox'].includes(name));
+ const browser=await (name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
+ const report={browser:name,browserVersion:browser.version(),mode:'actual native signature and angle functions; isolated browser fixture; no live server',status:'failed'};
+ try{
+  const context=await browser.newContext();await context.routeWebSocket('**/*',ws=>ws.close());const page=await context.newPage();
+  await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.href===source.page_url)return r.fulfill({status:200,contentType:'text/html',body:zlib.gunzipSync(fs.readFileSync(path.join(root,'game/page.html.gz')))});if(u.href===source.script_url)return r.fulfill({status:200,contentType:'text/javascript',body:client});if(u.hostname==='webgames.io'&&u.pathname==='/js/widget.min.js')return r.fulfill({status:200,contentType:'text/javascript',body:'window.Widget={init(){},filter:v=>v,isBlocked:0};'});return r.fulfill({status:204,body:''});});
+  await page.goto(source.page_url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!globalThis.__signatureProbe&&!!globalThis.__standaloneVisualAim);
+  report.cases=await page.evaluate(()=>__signatureProbe());assert.equal(report.cases.length,3);
+  for(const c of report.cases){assert.equal(c.changedWithoutFix,true);assert.equal(c.scopedEqualsNativeClear,true);assert.equal(c.flagRestored,true);}
+  report.physics=await page.evaluate(()=>__physicsContractProbe());assert.ok(report.physics.weapon>=0);assert.equal(report.physics.speed,1400);assert.equal(report.physics.range,900);
+  for(const key of['angleError','heldError','releaseError'])assert.ok(report.physics[key]<1e-10,key);
+  report.status='passed';
+ }catch(e){report.failure=e.message.slice(0,1000);process.exitCode=1;}
+ finally{fs.writeFileSync(path.join(root,'dist/session-candidate/signature-verification-'+name+'.json'),JSON.stringify(report,null,2));if(name==='chromium')fs.writeFileSync(path.join(root,'dist/session-candidate/signature-verification.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));await browser.close()}
+})().catch(e=>{console.error(e.message.slice(0,1000));process.exitCode=1});

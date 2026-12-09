@@ -1,0 +1,13 @@
+[package]
+name = "standalone_visual_aim"
+version = "0.6.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+codegen-units = 1

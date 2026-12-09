@@ -1,0 +1,31 @@
+{
+  "browser": "firefox",
+  "browserVersion": "153.0",
+  "mode": "actual native signature and angle functions; isolated browser fixture; no live server",
+  "status": "passed",
+  "cases": [
+    {
+      "changedWithoutFix": true,
+      "scopedEqualsNativeClear": true,
+      "flagRestored": true
+    },
+    {
+      "changedWithoutFix": true,
+      "scopedEqualsNativeClear": true,
+      "flagRestored": true
+    },
+    {
+      "changedWithoutFix": true,
+      "scopedEqualsNativeClear": true,
+      "flagRestored": true
+    }
+  ],
+  "physics": {
+    "weapon": 10,
+    "speed": 1400,
+    "range": 900,
+    "angleError": 0,
+    "heldError": 0,
+    "releaseError": 0
+  }
+}

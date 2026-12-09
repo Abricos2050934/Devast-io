@@ -1,0 +1,114 @@
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
+const {chromium}=require('playwright-core');
+const root=__dirname,file=path.resolve(process.argv[2]||path.join(root,'dist/session-candidate/Devast-io-Aim-Session-Candidate.json'));
+const seconds=Number(process.argv.find(a=>a.startsWith('--soak='))?.split('=')[1]||70);
+if(!Number.isFinite(seconds)||seconds<60)throw Error('Live survival check requires at least 60 seconds');
+const out=path.resolve(process.env.AIM_TEST_OUT||path.join(root,'dist/real-extension/'+Date.now()));fs.mkdirSync(out,{recursive:true});
+const extension=process.env.RO_EXTENSION_DIR||'/workspace/.aim-resource-override';
+const executable=process.env.RO_CHROME||'/workspace/.aim-chrome138/chrome-linux64/chrome';
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const safeUrl=s=>{try{const u=new URL(s);return u.origin+(u.hostname==='token.devast.io'?'/[redacted]':u.pathname)}catch{return '[unavailable]'}};
+const report={file,file_sha256:hash(fs.readFileSync(file)),status:'running',transport:'actual Resource Override UI import and webRequest redirects; no Playwright response replacement',errors:[],failedRequests:[],httpErrors:[],sockets:[],samples:[]};
+const save=()=>fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
+function progress(phase,extra={}){report.phase=phase;save();console.log(JSON.stringify({phase,...extra}));}
+async function main(){
+ const profile=process.env.RO_PROFILE||fs.mkdtempSync(path.join(os.tmpdir(),'aim-real-ro-'));
+ const context=await chromium.launchPersistentContext(profile,{
+  executablePath:executable,headless:true,ignoreDefaultArgs:['--disable-extensions'],
+  proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined,viewport:{width:1280,height:800},
+  args:['--no-sandbox','--disable-dev-shm-usage','--allow-legacy-extension-manifests','--disable-extensions-except='+extension,'--load-extension='+extension,'--disable-features=ExtensionManifestV2Disabled,ExtensionManifestV2Unsupported']});
+ report.browser=context.browser().version();
+ try{
+  const manager=await context.newPage();await manager.goto('chrome://extensions/');
+  const items=await manager.evaluate(()=>new Promise(r=>chrome.developerPrivate.getExtensionsInfo({includeDisabled:true,includeTerminated:true},r)));
+  const item=items.find(i=>i.name==='Resource Override');if(!item||item.state!=='ENABLED')throw Error('Resource Override is not enabled');
+  report.extension={id:item.id,version:item.version};await manager.goto(item.optionsPage.url);
+  await manager.waitForFunction(()=>typeof app?.import==='function');await manager.waitForTimeout(1000);
+  await manager.locator('#loadRulesInput').setInputFiles(file);
+  await manager.waitForFunction(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(Object.values(bg.bgapp.ruleDomains).some(d=>d.rules?.some(rule=>rule.file?.includes('__standaloneAimPacked')))))));
+  await manager.waitForTimeout(1000);
+  await manager.evaluate(()=>new Promise(resolve=>chrome.runtime.getBackgroundPage(bg=>{
+   bg.__aimTrace=[];const original=bg.bgapp.handleRequest;
+   bg.bgapp.handleRequest=function(url,...args){const result=original.call(this,url,...args);if(url.startsWith('https://devast.io/js/'))bg.__aimTrace.push({url:new URL(url).pathname,redirectLength:result?.redirectUrl?.length});return result};resolve();
+  })));
+  progress('imported');
+  const page=await context.newPage(),assets=new Set();
+  page.on('request',r=>{if(r.url().startsWith('https://devast.io/')&&['image','stylesheet','font'].includes(r.resourceType()))assets.add(r)});
+  for(const event of['requestfinished','requestfailed'])page.on(event,r=>assets.delete(r));
+  page.on('requestfailed',r=>{if(report.failedRequests.length<25)report.failedRequests.push({url:safeUrl(r.url()),error:r.failure()?.errorText})});
+  page.on('response',r=>{if(r.status()>=400&&report.httpErrors.length<25)report.httpErrors.push({url:safeUrl(r.url()),status:r.status()})});
+  report.errorDetails=[];
+  page.on('pageerror',e=>{if(report.errors.length<20){report.errors.push(e.message.replace(/https?:\/\/[^\s]+/g,safeUrl).slice(0,300));report.errorDetails.push({message:e.message.slice(0,200),stack:(e.stack||'').replace(/https?:\/\/[^\s)]+/g,safeUrl).slice(0,1500)});}});
+  page.on('websocket',ws=>{
+   const socket={host:new URL(ws.url()).hostname,createdAt:Date.now(),incoming:0,outgoing:0,incomingBytes:0,outgoingBytes:0,closed:false};report.sockets.push(socket);
+   for(const [event,direction]of[['framereceived','incoming'],['framesent','outgoing']])ws.on(event,({payload})=>{
+    const b=Buffer.from(payload);socket[direction]++;socket[direction+'Bytes']+=b.length;
+    // No authorization payloads or arbitrary message bodies are retained.
+    if(direction==='incoming'&&Buffer.isBuffer(payload)&&b.length===3&&b[0]===27)socket.death={at:Date.now(),prefix:b.toString('hex'),length:b.length};
+   });
+   ws.on('close',()=>{if(report.testComplete)return;socket.closed=true;socket.closedAt=Date.now();progress('socket-closed',{host:socket.host})});
+   ws.on('socketerror',()=>{socket.error=true});
+  });
+  const cdp=await context.newCDPSession(page);await cdp.send('Network.enable');
+  const requestMap=new Map();
+  cdp.on('Network.webSocketCreated',e=>requestMap.set(e.requestId,new URL(e.url).hostname));
+  cdp.on('Network.webSocketHandshakeResponseReceived',e=>{const host=requestMap.get(e.requestId),s=report.sockets.findLast(s=>s.host===host);if(s){s.handshakeStatus=e.response.status;s.openedAt=Date.now()}});
+  const response=await page.goto('https://devast.io/',{waitUntil:'domcontentloaded',timeout:60000});report.homepageHttp=response.status();
+  if(response.status()!==200)throw Error('Homepage HTTP '+response.status());
+  async function dismissConsent(){
+   for(const frame of page.frames())for(const label of ['DISAGREE','Reject all']){
+    const button=frame.getByText(label,{exact:true});
+    if(await button.isVisible().catch(()=>false)){await button.click({timeout:2000});report.cookieChoice='rejected optional cookies';}
+   }
+  }
+  let ready=false;const readyDeadline=Date.now()+30000;
+  while(!ready&&Date.now()<readyDeadline){await dismissConsent();ready=await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&document.getElementById('servers')?.options.length>1,null,{timeout:1000}).then(()=>true,()=>false);}
+  if(!ready)throw Error('Embedded aim or native server list did not initialize');
+  const until=Date.now()+30000;while(assets.size&&Date.now()<until)await page.waitForTimeout(250);await page.waitForTimeout(1500);
+  await dismissConsent();
+  report.pendingAssets=assets.size;await page.screenshot({path:path.join(out,'menu.png')});progress('menu-ready');
+  if(process.env.DEVAST_SERVER){const selected=await page.locator('#servers option').evaluateAll((opts,s)=>opts.find(o=>!o.disabled&&o.textContent.toLowerCase().includes(s.toLowerCase()))?.value,process.env.DEVAST_SERVER);if(selected===undefined)throw Error('Requested server unavailable');await page.locator('#servers').selectOption(selected);}
+  await page.locator('#nicknameInput').fill('AimCheck');const box=await page.locator('#nicknameInput').boundingBox();
+  await page.mouse.click(box.x+box.width/2,box.y+box.height+80);progress('play-clicked');
+  await page.waitForFunction(()=>!!globalThis.__standaloneAimRead?.()?.ownId,null,{timeout:60000});
+  const joinedAt=Date.now(),own=await page.evaluate(()=>__standaloneAimRead()),server=report.sockets.findLast(s=>s.host.endsWith('.devast.io')&&!s.closed);
+  if(!server)throw Error('Own actor without an open game socket');report.joined=true;report.initialOwnId=own.ownId;report.joinedAt=joinedAt;
+  await dismissConsent();await page.waitForTimeout(200);
+  const point=await page.evaluate(()=>{
+   for(const [x,y]of[[850,400],[650,450],[450,350],[640,400]])if(document.elementFromPoint(x,y) instanceof HTMLCanvasElement)return {x,y};return null;
+  });
+  report.inputSurface=await page.evaluate(()=>[[850,400],[650,450],[450,350],[640,400]].map(([x,y])=>{const el=document.elementFromPoint(x,y);return {x,y,tag:el?.tagName,id:el?.id}}));
+  if(!point)throw Error('Native canvas is covered by another element');
+  await page.mouse.move(point.x,point.y);await page.keyboard.press('Space');await page.waitForTimeout(100);
+  report.toggledOn=await page.evaluate(()=>({enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error}));
+  if(!report.toggledOn.enabled)throw Error('Space did not enable the embedded aim');
+  await page.screenshot({path:path.join(out,'with-aim-on.png')});progress('joined',{host:server.host,ownId:own.ownId});
+  const soakAt=Date.now();
+  while(Date.now()-soakAt<seconds*1000){
+   await page.waitForTimeout(1000);
+   const state=await page.evaluate(()=>({physics:globalThis.__standaloneAimRead?.(),aim:{enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error}}));
+   const sample={elapsedSeconds:(Date.now()-soakAt)/1000,ownId:state.physics?.ownId??null,aim:state.aim,socketClosed:server.closed,incoming:server.incoming,outgoing:server.outgoing};report.samples.push(sample);
+   if(report.samples.length%10===1)progress('observing',sample);
+   if(server.closed||server.death||sample.ownId!==own.ownId)throw Error('Original game session ended before observation deadline');
+   if(sample.aim.error)throw Error('Aim error during live session');
+   if(report.samples.length%10===5){const key=['d','s','a','w'][Math.floor(report.samples.length/10)%4];await page.keyboard.down(key);await page.waitForTimeout(500);await page.keyboard.up(key);}
+  }
+  report.observedSeconds=(Date.now()-soakAt)/1000;report.sameSocket=true;report.sameOwnId=true;
+  await page.screenshot({path:path.join(out,'after-70-seconds.png')});
+  if(await page.evaluate(()=>__standaloneVisualAim.enabled))await page.keyboard.press('Space');
+  report.toggledOff=await page.evaluate(()=>!__standaloneVisualAim.enabled);
+  report.trace=await manager.evaluate(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(bg.__aimTrace))));
+  const expected=JSON.parse(fs.readFileSync(file)).data[0].rules.length;
+  if(report.trace.filter(t=>t.redirectLength>0).length<expected)throw Error('Extension did not serve every embedded script part');
+  if(!report.toggledOff||report.errors.length)throw Error('Browser errors or failed Space release');
+  report.status='passed';progress('passed',{seconds:report.observedSeconds});
+ }catch(e){
+  report.status='failed';report.failure=e.message.slice(0,500);process.exitCode=1;const pages=context.pages(),last=pages.at(-1);
+  report.lastState=await last?.evaluate(()=>({aimPresent:!!globalThis.__standaloneVisualAim,aimStatus:globalThis.__standaloneVisualAim?.status,servers:document.getElementById('servers')?.options.length})).catch(()=>null);
+  const manager=pages.find(p=>p.url().startsWith('chrome-extension://'));
+  if(manager)report.trace=await manager.evaluate(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(bg.__aimTrace)))).catch(()=>null);
+  await last?.screenshot({path:path.join(out,'failure.png'),timeout:5000}).catch(()=>{});progress('failed',{failure:report.failure});
+ }
+ finally{report.testComplete=true;report.finishedAt=new Date().toISOString();save();console.log(JSON.stringify({out,status:report.status,failure:report.failure,observedSeconds:report.observedSeconds}));await context.close();}
+}
+main().catch(e=>{report.status='failed';report.failure=e.message.slice(0,1000);save();console.error(report.failure);process.exitCode=1});

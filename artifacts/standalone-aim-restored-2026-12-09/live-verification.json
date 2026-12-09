@@ -1,0 +1,980 @@
+{
+  "file": "/workspace/Devast-io/standalone-aim/dist/session-candidate/Devast-io-Aim-Session-Candidate.json",
+  "file_sha256": "b83ee7b4cd840a18971017b311f13e4ff9aec9b4c72fbc80b3556d4e45351540",
+  "status": "passed",
+  "transport": "actual Resource Override UI import and webRequest redirects; no Playwright response replacement",
+  "errors": [],
+  "failedRequests": [
+    {
+      "url": "https://losangeles1.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://atlanta5.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://hb.vntsm.com/v4/live/srv/g.txt",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://frankfurt5.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://osaka1.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://sydney2.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://analytics.google.com/g/collect",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://prebid.a-mo.net/isyn",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://visitor.omnitagjs.com/visitor/isync",
+      "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://ib.adnxs.com/getuid",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://ups.analytics.yahoo.com/ups/58935/cms",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://ssbsync.smartadserver.com/api/sync",
+      "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://pagead2.googlesyndication.com/pagead/ping",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://pagead2.googlesyndication.com/pagead/ping",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "httpErrors": [
+    {
+      "url": "https://dsp.360yield.com/dsp_match/275",
+      "status": 400
+    },
+    {
+      "url": "https://ssbsync-global.smartadserver.com/api/sync",
+      "status": 403
+    },
+    {
+      "url": "https://match.prod.bidr.io/cookie-sync/gum",
+      "status": 400
+    }
+  ],
+  "sockets": [
+    {
+      "host": "127.0.0.1",
+      "createdAt": 1796791810164,
+      "incoming": 0,
+      "outgoing": 0,
+      "incomingBytes": 0,
+      "outgoingBytes": 0,
+      "closed": true,
+      "error": true,
+      "closedAt": 1796791810204
+    },
+    {
+      "host": "losangeles1.devast.io",
+      "createdAt": 1796791814079,
+      "incoming": 93,
+      "outgoing": 17,
+      "incomingBytes": 9636,
+      "outgoingBytes": 194,
+      "closed": false,
+      "handshakeStatus": 101,
+      "openedAt": 1796791814877
+    }
+  ],
+  "samples": [
+    {
+      "elapsedSeconds": 1.01,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 11,
+      "outgoing": 3
+    },
+    {
+      "elapsedSeconds": 2.033,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 12,
+      "outgoing": 3
+    },
+    {
+      "elapsedSeconds": 3.037,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 12,
+      "outgoing": 3
+    },
+    {
+      "elapsedSeconds": 4.049,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 12,
+      "outgoing": 3
+    },
+    {
+      "elapsedSeconds": 5.051,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 14,
+      "outgoing": 3
+    },
+    {
+      "elapsedSeconds": 6.6,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 18,
+      "outgoing": 5
+    },
+    {
+      "elapsedSeconds": 7.632,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 19,
+      "outgoing": 5
+    },
+    {
+      "elapsedSeconds": 8.636,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 19,
+      "outgoing": 5
+    },
+    {
+      "elapsedSeconds": 9.686,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 19,
+      "outgoing": 5
+    },
+    {
+      "elapsedSeconds": 10.736,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 20,
+      "outgoing": 5
+    },
+    {
+      "elapsedSeconds": 11.756,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 20,
+      "outgoing": 5
+    },
+    {
+      "elapsedSeconds": 12.781,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 21,
+      "outgoing": 5
+    },
+    {
+      "elapsedSeconds": 13.784,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 22,
+      "outgoing": 5
+    },
+    {
+      "elapsedSeconds": 14.804,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 22,
+      "outgoing": 5
+    },
+    {
+      "elapsedSeconds": 15.815,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 23,
+      "outgoing": 5
+    },
+    {
+      "elapsedSeconds": 17.348,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 29,
+      "outgoing": 7
+    },
+    {
+      "elapsedSeconds": 18.367,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 29,
+      "outgoing": 7
+    },
+    {
+      "elapsedSeconds": 19.389,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 30,
+      "outgoing": 7
+    },
+    {
+      "elapsedSeconds": 20.404,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 30,
+      "outgoing": 7
+    },
+    {
+      "elapsedSeconds": 21.42,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 30,
+      "outgoing": 7
+    },
+    {
+      "elapsedSeconds": 22.433,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 31,
+      "outgoing": 7
+    },
+    {
+      "elapsedSeconds": 23.459,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 31,
+      "outgoing": 7
+    },
+    {
+      "elapsedSeconds": 24.476,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 31,
+      "outgoing": 7
+    },
+    {
+      "elapsedSeconds": 25.481,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 32,
+      "outgoing": 7
+    },
+    {
+      "elapsedSeconds": 26.535,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 32,
+      "outgoing": 7
+    },
+    {
+      "elapsedSeconds": 28.069,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 38,
+      "outgoing": 9
+    },
+    {
+      "elapsedSeconds": 29.088,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 39,
+      "outgoing": 9
+    },
+    {
+      "elapsedSeconds": 30.112,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 39,
+      "outgoing": 9
+    },
+    {
+      "elapsedSeconds": 31.118,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 39,
+      "outgoing": 9
+    },
+    {
+      "elapsedSeconds": 32.137,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 40,
+      "outgoing": 9
+    },
+    {
+      "elapsedSeconds": 33.161,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 40,
+      "outgoing": 9
+    },
+    {
+      "elapsedSeconds": 34.202,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 41,
+      "outgoing": 9
+    },
+    {
+      "elapsedSeconds": 35.218,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 42,
+      "outgoing": 9
+    },
+    {
+      "elapsedSeconds": 36.231,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 42,
+      "outgoing": 9
+    },
+    {
+      "elapsedSeconds": 37.248,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 44,
+      "outgoing": 9
+    },
+    {
+      "elapsedSeconds": 38.781,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 47,
+      "outgoing": 11
+    },
+    {
+      "elapsedSeconds": 39.788,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 47,
+      "outgoing": 11
+    },
+    {
+      "elapsedSeconds": 40.796,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 48,
+      "outgoing": 11
+    },
+    {
+      "elapsedSeconds": 41.803,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 48,
+      "outgoing": 11
+    },
+    {
+      "elapsedSeconds": 42.815,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 48,
+      "outgoing": 11
+    },
+    {
+      "elapsedSeconds": 43.819,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 49,
+      "outgoing": 11
+    },
+    {
+      "elapsedSeconds": 44.836,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 49,
+      "outgoing": 11
+    },
+    {
+      "elapsedSeconds": 45.85,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 50,
+      "outgoing": 11
+    },
+    {
+      "elapsedSeconds": 46.865,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 51,
+      "outgoing": 11
+    },
+    {
+      "elapsedSeconds": 47.871,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 51,
+      "outgoing": 11
+    },
+    {
+      "elapsedSeconds": 49.401,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 57,
+      "outgoing": 13
+    },
+    {
+      "elapsedSeconds": 50.413,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 57,
+      "outgoing": 13
+    },
+    {
+      "elapsedSeconds": 51.482,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "unsupported-weapon",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 59,
+      "outgoing": 13
+    },
+    {
+      "elapsedSeconds": 52.491,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 60,
+      "outgoing": 13
+    },
+    {
+      "elapsedSeconds": 53.496,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 60,
+      "outgoing": 13
+    },
+    {
+      "elapsedSeconds": 54.499,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 60,
+      "outgoing": 13
+    },
+    {
+      "elapsedSeconds": 55.512,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 61,
+      "outgoing": 13
+    },
+    {
+      "elapsedSeconds": 56.518,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 62,
+      "outgoing": 13
+    },
+    {
+      "elapsedSeconds": 57.531,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 63,
+      "outgoing": 13
+    },
+    {
+      "elapsedSeconds": 58.534,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 64,
+      "outgoing": 13
+    },
+    {
+      "elapsedSeconds": 60.065,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 70,
+      "outgoing": 15
+    },
+    {
+      "elapsedSeconds": 61.08,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 74,
+      "outgoing": 15
+    },
+    {
+      "elapsedSeconds": 62.101,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 76,
+      "outgoing": 15
+    },
+    {
+      "elapsedSeconds": 63.111,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 76,
+      "outgoing": 15
+    },
+    {
+      "elapsedSeconds": 64.115,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 76,
+      "outgoing": 15
+    },
+    {
+      "elapsedSeconds": 65.119,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 77,
+      "outgoing": 15
+    },
+    {
+      "elapsedSeconds": 66.128,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 78,
+      "outgoing": 15
+    },
+    {
+      "elapsedSeconds": 67.132,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 78,
+      "outgoing": 15
+    },
+    {
+      "elapsedSeconds": 68.148,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 79,
+      "outgoing": 15
+    },
+    {
+      "elapsedSeconds": 69.163,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 79,
+      "outgoing": 15
+    },
+    {
+      "elapsedSeconds": 70.691,
+      "ownId": 9,
+      "aim": {
+        "enabled": true,
+        "status": "target-lost",
+        "error": null
+      },
+      "socketClosed": false,
+      "incoming": 90,
+      "outgoing": 17
+    }
+  ],
+  "browser": "138.0.7204.183",
+  "extension": {
+    "id": "mjkbomfgklhlagbhogboagfhnooolfij",
+    "version": "1.3.2"
+  },
+  "phase": "passed",
+  "errorDetails": [],
+  "homepageHttp": 200,
+  "pendingAssets": 0,
+  "joined": true,
+  "initialOwnId": 9,
+  "joinedAt": 1796791815384,
+  "inputSurface": [
+    {
+      "x": 850,
+      "y": 400,
+      "tag": "CANVAS",
+      "id": "can"
+    },
+    {
+      "x": 650,
+      "y": 450,
+      "tag": "CANVAS",
+      "id": "can"
+    },
+    {
+      "x": 450,
+      "y": 350,
+      "tag": "CANVAS",
+      "id": "can"
+    },
+    {
+      "x": 640,
+      "y": 400,
+      "tag": "CANVAS",
+      "id": "can"
+    }
+  ],
+  "toggledOn": {
+    "enabled": true,
+    "status": "unsupported-weapon",
+    "error": null
+  },
+  "observedSeconds": 70.691,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "toggledOff": true,
+  "trace": [
+    {
+      "url": "/js/rQB3c3ka82zrO6gW2.js",
+      "redirectLength": 878
+    },
+    {
+      "url": "/js/standalone-aim-f60a999c1e52a525.part0.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-f60a999c1e52a525.part1.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-f60a999c1e52a525.part2.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-f60a999c1e52a525.part3.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-f60a999c1e52a525.part4.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-f60a999c1e52a525.part5.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-f60a999c1e52a525.part6.js",
+      "redirectLength": 95846
+    }
+  ],
+  "testComplete": true,
+  "finishedAt": "2026-12-09T04:51:29.558Z"
+}
