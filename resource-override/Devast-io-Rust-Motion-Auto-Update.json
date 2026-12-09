@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "data": [
+    {
+      "id": "d1",
+      "matchUrl": "https://devast.io/*",
+      "on": true,
+      "rules": [
+        {
+          "type": "fileOverride",
+          "match": "**://devast.io/js/*.js",
+          "on": true,
+          "fileId": "f1",
+          "file": "(function(){\n var url=\"https://raw.githubusercontent.com/Abricos2050934/Devast-io/updates/rust/client.js\",previous=window.__devastRustRemoteLoader;\n if(window.__devastClientLoaded||previous&&(previous.state==='loading'||previous.state==='loaded'))return;\n var state=window.__devastRustRemoteLoader={state:'loading',url:url};\n try{\n  var request=new XMLHttpRequest();request.open('GET',url+'?t='+Date.now(),false);request.send(null);\n  if(request.status<200||request.status>=300||!request.responseText)throw Error('Rust update HTTP '+request.status);\n  var code=request.responseText;\n  if(code.indexOf('window.__devastRustInfo=Object.freeze(')<0||code.indexOf('Rust/WebAssembly')<0)throw Error('Invalid Rust client');\n  function checksum(source) {\n  let hash = 2166136261;\n  for (let i = 0; i < source.length; i++) {\n    hash = Math.imul(hash ^ source.charCodeAt(i), 16777619);\n  }\n  return hash >>> 0;\n}\n  function applyPatches(source, patches) {\n  const edits = patches.map(({ before, after }) => {\n    const start = source.indexOf(before);\n    if (!before || start < 0 || source.indexOf(before, start + 1) !== -1) {\n      throw new Error('Motion patch anchor is missing or ambiguous');\n    }\n    return { start, end: start + before.length, after };\n  }).sort((a, b) => a.start - b.start);\n  const output = [];\n  let cursor = 0;\n  for (const edit of edits) {\n    if (edit.start < cursor) throw new Error('Motion patch anchors overlap');\n    output.push(source.slice(cursor, edit.start), edit.after);\n    cursor = edit.end;\n  }\n  output.push(source.slice(cursor));\n  return output.join('');\n}\n  try{\n   var motionRequest=new XMLHttpRequest();motionRequest.open('GET',\"https://raw.githubusercontent.com/Abricos2050934/Devast-io/updates/rust/motion.json\"+'?t='+Date.now(),false);motionRequest.send(null);\n   if(motionRequest.status!==200)throw Error('Motion update HTTP '+motionRequest.status);\n   var motion=JSON.parse(motionRequest.responseText);\n   if(motion.available===false||motion.schema!==1||motion.source_length!==code.length||motion.source_checksum!==checksum(code))throw Error('Motion update belongs to another Rust client');\n   var combined=applyPatches(code,motion.patches);\n   if(checksum(combined)!==motion.output_checksum)throw Error('Invalid combined checksum');\n   code=combined;state.motion='applied';\n  }catch(motionError){state.motion='unavailable';console.warn('[Devast Rust motion]',String(motionError));}\n  (0,eval)(code);\n  if(!window.__devastClientLoaded||!window.__devastMod||window.__devastRustInfo?.backend!=='Rust/WebAssembly')throw Error('Rust client installation failed');\n  state.state='loaded';\n }catch(error){state.state='failed';state.error=String(error&&error.message||error);console.error('[Devast Rust auto-update]',state.error);}\n})();"
+        }
+      ]
+    }
+  ]
+}

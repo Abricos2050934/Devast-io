@@ -17,10 +17,11 @@ OUTPUT = ROOT / 'dist/rust-auto-update'
 
 def inputs(root=ROOT):
     files = [root / 'rust-mod/Cargo.toml', root / 'rust-mod/Cargo.lock',
-             root / 'rust-mod/bridge.js', root / 'rust-mod/function-manifest.json']
+             root / 'rust-mod/bridge.js', root / 'rust-mod/function-manifest.json',
+             root / 'resource-override/motion-patches.json']
     files += list((root / 'rust-mod/src').glob('*.rs'))
     files += [root / 'tools' / name for name in ('build_rust.cjs', 'build_rust_client.cjs',
-              'rust_auto_loader.cjs', 'update_rust.py')]
+              'rust_auto_loader.cjs', 'rust_motion.cjs', 'motion_auto_loader.cjs', 'validate_update.cjs', 'update_rust.py')]
     return updater.digest(b''.join(str(p.relative_to(root)).encode() + b'\0' +
                                   hashlib.sha256(p.read_bytes()).digest() for p in sorted(files)))
 
@@ -44,6 +45,18 @@ def verified_files(directory, current):
     for name in ('canonical_tests', 'native_tests', 'focused_tests'):
         if proof.get(name) != 'passed':
             raise ValueError('Rust test proof missing: ' + name)
+    motion = updater.read_json(directory / 'motion.json')
+    if motion.get('schema') != 1:
+        raise ValueError('Rust motion manifest missing')
+    if motion.get('available') is False:
+        if proof.get('motion_available') is not False:
+            raise ValueError('Motion availability proof mismatch')
+        return body, proof
+    subprocess.run(['node', 'tools/rust_motion.cjs', '--verify', str(directory / 'client.js'),
+                    str(directory / 'motion.json'), str(directory / 'client.motion.js')], cwd=ROOT, check=True,
+                   stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    for browser in ('chromium', 'firefox'):
+        browser_proof(proof.get('motion_browsers', {}).get(browser, {}), updater.digest((directory / 'client.motion.js').read_bytes()))
     return body, proof
 
 
@@ -73,7 +86,8 @@ def once(output=OUTPUT, publish=False):
                 run(['node', 'tools/test_rust.cjs'], work, 'canonical-tests')
                 run(['node', '--test', 'tests/rust-bridge.test.cjs', 'tests/rust-target-parity.test.cjs',
                      'tests/rust-motion-parity.test.cjs', 'tests/rust-tracking-parity.test.cjs',
-                     'tests/rust-roster-cache.test.cjs'], work, 'focused-tests')
+                     'tests/rust-roster-cache.test.cjs', 'tests/rust-frame-batching.test.cjs',
+                     'tests/rust-motion-loader.test.cjs', 'tests/rust-motion-rebase.test.cjs'], work, 'focused-tests')
                 command = 'console.log(JSON.stringify(require("./tools/build_rust_client.cjs").packageClient({candidateDir:process.argv[1],outputDir:process.argv[2]})))'
                 run(['node', '-e', command, str(native), str(built)], work, 'native-build')
                 build = updater.read_json(built / 'build.json')
@@ -87,13 +101,22 @@ def once(output=OUTPUT, publish=False):
                     report = updater.read_json(native / 'validation.json')
                     browser_proof(report, build['output_sha256'])
                     browsers[browser] = report
+                motion_browsers = {}
+                motion_available = updater.read_json(built / 'motion.json').get('available') is True
+                for browser in (('chromium', 'firefox') if motion_available else ()):
+                    env = dict(os.environ, DEVAST_BROWSER=browser, DEVAST_RUST_MOTION='1',
+                               DEVAST_RUST_RUNTIME=str(ROOT / 'rust-mod/native/owned-runtime.js'))
+                    run(['node', 'tools/validate_update.cjs', str(native)], work, 'motion-' + browser, env)
+                    report = updater.read_json(native / 'validation.json')
+                    browser_proof(report, updater.digest((built / 'client.motion.js').read_bytes()))
+                    motion_browsers[browser] = report
                 if inputs() != source_hash:
                     raise ValueError('Rust inputs changed while building')
                 proof = dict(status='passed', output_sha256=build['output_sha256'],
                              rust_inputs_sha256=source_hash, js_release=js['release'],
                              canonical_tests='passed', native_tests='passed', focused_tests='passed',
-                             browsers=browsers, live_server='not_tested',
-                             performance='Previously documented dense-scene FPS limitations remain')
+                             browsers=browsers, motion_available=motion_available, motion_browsers=motion_browsers, live_server='not_tested',
+                             performance='Host snapshots batch metadata, history and hover filtering; device FPS is not guaranteed')
                 updater.atomic_json(built / 'verification.json', proof)
                 for log in work.glob('*.log'):
                     shutil.copy2(log, built / log.name)
@@ -123,8 +146,12 @@ def once(output=OUTPUT, publish=False):
             public = dict(meta, publication='github')
             entries = {'rust/client.js': body, 'rust/current.json': encode(public),
                        'rust/verification.json': encode(proof),
+                       'rust/motion.json': (directory / 'motion.json').read_bytes(),
+                       'Devast-io-Rust-Motion-Auto-Update.json': (ROOT / 'resource-override/Devast-io-Rust-Motion-Auto-Update.json').read_bytes(),
                        'rust/versions/' + release + '/client.js': body,
                        'Devast-io-Rust-Auto-Update.json': (ROOT / 'resource-override/Devast-io-Rust-Auto-Update.json').read_bytes()}
+            if (directory / 'client.motion.js').exists():
+                entries['rust/client.motion.js'] = (directory / 'client.motion.js').read_bytes()
             def check():
                 publisher.check_publication_source(ROOT, js)
                 if inputs() != source_hash:

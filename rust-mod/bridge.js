@@ -94,6 +94,60 @@ var __devastRustOps = (() => {
     }
     records.length=count;players.length=playerCount;return records;
   }
+  // Batch property reads at the host boundary. Drawing and prediction still
+  // run through Rust; a world scan must not cross Wasm for every field.
+  function frameDrawRecords(env, tileX, tileY) {
+    const settings=read(env,'MOD');
+    if(!settings.ShowBuildingOwner&&!settings.RightClickDoors)return read(env,'playerRecords');
+    const records=read(env,'records'),type=read(env,'B').categories.player,out=[];
+    let cursor,loaded=false,x,y;
+    for(const record of records){
+      if(record.type===type){out.push(record);continue;}
+      const entity=record.e,tx=entity[tileX];
+      if(typeof tx!=='number')continue;
+      if(!loaded){
+        loaded=true;cursor=read(env,'cursorWorld')();
+        write(env,'ownerCursor',cursor);write(env,'ownerCursorRead',true);
+        if(cursor){x=Math.floor(cursor.x/100);y=Math.floor(cursor.y/100);}
+      }
+      if(cursor&&tx===x&&entity[tileY]===y)out.push(record);
+    }
+    return out;
+  }
+  const rosterSnapshots=new WeakMap();
+  function rosterSnapshot(env,ownKey,rosterKey,clansKey,nameKey,teamKey,membershipKey,serialKey){
+    const settings=read(env,'MOD');
+    if(!read(env,'playing')()||!settings.PlayersListEnabled){rosterSnapshots.delete(env);return null;}
+    const bindings=read(env,'B'),world=bindings.world,roster=world[rosterKey],clans=world[clansKey],departed=read(env,'departedPlayers');
+    const snapshot=[settings.NicknameColor,settings.TeamClanColor,settings.EnemyClanColor,bindings.nativePlayerLabels,world[ownKey].id];
+    for(let id=1;id<roster.length;id++){
+      const meta=roster[id];if(!meta)continue;
+      const name=meta[nameKey];if(typeof name!=='string')continue;
+      const left=departed.get(id),index=meta[teamKey],serial=meta[membershipKey];
+      const clan=Number.isInteger(index)&&index>=0?clans[index]:undefined;
+      snapshot.push(id,meta,name,left===meta,index,serial,clan,clan?clan[serialKey]:undefined,clan?clan.name:undefined);
+    }
+    const previous=rosterSnapshots.get(env),panel=read(env,'playerListPanel');
+    if(previous&&previous.length===snapshot.length&&snapshot.every((value,i)=>value===previous[i])&&panel&&panel.style.display==='flex')return undefined;
+    return snapshot;
+  }
+  function rosterCommit(env,snapshot){rosterSnapshots.set(env,snapshot);}
+  function playerInfo(env,id,rosterKey,teamKey,membershipKey){
+    const meta=read(env,'B').world[rosterKey][id];
+    return {exists:!!meta,team:meta?.[teamKey]??-1,membership:meta?.[membershipKey]};
+  }
+  function clanInfo(env,id,clansKey,serialKey){
+    const clan=read(env,'B').world[clansKey][id];
+    return {exists:!!clan,membership:clan?.[serialKey]};
+  }
+  function samplePoints(samples,start){
+    const data=new Float64Array((samples.length-start)*3);
+    for(let i=start,j=0;i<samples.length;i++){
+      const p=samples[i],x=p.x,y=p.y,at=p.at;
+      data[j++]=typeof x==='number'?x:NaN;data[j++]=typeof y==='number'?y:NaN;data[j++]=typeof at==='number'?at:NaN;
+    }
+    return data;
+  }
   function deref(ref) { return ref[0] === 'name' ? read(ref[1], ref[2]) : ref[1][ref[2]]; }
   function putref(ref, value) {
     if (ref[0] === 'name') return write(ref[1], ref[2], value);
@@ -183,7 +237,7 @@ var __devastRustOps = (() => {
   function alias(env,key,getter,setter){env.slots.set(key,{kind:'var',ready:true,get value(){return getter();},set value(value){setter(value);}});}
   const dispatchOp=(name,a,b,c,d,e,f,g)=>op(name,[a,b,c,d,e,f,g]);
   return { op, dispatchOp, attach(value) { wasm = value; }, scope, read, write, decl, init, alias,
-    binary,functionScope,fastUnary,frameCollect,deref,putref,functionId:fn=>functionIds.get(fn)??-1,functionParent:fn=>functionParents.get(fn),
+    binary,functionScope,fastUnary,frameCollect,frameDrawRecords,rosterSnapshot,rosterCommit,samplePoints,playerInfo,clanInfo,deref,putref,functionId:fn=>functionIds.get(fn)??-1,functionParent:fn=>functionParents.get(fn),
     fastGet:(object,key)=>object[key],fastSet:(object,key,value)=>{object[key]=value;return value;},
     fastArray:()=>[],fastPush:(array,value)=>{array.push(value);return array;},
     fastApply:(fn,receiver,args)=>Reflect.apply(fn,receiver,args),

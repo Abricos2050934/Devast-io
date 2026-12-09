@@ -24,6 +24,18 @@ extern "C" {
     fn bridge_function_parent(function: &V) -> V;
     #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = frameCollect)]
     fn bridge_frame_collect(env: &V) -> Result<V, V>;
+    #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = frameDrawRecords)]
+    fn bridge_frame_draw_records(env: &V, tile_x: &V, tile_y: &V) -> Result<V,V>;
+    #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = rosterSnapshot)]
+    fn bridge_roster_snapshot(env: &V, own: &V, roster: &V, clans: &V, name: &V, team: &V, membership: &V, serial: &V) -> Result<V,V>;
+    #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = rosterCommit)]
+    fn bridge_roster_commit(env: &V, snapshot: &V) -> Result<(),V>;
+    #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = playerInfo)]
+    fn bridge_player_info(env: &V, id: &V, roster: &V, team: &V, membership: &V) -> Result<V,V>;
+    #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = clanInfo)]
+    fn bridge_clan_info(env: &V, id: &V, clans: &V, serial: &V) -> Result<V,V>;
+    #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = samplePoints)]
+    fn bridge_sample_points(samples: &V, start: f64) -> Result<js_sys::Float64Array,V>;
     #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = call5)]
     fn bridge_call5(function: &V, receiver: &V, a: &V, b: &V, c: &V, d: &V, e: &V) -> Result<V, V>;
     #[wasm_bindgen(catch, js_namespace = __devastRustOps, js_name = call6)]

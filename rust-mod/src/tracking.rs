@@ -138,13 +138,7 @@ pub(super) fn track(parent: &V, args: &V) -> Result<Option<V>, V> {
         let _ = set(&target, "timedSamples", u())?;
         let before = field(&target, "curve")?;
         let len = length(&samples)?;
-        let mut window = Vec::with_capacity(8);
-        for i in len.saturating_sub(8)..len {
-            let p = point(&prop(samples.clone(), n(i as f64))?)?;
-            if at - p.at <= 600.0 + 1e-6 {
-                window.push(p);
-            }
-        }
+        let window: Vec<_> = motion::sample_points(&samples,len.saturating_sub(8))?.into_iter().filter(|p|at-p.at<=600.0+1e-6).collect();
         let _ = set(&target, "strafe", u())?;
         let curve = if let Some(curve) = motion::circle(&window) {
             let compatible = truth(&before)
@@ -206,10 +200,7 @@ pub(super) fn motion(parent: &V, args: &V) -> Result<Option<V>, V> {
             samples
         };
         let len = length(&samples)?;
-        let mut tail = Vec::with_capacity(4);
-        for i in len.saturating_sub(4)..len {
-            tail.push(point(&prop(samples.clone(), n(i as f64))?)?);
-        }
+        let tail=motion::sample_points(&samples,len.saturating_sub(4))?;
         let (mut vx, mut vy) = (0.0, 0.0);
         if tail.len() > 1 {
             let previous = tail[tail.len() - 2];

@@ -179,22 +179,13 @@ fn points(args: &V) -> EPoints {
     if len > 256.0 {
         return Ok(None);
     }
-    let mut out = Vec::with_capacity(len as usize);
-    for i in 0..len as usize {
-        let point = prop(array.clone(), n(i as f64))?;
-        let (Some(x), Some(y), Some(at)) = (
-            prop(point.clone(), s("x"))?.as_f64(),
-            prop(point.clone(), s("y"))?.as_f64(),
-            prop(point, s("at"))?.as_f64(),
-        ) else {
-            return Ok(None);
-        };
-        if !x.is_finite() || !y.is_finite() || !at.is_finite() {
-            return Ok(None);
-        }
-        out.push(Point { x, y, at });
-    }
+    let out = sample_points(&array, 0)?;
+    if out.iter().any(|p|!p.x.is_finite()||!p.y.is_finite()||!p.at.is_finite()){return Ok(None);}
     Ok(Some(out))
+}
+pub(super) fn sample_points(array: &V, start: usize) -> Result<Vec<Point>,Flow> {
+    let values=bridge_sample_points(array,start as f64)?.to_vec();
+    Ok(values.chunks_exact(3).map(|p|Point{x:p[0],y:p[1],at:p[2]}).collect())
 }
 type EPoints = Result<Option<Vec<Point>>, Flow>;
 fn model(

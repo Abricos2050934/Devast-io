@@ -74,6 +74,16 @@ function packageClient({candidateDir=null,outputDir=null}={}){
  parser.parse(client,{ecmaVersion:'latest'});
  const dir=outputDir?path.resolve(outputDir):path.join(root,'artifacts/rust-mod-fps3-2026-11-25');fs.mkdirSync(dir,{recursive:true});
  fs.writeFileSync(path.join(dir,'client.js'),client);
+ try {
+  const motion=require('./rust_motion.cjs').buildMotion(client);
+  fs.writeFileSync(path.join(dir,'client.motion.js'),motion.output);
+  fs.writeFileSync(path.join(dir,'motion.json'),JSON.stringify({...motion.manifest,available:true},null,2)+'\n');
+  fs.writeFileSync(path.join(dir,'motion-review.json'),JSON.stringify({input_sha256:hash(client),output_sha256:hash(motion.output),anchors:motion.review},null,2)+'\n');
+ } catch(error) {
+  // An unsupported optional pack must not freeze the Rust update channel.
+  fs.writeFileSync(path.join(dir,'motion.json'),JSON.stringify({schema:1,available:false,reason:String(error.message)},null,2)+'\n');
+  fs.rmSync(path.join(dir,'client.motion.js'),{force:true});
+ }
  const override=createResourceOverride(client);
  const overrideBytes=JSON.stringify(override,null,2)+'\n';
  for(const name of ['Devast-io-Rust-Resource-Override.json','Devast-io-Rust-Resource-Override-Fixed.json'])fs.writeFileSync(path.join(dir,name),overrideBytes);
