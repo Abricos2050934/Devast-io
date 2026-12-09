@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "browser": "firefox",
+  "browserVersion": "153.0",
+  "mode": "actual controller/Wasm; simulated players and ballistics, no live server",
+  "cases": [
+    {
+      "dpr": 1,
+      "status": "passed",
+      "shot": {
+        "target": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 2
+        },
+        "mode": "projectile",
+        "origin": {
+          "x": 320,
+          "y": 200
+        },
+        "launch": {
+          "x": 328.5753456355453,
+          "y": 198.28493087289087
+        },
+        "impact": {
+          "x": 243.37112819862114,
+          "y": 321.5319692424847
+        },
+        "input": {
+          "x": 555.7957825630758,
+          "y": 523.2470383695938
+        },
+        "launchWorld": {
+          "x": 1140.0753456355446,
+          "y": 971.9849308728906
+        },
+        "impactWorld": {
+          "x": 1054.8711281986205,
+          "y": 1095.2319692424844
+        },
+        "nativeAngle": 2.1756789027370953,
+        "flightSeconds": 0.1070227687388434,
+        "weapon": 10,
+        "speed": 1400,
+        "at": 7350.66
+      },
+      "ballisticError": 1.4872380285845692,
+      "shotAge": 37.340000000000146
+    },
+    {
+      "dpr": 2,
+      "status": "passed",
+      "shot": {
+        "target": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 2
+        },
+        "mode": "projectile",
+        "origin": {
+          "x": 320,
+          "y": 200
+        },
+        "launch": {
+          "x": 328.00159349857995,
+          "y": 198.399681300284
+        },
+        "impact": {
+          "x": 249.0389248178517,
+          "y": 317.24993532786766
+        },
+        "input": {
+          "x": 562.0373313192717,
+          "y": 518.8502540275837
+        },
+        "launchWorld": {
+          "x": 1135.8015934985801,
+          "y": 972.8396813002838
+        },
+        "impactWorld": {
+          "x": 1056.8389248178519,
+          "y": 1091.6899353278675
+        },
+        "nativeAngle": 2.157219651269312,
+        "flightSeconds": 0.1019215532862778,
+        "weapon": 10,
+        "speed": 1400,
+        "at": 2304.68
+      },
+      "ballisticError": 0.3397506835616845,
+      "shotAge": 144.32000000000016
+    }
+  ]
+}

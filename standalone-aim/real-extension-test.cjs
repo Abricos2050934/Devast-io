@@ -17,7 +17,7 @@ async function main(){
   executablePath:executable,headless:true,ignoreDefaultArgs:['--disable-extensions'],
   proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined,viewport:{width:1280,height:800},
   args:['--no-sandbox','--disable-dev-shm-usage','--allow-legacy-extension-manifests','--disable-extensions-except='+extension,'--load-extension='+extension,'--disable-features=ExtensionManifestV2Disabled,ExtensionManifestV2Unsupported']});
- report.browser=context.browser().version();
+ report.browser=context.browser().version();report.profile=profile;
  try{
   const manager=await context.newPage();await manager.goto('chrome://extensions/');
   const items=await manager.evaluate(()=>new Promise(r=>chrome.developerPrivate.getExtensionsInfo({includeDisabled:true,includeTerminated:true},r)));
@@ -38,7 +38,15 @@ async function main(){
   page.on('requestfailed',r=>{if(report.failedRequests.length<25)report.failedRequests.push({url:safeUrl(r.url()),error:r.failure()?.errorText})});
   page.on('response',r=>{if(r.status()>=400&&report.httpErrors.length<25)report.httpErrors.push({url:safeUrl(r.url()),status:r.status()})});
   report.errorDetails=[];
-  page.on('pageerror',e=>{if(report.errors.length<20){report.errors.push(e.message.replace(/https?:\/\/[^\s]+/g,safeUrl).slice(0,300));report.errorDetails.push({message:e.message.slice(0,200),stack:(e.stack||'').replace(/https?:\/\/[^\s)]+/g,safeUrl).slice(0,1500)});}});
+  page.on('pageerror',e=>{
+   const detail={message:e.message.slice(0,200),stack:(e.stack||'').replace(/https?:\/\/[^\s)]+/g,safeUrl).slice(0,1500)};
+   // Keep the observed consent-provider failure in the report. It is not a
+   // game/aim exception: require the exact message and every URL to be CMP.
+   const urls=(e.stack||'').match(/https?:\/\/[^\s)]+/g)||[];
+   const consent=e.message==='invalid callback function'&&urls.length>0&&urls.every(u=>u.startsWith('https://cmp.inmobi.com/tcfv2/cmp2.js'));
+   if(consent){report.externalErrors??=[];if(report.externalErrors.length<20)report.externalErrors.push(detail);}
+   else if(report.errors.length<20){report.errors.push(e.message.replace(/https?:\/\/[^\s]+/g,safeUrl).slice(0,300));report.errorDetails.push(detail);}
+  });
   page.on('websocket',ws=>{
    const socket={host:new URL(ws.url()).hostname,createdAt:Date.now(),incoming:0,outgoing:0,incomingBytes:0,outgoingBytes:0,closed:false};report.sockets.push(socket);
    for(const [event,direction]of[['framereceived','incoming'],['framesent','outgoing']])ws.on(event,({payload})=>{
@@ -58,7 +66,7 @@ async function main(){
   async function dismissConsent(){
    for(const frame of page.frames())for(const label of ['DISAGREE','Reject all']){
     const button=frame.getByText(label,{exact:true});
-    if(await button.isVisible().catch(()=>false)){await button.click({timeout:2000});report.cookieChoice='rejected optional cookies';}
+    if(await button.isVisible().catch(()=>false)){if(await button.click({timeout:2000}).then(()=>true,()=>false))report.cookieChoice='rejected optional cookies';}
    }
   }
   let ready=false;const readyDeadline=Date.now()+30000;
@@ -80,14 +88,35 @@ async function main(){
   report.inputSurface=await page.evaluate(()=>[[850,400],[650,450],[450,350],[640,400]].map(([x,y])=>{const el=document.elementFromPoint(x,y);return {x,y,tag:el?.tagName,id:el?.id}}));
   if(!point)throw Error('Native canvas is covered by another element');
   await page.mouse.move(point.x,point.y);await page.keyboard.press('Space');await page.waitForTimeout(100);
+  async function acquireVisiblePlayer(){
+   if(report.targetAcquisition)return;
+   const candidate=await page.evaluate(()=>{
+    const n=globalThis.__standaloneAimRead?.(),c=document.getElementById('can');if(!n||!c)return null;
+    const r=c.getBoundingClientRect();
+    for(const p of n.players||[]){
+     const x=r.left+(p.x+n.cameraX)*n.scale*r.width/n.viewWidth,y=r.top+(p.y+n.cameraY)*n.scale*r.height/n.viewHeight;
+     if(x>r.left+40&&y>r.top+40&&x<r.right-40&&y<r.bottom-40&&document.elementFromPoint(x,y)===c)return {x,y,id:p.id};
+    }return null;
+   });
+   if(!candidate)return;
+   await page.mouse.move(candidate.x,candidate.y);await page.waitForTimeout(100);
+   const acquired=await page.evaluate(()=>({target:__standaloneVisualAim.target,shot:__standaloneVisualAim.shot,status:__standaloneVisualAim.status}));
+   if(acquired.target?.id===candidate.id){
+    await page.mouse.move(640,700);await page.waitForTimeout(100);
+    report.targetAcquisition={...acquired,heldAfterMouseMoved:await page.evaluate(id=>__standaloneVisualAim.target?.id===id,candidate.id)};
+    progress('live-target-acquired',{id:candidate.id,status:acquired.status,held:report.targetAcquisition.heldAfterMouseMoved});
+   }
+  }
   report.toggledOn=await page.evaluate(()=>({enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error}));
   if(!report.toggledOn.enabled)throw Error('Space did not enable the embedded aim');
   await page.screenshot({path:path.join(out,'with-aim-on.png')});progress('joined',{host:server.host,ownId:own.ownId});
+  await acquireVisiblePlayer();
   const soakAt=Date.now();
   while(Date.now()-soakAt<seconds*1000){
    await page.waitForTimeout(1000);
-   const state=await page.evaluate(()=>({physics:globalThis.__standaloneAimRead?.(),aim:{enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error}}));
-   const sample={elapsedSeconds:(Date.now()-soakAt)/1000,ownId:state.physics?.ownId??null,aim:state.aim,socketClosed:server.closed,incoming:server.incoming,outgoing:server.outgoing};report.samples.push(sample);
+   await acquireVisiblePlayer();
+   const state=await page.evaluate(()=>({physics:globalThis.__standaloneAimRead?.(),aim:{enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error,target:__standaloneVisualAim.target,angle:__standaloneVisualAim.shot?.nativeAngle}}));
+   const sample={elapsedSeconds:(Date.now()-soakAt)/1000,ownId:state.physics?.ownId??null,aim:state.aim,socketClosed:server.closed,incoming:server.incoming,outgoing:server.outgoing,visiblePlayers:state.physics?.players?.length??0};report.samples.push(sample);
    if(report.samples.length%10===1)progress('observing',sample);
    if(server.closed||server.death||sample.ownId!==own.ownId)throw Error('Original game session ended before observation deadline');
    if(sample.aim.error)throw Error('Aim error during live session');

@@ -1,0 +1,7 @@
+{
+  "native_source_sha256": "389f3f8e2d5a0c0e663501b47e4b556c19ab82a1a01621d6dfe8dd9722dbbd87",
+  "verification": "Evaluated the pinned official client constants in an isolated Chromium page",
+  "entity_id_key": "id",
+  "owner_id_key": "id",
+  "selection": "Active player category only, own actor excluded, owner + entity + generation identity"
+}

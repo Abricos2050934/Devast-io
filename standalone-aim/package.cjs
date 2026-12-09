@@ -4,13 +4,16 @@ const liveRoot=path.join(dist,'real-extension');
 const reports=fs.readdirSync(liveRoot).flatMap(name=>{const file=path.join(liveRoot,name,'report.json');return fs.existsSync(file)?[{dir:path.dirname(file),report:JSON.parse(fs.readFileSync(file))}]:[]});
 const verified=reports.findLast(({report:r})=>r.status==='passed'&&r.observedSeconds>=70&&r.sameSocket&&r.sameOwnId&&r.file_sha256===sha(fs.readFileSync(candidate)));
 if(!verified)throw Error('No matching successful 70-second live session: verified distribution not produced');
+const lockCheck=JSON.parse(fs.readFileSync(path.join(dist,'player-lock-verification-chromium.json')));
+if(lockCheck.status!=='passed'||lockCheck.controller_sha256!==sha(fs.readFileSync(path.join(root,'controller.js')))||lockCheck.wasm_sha256!==sha(fs.readFileSync(path.join(dist,'standalone_visual_aim.wasm'))))throw Error('Missing matching player-lock regression');
 const final=path.join(dist,'Devast-io-Aim-Restored.json');fs.copyFileSync(candidate,final);
-const aliases=['Devast-io-Aim-Chunked-Load.json','Devast-io-Aim-Entry-Safe-Intercept.json','Devast-io-Visual-Aim-Space.json','Devast-io-Visual-Aim-Space-Lines.json'];
+fs.copyFileSync(final,path.join(dist,'Devast-io-Aim-Player-Lock.json'));
+const aliases=['Devast-io-Aim-Player-Lock.json','Devast-io-Aim-Chunked-Load.json','Devast-io-Aim-Entry-Safe-Intercept.json','Devast-io-Visual-Aim-Space.json','Devast-io-Visual-Aim-Space-Lines.json'];
 for(const name of aliases)fs.copyFileSync(final,path.join(dist,'resource-override',name));
 const files=[];
 function collect(dir){for(const item of fs.readdirSync(dir,{withFileTypes:true})){if(['dist','target','node_modules'].includes(item.name))continue;const full=path.join(dir,item.name);if(item.isDirectory())collect(full);else if(item.name!=='original.js'&&item.name!=='RESTORATION-MANIFEST.json')files.push({path:path.relative(root,full),bytes:fs.statSync(full).size,sha256:sha(fs.readFileSync(full))});}}
 collect(root);
-const manifest={version:'0.6.0-restored',created_at:new Date().toISOString(),restoration:'Functional reconstruction; prior source/binary byte identity is not claimed.',
+const manifest={version:'0.7.0-player-lock',created_at:new Date().toISOString(),restoration:'Functional reconstruction; prior source/binary byte identity is not claimed.',
   source_files:files,distribution_sha256:sha(fs.readFileSync(final)),client_sha256:sha(fs.readFileSync(path.join(dist,'session-candidate/client.js'))),legacy_json_aliases:aliases,
   live:{report:path.relative(root,path.join(verified.dir,'report.json')),seconds:verified.report.observedSeconds,server:verified.report.sockets.find(s=>s.host.endsWith('.devast.io'))?.host,same_socket:true,same_own_id:true,exact_json_verified:true},
   limits:'Live test establishes connection lifetime and Space switching in one guest session, not hit accuracy or immunity to server restrictions.'};
@@ -30,10 +33,10 @@ with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
  for p,name in [(dist/'Devast-io-Aim-Restored.json','Devast-io-Aim-Restored.json'),(dist/'session-candidate/client.js','client.js'),(source,source.name),(root/'README.md','README.md'),(root/'RESTORATION-MANIFEST.json','RESTORATION-MANIFEST.json'),(dist/'SHA256SUMS.txt','SHA256SUMS.txt'),(root/'vendor/pako/LICENSE','LICENSE-pako.txt'),(root/'vendor/resource-override/LICENSE','LICENSE-Resource-Override.txt')]:z.write(p,name)
  for p in verified.iterdir():
   if p.is_file():z.write(p,'verification/live/'+p.name)
- for p in [dist/'comparison.json',dist/'browser-verification.json',*dist.glob('browser-verification-*.json'),* (dist/'session-candidate').glob('signature-verification*.json')]:
+ for p in [*dist.glob('player-lock-verification-*.json'),*dist.glob('player-lock-*-dpr*.png'),dist/'comparison.json',dist/'browser-verification.json',*dist.glob('browser-verification-*.json'),* (dist/'session-candidate').glob('signature-verification*.json')]:
   if p.exists():z.write(p,'verification/'+p.name)
 print(json.dumps({'bundle':str(bundle),'source':str(source),'bundle_bytes':bundle.stat().st_size}))
 `;
 console.log(execFileSync('python3',['-c',py,root,verified.dir],{encoding:'utf8'}));
-for(const name of['Devast-io-Aim-Chunked-Load.zip','Devast-io-Aim-Entry-Safe-Intercept.zip','Devast-io-Visual-Aim-Resource-Override-Lines.zip','Devast-io-Visual-Aim-Resource-Override.zip','Standalone-Visual-Aim-Space.zip','Standalone-Visual-Aim.zip'])fs.copyFileSync(path.join(dist,'Devast-io-Aim-Restored.zip'),path.join(dist,name));
+for(const name of['Devast-io-Aim-Player-Lock.zip','Devast-io-Aim-Chunked-Load.zip','Devast-io-Aim-Entry-Safe-Intercept.zip','Devast-io-Visual-Aim-Resource-Override-Lines.zip','Devast-io-Visual-Aim-Resource-Override.zip','Standalone-Visual-Aim-Space.zip','Standalone-Visual-Aim.zip'])fs.copyFileSync(path.join(dist,'Devast-io-Aim-Restored.zip'),path.join(dist,name));
 console.log(JSON.stringify({final,sha256:manifest.distribution_sha256,seconds:manifest.live.seconds}));

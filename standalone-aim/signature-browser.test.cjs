@@ -26,7 +26,20 @@ globalThis.__physicsContractProbe=()=>{
 };
 `;
 const marker='/* Standalone numeric physics snapshot */';assert.equal(base.split(marker).length,2);
-const client=base.replace(marker,marker+probe);
+const cameraProbe=`
+globalThis.__cameraContractProbe=()=>{
+ const actors=ᴌрމ.ԁᚄ̆[ᴎ٣‌],active=ᴌрމ[ᴌᄉ٢][ᴎ٣‌],savedOwn={...І̄︆.ⲅ̜ࡈ};
+ try{
+  const own={ոι５:7,id:0,ᅟс̜:1,x:1000,y:1000,о༨̇:10<<8};
+  const enemy={ոι５:9,id:0,ᅟс̜:2,x:1130,y:960};
+  // The inactive pooled actor must never become a selectable target.
+  ᴌрމ.ԁᚄ̆[ᴎ٣‌]=[own,enemy,{ոι５:99,id:0,ᅟс̜:1,x:1131,y:960}];
+  ᴌрމ[ᴌᄉ٢][ᴎ٣‌]={...active,ⲥᄅߓ:[0,1],border:2};
+  І̄︆.ⲅ̜ࡈ.id=7;ρᚃ︋();return globalThis.__standaloneAimView;
+ }finally{ᴌрމ.ԁᚄ̆[ᴎ٣‌]=actors;ᴌрމ[ᴌᄉ٢][ᴎ٣‌]=active;Object.assign(І̄︆.ⲅ̜ࡈ,savedOwn);}
+};
+`;
+const client=base.replace(marker,marker+probe).replace('function ρᚃ︋()',cameraProbe+'function ρᚃ︋()');
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium';assert.ok(['chromium','firefox'].includes(name));
  const browser=await (name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
@@ -39,6 +52,9 @@ const client=base.replace(marker,marker+probe);
   for(const c of report.cases){assert.equal(c.changedWithoutFix,true);assert.equal(c.scopedEqualsNativeClear,true);assert.equal(c.flagRestored,true);}
   report.physics=await page.evaluate(()=>__physicsContractProbe());assert.ok(report.physics.weapon>=0);assert.equal(report.physics.speed,1400);assert.equal(report.physics.range,900);
   for(const key of['angleError','heldError','releaseError'])assert.ok(report.physics[key]<1e-10,key);
+  report.camera=await page.evaluate(()=>__cameraContractProbe());
+  assert.deepEqual(report.camera.players,[{id:9,entityId:0,generation:2,x:1130,y:960}]);
+  assert.equal(report.camera.ownId,7);assert.equal(report.camera.ownX,1000);assert.equal(report.camera.speed,1400);assert.equal(report.camera.range,900);
   report.status='passed';
  }catch(e){report.failure=e.message.slice(0,1000);process.exitCode=1;}
  finally{fs.writeFileSync(path.join(root,'dist/session-candidate/signature-verification-'+name+'.json'),JSON.stringify(report,null,2));if(name==='chromium')fs.writeFileSync(path.join(root,'dist/session-candidate/signature-verification.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));await browser.close()}

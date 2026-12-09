@@ -1,12 +1,14 @@
 {
   "name": "independent-intercept-aim-restored",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
-  "description": "Restored standalone Rust/Wasm visual tracker with an embedded Resource Override client",
-  "engines": {"node": ">=24"},
+  "description": "Standalone player identity lock and Rust/Wasm interception with an embedded Resource Override client",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "node build.cjs && node build-override.cjs && node build-session-candidate.cjs",
-    "test": "node override.test.cjs && node browser.test.cjs && node signature-browser.test.cjs"
+    "test": "node override.test.cjs && node browser.test.cjs && node player-lock-browser.test.cjs && node signature-browser.test.cjs"
   },
   "devDependencies": {
     "acorn": "8.15.0",

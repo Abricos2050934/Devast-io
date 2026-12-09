@@ -1,0 +1,54 @@
+{
+  "browser": "firefox",
+  "browserVersion": "153.0",
+  "mode": "actual native signature and angle functions; isolated browser fixture; no live server",
+  "status": "passed",
+  "cases": [
+    {
+      "changedWithoutFix": true,
+      "scopedEqualsNativeClear": true,
+      "flagRestored": true
+    },
+    {
+      "changedWithoutFix": true,
+      "scopedEqualsNativeClear": true,
+      "flagRestored": true
+    },
+    {
+      "changedWithoutFix": true,
+      "scopedEqualsNativeClear": true,
+      "flagRestored": true
+    }
+  ],
+  "physics": {
+    "weapon": 10,
+    "speed": 1400,
+    "range": 900,
+    "angleError": 0,
+    "heldError": 0,
+    "releaseError": 0
+  },
+  "camera": {
+    "at": 17006,
+    "ownId": 7,
+    "ownX": 1000,
+    "ownY": 1000,
+    "weapon": 10,
+    "cameraX": -360,
+    "cameraY": -640,
+    "scale": 1,
+    "viewWidth": 1280,
+    "viewHeight": 720,
+    "speed": 1400,
+    "range": 900,
+    "players": [
+      {
+        "id": 9,
+        "entityId": 0,
+        "generation": 2,
+        "x": 1130,
+        "y": 960
+      }
+    ]
+  }
+}

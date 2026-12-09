@@ -1,0 +1,1136 @@
+{
+  "file": "/workspace/Devast-io/standalone-aim/dist/session-candidate/Devast-io-Aim-Session-Candidate.json",
+  "file_sha256": "f3794e83edf6478abcf908c971c6df883169b257d248584a574ea1bacc1c9d10",
+  "status": "failed",
+  "transport": "actual Resource Override UI import and webRequest redirects; no Playwright response replacement",
+  "errors": [
+    "invalid callback function"
+  ],
+  "failedRequests": [
+    {
+      "url": "https://atlanta2.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://losangeles2.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://osaka3.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://frankfurt5.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://hb.vntsm.com/v4/live/srv/g.txt",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://sydney1.devast.io/",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://analytics.google.com/g/collect",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://gum.criteo.com/sid/json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://prebid.a-mo.net/isyn",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://visitor.omnitagjs.com/visitor/isync",
+      "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "https://ib.adnxs.com/getuid",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://ups.analytics.yahoo.com/ups/58932/cms",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://pbs.yahoo.com/setuid",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://ups.analytics.yahoo.com/ups/58935/cms",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://ups.analytics.yahoo.com/ups/58932/cms",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://p.rfihub.com/cm",
+      "error": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+      "url": "https://sync-tm.everesttech.net/upi/pid/URnmbSKM",
+      "error": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+      "url": "https://creativecdn.com/cm-notify",
+      "error": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+      "url": "https://onetag-sys.com/usync/",
+      "error": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+      "url": "https://csync.loopme.me/",
+      "error": "net::ERR_SOCKET_NOT_CONNECTED"
+    },
+    {
+      "url": "https://pbs.yahoo.com/setuid",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    },
+    {
+      "url": "https://secure.adnxs.com/getuid",
+      "error": "net::ERR_BLOCKED_BY_ORB"
+    }
+  ],
+  "httpErrors": [
+    {
+      "url": "https://match.prod.bidr.io/cookie-sync/gum",
+      "status": 400
+    }
+  ],
+  "sockets": [
+    {
+      "host": "127.0.0.1",
+      "createdAt": 1796820514074,
+      "incoming": 0,
+      "outgoing": 0,
+      "incomingBytes": 0,
+      "outgoingBytes": 0,
+      "closed": true,
+      "error": true,
+      "closedAt": 1796820514807
+    },
+    {
+      "host": "losangeles3.devast.io",
+      "createdAt": 1796820517927,
+      "incoming": 81,
+      "outgoing": 17,
+      "incomingBytes": 3047,
+      "outgoingBytes": 184,
+      "closed": false,
+      "handshakeStatus": 101,
+      "openedAt": 1796820518932
+    }
+  ],
+  "samples": [
+    {
+      "elapsedSeconds": 1.017,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 10,
+      "outgoing": 3,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 2.049,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 10,
+      "outgoing": 3,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 3.1,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 10,
+      "outgoing": 3,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 4.183,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 12,
+      "outgoing": 3,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 5.304,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 13,
+      "outgoing": 3,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 6.942,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 22,
+      "outgoing": 5,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 8.04,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 22,
+      "outgoing": 5,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 9.066,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 23,
+      "outgoing": 5,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 10.089,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 24,
+      "outgoing": 5,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 11.149,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 24,
+      "outgoing": 5,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 12.192,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 24,
+      "outgoing": 5,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 13.208,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 25,
+      "outgoing": 5,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 14.254,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 26,
+      "outgoing": 5,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 15.271,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 26,
+      "outgoing": 5,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 16.321,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 27,
+      "outgoing": 5,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 17.896,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 28,
+      "outgoing": 7,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 18.928,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 29,
+      "outgoing": 7,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 19.943,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 30,
+      "outgoing": 7,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 20.971,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 30,
+      "outgoing": 7,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 21.992,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 31,
+      "outgoing": 7,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 23.015,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 31,
+      "outgoing": 7,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 24.041,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 31,
+      "outgoing": 7,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 25.077,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 32,
+      "outgoing": 7,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 26.116,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 32,
+      "outgoing": 7,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 27.153,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 32,
+      "outgoing": 7,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 28.729,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 39,
+      "outgoing": 9,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 29.756,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 39,
+      "outgoing": 9,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 30.828,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 41,
+      "outgoing": 9,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 31.859,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 41,
+      "outgoing": 9,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 32.875,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 41,
+      "outgoing": 9,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 33.889,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 42,
+      "outgoing": 9,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 34.938,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 42,
+      "outgoing": 9,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 35.958,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 42,
+      "outgoing": 9,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 37.024,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 43,
+      "outgoing": 9,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 38.072,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 43,
+      "outgoing": 9,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 39.806,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 51,
+      "outgoing": 11,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 40.823,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 51,
+      "outgoing": 11,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 41.856,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 51,
+      "outgoing": 11,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 42.887,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 52,
+      "outgoing": 11,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 43.92,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 52,
+      "outgoing": 11,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 44.937,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 52,
+      "outgoing": 11,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 45.978,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 53,
+      "outgoing": 11,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 47.023,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 53,
+      "outgoing": 11,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 48.181,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 54,
+      "outgoing": 11,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 49.223,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 55,
+      "outgoing": 11,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 50.754,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 64,
+      "outgoing": 13,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 51.786,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 66,
+      "outgoing": 13,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 52.809,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 66,
+      "outgoing": 13,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 53.82,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 66,
+      "outgoing": 13,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 54.839,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 67,
+      "outgoing": 13,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 55.876,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 67,
+      "outgoing": 13,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 56.886,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 67,
+      "outgoing": 13,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 57.897,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 68,
+      "outgoing": 13,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 58.904,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 68,
+      "outgoing": 13,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 59.926,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 68,
+      "outgoing": 13,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 61.467,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 73,
+      "outgoing": 15,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 62.476,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 73,
+      "outgoing": 15,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 63.486,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 74,
+      "outgoing": 15,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 64.513,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 74,
+      "outgoing": 15,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 65.522,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 74,
+      "outgoing": 15,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 66.541,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 75,
+      "outgoing": 15,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 67.554,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 75,
+      "outgoing": 15,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 68.571,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 75,
+      "outgoing": 15,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 69.587,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 76,
+      "outgoing": 15,
+      "visiblePlayers": 0
+    },
+    {
+      "elapsedSeconds": 70.602,
+      "ownId": 7,
+      "aim": {
+        "enabled": true,
+        "status": "waiting-target",
+        "error": null,
+        "target": null
+      },
+      "socketClosed": false,
+      "incoming": 76,
+      "outgoing": 15,
+      "visiblePlayers": 0
+    }
+  ],
+  "browser": "138.0.7204.183",
+  "extension": {
+    "id": "mjkbomfgklhlagbhogboagfhnooolfij",
+    "version": "1.3.2"
+  },
+  "phase": "failed",
+  "errorDetails": [
+    {
+      "message": "invalid callback function",
+      "stack": "Uncaught Error: invalid callback function\n    at value (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at e (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at n (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at n (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)\n    at <anonymous> (https://cmp.inmobi.com/tcfv2/cmp2.js)"
+    }
+  ],
+  "homepageHttp": 200,
+  "pendingAssets": 0,
+  "joined": true,
+  "initialOwnId": 7,
+  "joinedAt": 1796820519312,
+  "cookieChoice": "rejected optional cookies",
+  "inputSurface": [
+    {
+      "x": 850,
+      "y": 400,
+      "tag": "CANVAS",
+      "id": "can"
+    },
+    {
+      "x": 650,
+      "y": 450,
+      "tag": "CANVAS",
+      "id": "can"
+    },
+    {
+      "x": 450,
+      "y": 350,
+      "tag": "CANVAS",
+      "id": "can"
+    },
+    {
+      "x": 640,
+      "y": 400,
+      "tag": "CANVAS",
+      "id": "can"
+    }
+  ],
+  "toggledOn": {
+    "enabled": true,
+    "status": "waiting-target",
+    "error": null
+  },
+  "observedSeconds": 71.117,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "toggledOff": true,
+  "trace": [
+    {
+      "url": "/js/rQB3c3ka82zrO6gW2.js",
+      "redirectLength": 878
+    },
+    {
+      "url": "/js/standalone-aim-c74310c201cce6fe.part0.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-c74310c201cce6fe.part1.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-c74310c201cce6fe.part2.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-c74310c201cce6fe.part3.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-c74310c201cce6fe.part4.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-c74310c201cce6fe.part5.js",
+      "redirectLength": 866778
+    },
+    {
+      "url": "/js/standalone-aim-c74310c201cce6fe.part6.js",
+      "redirectLength": 90398
+    }
+  ],
+  "failure": "Browser errors or failed Space release",
+  "lastState": {
+    "aimPresent": true,
+    "aimStatus": "idle",
+    "servers": 17
+  },
+  "testComplete": true,
+  "finishedAt": "2026-12-09T12:49:55.785Z"
+}

@@ -11,7 +11,7 @@ const root=__dirname;
    await page.evaluate(()=>{
     const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
     const state={active:false,moving:false,ownX:1000,ownY:1000,targetX:1130,targetY:960,last:performance.now(),angle:null,moves:0};globalThis.fixture=state;
-    globalThis.__standaloneAimRead=()=>state.active?{at:performance.now(),ownId:7,ownX:state.ownX,ownY:state.ownY,cameraX:320-state.ownX,cameraY:200-state.ownY,scale:1,viewWidth:640,viewHeight:400,inputOriginX:321,inputOriginY:200,inputRatioX:1,inputRatioY:1,speed:1400,range:900,weapon:10}:null;
+    globalThis.__standaloneAimRead=()=>state.active?{at:performance.now(),ownId:7,ownX:state.ownX,ownY:state.ownY,cameraX:320-state.ownX,cameraY:200-state.ownY,scale:1,viewWidth:640,viewHeight:400,inputOriginX:321,inputOriginY:200,inputRatioX:1,inputRatioY:1,speed:1400,range:900,weapon:10,players:[{id:9,entityId:0,generation:1,x:state.targetX,y:state.targetY}]}:null;
     globalThis.__standaloneAimSetVector=()=>{};
     globalThis.__standaloneAimSyncAngle=(x,y)=>{state.angle=Math.atan2(y,x);return state.angle};canvas.addEventListener('mousemove',()=>state.moves++);
     function draw(){

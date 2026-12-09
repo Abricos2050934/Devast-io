@@ -1,6 +1,6 @@
 {
-  "version": "0.6.0-restored",
-  "created_at": "2026-12-09T04:56:05.782Z",
+  "version": "0.7.0-player-lock",
+  "created_at": "2026-12-09T12:55:34.135Z",
   "restoration": "Functional reconstruction; prior source/binary byte identity is not claimed.",
   "source_files": [
     {
@@ -25,18 +25,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 10185,
-      "sha256": "66566b5327cc93c7690a27309248e27885b15b5fc8f3ac122aebee76c48a1ef2"
+      "bytes": 12696,
+      "sha256": "2184ee99a00a89c6f543507912f8a8dee5c11a375229fab0b6cf5459355838d0"
     },
     {
       "path": "browser.test.cjs",
-      "bytes": 5509,
-      "sha256": "710fd5beb7f81d1cdf5dc59042e3a16a4a0ce0d9cf4a6b6c549ec05bc24665c2"
+      "bytes": 5582,
+      "sha256": "63de77b1d95a6a066f75254e400e4e7c69aaa24bab6b531392a3a7c49897bdac"
     },
     {
       "path": "build-override.cjs",
-      "bytes": 4071,
-      "sha256": "86495fd7c3d2b9ab49133be9889b369a505c80558be9ebbcafc40ff85b0ce9e9"
+      "bytes": 4074,
+      "sha256": "9707b8b663cc958736999dafcfbb667fee1db73a5944e4257c3a4840cc8527e1"
     },
     {
       "path": "build-session-candidate.cjs",
@@ -55,8 +55,8 @@
     },
     {
       "path": "controller.js",
-      "bytes": 10927,
-      "sha256": "a021d8ed78a67fb2e5c5fc494e47e16565614e7199722766b12c1cc78f1d6c40"
+      "bytes": 11321,
+      "sha256": "08057c9e3da375466a6e301759fc94d1d48c053bbe01b2a570f48fd3a73599e9"
     },
     {
       "path": "diagnose-entry.cjs",
@@ -75,8 +75,8 @@
     },
     {
       "path": "game/physics-contract.json",
-      "bytes": 647,
-      "sha256": "a5dc1dd9aadac25455523b571f1eb9b49a0c5fc4917b7985cc78a6cdb1b72032"
+      "bytes": 953,
+      "sha256": "f6f90d799cb7ddde9d06982568e7b4650aa0c72a2d8a8196cc32f642cde186f2"
     },
     {
       "path": "game/source.json",
@@ -85,8 +85,8 @@
     },
     {
       "path": "native-camera-hook.js",
-      "bytes": 562,
-      "sha256": "b74e9d867088c2ebf7e0eadd25d2beb5eab37f5c6b652c198352dfd82a9f5b08"
+      "bytes": 1109,
+      "sha256": "62edab3fc7eba31b3ea550022ab0add888b42504cac1e5c1f3bc44abfd25d62f"
     },
     {
       "path": "native-input-hook.js",
@@ -116,17 +116,17 @@
     {
       "path": "package-lock.json",
       "bytes": 1226,
-      "sha256": "40488b28d5a9e8e175aa094c0aaa70d1b1fe8aa3ced2329a4c0c47412d26bcc7"
+      "sha256": "1bf128c1d44a3c16deca30c2ad2355633f654d61fc18ecb9897230793d20a354"
     },
     {
       "path": "package.cjs",
-      "bytes": 4680,
-      "sha256": "51f98d50794554a39bbd2757545b54163f6f451e318c19722aa64b569cdb0530"
+      "bytes": 5271,
+      "sha256": "c927b9c794fb97c22842183c9d5441362d1942740c08ef50aea37bedb988261c"
     },
     {
       "path": "package.json",
-      "bytes": 524,
-      "sha256": "fe5e6f7ce777a3ad119d9a358d244230bad34a9663d42288db61a86ca8cf9b29"
+      "bytes": 583,
+      "sha256": "559cd4f7f32680e493ffe9c9a2578a44eced398055c5ec134fb3f58589ea0b62"
     },
     {
       "path": "parser.cjs",
@@ -134,9 +134,14 @@
       "sha256": "69554ed3dbdd3cf41465602fbaadede9f8a0ca316f0401468d016505577dc6b2"
     },
     {
+      "path": "player-lock-browser.test.cjs",
+      "bytes": 7767,
+      "sha256": "ed834abd3fd7908fb8839d9abf70f17ec2ac33a5a3cada3a092e75915b53a88d"
+    },
+    {
       "path": "real-extension-test.cjs",
-      "bytes": 11584,
-      "sha256": "93842f78d3ae947ef21470d46a75891d35baabb19f16458dcd37b993a96e1b14"
+      "bytes": 13550,
+      "sha256": "932ff8caf2a17d9fb19ca65262d08ff391f96e7c942d06bb1b4a83c11d2d3ab0"
     },
     {
       "path": "session-signatures.cjs",
@@ -145,8 +150,8 @@
     },
     {
       "path": "signature-browser.test.cjs",
-      "bytes": 4589,
-      "sha256": "99b5b5c12a8f0ffc4d284cdee28ff72b344d63819508a4a57b187a5bb51312db"
+      "bytes": 5678,
+      "sha256": "1a55e7c610f6e17e5989f69d4fec6c693325b9f99aa6d895461bbcee0d9cfeb8"
     },
     {
       "path": "src/ballistics.rs",
@@ -155,8 +160,8 @@
     },
     {
       "path": "src/lib.rs",
-      "bytes": 5824,
-      "sha256": "b84af5455431e1d424ca0fe667297e956a680a96adf4881df53b6fe5c857be11"
+      "bytes": 2852,
+      "sha256": "9a3db0bd7123d17f2283f2c3eb5a80c35d3b87fff1b67f6083a76dc812780bd8"
     },
     {
       "path": "vendor/pako/LICENSE",
@@ -189,18 +194,19 @@
       "sha256": "b709cc4f945b3c6e50b94451930c6299adb15909742205b40ae9f85789d0ce1d"
     }
   ],
-  "distribution_sha256": "b83ee7b4cd840a18971017b311f13e4ff9aec9b4c72fbc80b3556d4e45351540",
-  "client_sha256": "f60a999c1e52a5250d5852882f5c66c130fd3b38ca8e31e784c9472dc1009655",
+  "distribution_sha256": "f3794e83edf6478abcf908c971c6df883169b257d248584a574ea1bacc1c9d10",
+  "client_sha256": "c74310c201cce6fecd25c863d8afac55b9308a1402d2419bdff7c02ec681f53e",
   "legacy_json_aliases": [
+    "Devast-io-Aim-Player-Lock.json",
     "Devast-io-Aim-Chunked-Load.json",
     "Devast-io-Aim-Entry-Safe-Intercept.json",
     "Devast-io-Visual-Aim-Space.json",
     "Devast-io-Visual-Aim-Space-Lines.json"
   ],
   "live": {
-    "report": "dist/real-extension/1796791784956/report.json",
-    "seconds": 70.691,
-    "server": "losangeles1.devast.io",
+    "report": "dist/real-extension/1796820787113/report.json",
+    "seconds": 70.275,
+    "server": "losangeles3.devast.io",
     "same_socket": true,
     "same_own_id": true,
     "exact_json_verified": true

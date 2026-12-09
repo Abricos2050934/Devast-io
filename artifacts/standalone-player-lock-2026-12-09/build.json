@@ -1,0 +1,74 @@
+{
+  "version": "0.7.0-player-lock",
+  "status": "candidate; live survival not yet verified",
+  "original_sha256": "389f3f8e2d5a0c0e663501b47e4b556c19ab82a1a01621d6dfe8dd9722dbbd87",
+  "client_sha256": "c74310c201cce6fecd25c863d8afac55b9308a1402d2419bdff7c02ec681f53e",
+  "file_sha256": "f3794e83edf6478abcf908c971c6df883169b257d248584a574ea1bacc1c9d10",
+  "client_bytes": 7350635,
+  "original_recovered_byte_identical": true,
+  "native_patches": [
+    {
+      "id": "input-direction",
+      "original_offset": 1271917,
+      "inserted_chars": 406,
+      "sha256": "a2ed143f6aa1b9d193a9258a19f22f694209da1074e572ae3b9b7c61a74a1ad9"
+    },
+    {
+      "id": "signature-before-ϲ४̈",
+      "original_offset": 1553862,
+      "inserted_chars": 45,
+      "sha256": "3315d5769ef7654d0d3840695125e2a6625361f40b1144b3ea58d2dfa252e8e8"
+    },
+    {
+      "id": "signature-after-ϲ४̈",
+      "original_offset": 1553870,
+      "inserted_chars": 45,
+      "sha256": "d3a15b273f721f40175c6e2c89919dc68aa09cbabc3f1da4fdd6b58244b0592b"
+    },
+    {
+      "id": "signature-before-с̜१",
+      "original_offset": 1553998,
+      "inserted_chars": 45,
+      "sha256": "3315d5769ef7654d0d3840695125e2a6625361f40b1144b3ea58d2dfa252e8e8"
+    },
+    {
+      "id": "signature-after-с̜१",
+      "original_offset": 1554006,
+      "inserted_chars": 45,
+      "sha256": "d3a15b273f721f40175c6e2c89919dc68aa09cbabc3f1da4fdd6b58244b0592b"
+    },
+    {
+      "id": "signature-before-ο︆ρ",
+      "original_offset": 1554067,
+      "inserted_chars": 45,
+      "sha256": "3315d5769ef7654d0d3840695125e2a6625361f40b1144b3ea58d2dfa252e8e8"
+    },
+    {
+      "id": "signature-after-ο︆ρ",
+      "original_offset": 1554075,
+      "inserted_chars": 45,
+      "sha256": "d3a15b273f721f40175c6e2c89919dc68aa09cbabc3f1da4fdd6b58244b0592b"
+    },
+    {
+      "id": "camera-snapshot",
+      "original_offset": 4091975,
+      "inserted_chars": 991,
+      "sha256": "15cd2958f06d142b622800a3032da4bd2488cc2ab8cfe40c662db5c4b8a82837"
+    },
+    {
+      "id": "native-snapshot",
+      "original_offset": 6250205,
+      "inserted_chars": 881,
+      "sha256": "95a2137ad4641022aad74a7177bf20c1b856e337eeb2871b71a489af9746e097"
+    }
+  ],
+  "wasm_sha256": "981418b046ecf4137361f38dc05bbb4477f187a11c03c10066ee94e94acb600f",
+  "signature_compatibility": true,
+  "packing": {
+    "parts": 7,
+    "max_redirect_bytes": 866796,
+    "inflater": "pako 1.0.11",
+    "inflater_sha256": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04"
+  },
+  "restoration": "Controller, host hooks and builders reconstructed from conversation. Rust kernel reimplemented from documented design; old kernel bytes unavailable."
+}

@@ -9,7 +9,18 @@
   "profiles": "ρ︃︍[ᴎ٣‌].ﾠࡂс",
   "projectile_speed": "profile.і༩ܖ * 1000",
   "projectile_range": "profile.path",
-  "reviewed_AK47": {"weapon": 10, "speed": 1400, "range": 900},
+  "reviewed_AK47": {
+    "weapon": 10,
+    "speed": 1400,
+    "range": 900
+  },
   "delay_seconds": 0.08,
-  "limits": "The fixed delay is not measured RTT. Muzzle offsets, spread and server corrections are not established."
+  "limits": "The fixed delay is not measured RTT. Muzzle offsets, spread and server corrections are not established.",
+  "active_players": "ᴌрމ.ԁᚄ̆[ᴎ٣‌] indexed by ᴌрމ.border[ᴎ٣‌].ⲥᄅߓ[0..border)",
+  "player_identity": {
+    "id": "actor.ոι５",
+    "entityId": "actor.id",
+    "generation": "actor.ᅟс̜"
+  },
+  "melee": "Direct facing without a fabricated projectile profile"
 }
