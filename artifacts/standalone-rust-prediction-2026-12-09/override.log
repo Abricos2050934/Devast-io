@@ -1,0 +1,18 @@
+✔ resource-override: real upstream importer accepts the complete package (35.32015ms)
+✔ resource-override: bounded redirects reconstruct exact full JS with embedded prediction source (2490.916486ms)
+✔ resource-override: every byte of native game can be recovered after removing insertions (1219.230692ms)
+✔ session-candidate: real upstream importer accepts the complete package (121.583219ms)
+✔ session-candidate: bounded redirects reconstruct exact full JS with embedded prediction source (8480.453643ms)
+✔ session-candidate: every byte of native game can be recovered after removing insertions (1599.81024ms)
+✔ native read adapter is session-bound, fresh and does not invent weapon physics (88.279686ms)
+✔ native observation tap copies server coordinates and preserves the original call once (28198.769265ms)
+✔ native numeric feed is bounded, cursor-independent and reset on handshake (20.824305ms)
+✔ an observer exception is recorded without interrupting native decoding (7.828423ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42421.451744

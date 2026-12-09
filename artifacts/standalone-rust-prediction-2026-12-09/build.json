@@ -1,0 +1,116 @@
+{
+  "version": "0.9.0-rust-prediction-source",
+  "status": "candidate; live survival not yet verified",
+  "original_sha256": "389f3f8e2d5a0c0e663501b47e4b556c19ab82a1a01621d6dfe8dd9722dbbd87",
+  "client_sha256": "2426740e2e2352e62f7ce1b5c7ebd5d16bb1c4c00470f8ea5af81e1297b90fcd",
+  "file_sha256": "401aed0df08da085411b0dd5dcf97be5843bc78de76aae20ec2461a3479ffc59",
+  "client_bytes": 7348648,
+  "original_recovered_byte_identical": true,
+  "native_patches": [
+    {
+      "id": "input-direction",
+      "original_offset": 1271917,
+      "inserted_chars": 406,
+      "sha256": "a2ed143f6aa1b9d193a9258a19f22f694209da1074e572ae3b9b7c61a74a1ad9"
+    },
+    {
+      "id": "packet-traffic",
+      "original_offset": 1304809,
+      "inserted_chars": 40,
+      "sha256": "8b1c1178a204df9019cade83788d97ef14748f3e74568a64fc541248f8a2c992"
+    },
+    {
+      "id": "packet-removal-open",
+      "original_offset": 1305213,
+      "inserted_chars": 1,
+      "sha256": "32ebb1abcc1c601ceb9c4e3c4faba0caa5b85bb98c4f1e6612c40faa528a91c9"
+    },
+    {
+      "id": "packet-removal-tap",
+      "original_offset": 1305243,
+      "inserted_chars": 68,
+      "sha256": "5344278574bb9b060084643c0ffbb86374a38e1b525ec96dc27a93ee583fff9c"
+    },
+    {
+      "id": "packet-observation-open",
+      "original_offset": 1305288,
+      "inserted_chars": 1,
+      "sha256": "32ebb1abcc1c601ceb9c4e3c4faba0caa5b85bb98c4f1e6612c40faa528a91c9"
+    },
+    {
+      "id": "packet-observation-tap",
+      "original_offset": 1305394,
+      "inserted_chars": 93,
+      "sha256": "44d1aeca6c1d9b5e8f35f26972e67d6fabd1de93b134d5e2f3c4f32f383b9f46"
+    },
+    {
+      "id": "session-observation-open",
+      "original_offset": 1305994,
+      "inserted_chars": 1,
+      "sha256": "32ebb1abcc1c601ceb9c4e3c4faba0caa5b85bb98c4f1e6612c40faa528a91c9"
+    },
+    {
+      "id": "session-observation-tap",
+      "original_offset": 1306019,
+      "inserted_chars": 41,
+      "sha256": "afdb160e8de38ee9ec4d3181f681720871cfe8d66b63eb3ad70ae7422d77a392"
+    },
+    {
+      "id": "signature-before-ϲ४̈",
+      "original_offset": 1553862,
+      "inserted_chars": 45,
+      "sha256": "3315d5769ef7654d0d3840695125e2a6625361f40b1144b3ea58d2dfa252e8e8"
+    },
+    {
+      "id": "signature-after-ϲ४̈",
+      "original_offset": 1553870,
+      "inserted_chars": 45,
+      "sha256": "d3a15b273f721f40175c6e2c89919dc68aa09cbabc3f1da4fdd6b58244b0592b"
+    },
+    {
+      "id": "signature-before-с̜१",
+      "original_offset": 1553998,
+      "inserted_chars": 45,
+      "sha256": "3315d5769ef7654d0d3840695125e2a6625361f40b1144b3ea58d2dfa252e8e8"
+    },
+    {
+      "id": "signature-after-с̜१",
+      "original_offset": 1554006,
+      "inserted_chars": 45,
+      "sha256": "d3a15b273f721f40175c6e2c89919dc68aa09cbabc3f1da4fdd6b58244b0592b"
+    },
+    {
+      "id": "signature-before-ο︆ρ",
+      "original_offset": 1554067,
+      "inserted_chars": 45,
+      "sha256": "3315d5769ef7654d0d3840695125e2a6625361f40b1144b3ea58d2dfa252e8e8"
+    },
+    {
+      "id": "signature-after-ο︆ρ",
+      "original_offset": 1554075,
+      "inserted_chars": 45,
+      "sha256": "d3a15b273f721f40175c6e2c89919dc68aa09cbabc3f1da4fdd6b58244b0592b"
+    },
+    {
+      "id": "camera-snapshot",
+      "original_offset": 4091975,
+      "inserted_chars": 991,
+      "sha256": "15cd2958f06d142b622800a3032da4bd2488cc2ab8cfe40c662db5c4b8a82837"
+    },
+    {
+      "id": "native-snapshot",
+      "original_offset": 6250205,
+      "inserted_chars": 2793,
+      "sha256": "1ab3cf1b542492fd8b9c530f708565a0ba60d5bd7fd22393ed50cd6632570115"
+    }
+  ],
+  "prediction_core_sha256": "88f8923e4f059001d636abaf89053c9a2e044ec00e0e648e9db8bcc99a178b94",
+  "signature_compatibility": true,
+  "packing": {
+    "parts": 7,
+    "max_redirect_bytes": 866796,
+    "inflater": "pako 1.0.11",
+    "inflater_sha256": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04"
+  },
+  "restoration": "Pinned native game with recoverable insertions. Prediction source intentionally shared with the Rust build; input and observations are standalone."
+}

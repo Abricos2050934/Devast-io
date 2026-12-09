@@ -1,0 +1,6 @@
+{"phase":"imported"}
+{"phase":"menu-ready"}
+{"phase":"play-clicked"}
+{"phase":"socket-closed","host":"127.0.0.1"}
+{"phase":"failed","failure":"Native canvas is covered by another element"}
+{"out":"/workspace/Devast-io-standalone-prediction/standalone-aim/dist/real-extension/1796842071980","status":"failed","failure":"Native canvas is covered by another element"}

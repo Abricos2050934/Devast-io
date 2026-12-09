@@ -1,0 +1,1 @@
+{"backend":"Rust prediction source","prediction_core_sha256":"88f8923e4f059001d636abaf89053c9a2e044ec00e0e648e9db8bcc99a178b94","settings":{"predictionAutoSpeed":true,"predictionLatencyMs":0,"bulletSpeedCoefficient":1.5,"VideoAimEnabled":false,"videoPingMs":90,"videoPingSteps":125,"videoAimSteps":2,"videoDelayMs":1,"videoDelaySendMs":20}}

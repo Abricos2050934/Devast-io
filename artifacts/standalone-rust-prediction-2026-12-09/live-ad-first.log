@@ -1,0 +1,5 @@
+{"phase":"imported"}
+{"phase":"menu-ready"}
+{"phase":"play-clicked"}
+{"phase":"failed","failure":"page.waitForFunction: Timeout 60000ms exceeded."}
+{"out":"/workspace/Devast-io-standalone-prediction/standalone-aim/dist/real-extension/1796842279394","status":"failed","failure":"page.waitForFunction: Timeout 60000ms exceeded."}

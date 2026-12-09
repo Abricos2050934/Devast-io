@@ -1,0 +1,69 @@
+{
+  "status": "failed",
+  "browser": "firefox",
+  "browserVersion": "153.0",
+  "mode": "real shared predictor and canvas; synthetic world/camera; no live game server",
+  "cases": [],
+  "observed": {
+    "enabled": true,
+    "status": "tracking",
+    "error": null,
+    "shot": {
+      "target": {
+        "id": 9,
+        "entityId": 0,
+        "generation": 1
+      },
+      "mode": "projectile",
+      "origin": {
+        "x": 320,
+        "y": 200
+      },
+      "launch": {
+        "x": 320,
+        "y": 200
+      },
+      "impact": {
+        "x": 347.40000000000055,
+        "y": 160
+      },
+      "input": {
+        "x": 348.40000000000055,
+        "y": 160
+      },
+      "launchWorld": {
+        "x": 1102.5999999999995,
+        "y": 1000
+      },
+      "impactWorld": {
+        "x": 1130,
+        "y": 960
+      },
+      "nativeAngle": -0.9702085753692935,
+      "flightSeconds": 0.03463188338711585,
+      "weapon": 10,
+      "speed": 1400,
+      "at": 2965.36,
+      "prediction": {
+        "model": "linear",
+        "vx": 0,
+        "vy": 0,
+        "delaySeconds": 0,
+        "snapshotAgeSeconds": 0,
+        "source": "render-fallback",
+        "speedSource": "native-weapon"
+      }
+    },
+    "ownX": 1102.5999999999995,
+    "moves": 43,
+    "overlays": [
+      {
+        "width": 640,
+        "height": 400,
+        "bg": "rgba(0, 0, 0, 0)",
+        "pointer": "none"
+      }
+    ]
+  },
+  "failure": "all guide colors are actually drawn"
+}

@@ -1,0 +1,9 @@
+{"phase":"imported"}
+{"phase":"menu-ready"}
+{"phase":"play-clicked"}
+{"phase":"socket-closed","host":"127.0.0.1"}
+{"phase":"joined","host":"losangeles2.devast.io","ownId":7}
+{"phase":"observing","elapsedSeconds":1.197,"ownId":7,"aim":{"enabled":true,"status":"waiting-target","error":null,"target":null},"socketClosed":false,"incoming":32,"outgoing":3,"visiblePlayers":0,"nativeFeed":{"sequence":3,"epoch":1,"own":{"sequence":3,"at":109578.60000000149,"type":0,"id":7,"generation":26,"entityId":0,"x":1650,"y":550,"state":5889,"weapon":0,"active":true},"observerError":null}}
+{"phase":"observing","elapsedSeconds":12.662,"ownId":7,"aim":{"enabled":true,"status":"waiting-target","error":null,"target":null},"socketClosed":false,"incoming":89,"outgoing":5,"visiblePlayers":0,"nativeFeed":{"sequence":8,"epoch":1,"own":{"sequence":8,"at":117208.20000000298,"type":0,"id":7,"generation":26,"entityId":0,"x":1774,"y":550,"state":5889,"weapon":0,"active":true},"observerError":null}}
+{"phase":"failed","failure":"Aim switched off during live observation"}
+{"out":"/workspace/Devast-io-standalone-prediction/standalone-aim/dist/real-extension/1796843085487","status":"failed","failure":"Aim switched off during live observation"}
