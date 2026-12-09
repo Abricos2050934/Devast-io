@@ -9,8 +9,8 @@
   "source_candidates": [
     "https://devast.io/js/rQB3c3ka82zrO6gW2.js"
   ],
-  "activated_at": "2026-12-09T14:30:31.498219+00:00",
-  "previous_release": null,
+  "activated_at": "2026-12-09T14:57:06.030220+00:00",
+  "previous_release": "85012eefc7a9b9c059415156da9ecfa5ccb7e3b4ca3eaf1778f900d6fdf526d3",
   "validation": "passed",
   "live_server": "not_tested",
   "publication": "github",
