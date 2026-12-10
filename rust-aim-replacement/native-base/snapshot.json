@@ -1,0 +1,22 @@
+{
+  "source": {
+    "page_url": "https://devast.io/",
+    "script_url": "https://devast.io/js/rQB3c3ka82zrO6gW2.js",
+    "raw_sha256": "389f3f8e2d5a0c0e663501b47e4b556c19ab82a1a01621d6dfe8dd9722dbbd87"
+  },
+  "native_sha256": "1b87457d1abcd51c4e0a2c1c45ce2532a0a1722f1657f7aaccbbe86adcc1aee8",
+  "removed_native_hooks": [
+    "packet-position-history",
+    "packet-removal-history",
+    "ilm-native-self-server-angle",
+    "ilm-native-angle-bookkeeping-primary",
+    "ilm-native-angle-bookkeeping-secondary",
+    "jitter-native-fire-priority",
+    "message15-native-afterRelease",
+    "message15-native-onMove",
+    "message15-handshake",
+    "message15-session-start",
+    "message15-native-aim-transport"
+  ],
+  "basis_git_commit": "ce52aa12aacd12213bf228a5211bbdc5d302e472"
+}

@@ -1,0 +1,27 @@
+✔ server rejection 8 cannot turn into automatic restoration after native close (2026.546794ms)
+✔ server rejection 16 cannot turn into automatic restoration after native close (686.027314ms)
+✔ server rejection 512 cannot turn into automatic restoration after native close (735.666178ms)
+✔ server rejection 1024 cannot turn into automatic restoration after native close (1065.593232ms)
+✔ an ordinary transport loss still permits the existing bounded restoration (700.276004ms)
+✔ stale entry deadlines never close an already active playable socket (3035.709731ms)
+✔ an entry timeout retains its close event but a replaced socket cannot contaminate the report (423.200513ms)
+✔ a replacement socket gets a new entry deadline without an intervening state change (106.397042ms)
+✔ an earlier socket closing does not prevent a stalled login from unlocking Play (186.989615ms)
+✔ disposed native preflight cannot start an old connection (103.056755ms)
+✔ nested native preflights keep ownership and reject a stale second stage (97.864139ms)
+✔ fresh recovery bounds server-list failure: missing-server (245.181781ms)
+✔ fresh recovery bounds server-list failure: throw (194.13526ms)
+✔ fresh recovery bounds server-list failure: timeout (211.033472ms)
+✔ normal join remains possible after earlier restore attempts (146.368464ms)
+✔ native network failure codes are recorded without account contents (245.980188ms)
+✔ a slow transport open gets a full application-handshake deadline (137.25654ms)
+✔ a duplicate transport open cannot keep extending the handshake deadline (196.646084ms)
+✔ an old transport open cannot postpone the current socket deadline (265.413844ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11082.835477

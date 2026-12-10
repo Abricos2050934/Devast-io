@@ -1,0 +1,17 @@
+{
+  "status": "verified",
+  "json_sha256": "4e56e407ae64c35c81f4665f01cca3fe9145ecb701983f98d439f73375d2be1f",
+  "client_sha256": "ea7d5d635ad907565baf6692995fd9cceeea71eee44816669f1339ca3db17725",
+  "wasm_sha256": "b4da6dbcf65a5a3bffe7739a268572d05a86f03a5bad21346949b7310abf734e",
+  "aim_payload_sha256": "de40bc0618d0c51902ddd38aecf2db1372f0e14586c68d5912575cb5f20f2b71",
+  "legacy_rust_core_removed": true,
+  "exact_095_aim_preserved": true,
+  "unit_and_feature_tests": 29,
+  "browsers": [
+    "chromium",
+    "firefox"
+  ],
+  "live_seconds": 70.756,
+  "runtime_errors": [],
+  "script_rules": 5
+}

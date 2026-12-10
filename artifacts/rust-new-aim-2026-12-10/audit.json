@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "client_sha256": "ea7d5d635ad907565baf6692995fd9cceeea71eee44816669f1339ca3db17725",
+  "wasm_sha256": "b4da6dbcf65a5a3bffe7739a268572d05a86f03a5bad21346949b7310abf734e",
+  "json_sha256": "4e56e407ae64c35c81f4665f01cca3fe9145ecb701983f98d439f73375d2be1f",
+  "aim_payload_sha256": "de40bc0618d0c51902ddd38aecf2db1372f0e14586c68d5912575cb5f20f2b71",
+  "exact_095_payload": true,
+  "checked_legacy_tokens": [
+    "__createMessage27Core",
+    "__createIlmAim",
+    "__createIlmAdapter",
+    "__createBallisticAim",
+    "__ilmAimDefaults",
+    "__ilmAimConstraints",
+    "__BBY",
+    "AimBotEnabled",
+    "AimbotSpearEnabled",
+    "AimbotKey",
+    "JitterEnabled",
+    "AntiAimbot",
+    "nativePacketAngle",
+    "controlsAimDirection",
+    "spearResolve"
+  ],
+  "legacy_tokens_absent_from_host_rust_wasm_native": true,
+  "legacy_rust_modules_excluded": true,
+  "legacy_native_hooks_absent": true,
+  "embedded_wasm_modules": 1,
+  "rust_functions": 182,
+  "script_rules": 5,
+  "unpacked_client_identical": true
+}

@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "file_sha256": "4e56e407ae64c35c81f4665f01cca3fe9145ecb701983f98d439f73375d2be1f",
+  "browser": "138.0.7204.183",
+  "observedSeconds": 70.756,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "exactBootstrapVerified": true,
+  "exactPartPathsVerified": true,
+  "simulatedStaleTabURL": true,
+  "toggledOff": true,
+  "errors": [],
+  "trace": [
+    {
+      "url": "/js/rQB3c3ka82zrO6gW2.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 1398
+    },
+    {
+      "url": "/__standalone_aim/ea7d5d635ad90756/part0.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 866802
+    },
+    {
+      "url": "/__standalone_aim/ea7d5d635ad90756/part1.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 866802
+    },
+    {
+      "url": "/__standalone_aim/ea7d5d635ad90756/part2.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 866802
+    },
+    {
+      "url": "/__standalone_aim/ea7d5d635ad90756/part3.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 813102
+    }
+  ],
+  "aim_enabled_during_entire_soak": true,
+  "decoded_native_feed": true,
+  "visible_opponents_seen": false,
+  "note": "Clan/target selection is verified in controlled full-client scenes; no claim of live combat accuracy."
+}
