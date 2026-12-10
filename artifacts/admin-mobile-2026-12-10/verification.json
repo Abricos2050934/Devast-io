@@ -1,0 +1,25 @@
+{
+  "status": "deployed-and-verified",
+  "url": "https://devast-script-access-abr205-20261210.honestthyme4096.chatgpt.site/",
+  "source_commit": "f3f619dfe1b4f62c9f61c9bc155ca6a7094d3ee8",
+  "deployment_id": "appgdep_6b1acd64c58481919a8afd25d4cf1d7b",
+  "tests": {
+    "server": 6,
+    "loader": 3,
+    "admin_component": 3
+  },
+  "browser": {
+    "public_login_verified": true,
+    "viewport_width": 400,
+    "document_width": 400,
+    "login_button_height": 48,
+    "authenticated_dashboard_visual": "not verified"
+  },
+  "live_http": {
+    "html_published": true,
+    "anonymous_admin_blocked": true,
+    "existing_admin_password_works": true,
+    "protected_release_preserved": true
+  },
+  "preview": "Local managed preview unavailable: EPERM binding port 3000"
+}
