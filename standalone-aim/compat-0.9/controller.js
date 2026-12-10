@@ -80,6 +80,10 @@
       overlay = document.createElement('canvas'); overlay.dataset.visualAimGuides = '';
       overlay.setAttribute('aria-hidden', 'true');
       Object.assign(overlay.style, {position:'fixed',pointerEvents:'none',background:'transparent',zIndex:'2147483647',margin:'0',padding:'0',border:'0'});
+      // Skin packs may paint every canvas black with !important. Only the
+      // guide layer must stay transparent; keep the game's black canvas intact.
+      overlay.style.setProperty('background-color','transparent','important');
+      overlay.style.setProperty('background-image','none','important');
       document.documentElement.appendChild(overlay); overlayContext = overlay.getContext('2d');
     }
     if (!overlayContext) { clearGuides(true); return; }

@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "transport": "actual Resource Override; controlled scene HTML and actor adapters",
+  "cases": [
+    {
+      "name": "before",
+      "assets": [
+        {
+          "width": 213,
+          "height": 131
+        },
+        {
+          "width": 178,
+          "height": 178
+        }
+      ],
+      "background": "rgb(0, 0, 0)",
+      "priority": "",
+      "gameBackground": "rgb(0, 0, 0)",
+      "enabled": true,
+      "target": 9,
+      "errors": []
+    },
+    {
+      "name": "after",
+      "assets": [
+        {
+          "width": 213,
+          "height": 131
+        },
+        {
+          "width": 178,
+          "height": 178
+        }
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "priority": "important",
+      "gameBackground": "rgb(0, 0, 0)",
+      "enabled": true,
+      "target": 9,
+      "localSkinApplied": true,
+      "errors": []
+    }
+  ]
+}

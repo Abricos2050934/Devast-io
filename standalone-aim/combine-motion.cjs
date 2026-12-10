@@ -55,7 +55,7 @@ function compose(config){
  const motion=applyPatches(native,patches);
  // Reversibility proves that the original aim/game hooks were not removed.
  const reverse=patches.map(p=>({before:p.after,after:p.before}));assert.equal(applyPatches(motion,reverse),native);
- const info={version:'0.9.3-hitbox-ray-calibration',patches:patches.length,profile_sha256:sha(JSON.stringify(profile)),aim_payload_sha256:sha(payload)};
+ const info={version:'0.9.4-skin-overlay-compat',patches:patches.length,profile_sha256:sha(JSON.stringify(profile)),aim_payload_sha256:sha(payload)};
  const client=motion+'\n;globalThis.__standaloneMotionInfo=Object.freeze('+JSON.stringify(info)+');'+boundary+payload;
  new vm.Script(client);
  const script=require('./game/source.json').script_url,packed=packClient(Buffer.from(client),new URL(script),920,{isolated:true});

@@ -1,0 +1,26 @@
+{
+  "before-off": {
+    "nonblack_pixels": 9764,
+    "pixel_sha256": "5350797b6d7a7b036d8325b4717a09f215f959fd990278875e19525ae928208a"
+  },
+  "before-on": {
+    "nonblack_pixels": 0,
+    "pixel_sha256": "bd04a202130947e5befa2221f39f641668a18d7d551a4839a316d23ee17dfbf8"
+  },
+  "after-off": {
+    "nonblack_pixels": 9764,
+    "pixel_sha256": "5350797b6d7a7b036d8325b4717a09f215f959fd990278875e19525ae928208a"
+  },
+  "after-on": {
+    "nonblack_pixels": 9764,
+    "pixel_sha256": "5350797b6d7a7b036d8325b4717a09f215f959fd990278875e19525ae928208a"
+  },
+  "after-local-skin-on": {
+    "nonblack_pixels": 9764,
+    "pixel_sha256": "5350797b6d7a7b036d8325b4717a09f215f959fd990278875e19525ae928208a"
+  },
+  "after-off-again": {
+    "nonblack_pixels": 9764,
+    "pixel_sha256": "5350797b6d7a7b036d8325b4717a09f215f959fd990278875e19525ae928208a"
+  }
+}

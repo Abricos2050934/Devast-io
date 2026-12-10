@@ -6,7 +6,7 @@ const root=__dirname,dir=path.join(root,'dist/motion-compatible'),out=process.en
  try{
   for(const dpr of [1,2]){
    const context=await browser.newContext({viewport:{width:640,height:400},deviceScaleFactor:dpr}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-   await page.setContent('<style>body{margin:0}canvas{display:block;width:640px;height:400px}</style><canvas id="can" width="640" height="400"></canvas>');
+   await page.setContent('<style>body{margin:0}canvas{display:block;width:640px;height:400px;background-color:#000!important;background-image:none!important}</style><canvas id="can" width="640" height="400"></canvas>');
    await page.evaluate(()=>{
     const f=globalThis.fixture={clock:1000,players:[{id:9,entityId:0,generation:1,x:1130,y:960},{id:10,entityId:0,generation:1,x:1170,y:1040},{id:99,entityId:0,generation:1,x:2100,y:1000}],packetFeed:false,events:[],sequence:0,epoch:1,latest:new Map(),vector:null,angle:null,calls:0,syntheticMoves:0,paint:{strokes:0,clears:0,pixels:0}};
     let serial=0;const frames=new Map();Object.defineProperty(performance,'now',{value:()=>f.clock});
@@ -25,6 +25,7 @@ const root=__dirname,dir=path.join(root,'dist/motion-compatible'),out=process.en
    // Both players are farther than the old 36-pixel acquire radius.
    await page.mouse.move(350,150);await page.keyboard.press('Space');await page.evaluate(()=>fixture.step(40));
    assert.equal(await page.evaluate(()=>__standaloneVisualAim.target.id),9);
+   assert.deepEqual(await page.evaluate(()=>{const c=document.querySelector('[data-visual-aim-guides]');return [getComputedStyle(c).backgroundColor,c.style.getPropertyPriority('background-color'),getComputedStyle(document.getElementById('can')).backgroundColor];}),['rgba(0, 0, 0, 0)','important','rgb(0, 0, 0)']);
    await page.mouse.move(500,250);await page.evaluate(()=>fixture.step(40));assert.equal(await page.evaluate(()=>__standaloneVisualAim.target.id),10);
    // A stationary cursor must still follow whichever actor becomes nearer.
    await page.evaluate(()=>{fixture.players[0].x=1180;fixture.players[0].y=1050;fixture.players[1].x=1100;fixture.players[1].y=950;fixture.step(40);});

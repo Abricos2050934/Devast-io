@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "selected_skin_rules": 250,
+  "selected_active_helper_rules": 1,
+  "aim_script_parts": 8,
+  "total_rules": 259,
+  "one_enabled_group": true,
+  "skin_helper_contents_preserved": true,
+  "file_ids_unique_and_disjoint_from_uploaded_export": true,
+  "excluded_legacy_game_replacements": true,
+  "combined_sha256": "8e18439240b9fce4dae76fd23783609b96201fe0e0931362274aba940526d658"
+}

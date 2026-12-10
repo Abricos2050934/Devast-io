@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "file_sha256": "8e18439240b9fce4dae76fd23783609b96201fe0e0931362274aba940526d658",
+  "transport": "actual Resource Override UI import and webRequest redirects; no Playwright response replacement",
+  "browser": "138.0.7204.183",
+  "observedSeconds": 70.649,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "exactBootstrapVerified": true,
+  "exactPartPathsVerified": true,
+  "toggledOff": true,
+  "skinHelpers": {
+    "blackCanvas": "rgb(0, 0, 0)",
+    "localSkinButton": true,
+    "fpsMeter": true
+  },
+  "errors": [],
+  "enabled_during_entire_soak": true,
+  "decoded_native_observations": true,
+  "targetAcquired": false,
+  "note": "No visible opponents during this live soak; selected-target rendering is verified separately with the uploaded pack in a controlled scene."
+}

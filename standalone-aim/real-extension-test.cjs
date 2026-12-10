@@ -91,6 +91,12 @@ async function main(){
   if(!ready)throw Error('Embedded aim or native server list did not initialize');
   report.composedFeatures=await page.evaluate(()=>({motion:globalThis.__standaloneMotionInfo,loader:globalThis.__standaloneAimLoadState?{state:__standaloneAimLoadState.state,client:__standaloneAimLoadState.client,error:__standaloneAimLoadState.error}:null}));
   if(process.env.EXPECT_MOTION&&(!report.composedFeatures.motion||report.composedFeatures.motion.patches!==37||report.composedFeatures.loader?.state!=='loaded'))throw Error('Composed motion/isolated loader did not initialize');
+  if(process.env.RO_SKIN_CHECK){
+   await page.waitForSelector('#space-pack-match-skin');
+   await page.waitForSelector('#devast-frame-meter');
+   report.skinHelpers=await page.evaluate(()=>({blackCanvas:getComputedStyle(document.getElementById('can')).backgroundColor,localSkinButton:!!document.getElementById('space-pack-match-skin'),fpsMeter:!!document.getElementById('devast-frame-meter')}));
+   if(report.skinHelpers.blackCanvas!=='rgb(0, 0, 0)')throw Error('Pack black game background was lost');
+  }
   if(process.env.RO_COMPANION_CONFIG){
    report.companionResources=await page.evaluate(async()=>{
     const canvas=document.getElementById('can'),body=document.body;
@@ -180,9 +186,10 @@ async function main(){
   if(await page.evaluate(()=>__standaloneVisualAim.enabled))await page.keyboard.press('Space');
   report.toggledOff=await page.evaluate(()=>!__standaloneVisualAim.enabled);
   report.trace=await manager.evaluate(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(bg.__aimTrace))));
-  const expected=JSON.parse(fs.readFileSync(file)).data[0].rules.length;
+  const scriptRules=expectedConfig.data[0].rules.filter(r=>r.type==='fileOverride');
+  const expected=scriptRules.length;
   if(report.trace.filter(t=>t.redirectLength>0).length<expected)throw Error('Extension did not serve every embedded script part');
-  const expectedPaths=expectedConfig.data[0].rules.map(r=>r.match.replace('**://devast.io','').replace(/\*$/,''));
+  const expectedPaths=scriptRules.map(r=>r.match.replace('**://devast.io','').replace(/\*$/,''));
   if(expectedPaths.some(p=>!report.trace.some(t=>t.url===p&&t.redirectLength>0)))throw Error('Extension served a stale payload instead of the expected client hash');
   report.exactPartPathsVerified=true;
   if(!report.toggledOff||report.errors.length)throw Error('Browser errors or failed Space release');
