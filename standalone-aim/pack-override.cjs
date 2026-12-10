@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const parser=require('./parser.cjs');
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
-function packClient(client,url,firstFileId=600,{isolated=false}={}) {
+function packClient(client,url,firstFileId=600,{isolated=false,clientPatch=false}={}) {
   const packed=zlib.gzipSync(client,{level:9}).toString('base64');
   const chunks=packed.match(/.{1,650000}/g),key=sha(client).slice(0,16);
   const paths=chunks.map((_,i)=>isolated?'/__standalone_aim/'+key+'/part'+i+'.js':'/js/standalone-aim-'+key+'.part'+i+'.js');
@@ -28,7 +28,8 @@ function packClient(client,url,firstFileId=600,{isolated=false}={}) {
   const runner='\n;(function(){\nconst module={exports:{}},exports=module.exports;\n'+inflater+
     '\nconst binary=atob('+storage+'.chunks.join(""));\n'+
     'const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));\n'+
-    'const source=module.exports.ungzip(bytes,{to:"string"});\n'+
+    (clientPatch?'let':'const')+' source=module.exports.ungzip(bytes,{to:"string"});\n'+
+    (clientPatch?'const extension=globalThis.__devastOptionalClientPatch;if(extension&&typeof extension.apply==="function"){source=extension.apply(source);if(typeof source!=="string")throw Error("Invalid optional client module");}\n':'')+
     (isolated?storage+'.chunks=[];'+storage+'.state="executing";\n':'delete globalThis.__standaloneAimPacked;\n')+
     '(0,eval)(source+'+JSON.stringify('\n//# sourceURL='+url.href)+');\n})();\n';
   const complete=isolated?'\n'+storage+'.state="loaded";\n':'';

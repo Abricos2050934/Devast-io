@@ -25,7 +25,7 @@ async function main(){
   report.extension={id:item.id,version:item.version};await manager.goto(item.optionsPage.url);
   await manager.waitForFunction(()=>typeof app?.import==='function');await manager.waitForTimeout(1000);
   report.disabledOlderGroups=await manager.evaluate(()=>new Promise(resolve=>chrome.runtime.getBackgroundPage(bg=>{
-   const old=Object.values(bg.bgapp.ruleDomains).filter(d=>d.on&&d.rules?.some(r=>r.file?.includes('__standaloneAimPacked')||r.file?.includes('Standalone RO compatibility fixture')));
+   const old=Object.values(bg.bgapp.ruleDomains).filter(d=>d.on&&d.rules?.some(r=>r.file?.includes('__standaloneAimPacked')||r.file?.includes('Standalone RO compatibility fixture')||r.file?.includes('Devast Optional Animations:')));
    for(const d of old)chrome.runtime.sendMessage({action:'saveDomain',data:{...d,on:false}});
    resolve(old.map(d=>d.id));
   })));
@@ -34,6 +34,14 @@ async function main(){
    await manager.locator('#loadRulesInput').setInputFiles(path.resolve(process.env.RO_COMPANION_CONFIG));
    await manager.waitForFunction(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(Object.values(bg.bgapp.ruleDomains).some(d=>d.on&&d.rules?.some(rule=>rule.file?.includes('Standalone RO compatibility fixture')))))));
    report.companionImportedBeforeAim=true;
+  }
+  if(process.env.RO_OPTIONAL_ANIMATIONS){
+   const optionalFile=path.resolve(process.env.RO_OPTIONAL_ANIMATIONS),optional=JSON.parse(fs.readFileSync(optionalFile));
+   await manager.locator('#loadRulesInput').setInputFiles(optionalFile);
+   await manager.waitForFunction(expected=>new Promise(resolve=>chrome.runtime.getBackgroundPage(bg=>{
+    resolve(Object.values(bg.bgapp.ruleDomains).some(d=>d.on&&d.rules?.some(rule=>rule.type==='fileInject'&&rule.file===expected)));
+   })),optional.data[0].rules[0].file);
+   report.optionalAnimationsImported=true;
   }
   const expectedConfig=JSON.parse(fs.readFileSync(file)),expectedBootstrap=expectedConfig.data[0].rules[0].file;
   await manager.locator('#loadRulesInput').setInputFiles(file);
@@ -93,8 +101,10 @@ async function main(){
   let ready=false;const readyDeadline=Date.now()+90000;
   while(!ready&&Date.now()<readyDeadline){await dismissConsent();ready=await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&typeof globalThis.__standaloneAimSession==='function'&&document.getElementById('servers')?.options.length>1,null,{timeout:1000}).then(()=>true,()=>false);}
   if(!ready)throw Error('Embedded aim or native server list did not initialize');
-  report.composedFeatures=await page.evaluate(()=>({motion:globalThis.__standaloneMotionInfo,loader:globalThis.__standaloneAimLoadState?{state:__standaloneAimLoadState.state,client:__standaloneAimLoadState.client,error:__standaloneAimLoadState.error}:null}));
-  if(process.env.EXPECT_MOTION&&(!report.composedFeatures.motion||report.composedFeatures.motion.patches!==37||report.composedFeatures.loader?.state!=='loaded'))throw Error('Composed motion/isolated loader did not initialize');
+  report.composedFeatures=await page.evaluate(()=>({motion:globalThis.__standaloneMotionInfo,optional:globalThis.__devastOptionalMotionStatus,loader:globalThis.__standaloneAimLoadState?{state:__standaloneAimLoadState.state,client:__standaloneAimLoadState.client,error:__standaloneAimLoadState.error}:null}));
+  if(process.env.EXPECT_MOTION==='0'&&report.composedFeatures.motion)throw Error('Animations were disabled without the optional module');
+  if(process.env.EXPECT_MOTION==='optional'&&(report.composedFeatures.motion?.patches!==36||report.composedFeatures.optional?.state!=='applied'))throw Error('Optional animation module did not apply');
+  if(process.env.EXPECT_MOTION==='1'&&(!report.composedFeatures.motion||report.composedFeatures.motion.patches!==37||report.composedFeatures.loader?.state!=='loaded'))throw Error('Composed motion/isolated loader did not initialize');
   if(process.env.RO_SKIN_CHECK){
    await page.waitForSelector('#space-pack-match-skin');
    await page.waitForSelector('#devast-frame-meter');

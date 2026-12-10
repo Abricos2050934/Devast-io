@@ -1,0 +1,25 @@
+{
+  "status": "published-and-locally-live-verified",
+  "version": "0.9.7-optional-animations",
+  "sha256": "ae8ed2abb87073840fb42a65a9d37d043e25de7e7fc4be58c8caa6b2d102b78b",
+  "bytes": 6658639,
+  "defaultAnimations": "native",
+  "optionalModule": "separate Resource Override fileInject",
+  "keyRequired": true,
+  "productionDownloadCheck": "Not performed: supplied test key was invalid; no new production key issued",
+  "loader_json_sha256": "4ec106b170b11b18c33f946fcdd4c0fb4e6820bb74c037c5d74980b8039a96bf",
+  "optional_json_sha256": "f07db24b0b4036f5e88752da24e906c002f18e1f56ef7d96862b37f25511d275",
+  "embedded_motion_patches": 0,
+  "optional_profile_entries": 36,
+  "optional_text_edits": 37,
+  "live_seconds": {
+    "normal": 70.406,
+    "optional": 70.17
+  },
+  "controlled_browser_modes": [
+    "normal",
+    "optional"
+  ],
+  "loader_component_tests": 4,
+  "animation_component_tests": 2
+}

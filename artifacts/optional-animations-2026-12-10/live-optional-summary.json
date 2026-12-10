@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "file_sha256": "b203a49fdb51549f2dac3585fa5bd83900365286f80978d403b26d5b7461b569",
+  "transport": "actual Resource Override UI import and webRequest redirects; no Playwright response replacement",
+  "observedSeconds": 70.17,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "composedFeatures": {
+    "motion": {
+      "version": "optional-animations-1",
+      "patches": 36
+    },
+    "optional": {
+      "state": "applied",
+      "enabled": true,
+      "patches": 36
+    },
+    "loader": {
+      "state": "loaded",
+      "client": "ae8ed2abb8707384"
+    }
+  },
+  "errors": [],
+  "toggledOff": true,
+  "mode": "optional",
+  "licenseDelivery": "Full locally built client; no production license issued"
+}

@@ -23,8 +23,12 @@
    const bundle=await request('/api/bundle',{headers:{Authorization:'Bearer '+auth.token}});if(!bundle.ok)throw Error('Не удалось получить сборку. Проверьте ключ ещё раз.');
    const bytes=await bundle.arrayBuffer();if(bytes.byteLength!==auth.size)throw Error('Сборка загружена не полностью.');
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');if(digest!==auth.sha256)throw Error('Проверка целостности сборки не пройдена.');
+   let code=new TextDecoder().decode(bytes);
+   // Optional, locally installed Resource Override modules run only after key and integrity checks.
+   const extension=globalThis.__devastOptionalClientPatch;
+   if(extension&&typeof extension.apply==='function'){code=await extension.apply(code);if(typeof code!=='string')throw Error('Отдельный модуль вернул неверный скрипт.');}
    input.value='';state.state='executing';status.textContent='Запускаем…';
-   (0,eval)(new TextDecoder().decode(bytes)+'\n//# sourceURL=https://devast.io/js/licensed-'+auth.sha256.slice(0,16)+'.js');
+   (0,eval)(code+'\n//# sourceURL=https://devast.io/js/licensed-'+auth.sha256.slice(0,16)+'.js');
    state.state='loaded';state.version=auth.version;container.remove();
   }catch(error){
    if(state.state==='executing'){state.state='failed';status.textContent='Не удалось запустить сборку. Перезагрузите страницу.';button.textContent='Перезагрузить';}

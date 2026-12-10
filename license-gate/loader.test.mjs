@@ -18,3 +18,9 @@ test('valid key requests the private bundle once, verifies it and clears the key
 test('changed payload and unavailable service fail closed without executing anything',async()=>{
  for(const config of [{tamper:true},{offline:true}]){const f=await browserFixture(config);try{f.nodes.input.value=f.key.key;await f.submit();assert.equal(f.context.__licenseFixtureBoots,undefined);assert.equal(f.context.__licensedRustLoader.state,'locked');assert.equal(f.removed(),false);assert.equal(f.nodes.button.disabled,false);}finally{f.close();}}
 });
+test('optional local module runs only after a valid key and verified payload',async()=>{
+ for(const tamper of [false,true]){const f=await browserFixture({tamper});try{let calls=0;f.context.__devastOptionalClientPatch={apply(code){calls++;return code+'\nglobalThis.__optionalFixtureBoots=1;';}};
+  f.nodes.input.value='wrong';await f.submit();assert.equal(calls,0);
+  f.nodes.input.value=f.key.key;await f.submit();assert.equal(calls,tamper?0:1);assert.equal(f.context.__optionalFixtureBoots,tamper?undefined:1);
+ }finally{f.close();}}
+});

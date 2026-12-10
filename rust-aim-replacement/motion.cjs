@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const parser=require('../tools/parser.cjs'),{applyPatches,checksum}=require('../tools/motion_auto_loader.cjs');
 const profile=require('../resource-override/motion-patches.json');
 function walk(node,fn,parent){if(!node?.type)return;fn(node,parent);for(const v of Object.values(node))if(Array.isArray(v))v.forEach(n=>walk(n,fn,node));else if(v?.type)walk(v,fn,node);}
-function buildMotion(client,patchList=profile.patches){
+function buildMotion(client,patchList=profile.patches,{skipZoom=false}={}){
  assert.ok(client.includes('__responsiveMod'),'Mod client required');
  const tree=parser.parse(client,{ecmaVersion:'latest'}),nodes=[],parents=new Map();walk(tree,(n,p)=>{nodes.push(n);parents.set(n,p)});
  const unique=(list,label)=>{assert.equal(list.length,1,'Unique motion anchor required: '+label);return list[0]};
@@ -17,6 +17,7 @@ function buildMotion(client,patchList=profile.patches){
   patches.push({before,after});edits.push({start,end,text:after});review.push(label);
  };
  for(let i=0;i<patchList.length;i++){
+  if(skipZoom&&i===16)continue;
   const p=patchList[i],start=client.indexOf(p.before);
   if(start>=0){add(start,start+p.before.length,p.after,'motion-'+i);continue;}
   if(i===15){
