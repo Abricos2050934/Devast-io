@@ -1,0 +1,12 @@
+✔ motion composition preserves the 0.9 prediction factory/settings and all numeric/input/camera adapters (492.254792ms)
+✔ actual Resource Override dispatcher keeps texture, CSS, helper JS and URL redirects in both group orders (641.269745ms)
+✔ owned exact URLs do not capture source queries, unrelated assets or a newer game script (5.09119ms)
+✔ isolated loader can start after parsing, keeps existing DOM and runs the same client once (2775.143021ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3932.292385

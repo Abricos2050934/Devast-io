@@ -1,0 +1,13 @@
+✔ requires independent stationary observations; rejects motion, invalid angles and duplicate projectile rows (10.182107ms)
+✔ robust samples ignore an isolated different ray and expire/reset instead of inventing a muzzle offset (3.929511ms)
+✔ measured lateral rays reduce physical miss across directions without adding forward offset or RTT (197.663547ms)
+✔ native numeric adapter decodes the observed projectile angle byte without executing or changing transport (12.959756ms)
+✔ pellets in the same receive burst are not independent calibration evidence (0.584776ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 284.438568
