@@ -1,0 +1,12 @@
+✔ rejoin nickname mapping preserves the new native animation reset and every old statement (25.233516ms)
+✔ changed rejoin packets, animation behavior, table, owner and ambiguous handlers block the adaptation (74.92805ms)
+✔ rejoin retains the native skin validation added in November 19 and rejects different packet semantics (19.500346ms)
+✔ constructor mapping retains six new scalar initializers and rejects changed existing fields (15.281659ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.244785

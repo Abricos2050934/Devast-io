@@ -73,7 +73,14 @@ function clean(){
   cut(n.start,n.end,`listen(window,${JSON.stringify(event)},${callback},true);`);
  }
  source=source.replace(/this\.ModMenuKey = "KeyH";/,'this.ModMenuKey = "KeyM";');
- once("    if (keySettings.includes(key) && value!=='NoKey'", "    if(keySettings.includes(key)&&value==='Space')throw new Error('Пробел зарезервирован для аима');\n    if (keySettings.includes(key) && value!=='NoKey'");
+ once('      this.ModMenuKey = "KeyM";','      this.ModMenuKey = "KeyM";\n      this.StandaloneAimKey = "Space";');
+ const keyDecl=nodes(parse(source)).find(n=>n.type==='VariableDeclaration'&&n.declarations.some(d=>d.id.name==='keySettings'));assert.ok(keyDecl);cut(keyDecl.end,keyDecl.end,"\n  keySettings.push('StandaloneAimKey');");
+ const labels=nodes(parse(source)).find(n=>n.type==='VariableDeclaration'&&n.declarations.some(d=>d.id.name==='functionLabels'));assert.ok(labels);cut(labels.end,labels.end,"\n  functionLabels.splice(1,0,['StandaloneAim','AimBot']);");
+ once('const on = key !== null && MOD[key] === true;',"const on = key==='StandaloneAim' ? globalThis.__standaloneVisualAim?.enabled===true : key !== null && MOD[key] === true;");
+ once('      row.dataset.enabled = String(on);',"      row.dataset.enabled = String(on);\n      if(key==='StandaloneAim')row.textContent='• AimBot — '+(on?'ВКЛ':'ВЫКЛ');");
+ once("for (const key of ['AutoBuiledKey', 'SAutoLootKey', 'FAutoLootKey', 'AutoTakeKey', 'XrayKey', 'PlayersListKey'])", "for (const key of ['StandaloneAimKey','AutoBuiledKey', 'SAutoLootKey', 'FAutoLootKey', 'AutoTakeKey', 'XrayKey', 'PlayersListKey'])");
+ once("const c = keys.add(MOD, key), input = c.domElement.querySelector('input');", "const c = keys.add(MOD, key).name(key==='StandaloneAimKey'?'AimBot':key), input = c.domElement.querySelector('input');");
+ once("return me.І๔︊ === 0 && me.ιᄁ८ === e.id && (!MOD.LootDataEnabled || allowedLootIds.has(e.Іࡈ５));","return !MOD.LootDataEnabled || allowedLootIds.has(e.Іࡈ５);");
  once('  const AIM_BUFFER_HIGH_WATER=4096;','');
  once("kind==='aim'?bytes>=AIM_BUFFER_HIGH_WATER:bytes>0",'bytes>0');
  const comments=[];parser.parse(source,{ecmaVersion:'latest',onComment:comments});

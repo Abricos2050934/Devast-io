@@ -1,0 +1,11 @@
+✔ slow loot picks the nearest nearby drop without a cursor selection (250.972435ms)
+✔ both loot modes honor the item filter and reject removed or distant drops (270.215765ms)
+✔ fast loot works in native render frames with bounded bursts and keyboard switching (192.821205ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 727.967002

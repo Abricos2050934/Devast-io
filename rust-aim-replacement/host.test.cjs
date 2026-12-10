@@ -16,7 +16,7 @@ test('menu, zoom, visual settings and clan labels still work through Wasm',()=>{
   assert.equal(Object.keys(gui.__folders).some(n=>/aim|jitter/i.test(n)),false);
   f.mod.setSetting('zoomFactor',1.5);assert.equal(f.mod.zoomOffset(0),.5);
   f.mod.setSetting('NicknameColor','#123456');assert.equal(f.mod.settings.NicknameColor,'#123456');
-  assert.throws(()=>f.mod.setSetting('XrayKey','Space'),/зарезервирован/);
+  assert.equal(f.mod.settings.StandaloneAimKey,'Space');
   f.mod.setSetting('XrayKey','KeyV');assert.equal(f.mod.settings.XrayKey,'KeyV');
   Object.assign(f.world['ᅠᏧ‍'],{а༤̘:3});f.world['ᴎ︃ᄉ'][1].а༤̘=3;f.world['ᴎ︃ᄉ'][1].ᴌ̗ⲟ=9;f.world['ﾠࡅ‍'][3]={ոᚄރ:9,name:'Team'};
   assert.equal(f.mod.clanColor(1),f.mod.settings.TeamClanColor);
@@ -26,6 +26,19 @@ test('menu, zoom, visual settings and clan labels still work through Wasm',()=>{
   const row=rows.find(r=>r.dataset.playerId==='2');assert.ok(row);assert.equal(row.children[1].textContent,'Target');
   f.mod.step(1040);const unchanged=[];function scanAgain(el){if(el.dataset?.playerId)unchanged.push(el);for(const child of el.children||[])scanAgain(child);}scanAgain(f.mod.playerList);assert.equal(unchanged.find(r=>r.dataset.playerId==='2'),row,'unchanged roster keeps the same row');
   f.world['ᴎ︃ᄉ'][2].ο̏︇='Changed';f.mod.step(1080);assert.equal(row.children[1].textContent,'Changed','roster cache refreshes changed metadata');
+ }finally{f.mod.dispose();}
+});
+test('new aim status is shown in the function list and its Keyboard binding persists',()=>{
+ const f=fixture({dom:true});try{
+  f.B.synchronizedRender=true;const gui=menu(f),control=gui.__folders.Keyboard.__controllers.find(c=>c.property==='StandaloneAimKey');assert.ok(control);assert.equal(control.label,'AimBot');
+  f.context.__standaloneVisualAim={enabled:false};f.mod.render(1000);
+  const row=f.mod.functionList.children.find(r=>r.dataset.function==='StandaloneAim');assert.ok(row);assert.equal(row.dataset.enabled,'false');assert.ok(row.textContent.includes('ВЫКЛ'));
+  f.context.__standaloneVisualAim.enabled=true;f.mod.render(1008);assert.equal(row.dataset.enabled,'true');assert.ok(row.textContent.includes('ВКЛ'));
+  f.context.__standaloneVisualAim.enabled=false;f.mod.render(1016);assert.equal(row.dataset.enabled,'false');
+  const input=control.domElement.querySelector('input');for(const fn of input.listeners.get('click'))fn();for(const fn of f.listeners.get('keydown'))fn({code:'F8',target:{tagName:'BODY'},preventDefault(){},stopImmediatePropagation(){}});
+  assert.equal(f.mod.settings.StandaloneAimKey,'F8');const saved=f.storage.get('DevastILM:settings:v3');assert.equal(JSON.parse(saved).StandaloneAimKey,'F8');
+  const restored=fixture({saved:{'DevastILM:settings:v3':saved}});try{assert.equal(restored.mod.settings.StandaloneAimKey,'F8');}finally{restored.mod.dispose();}
+  assert.throws(()=>f.mod.setSetting('StandaloneAimKey','invalid'),/Invalid key/);
  }finally{f.mod.dispose();}
 });
 test('right-click doors retain native coordinates and send only the door command',()=>{

@@ -1,8 +1,8 @@
 use super::*;
 
 // Keep the game canvas at its native refresh rate while limiting the mod's
-// world scan and DOM/canvas overlay. Most overlay values change at packet or
-// input cadence, so redrawing them faster only repeats Wasm/JS bridge work.
+// world scan. The shared canvas is cleared on every native frame, so its
+// visuals must be repainted using the latest camera even with cached records.
 pub(super) fn render(parent: &V, args: &V) -> E {
     if truth(&get(parent, "stopped")?) {
         return Ok(u());
@@ -42,9 +42,11 @@ pub(super) fn render(parent: &V, args: &V) -> E {
         .unwrap_or(f64::NEG_INFINITY);
     let interval = 30.0;
     let settings = get(parent, "MOD")?;
-    let dirty = truth(&prop(diagnostics.clone(), s("_visualDirty"))?)
-        ;
-    if !dirty && now > previous && now - previous < interval {
+    let dirty = truth(&prop(diagnostics.clone(), s("_visualDirty"))?);
+    let reuse_world = !dirty && now > previous && now - previous < interval;
+    // The main canvas is cleared by the game every frame. Reusing the world
+    // snapshot must never skip painting that freshly cleared native frame.
+    if reuse_world && !synchronized {
         // The roster has its own cheap input snapshot. Keep name/clan changes
         // immediate without forcing world collection and canvas drawing.
         if truth(&prop(settings, s("PlayersListEnabled"))?) {
@@ -53,7 +55,7 @@ pub(super) fn render(parent: &V, args: &V) -> E {
         return Ok(u());
     }
 
-    if synchronized && playing {
+    if !reuse_world && synchronized && playing {
         let collect = get(parent, "collect")?;
         let records = op("call0", &[collect, u()])?;
         let _ = op("write", &[parent.clone(), s("records"), records])?;
@@ -64,10 +66,9 @@ pub(super) fn render(parent: &V, args: &V) -> E {
     }
     let draw = get(parent, "draw")?;
     let _ = op("call1", &[draw, u(), n(now)])?;
-    let _ = op(
-        "set",
-        &[diagnostics.clone(), s("_lastOverlayFrame"), n(now)],
-    )?;
+    if !reuse_world {
+        let _ = op("set", &[diagnostics.clone(), s("_lastOverlayFrame"), n(now)])?;
+    }
     let _ = op("set", &[diagnostics, s("_visualDirty"), b(false)])?;
     Ok(u())
 }

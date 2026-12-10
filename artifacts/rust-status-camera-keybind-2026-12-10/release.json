@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "version": "0.9.6",
+  "json_sha256": "947654285d42337d405257799e668fa24b6a3eddd71fb821ec0252e96937a79c",
+  "client_sha256": "39903bdc9ca8863b8194b709f0b716592fdf64857449fdbc06fe4aea06f22ba8",
+  "wasm_sha256": "37ac528f423ece42b6f6a5343a3af2750068c3bf5dee4a6ed134f070dd64d924",
+  "aim_payload_sha256": "353fd0ad4c597a94b1e5754971628b5f29bfb777fb03187ee0c306f4a6b76810",
+  "script_rules": 5,
+  "legacy_rust_core_removed": true,
+  "prediction_math_and_settings_identical_to_095": true,
+  "unit_and_feature_tests": 34,
+  "browsers": [
+    "chromium",
+    "firefox"
+  ],
+  "live_seconds": [
+    70.923,
+    70.932
+  ],
+  "runtime_errors": [],
+  "camera_painted_frames_before": 8,
+  "camera_painted_frames_after": 32,
+  "camera_test_frames": 32,
+  "world_scans_before_and_after": 8,
+  "slow_loot_no_cursor_requirement": true,
+  "fast_loot_native_send_verified": true
+}

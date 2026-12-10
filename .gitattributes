@@ -7,3 +7,4 @@ dist/game.modded.js -text whitespace=cr-at-eol,-blank-at-eol
 # Keep verified generated/native snapshot bytes identical to their SHA-256 reports.
 artifacts/rust-new-aim-2026-12-10/client.js whitespace=-blank-at-eol
 rust-aim-replacement/profile/bridge.js whitespace=-blank-at-eol
+artifacts/rust-status-camera-keybind-2026-12-10/client.js whitespace=-blank-at-eol

@@ -148,6 +148,7 @@ async function main(){
   }
   report.inputSurface=await page.evaluate(()=>[[850,400],[650,450],[450,350],[640,400]].map(([x,y])=>{const el=document.elementFromPoint(x,y);return {x,y,tag:el?.tagName,id:el?.id}}));
   if(!point)throw Error('Native canvas is covered by another element');
+  if(process.env.RO_RUST_VISUALS){await page.waitForFunction(()=>__devastMod.functionList?.querySelector('[data-function="StandaloneAim"]')?.dataset.enabled==='false');report.functionListOff=true;await page.keyboard.press('KeyQ');if(!await page.evaluate(()=>__devastMod.settings.FAutoLootEnabled))throw Error('Fast loot binding did not enable');}
   await page.mouse.move(point.x,point.y);await page.keyboard.press('Space');await page.waitForTimeout(100);
   async function acquireVisiblePlayer(){
    if(report.targetAcquisition)return;
@@ -170,16 +171,20 @@ async function main(){
   }
   report.toggledOn=await page.evaluate(()=>({enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error}));
   if(!report.toggledOn.enabled)throw Error('Space did not enable the embedded aim');
+  if(process.env.RO_RUST_VISUALS){await page.waitForFunction(()=>__devastMod.functionList?.querySelector('[data-function="StandaloneAim"]')?.dataset.enabled==='true');report.functionListOn=true;}
   await page.screenshot({path:path.join(out,'with-aim-on.png')});progress('joined',{host:server.host,ownId:own.ownId});
   await acquireVisiblePlayer();
   const soakAt=Date.now();
   while(Date.now()-soakAt<seconds*1000){
    await page.waitForTimeout(1000);
    await acquireVisiblePlayer();
+   if(process.env.RO_LOOT_NAV){const next=await page.evaluate(()=>{const n=__standaloneAimRead?.();if(!n)return null;const rows=__devastMod.records.filter(r=>r.type===1).map(r=>({id:r.e.id,dx:r.e.x-n.ownX,dy:r.e.y-n.ownY})).sort((a,b)=>a.dx*a.dx+a.dy*a.dy-b.dx*b.dx-b.dy*b.dy);return rows[0]||null;});if(next){const keys=[];if(Math.abs(next.dx)>65)keys.push(next.dx>0?'d':'a');if(Math.abs(next.dy)>65)keys.push(next.dy>0?'s':'w');for(const key of keys)await page.keyboard.down(key);await page.waitForTimeout(500);for(const key of keys)await page.keyboard.up(key);}}
    const state=await page.evaluate(()=>({physics:globalThis.__standaloneAimRead?.(),session:globalThis.__standaloneAimSession?.(),aim:{enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error,target:__standaloneVisualAim.target,angle:__standaloneVisualAim.shot?.nativeAngle}}));
    const sample={elapsedSeconds:(Date.now()-soakAt)/1000,ownId:state.physics?.ownId??(state.session?.active?state.session.ownId:null),aim:state.aim,socketClosed:server.closed,incoming:server.incoming,outgoing:server.outgoing,visiblePlayers:state.physics?.players?.length??0,nativeFeed:state.physics?{sequence:state.physics.packetSequence,epoch:state.physics.feedEpoch,own:state.physics.serverPlayers?.find(p=>p.id===own.ownId),observerError:state.physics.observerError}:null};report.samples.push(sample);
+   if(process.env.RO_RUST_VISUALS){sample.loot=await page.evaluate(()=>{const info=__devastMod.connectionInfo();return {fast:__devastMod.settings.FAutoLootEnabled,slow:__devastMod.settings.SAutoLootEnabled,buffered:info.socketBufferedBytes,deferred:info.automationTransport.deferred.loot,commands:info.modCommandsByOpcode[12]||0,requests:info.pickupRequests.requests.length,drops:__devastMod.records.filter(r=>r.type===1).map(r=>({id:r.e.id,x:r.e.x,y:r.e.y}))};});}
    if(report.samples.length%10===1)progress('observing',sample);
    if(server.closed||server.death||sample.ownId!==own.ownId)throw Error('Original game session ended before observation deadline');
+   if(process.env.RO_LOOT_NAV&&sample.loot?.commands>0&&!report.fastLootSent){report.fastLootSent=sample.loot.commands;await page.keyboard.press('KeyX');report.switchedToSlowAfterFast=true;}
    if(sample.aim.error)throw Error('Aim error during live session');
    if(!sample.aim.enabled)throw Error('Aim switched off during live observation');
    if(report.samples.length%10===5){const key=['d','s','a','w'][Math.floor(report.samples.length/10)%4];await page.keyboard.down(key);await page.waitForTimeout(500);await page.keyboard.up(key);}
@@ -189,6 +194,7 @@ async function main(){
   await page.screenshot({path:path.join(out,'after-70-seconds.png')});
   if(await page.evaluate(()=>__standaloneVisualAim.enabled))await page.keyboard.press('Space');
   report.toggledOff=await page.evaluate(()=>!__standaloneVisualAim.enabled);
+  if(process.env.RO_RUST_VISUALS){await page.waitForFunction(()=>__devastMod.functionList?.querySelector('[data-function="StandaloneAim"]')?.dataset.enabled==='false');report.functionListOffAfter=true;if(await page.evaluate(()=>__devastMod.settings.FAutoLootEnabled))await page.keyboard.press('KeyQ');if(!await page.evaluate(()=>__devastMod.settings.SAutoLootEnabled))await page.keyboard.press('KeyX');if(!await page.evaluate(()=>__devastMod.settings.SAutoLootEnabled&&!__devastMod.settings.FAutoLootEnabled))throw Error('Slow loot binding did not enable');report.slowLootBinding=true;await page.keyboard.press('KeyX');}
   report.trace=await manager.evaluate(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(bg.__aimTrace))));
   const scriptRules=expectedConfig.data[0].rules.filter(r=>r.type==='fileOverride');
   const expected=scriptRules.length;
