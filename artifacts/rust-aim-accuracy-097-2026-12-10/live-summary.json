@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "file_sha256": "e7c3385482fac1cf88163fcf872e26f8d2d1a6521f975e922c534f5fa9bfbd4f",
+  "browser": "138.0.7204.183",
+  "observedSeconds": 71.005,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "exactBootstrapVerified": true,
+  "exactPartPathsVerified": true,
+  "simulatedStaleTabURL": true,
+  "toggledOff": true,
+  "errors": [],
+  "aim_enabled_during_entire_soak": true,
+  "visible_opponents_seen": false,
+  "server_hit_rate_measured": false
+}

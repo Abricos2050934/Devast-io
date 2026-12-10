@@ -1,0 +1,5724 @@
+{
+  "noisyArrival": {
+    "cases": 480,
+    "before": {
+      "cases": 480,
+      "within20": 414,
+      "meanMiss": 23.25249549602469
+    },
+    "after": {
+      "cases": 480,
+      "within20": 416,
+      "meanMiss": 21.87648676392409
+    }
+  },
+  "scope": "Independent synthetic flight with quantized positions/angles, native AK 1400 and laser 1450 speeds. Twenty-unit closest-approach tolerance is not a live hit rate; no obstacles, spread or unknown latency modeled.",
+  "seed": 5076523,
+  "trend": {
+    "before": {
+      "cases": 240,
+      "within20": 207,
+      "meanMiss": 23.50658089270429
+    },
+    "after": {
+      "cases": 240,
+      "within20": 211,
+      "meanMiss": 21.47098353124544
+    }
+  },
+  "byWeapon": {
+    "10": {
+      "before": {
+        "cases": 120,
+        "within20": 102,
+        "meanMiss": 27.87946309030598
+      },
+      "after": {
+        "cases": 120,
+        "within20": 104,
+        "meanMiss": 25.738444231463472
+      }
+    },
+    "37": {
+      "before": {
+        "cases": 120,
+        "within20": 105,
+        "meanMiss": 19.13369869510259
+      },
+      "after": {
+        "cases": 120,
+        "within20": 107,
+        "meanMiss": 17.203522831027428
+      }
+    }
+  },
+  "regression": {
+    "seed": "0x82f119",
+    "before": {
+      "opportunities": 320,
+      "solutions": 320,
+      "within20": 277,
+      "percent": 86.5625,
+      "meanMissWithNoSolutionPenalty": 17.470202567871066
+    },
+    "after": {
+      "opportunities": 320,
+      "solutions": 320,
+      "within20": 277,
+      "percent": 86.5625,
+      "meanMissWithNoSolutionPenalty": 17.470202567871066
+    },
+    "byTrajectory": {
+      "crossing": {
+        "before": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 4.017415563824845
+        },
+        "after": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 4.017415563824845
+        }
+      },
+      "diagonal": {
+        "before": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 3.6139903428610474
+        },
+        "after": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 3.6139903428610474
+        }
+      },
+      "tight-circle": {
+        "before": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 4.243212028337446
+        },
+        "after": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 4.243212028337446
+        }
+      },
+      "wide-circle": {
+        "before": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 37,
+          "percent": 92.5,
+          "meanMissWithNoSolutionPenalty": 7.645550512953219
+        },
+        "after": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 37,
+          "percent": 92.5,
+          "meanMissWithNoSolutionPenalty": 7.645550512953219
+        }
+      },
+      "orbit": {
+        "before": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 3.376386323339702
+        },
+        "after": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 3.376386323339702
+        }
+      },
+      "observed-turn": {
+        "before": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 5.06849693956015
+        },
+        "after": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 5.06849693956015
+        }
+      },
+      "weave": {
+        "before": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 3.648402813386602
+        },
+        "after": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 40,
+          "percent": 100,
+          "meanMissWithNoSolutionPenalty": 3.648402813386602
+        }
+      },
+      "surprise-reversal": {
+        "before": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 0,
+          "percent": 0,
+          "meanMissWithNoSolutionPenalty": 108.14816601870537
+        },
+        "after": {
+          "opportunities": 40,
+          "solutions": 40,
+          "within20": 0,
+          "percent": 0,
+          "meanMissWithNoSolutionPenalty": 108.14816601870537
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "distance": 564.341436997056,
+      "angle": 0.17972726437339803,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -472.4713794887066,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -55.890076267533004,
+      "selfVy": 23.850300824269652,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 5.772098602615633,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.772098602615633,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 564.341436997056,
+      "angle": 0.17972726437339803,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -472.4713794887066,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -55.890076267533004,
+      "selfVy": 23.850300824269652,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 5.925437563197189,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.925437563197189,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 267.24240105599165,
+      "angle": 4.724567252595753,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 494.4110298063606,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 11.621418865397573,
+      "selfVy": -44.713557907380164,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 5.657127641544043,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.9921518328229454,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 267.24240105599165,
+      "angle": 4.724567252595753,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 494.4110298063606,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 11.621418865397573,
+      "selfVy": -44.713557907380164,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 8.150032545205898,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.201370281366274,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 483.3956602215767,
+      "angle": 2.9405692986744576,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 481.04665922001004,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 61.35624724905938,
+      "selfVy": 20.501756761223078,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 2.6523047258871135,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.6523047258871135,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 483.3956602215767,
+      "angle": 2.9405692986744576,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 481.04665922001004,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 61.35624724905938,
+      "selfVy": 20.501756761223078,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 3.2954618771657254,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.2954618771657254,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 557.6199692860246,
+      "angle": 3.700383118301295,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -458.57407026924193,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -68.93004685640335,
+      "selfVy": -13.194138589315116,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 30.974698571472,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 30.974698571472,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 557.6199692860246,
+      "angle": 3.700383118301295,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -458.57407026924193,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -68.93004685640335,
+      "selfVy": -13.194138589315116,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 30.591782888856706,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 30.591782888856706,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 488.3341821283102,
+      "angle": 0.4950594026512422,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 465.35591427236795,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 35.29246548656374,
+      "selfVy": -35.83646128885448,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 9.12077002475267,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.7626581545219535,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 488.3341821283102,
+      "angle": 0.4950594026512422,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 465.35591427236795,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 35.29246548656374,
+      "selfVy": -35.83646128885448,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 6.777751453462906,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.028392152157052,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 446.53492238372564,
+      "angle": 1.6361597523467906,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 528.7241715472192,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 69.20076067559421,
+      "selfVy": 29.21305965166539,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 11.558212439434236,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 11.558212439434236,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 446.53492238372564,
+      "angle": 1.6361597523467906,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 528.7241715472192,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 69.20076067559421,
+      "selfVy": 29.21305965166539,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 15.650136101806513,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 15.650136101806513,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 425.42698696255684,
+      "angle": 6.267300326786392,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -455.73092913255095,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 15.419567762874067,
+      "selfVy": -50.919985845685005,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 1.4583387434297275,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.4583387434297275,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 425.42698696255684,
+      "angle": 6.267300326786392,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -455.73092913255095,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 15.419567762874067,
+      "selfVy": -50.919985845685005,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 1.4783615355777,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.4783615355777,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 433.8047795370221,
+      "angle": 1.0991842167032189,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 498.14160731621087,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 39.29212732240558,
+      "selfVy": -58.71915665920824,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 1.3115261528276478,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.3115261528276478,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 433.8047795370221,
+      "angle": 1.0991842167032189,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 498.14160731621087,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 39.29212732240558,
+      "selfVy": -58.71915665920824,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 2.1649034756683414,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.1649034756683414,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 451.6389060765505,
+      "angle": 4.103046941105769,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 587.6985814422369,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 54.9421137617901,
+      "selfVy": -65.04114014096558,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 12.499406160689116,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.499406160689116,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 451.6389060765505,
+      "angle": 4.103046941105769,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 587.6985814422369,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 54.9421137617901,
+      "selfVy": -65.04114014096558,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 9.957463469398556,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.957463469398556,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 453.16471587866545,
+      "angle": 5.0005065706673735,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -518.7385959085077,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 40.99774234928191,
+      "selfVy": 60.133454664610326,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 12.888539814302675,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.090026058244184,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 453.16471587866545,
+      "angle": 5.0005065706673735,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -518.7385959085077,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 40.99774234928191,
+      "selfVy": 60.133454664610326,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 13.52656536676786,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.443617392153391,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 392.88614869117737,
+      "angle": 1.0467107218058185,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 469.9667581357062,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -59.29039836395532,
+      "selfVy": 22.71275347098708,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 3.1933814869884887,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.1933814869884887,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 392.88614869117737,
+      "angle": 1.0467107218058185,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 469.9667581357062,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -59.29039836395532,
+      "selfVy": 22.71275347098708,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 6.331668339584653,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.331668339584653,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 349.4999233260751,
+      "angle": 0.8271153995106386,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 546.4057511184365,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -48.93419299274683,
+      "selfVy": -14.54173571895808,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 7.95594450188472,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 7.95594450188472,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 349.4999233260751,
+      "angle": 0.8271153995106386,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 546.4057511184365,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -48.93419299274683,
+      "selfVy": -14.54173571895808,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 2.7057368932884422,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.7057368932884422,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 388.5208600014448,
+      "angle": 2.4583817537877577,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -508.67553036659956,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 24.077941090799868,
+      "selfVy": 7.943679848685861,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 2.970077048393125,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.970077048393125,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 388.5208600014448,
+      "angle": 2.4583817537877577,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -508.67553036659956,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 24.077941090799868,
+      "selfVy": 7.943679848685861,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 3.326784155414934,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.326784155414934,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 650.2845143899322,
+      "angle": 0.1914739040680912,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 450.2776003908366,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 14.002906298264861,
+      "selfVy": 40.655635516159236,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 7.219173467930735,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 7.219173467930735,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 650.2845143899322,
+      "angle": 0.1914739040680912,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 450.2776003908366,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 14.002906298264861,
+      "selfVy": 40.655635516159236,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 5.898488457331581,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.898488457331581,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 472.0241753757,
+      "angle": 5.547919946346021,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 582.3715950362384,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -16.49109745863825,
+      "selfVy": -10.947823636233807,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 11.76691921680168,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 11.76691921680168,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 472.0241753757,
+      "angle": 5.547919946346021,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 582.3715950362384,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -16.49109745863825,
+      "selfVy": -10.947823636233807,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 4.811262031365227,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.811262031365227,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 719.4105627015233,
+      "angle": 3.7986224619299946,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -520.5118969548494,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -26.255344357341528,
+      "selfVy": 35.98311229143292,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 18.222023161346122,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.083517658785314,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 719.4105627015233,
+      "angle": 3.7986224619299946,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -520.5118969548494,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -26.255344357341528,
+      "selfVy": 35.98311229143292,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 18.872834363375226,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.449025813269355,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 568.9819893985987,
+      "angle": 2.215036572364187,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 635.0155532360077,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -27.325367811135948,
+      "selfVy": 35.193685134872794,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 12.294385337895957,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.294385337895957,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 568.9819893985987,
+      "angle": 2.215036572364187,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 635.0155532360077,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -27.325367811135948,
+      "selfVy": 35.193685134872794,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 9.139258805231826,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.139258805231826,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 633.3096240088344,
+      "angle": 1.115473941178486,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 584.3727649655193,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -18.32752208225429,
+      "selfVy": -25.644448124803603,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 21.45000320898899,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 21.45000320898899,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 633.3096240088344,
+      "angle": 1.115473941178486,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 584.3727649655193,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -18.32752208225429,
+      "selfVy": -25.644448124803603,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 16.298066774075824,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 16.298066774075824,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 723.261408507824,
+      "angle": 2.6089501832814994,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -547.495658416301,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -64.37270839232951,
+      "selfVy": 30.612773913890123,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 63.77194131390832,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 63.77194131390832,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 723.261408507824,
+      "angle": 2.6089501832814994,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -547.495658416301,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -64.37270839232951,
+      "selfVy": 30.612773913890123,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 51.19065628183192,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 51.19065628183192,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 354.73783139139414,
+      "angle": 5.918098040583792,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 504.6655292157084,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 61.06196008622646,
+      "selfVy": 32.1620423020795,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 2.5558186545009067,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.5558186545009067,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 354.73783139139414,
+      "angle": 5.918098040583792,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 504.6655292157084,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 61.06196008622646,
+      "selfVy": 32.1620423020795,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 1.2832396600111486,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.2832396600111486,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 340.899605974555,
+      "angle": 1.8319074852712942,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 524.0982295945287,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -68.01940081175417,
+      "selfVy": -0.08666890673339367,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 9.042025271026187,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.042025271026187,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 340.899605974555,
+      "angle": 1.8319074852712942,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 524.0982295945287,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -68.01940081175417,
+      "selfVy": -0.08666890673339367,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 12.143058958497315,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.143058958497315,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 388.81440844386816,
+      "angle": 2.1798419276688246,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -500.39139348082244,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 57.013082383200526,
+      "selfVy": 34.003413054160774,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 11.876534348129802,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 11.876534348129802,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 388.81440844386816,
+      "angle": 2.1798419276688246,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -500.39139348082244,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 57.013082383200526,
+      "selfVy": 34.003413054160774,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 12.340444235607276,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.340444235607276,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 298.5605479776859,
+      "angle": 3.6577980133521697,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 551.6739874146879,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 28.780519529245794,
+      "selfVy": 27.318934053182602,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 1.298528997420599,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.298528997420599,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 298.5605479776859,
+      "angle": 3.6577980133521697,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 551.6739874146879,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 28.780519529245794,
+      "selfVy": 27.318934053182602,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 2.290105283127979,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.290105283127979,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 358.8721941784024,
+      "angle": 5.790052548620804,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 609.3729440588504,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -2.1537932194769382,
+      "selfVy": -29.6091336524114,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 6.335842713247751,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.335842713247751,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 358.8721941784024,
+      "angle": 5.790052548620804,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 609.3729440588504,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -2.1537932194769382,
+      "selfVy": -29.6091336524114,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 7.976230820081445,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 7.976230820081445,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 729.5088095217943,
+      "angle": 5.687354662247331,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -518.3411333709955,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 50.56656562257558,
+      "selfVy": -54.30756618268788,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 8.20960547046354,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.20960547046354,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 729.5088095217943,
+      "angle": 5.687354662247331,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -518.3411333709955,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 50.56656562257558,
+      "selfVy": -54.30756618268788,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 8.830544864415751,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.830544864415751,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 666.3975233957171,
+      "angle": 0.5359410857888687,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 519.0467675682157,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 12.600055197253823,
+      "selfVy": 19.926725118421018,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 10.181234963840316,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 10.181234963840316,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 666.3975233957171,
+      "angle": 0.5359410857888687,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 519.0467675682157,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 12.600055197253823,
+      "selfVy": 19.926725118421018,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 6.762217532771959,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.762217532771959,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 644.8934489488602,
+      "angle": 0.6731415761457161,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 477.9800550080836,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 33.79314742516726,
+      "selfVy": -48.2326072640717,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 2.6470393933297034,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.6470393933297034,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 644.8934489488602,
+      "angle": 0.6731415761457161,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 477.9800550080836,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 33.79314742516726,
+      "selfVy": -48.2326072640717,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 1.2563718244056261,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.2563718244056261,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 669.8055562749505,
+      "angle": 2.0534390615677967,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -637.1272845659405,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -6.610998325049877,
+      "selfVy": 1.062512551434338,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 43.85930401146698,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 43.85930401146698,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 669.8055562749505,
+      "angle": 2.0534390615677967,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -637.1272845659405,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -6.610998325049877,
+      "selfVy": 1.062512551434338,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 33.27434012199817,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 33.27434012199817,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 461.72865979373455,
+      "angle": 3.151485960405733,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 579.0011024102569,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -64.95788083877414,
+      "selfVy": -23.5536443348974,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 0.43038660373832743,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.43038660373832743,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 461.72865979373455,
+      "angle": 3.151485960405733,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 579.0011024102569,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -64.95788083877414,
+      "selfVy": -23.5536443348974,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 0.3278937479294321,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.3278937479294321,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 501.0159009322524,
+      "angle": 1.5159740218315576,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 470.916213048622,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -65.28315351344645,
+      "selfVy": -68.05245325434953,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 15.283627491295366,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.6026796219713786,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 501.0159009322524,
+      "angle": 1.5159740218315576,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 470.916213048622,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -65.28315351344645,
+      "selfVy": -68.05245325434953,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 11.162809712461973,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.751859362448793,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 501.3016687333584,
+      "angle": 1.3543015891486556,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -503.40594379231334,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 53.06314644869417,
+      "selfVy": -53.107971139252186,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 51.268071288593895,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 51.268071288593895,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 501.3016687333584,
+      "angle": 1.3543015891486556,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -503.40594379231334,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 53.06314644869417,
+      "selfVy": -53.107971139252186,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 50.533961130114214,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 50.533961130114214,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 446.7621226981282,
+      "angle": 0.8586591726811191,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 645.1648883987218,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -11.84716610237956,
+      "selfVy": -31.107047139666975,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 19.003759080826942,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 19.003759080826942,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 446.7621226981282,
+      "angle": 0.8586591726811191,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 645.1648883987218,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -11.84716610237956,
+      "selfVy": -31.107047139666975,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 12.686320331228044,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.686320331228044,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 542.8320983797312,
+      "angle": 4.998642381473553,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 547.514570504427,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -8.622266906313598,
+      "selfVy": 14.227284556254745,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 19.053261585264423,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.638822965846127,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 542.8320983797312,
+      "angle": 4.998642381473553,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 547.514570504427,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -8.622266906313598,
+      "selfVy": 14.227284556254745,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 14.50238271418442,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.172252207517687,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 503.28748386353254,
+      "angle": 3.4346845749590473,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -626.0919788386673,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 33.80301904864609,
+      "selfVy": 3.3314638352021575,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 9.305436303328946,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.305436303328946,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 503.28748386353254,
+      "angle": 3.4346845749590473,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -626.0919788386673,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 33.80301904864609,
+      "selfVy": 3.3314638352021575,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 9.52822683331123,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.52822683331123,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 277.0507636666298,
+      "angle": 5.048864338653942,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 481.39408426359296,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -10.27428385335952,
+      "selfVy": -69.2814970575273,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 2.9888244862583426,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.9888244862583426,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 277.0507636666298,
+      "angle": 5.048864338653942,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 481.39408426359296,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -10.27428385335952,
+      "selfVy": -69.2814970575273,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 0.33349149094748176,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.33349149094748176,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 658.5480076447129,
+      "angle": 5.31109070591469,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 545.9169479552656,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -66.49381682276726,
+      "selfVy": 52.60259952861816,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 6.692755022597833,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.692755022597833,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 658.5480076447129,
+      "angle": 5.31109070591469,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 545.9169479552656,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -66.49381682276726,
+      "selfVy": 52.60259952861816,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 11.708251214699285,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 11.708251214699285,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 472.95962058007717,
+      "angle": 4.918669618149815,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -512.5019619241357,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 17.769756563939154,
+      "selfVy": 17.09410701878369,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 13.296805768731076,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 13.296805768731076,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 472.95962058007717,
+      "angle": 4.918669618149815,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -512.5019619241357,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 17.769756563939154,
+      "selfVy": 17.09410701878369,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 13.9826921232249,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 13.9826921232249,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 495.26271011680365,
+      "angle": 3.480227537880544,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 450.5899283569306,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 68.39834014885128,
+      "selfVy": -19.814217132516205,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 2.5260010956978567,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.5260010956978567,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 495.26271011680365,
+      "angle": 3.480227537880544,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 450.5899283569306,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 68.39834014885128,
+      "selfVy": -19.814217132516205,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 1.5103136487823736,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.5103136487823736,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 398.3783359825611,
+      "angle": 4.751842141572928,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 612.8455555997789,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 31.953821568749845,
+      "selfVy": 7.896239534020424,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 12.660598381618987,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.660598381618987,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 398.3783359825611,
+      "angle": 4.751842141572928,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 612.8455555997789,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 31.953821568749845,
+      "selfVy": 7.896239534020424,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 8.865912837508803,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.865912837508803,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 631.1195938661695,
+      "angle": 4.2580716516729336,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -535.7814830262214,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -20.8265289850533,
+      "selfVy": -5.109329647384584,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 30.213440983509344,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 30.213440983509344,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 631.1195938661695,
+      "angle": 4.2580716516729336,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -535.7814830262214,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -20.8265289850533,
+      "selfVy": -5.109329647384584,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 31.055652181172174,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 31.055652181172174,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 510.976697281003,
+      "angle": 5.63332446305552,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 610.5611484497786,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -5.014126445166767,
+      "selfVy": -5.771625014021993,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 6.015907690471899,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.127631963541248,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 510.976697281003,
+      "angle": 5.63332446305552,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 610.5611484497786,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -5.014126445166767,
+      "selfVy": -5.771625014021993,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 2.9804995946966595,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.9804995946966595,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 349.1647471114993,
+      "angle": 5.157426934870406,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 505.14104343019426,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -5.229532932862639,
+      "selfVy": -15.255556986667216,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 8.929610120359502,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.0470298214079734,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 349.1647471114993,
+      "angle": 5.157426934870406,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 505.14104343019426,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -5.229532932862639,
+      "selfVy": -15.255556986667216,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 12.924412027435391,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.8572876632186229,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 411.33583068847656,
+      "angle": 1.5300781891210238,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -558.7299489416182,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 45.832949127070606,
+      "selfVy": 62.695253398269415,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 45.94270089781983,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 45.94270089781983,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 411.33583068847656,
+      "angle": 1.5300781891210238,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -558.7299489416182,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 45.832949127070606,
+      "selfVy": 62.695253398269415,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 38.24517103350616,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 38.24517103350616,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 591.8706420436502,
+      "angle": 4.499812246030441,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 592.8406259510666,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -41.912644393742085,
+      "selfVy": 48.640022655017674,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 17.891209896139394,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 17.891209896139394,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 591.8706420436502,
+      "angle": 4.499812246030441,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 592.8406259510666,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -41.912644393742085,
+      "selfVy": 48.640022655017674,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 12.4963282813504,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.4963282813504,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 513.1749468296766,
+      "angle": 5.65073420053811,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 638.9749689027667,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -64.87146937754005,
+      "selfVy": 30.483866343274713,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 12.676529815543848,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.676529815543848,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 513.1749468296766,
+      "angle": 5.65073420053811,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 638.9749689027667,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -64.87146937754005,
+      "selfVy": 30.483866343274713,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 9.62377704776201,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.62377704776201,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 526.5984761342406,
+      "angle": 3.0342545622303003,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -451.99074069969356,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -10.586273605003953,
+      "selfVy": 15.977146993391216,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 7.123545943791187,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 7.123545943791187,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 526.5984761342406,
+      "angle": 3.0342545622303003,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -451.99074069969356,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -10.586273605003953,
+      "selfVy": 15.977146993391216,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 7.2111496840158615,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 7.2111496840158615,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 468.22408244013786,
+      "angle": 0.44684308860251204,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 597.4217931739986,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 5.247581205330789,
+      "selfVy": 23.155319429934025,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 6.2755496997181925,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.2755496997181925,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 468.22408244013786,
+      "angle": 0.44684308860251204,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 597.4217931739986,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 5.247581205330789,
+      "selfVy": 23.155319429934025,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 8.238887651276897,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.238887651276897,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 288.13815016299486,
+      "angle": 1.2790560685849814,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 534.148219274357,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -26.669129487127066,
+      "selfVy": -59.71004398074001,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 4.520996692272337,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.520996692272337,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 288.13815016299486,
+      "angle": 1.2790560685849814,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 534.148219274357,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -26.669129487127066,
+      "selfVy": -59.71004398074001,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 1.265408237150184,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.265408237150184,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 394.31705690920353,
+      "angle": 1.3412561078777117,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -508.4578111767769,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 24.753833380527794,
+      "selfVy": 7.5572392251342535,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 11.18279191281432,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 11.18279191281432,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 394.31705690920353,
+      "angle": 1.3412561078777117,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -508.4578111767769,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 24.753833380527794,
+      "selfVy": 7.5572392251342535,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 11.751814590390856,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 11.751814590390856,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 375.7282267138362,
+      "angle": 3.794565816428712,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 585.331000527367,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -13.393512917682528,
+      "selfVy": -64.03978931251913,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 5.439770611365935,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.10679243560677751,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 375.7282267138362,
+      "angle": 3.794565816428712,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 585.331000527367,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -13.393512917682528,
+      "selfVy": -64.03978931251913,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 3.935642780689343,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.6720709199221138,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 705.1226124167442,
+      "angle": 2.614663896572021,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 479.8885432071984,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -17.78311048168689,
+      "selfVy": -58.92501367256045,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 4.114916082080479,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.114916082080479,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 705.1226124167442,
+      "angle": 2.614663896572021,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 479.8885432071984,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -17.78311048168689,
+      "selfVy": -58.92501367256045,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 6.489445467365221,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.489445467365221,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 677.4269628897309,
+      "angle": 3.386593112190874,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -573.2127259019762,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 6.856907084584236,
+      "selfVy": 26.314483773894608,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 15.942476236320518,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.593103439904385,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 677.4269628897309,
+      "angle": 3.386593112190874,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -573.2127259019762,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 6.856907084584236,
+      "selfVy": 26.314483773894608,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 4.839910988286908,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.839910988286908,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 658.5254564136267,
+      "angle": 4.040212754621121,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 614.0662567690015,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -46.716588265262544,
+      "selfVy": 3.967280061915517,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 11.917869495075418,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 11.917869495075418,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 658.5254564136267,
+      "angle": 4.040212754621121,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 614.0662567690015,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -46.716588265262544,
+      "selfVy": 3.967280061915517,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 8.341714364279834,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.341714364279834,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 523.9242609962821,
+      "angle": 5.940849403995115,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 550.9903084021062,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 28.21462723426521,
+      "selfVy": 5.446631493978202,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 8.705256413142294,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.1734015026964952,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 523.9242609962821,
+      "angle": 5.940849403995115,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 550.9903084021062,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 28.21462723426521,
+      "selfVy": 5.446631493978202,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 6.874470883230555,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.8989905106114815,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 378.0126751959324,
+      "angle": 3.29203745626541,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -485.8551307581365,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -63.88285277877003,
+      "selfVy": 47.52793401479721,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 4.31233520156339,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.31233520156339,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 378.0126751959324,
+      "angle": 3.29203745626541,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -485.8551307581365,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -63.88285277877003,
+      "selfVy": 47.52793401479721,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 4.231782330252225,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.231782330252225,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 446.8531309440732,
+      "angle": 4.59585304614955,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 568.3004517573863,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 4.672540631145239,
+      "selfVy": 33.743573226965964,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 9.607326412860193,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.607326412860193,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 446.8531309440732,
+      "angle": 4.59585304614955,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 568.3004517573863,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 4.672540631145239,
+      "selfVy": 33.743573226965964,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 5.491958082194233,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.491958082194233,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 607.5147373229265,
+      "angle": 4.338736736588931,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 452.3987878113985,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -7.353246132843196,
+      "selfVy": 11.030245376750827,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 14.737144756536859,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 14.737144756536859,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 607.5147373229265,
+      "angle": 4.338736736588931,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 452.3987878113985,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -7.353246132843196,
+      "selfVy": 11.030245376750827,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 10.548313744157113,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 10.548313744157113,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 463.37800811976194,
+      "angle": 0.29162061199188427,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -571.0064088460058,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -42.07140534184873,
+      "selfVy": -32.927124560810626,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 7.567035117308434,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.0042052066849054,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 463.37800811976194,
+      "angle": 0.29162061199188427,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -571.0064088460058,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -42.07140534184873,
+      "selfVy": -32.927124560810626,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 7.761293326003643,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.83002825747326,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 664.9940556287766,
+      "angle": 1.2272908718081836,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 634.0700776316226,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -4.771640230901539,
+      "selfVy": -1.405825186520815,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 24.727760085164014,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 24.727760085164014,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 664.9940556287766,
+      "angle": 1.2272908718081836,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 634.0700776316226,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -4.771640230901539,
+      "selfVy": -1.405825186520815,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 30.189235139296336,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 30.189235139296336,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 359.306020475924,
+      "angle": 2.0557183581553624,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 602.1840809378773,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -31.824299655854702,
+      "selfVy": 50.66485465038568,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 7.8499872022585855,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 7.8499872022585855,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 359.306020475924,
+      "angle": 2.0557183581553624,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 602.1840809378773,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -31.824299655854702,
+      "selfVy": 50.66485465038568,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 4.60834299649007,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.60834299649007,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 593.667826578021,
+      "angle": 5.790314023283702,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -463.2095566019416,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -10.908491029404104,
+      "selfVy": 17.018797332420945,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 9.027319312729308,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.027319312729308,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 593.667826578021,
+      "angle": 5.790314023283702,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -463.2095566019416,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -10.908491029404104,
+      "selfVy": 17.018797332420945,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 9.444830875784012,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.444830875784012,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 307.1860485896468,
+      "angle": 4.7234016872452775,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 538.7068718206137,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -32.8784388396889,
+      "selfVy": 29.639883036725223,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 6.504905748488678,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.1819937327559409,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 307.1860485896468,
+      "angle": 4.7234016872452775,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 538.7068718206137,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -32.8784388396889,
+      "selfVy": 29.639883036725223,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 9.367869793239281,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.3519778436916974,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 282.09561571478844,
+      "angle": 0.890907049786069,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 649.7981715016067,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -0.9573854738846421,
+      "selfVy": 60.993598364293575,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 4.398158171491104,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.398158171491104,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 282.09561571478844,
+      "angle": 0.890907049786069,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 649.7981715016067,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -0.9573854738846421,
+      "selfVy": 60.993598364293575,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 0.6802979775828485,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.6802979775828485,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 703.8291724398732,
+      "angle": 0.4786754004203569,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -583.9615233708173,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 36.33168296888471,
+      "selfVy": 67.64329901430756,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 23.871579686565365,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 1.694665275450552,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 703.8291724398732,
+      "angle": 0.4786754004203569,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -583.9615233708173,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 36.33168296888471,
+      "selfVy": 67.64329901430756,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 24.334081747153704,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 1.1745849599532112,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 405.4559079557657,
+      "angle": 0.5039991370384913,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 523.56121763587,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 23.09925873298198,
+      "selfVy": 6.692033028230071,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 8.230618348530523,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.230618348530523,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 405.4559079557657,
+      "angle": 0.5039991370384913,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 523.56121763587,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 23.09925873298198,
+      "selfVy": 6.692033028230071,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 6.239313902573144,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.239313902573144,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 453.4028486534953,
+      "angle": 3.6647671341811687,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 599.922471633181,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 34.5161705929786,
+      "selfVy": 1.9057938968762755,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 9.251615944067543,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.251615944067543,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 453.4028486534953,
+      "angle": 3.6647671341811687,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 599.922471633181,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 34.5161705929786,
+      "selfVy": 1.9057938968762755,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 7.806941897908062,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 7.806941897908062,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 540.1795914769173,
+      "angle": 3.3748001799164804,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -542.6647041924298,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 44.77164912503213,
+      "selfVy": 22.309360299259424,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 15.356861702553049,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 15.356861702553049,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 540.1795914769173,
+      "angle": 3.3748001799164804,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -542.6647041924298,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 44.77164912503213,
+      "selfVy": 22.309360299259424,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 15.197579965155365,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 15.197579965155365,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 287.71991197019815,
+      "angle": 5.364070763992481,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 613.5700749699026,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 18.377010226249695,
+      "selfVy": 5.996364471502602,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 6.07662982865173,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.07662982865173,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 287.71991197019815,
+      "angle": 5.364070763992481,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 613.5700749699026,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 18.377010226249695,
+      "selfVy": 5.996364471502602,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 2.1783932134206716,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.1783932134206716,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 392.7020939439535,
+      "angle": 5.7102986890438565,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 572.6418221369386,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -51.65574242826551,
+      "selfVy": 18.38410754688084,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 5.485201397986348,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.545493243824041,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 392.7020939439535,
+      "angle": 5.7102986890438565,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 572.6418221369386,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -51.65574242826551,
+      "selfVy": 18.38410754688084,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 3.3531002886670422,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.615444528900251,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 694.5622446760535,
+      "angle": 3.71273465560383,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -485.9583783429116,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -23.152619348838925,
+      "selfVy": -0.6721099140122533,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 17.29721285855091,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 17.29721285855091,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 694.5622446760535,
+      "angle": 3.71273465560383,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -485.9583783429116,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -23.152619348838925,
+      "selfVy": -0.6721099140122533,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 6.172633874728126,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.172633874728126,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 590.4396398365498,
+      "angle": 2.157378274893234,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 497.97627246007323,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 36.49113857652992,
+      "selfVy": 45.48861466348171,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 2.6202077825069665,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.6202077825069665,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 590.4396398365498,
+      "angle": 2.157378274893234,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 497.97627246007323,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 36.49113857652992,
+      "selfVy": 45.48861466348171,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 6.130076694168575,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.130076694168575,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 727.8477077558637,
+      "angle": 3.783851424897013,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 499.6208902914077,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -28.26187001541257,
+      "selfVy": -36.13788840826601,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 1.018233590656533,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.018233590656533,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 727.8477077558637,
+      "angle": 3.783851424897013,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 499.6208902914077,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -28.26187001541257,
+      "selfVy": -36.13788840826601,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 3.933869214509946,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.933869214509946,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 539.1888476163149,
+      "angle": 5.4963626082845165,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -495.37077508866787,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -44.36735838185996,
+      "selfVy": 15.83895075134933,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 12.239938697488046,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.239938697488046,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 539.1888476163149,
+      "angle": 5.4963626082845165,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -495.37077508866787,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -44.36735838185996,
+      "selfVy": 15.83895075134933,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 12.809621467758884,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.809621467758884,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 430.16767751425505,
+      "angle": 3.6223485136982183,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 513.9481616672128,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 42.7088984195143,
+      "selfVy": 22.19125823583454,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 6.665834126281214,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.4948667021935601,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 430.16767751425505,
+      "angle": 3.6223485136982183,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 513.9481616672128,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 42.7088984195143,
+      "selfVy": 22.19125823583454,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 5.382665246776469,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.985574841392851,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 685.9926354885101,
+      "angle": 1.5040262162717843,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 634.6431412734091,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 50.35920112859458,
+      "selfVy": 22.308090087026358,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 22.182715048728756,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 22.182715048728756,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 685.9926354885101,
+      "angle": 1.5040262162717843,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 634.6431412734091,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 50.35920112859458,
+      "selfVy": 22.308090087026358,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 27.830174474659856,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 27.830174474659856,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 718.6912814155221,
+      "angle": 1.9440018115013462,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -471.17876769043505,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -45.14753881841898,
+      "selfVy": 25.9977873461321,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 33.52589525067248,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 3.562458276615278,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 718.6912814155221,
+      "angle": 1.9440018115013462,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -471.17876769043505,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -45.14753881841898,
+      "selfVy": 25.9977873461321,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 34.51652355168394,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 2.5746196246124233,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 490.1091545075178,
+      "angle": 1.6194812354481871,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 642.918854765594,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 2.75960645172745,
+      "selfVy": 66.97857783176005,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 10.51126791002178,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.448025452609585,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 490.1091545075178,
+      "angle": 1.6194812354481871,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 642.918854765594,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 2.75960645172745,
+      "selfVy": 66.97857783176005,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 15.039968508758681,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.8828738173235173,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 319.651176892221,
+      "angle": 5.216734388669625,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 620.215607387945,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 56.77070966921747,
+      "selfVy": -61.43832959700376,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 11.107404404692229,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.6359865976195258,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 319.651176892221,
+      "angle": 5.216734388669625,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 620.215607387945,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 56.77070966921747,
+      "selfVy": -61.43832959700376,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 8.543880016970832,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.218841454477274,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 687.0642177760601,
+      "angle": 1.4452153939021144,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -632.8281695954502,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 4.346622875891626,
+      "selfVy": 35.492009706795216,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 125.4928009599721,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 125.4928009599721,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 687.0642177760601,
+      "angle": 1.4452153939021144,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -632.8281695954502,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 4.346622875891626,
+      "selfVy": 35.492009706795216,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 112.70677987860455,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 112.70677987860455,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 594.5944668725133,
+      "angle": 1.8101280539105573,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 574.1122469771653,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 59.579282496124506,
+      "selfVy": -1.7536221584305167,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 10.314076424422172,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 10.314076424422172,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 594.5944668725133,
+      "angle": 1.8101280539105573,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 574.1122469771653,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 59.579282496124506,
+      "selfVy": -1.7536221584305167,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 14.776021089666761,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 14.776021089666761,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 301.86144448816776,
+      "angle": 1.887564349888821,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 618.2672947645187,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 46.22205358464271,
+      "selfVy": -43.20750639773905,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 12.599843341520915,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.599843341520915,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 301.86144448816776,
+      "angle": 1.887564349888821,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 618.2672947645187,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 46.22205358464271,
+      "selfVy": -43.20750639773905,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 10.461141421557205,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 10.461141421557205,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 553.3010957762599,
+      "angle": 4.840141923841859,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -642.2693462576717,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 56.55520190484822,
+      "selfVy": 40.50018367823213,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 17.762606360618207,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.55950950254482,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 553.3010957762599,
+      "angle": 4.840141923841859,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -642.2693462576717,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 56.55520190484822,
+      "selfVy": 40.50018367823213,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 18.56879180247664,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.820451183005329,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 357.2680875658989,
+      "angle": 1.6593925752642622,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 484.44729866459966,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -44.08369888085872,
+      "selfVy": -45.83014516159892,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 4.487317383403738,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.487317383403738,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 357.2680875658989,
+      "angle": 1.6593925752642622,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 484.44729866459966,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -44.08369888085872,
+      "selfVy": -45.83014516159892,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 1.1606838553928434,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.1606838553928434,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 663.7408197298646,
+      "angle": 1.7183658327428637,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 492.63901957310736,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 42.88796477019787,
+      "selfVy": 22.60862980503589,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 0.9950594814172347,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.9950594814172347,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 663.7408197298646,
+      "angle": 1.7183658327428637,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 492.63901957310736,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 42.88796477019787,
+      "selfVy": 22.60862980503589,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 5.091905807410581,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.091905807410581,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 361.6882636398077,
+      "angle": 2.3607455829864845,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -604.9309285357594,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -34.275794303976,
+      "selfVy": 56.53569054789841,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 7.790738730738987,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 7.790738730738987,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 361.6882636398077,
+      "angle": 2.3607455829864845,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -604.9309285357594,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -34.275794303976,
+      "selfVy": 56.53569054789841,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 8.16385904051652,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.16385904051652,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 638.6585947498679,
+      "angle": 0.7950670805237996,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 515.0552954059094,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -61.040618838742375,
+      "selfVy": -3.023041454143822,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 18.45974541136218,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.207882637669447,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 638.6585947498679,
+      "angle": 0.7950670805237996,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 515.0552954059094,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -61.040618838742375,
+      "selfVy": -3.023041454143822,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 14.044794143300184,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.8782468828312918,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 438.4790541231632,
+      "angle": 2.7603732817013467,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 469.64660277590156,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 6.089406474493444,
+      "selfVy": 2.361472398042679,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 0.8344136067336207,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.8344136067336207,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 438.4790541231632,
+      "angle": 2.7603732817013467,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 469.64660277590156,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 6.089406474493444,
+      "selfVy": 2.361472398042679,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 1.883425703693251,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.883425703693251,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 431.34697664529085,
+      "angle": 0.6494343493759912,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -586.691651167348,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 12.511047180742025,
+      "selfVy": -16.14195918198675,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 19.608274606513366,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.780856384606764,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 431.34697664529085,
+      "angle": 0.6494343493759912,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -586.691651167348,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 12.511047180742025,
+      "selfVy": -16.14195918198675,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 19.98455528520346,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.3838841454310127,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 484.6586961299181,
+      "angle": 2.349496076502242,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 566.9703964143991,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 67.4136906163767,
+      "selfVy": -13.577259378507733,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 11.038840746902524,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 11.038840746902524,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 484.6586961299181,
+      "angle": 2.349496076502242,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 566.9703964143991,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 67.4136906163767,
+      "selfVy": -13.577259378507733,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 8.725378000512578,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.725378000512578,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 439.8828763887286,
+      "angle": 3.5098602953124054,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 497.0919122453779,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 8.710682550445199,
+      "selfVy": -58.07820400688797,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 6.442343794737402,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.442343794737402,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 439.8828763887286,
+      "angle": 3.5098602953124054,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 497.0919122453779,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 8.710682550445199,
+      "selfVy": -58.07820400688797,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 5.4582119935517,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.4582119935517,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 251.7998319864273,
+      "angle": 3.909317196878595,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -512.3809025622904,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -56.664236267097294,
+      "selfVy": -24.822973925620317,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 12.134032408609734,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 12.134032408609734,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 251.7998319864273,
+      "angle": 3.909317196878595,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -512.3809025622904,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -56.664236267097294,
+      "selfVy": -24.822973925620317,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 11.896321587666785,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 11.896321587666785,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 669.5747647061944,
+      "angle": 6.2640111880891345,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 585.7286168728024,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 16.249657161533833,
+      "selfVy": -6.363681699149311,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 900,
+        "valid": false,
+        "within20": false
+      },
+      "after": {
+        "miss": 900,
+        "valid": false,
+        "within20": false
+      }
+    },
+    {
+      "distance": 669.5747647061944,
+      "angle": 6.2640111880891345,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 585.7286168728024,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 16.249657161533833,
+      "selfVy": -6.363681699149311,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 3.6866183368800605,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.6866183368800605,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 715.4945360869169,
+      "angle": 4.790833270807111,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 498.41841515153646,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 6.785594061948359,
+      "selfVy": 44.005480790510774,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 14.836721285722595,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 14.836721285722595,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 715.4945360869169,
+      "angle": 4.790833270807111,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 498.41841515153646,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 6.785594061948359,
+      "selfVy": 44.005480790510774,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 21.711766500458097,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 21.711766500458097,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 407.5851696357131,
+      "angle": 5.3380962233971765,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -592.11326087825,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 15.94387455843389,
+      "selfVy": 50.84889336954802,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 15.089727529697807,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 15.089727529697807,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 407.5851696357131,
+      "angle": 5.3380962233971765,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -592.11326087825,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 15.94387455843389,
+      "selfVy": 50.84889336954802,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 15.570298973122572,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 15.570298973122572,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 652.1215878427029,
+      "angle": 3.5253447667713664,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 518.2189407758415,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 55.72595146950334,
+      "selfVy": -7.580708749592304,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 2.0006390389360127,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.0006390389360127,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 652.1215878427029,
+      "angle": 3.5253447667713664,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 518.2189407758415,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 55.72595146950334,
+      "selfVy": -7.580708749592304,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 3.6171777167435755,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.6171777167435755,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 331.6620608046651,
+      "angle": 4.386102017062982,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 629.6156488824636,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 59.61877407506108,
+      "selfVy": -67.03319275286049,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 7.058652497680667,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 7.058652497680667,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 331.6620608046651,
+      "angle": 4.386102017062982,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 629.6156488824636,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 59.61877407506108,
+      "selfVy": -67.03319275286049,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 9.431102907822243,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 9.431102907822243,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 722.7402094751596,
+      "angle": 0.1373041849161421,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -550.2451099455357,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 27.19198111910373,
+      "selfVy": 45.42179233394563,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 8.74794138127542,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.74794138127542,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 722.7402094751596,
+      "angle": 0.1373041849161421,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -550.2451099455357,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 27.19198111910373,
+      "selfVy": 45.42179233394563,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 8.891854850310212,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.891854850310212,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 496.63146417587996,
+      "angle": 0.40866862899732653,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 581.8448910024017,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 45.086557092145085,
+      "selfVy": 34.49331899639219,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 13.280853539651154,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.321932363828828,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 496.63146417587996,
+      "angle": 0.40866862899732653,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 581.8448910024017,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 45.086557092145085,
+      "selfVy": 34.49331899639219,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 11.205667466083163,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.3433295594104603,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 643.7782374024391,
+      "angle": 5.156465170100471,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 547.5001205690205,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -45.21737959701568,
+      "selfVy": -25.72420632466674,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 13.62676681008559,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 13.62676681008559,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 643.7782374024391,
+      "angle": 5.156465170100471,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 547.5001205690205,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -45.21737959701568,
+      "selfVy": -25.72420632466674,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 6.287988228676922,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.287988228676922,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 587.7724010124803,
+      "angle": 6.2715080814848365,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -597.2023966256529,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 11.519836634397507,
+      "selfVy": -10.87661329191178,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 0.3563756643602031,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.3563756643602031,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 587.7724010124803,
+      "angle": 6.2715080814848365,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -597.2023966256529,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 11.519836634397507,
+      "selfVy": -10.87661329191178,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 0.35715848062554756,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.35715848062554756,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 552.7764459699392,
+      "angle": 2.5792572560290377,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 512.9874089732766,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 44.894386478699744,
+      "selfVy": 61.70297388918698,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 3.8267105489873865,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.8267105489873865,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 552.7764459699392,
+      "angle": 2.5792572560290377,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 512.9874089732766,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 44.894386478699744,
+      "selfVy": 61.70297388918698,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 1.9046610871471632,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.9046610871471632,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 269.4139948114753,
+      "angle": 2.0031082457272937,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 535.5375293176621,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -67.75924672372639,
+      "selfVy": 12.896705525927246,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 9.629178567350491,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.180790186532268,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 269.4139948114753,
+      "angle": 2.0031082457272937,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 535.5375293176621,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -67.75924672372639,
+      "selfVy": 12.896705525927246,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 7.841768091580623,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.7795310837179337,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 564.7944922745228,
+      "angle": 0.7273556290300575,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -526.967806275934,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -10.531469495035708,
+      "selfVy": -41.21170811355114,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 50.05658503246557,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 50.05658503246557,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 564.7944922745228,
+      "angle": 0.7273556290300575,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -526.967806275934,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -10.531469495035708,
+      "selfVy": -41.21170811355114,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 39.28073484023446,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 39.28073484023446,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 540.0633399561048,
+      "angle": 2.542766638539778,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 513.2193994242698,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 12.628194075077772,
+      "selfVy": -42.20766497310251,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 3.156392799246023,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.156392799246023,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 540.0633399561048,
+      "angle": 2.542766638539778,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 513.2193994242698,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 12.628194075077772,
+      "selfVy": -42.20766497310251,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 1.1096752054917283,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.1096752054917283,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 351.17770083248615,
+      "angle": 1.6465979961472572,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 583.1675004214048,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -13.403226579539478,
+      "selfVy": 7.327208248898387,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 10.806468732986893,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 10.806468732986893,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 351.17770083248615,
+      "angle": 1.6465979961472572,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 583.1675004214048,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -13.403226579539478,
+      "selfVy": 7.327208248898387,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 7.996447960744903,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 7.996447960744903,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 402.09147583693266,
+      "angle": 0.22423244930156133,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -511.88358343206346,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -56.75190499983728,
+      "selfVy": 68.37966205086559,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 0.3984271344727604,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.3984271344727604,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 402.09147583693266,
+      "angle": 0.22423244930156133,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -511.88358343206346,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -56.75190499983728,
+      "selfVy": 68.37966205086559,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 0.3443255646362219,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.3443255646362219,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 387.2276568412781,
+      "angle": 5.482293271611599,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 453.00418669357896,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 63.748806859366596,
+      "selfVy": 55.78710338100791,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 1.3266659751767746,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.3266659751767746,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 387.2276568412781,
+      "angle": 5.482293271611599,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 453.00418669357896,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 63.748806859366596,
+      "selfVy": 55.78710338100791,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 3.90157977598482,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.90157977598482,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 494.4735601916909,
+      "angle": 6.101113012920567,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 474.1203716490418,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -63.817098923027515,
+      "selfVy": 16.464663823135197,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 2.1685471821631825,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.1685471821631825,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 494.4735601916909,
+      "angle": 6.101113012920567,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 474.1203716490418,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -63.817098923027515,
+      "selfVy": 16.464663823135197,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 3.0452721143338914,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 3.0452721143338914,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 618.9133267849684,
+      "angle": 1.6831001019321936,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -591.6253520175815,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 60.396461547352374,
+      "selfVy": -26.79337709210813,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 16.772251407104548,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 16.772251407104548,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 618.9133267849684,
+      "angle": 1.6831001019321936,
+      "cadence": 40,
+      "age": 0,
+      "acceleration": -591.6253520175815,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 60.396461547352374,
+      "selfVy": -26.79337709210813,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 17.678347289460866,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 17.678347289460866,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 651.2980854138732,
+      "angle": 5.35296174153139,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 618.9414582680911,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 19.626102214679122,
+      "selfVy": 10.838404963724315,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 20.51691900733134,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 20.51691900733134,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 651.2980854138732,
+      "angle": 5.35296174153139,
+      "cadence": 50,
+      "age": 0,
+      "acceleration": 618.9414582680911,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 19.626102214679122,
+      "selfVy": 10.838404963724315,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 15.60039776211253,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 15.60039776211253,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 521.1031751334667,
+      "angle": 0.6008513329669215,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 489.59170086309314,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -53.83508572820574,
+      "selfVy": -13.022225461900234,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 6.471367025909362,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 6.471367025909362,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 521.1031751334667,
+      "angle": 0.6008513329669215,
+      "cadence": 80,
+      "age": 0,
+      "acceleration": 489.59170086309314,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -53.83508572820574,
+      "selfVy": -13.022225461900234,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 1.8661720756486535,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.8661720756486535,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 466.7287315800786,
+      "angle": 3.4720614618678427,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -583.4948003757745,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -14.133643563836813,
+      "selfVy": -30.0035792728886,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 9.420201612943174,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.593700135379393,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 466.7287315800786,
+      "angle": 3.4720614618678427,
+      "cadence": 100,
+      "age": 0,
+      "acceleration": -583.4948003757745,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -14.133643563836813,
+      "selfVy": -30.0035792728886,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 9.652303793793017,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.8335184410800058,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 370.89249588549137,
+      "angle": 2.8146893146049936,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 521.8902930617332,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -43.909476730041206,
+      "selfVy": 11.295444360002875,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 4.291451540700898,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 0.9251680086763157,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 370.89249588549137,
+      "angle": 2.8146893146049936,
+      "cadence": 40,
+      "age": 35,
+      "acceleration": 521.8902930617332,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -43.909476730041206,
+      "selfVy": 11.295444360002875,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 3.549384600745607,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.6902508216358063,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 498.8211999461055,
+      "angle": 3.4184837052020787,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 647.6926849689335,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -25.43694402091205,
+      "selfVy": -56.1968924337998,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 5.1689630906582655,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 1.8411569385379283,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 498.8211999461055,
+      "angle": 3.4184837052020787,
+      "cadence": 50,
+      "age": 35,
+      "acceleration": 647.6926849689335,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -25.43694402091205,
+      "selfVy": -56.1968924337998,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 4.3230641873170885,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.7374862599457477,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 629.4439277052879,
+      "angle": 5.459515625414065,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -614.1260263510048,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 14.857850628904998,
+      "selfVy": 16.86759429052472,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 78.8439462055423,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 78.8439462055423,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 629.4439277052879,
+      "angle": 5.459515625414065,
+      "cadence": 80,
+      "age": 35,
+      "acceleration": -614.1260263510048,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": 14.857850628904998,
+      "selfVy": 16.86759429052472,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 66.87145431371957,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 66.87145431371957,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 440.06612066179514,
+      "angle": 0.03674618196311733,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 637.6758555416018,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -69.53871451318264,
+      "selfVy": 24.274460864253342,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 5.763303284151246,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.763303284151246,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 440.06612066179514,
+      "angle": 0.03674618196311733,
+      "cadence": 100,
+      "age": 35,
+      "acceleration": 637.6758555416018,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -69.53871451318264,
+      "selfVy": 24.274460864253342,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 5.878409209295048,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 5.878409209295048,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 284.3528714030981,
+      "angle": 4.798584711948605,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 596.7166589573026,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 65.77514904085547,
+      "selfVy": -66.99325385503471,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 8.369031267545981,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 8.369031267545981,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 284.3528714030981,
+      "angle": 4.798584711948605,
+      "cadence": 40,
+      "age": 70,
+      "acceleration": 596.7166589573026,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 65.77514904085547,
+      "selfVy": -66.99325385503471,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 11.09591161126368,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 11.09591161126368,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 651.7478784546256,
+      "angle": 3.9361186182710886,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -544.8568623047322,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -23.841034742072225,
+      "selfVy": 14.6954684285447,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 20.75900457635498,
+        "valid": true,
+        "within20": false
+      },
+      "after": {
+        "miss": 20.75900457635498,
+        "valid": true,
+        "within20": false
+      }
+    },
+    {
+      "distance": 651.7478784546256,
+      "angle": 3.9361186182710886,
+      "cadence": 50,
+      "age": 70,
+      "acceleration": -544.8568623047322,
+      "currentSpeed": 60,
+      "kind": "braking",
+      "selfVx": -23.841034742072225,
+      "selfVy": 14.6954684285447,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 10.412045022885502,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 10.412045022885502,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 721.8932785093784,
+      "angle": 0.4283489601678291,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 514.205630030483,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 16.478059007786214,
+      "selfVy": -65.780548453331,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 900,
+        "valid": false,
+        "within20": false
+      },
+      "after": {
+        "miss": 900,
+        "valid": false,
+        "within20": false
+      }
+    },
+    {
+      "distance": 721.8932785093784,
+      "angle": 0.4283489601678291,
+      "cadence": 80,
+      "age": 70,
+      "acceleration": 514.205630030483,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": 16.478059007786214,
+      "selfVy": -65.780548453331,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 900,
+        "valid": false,
+        "within20": false
+      },
+      "after": {
+        "miss": 900,
+        "valid": false,
+        "within20": false
+      }
+    },
+    {
+      "distance": 372.1779500320554,
+      "angle": 0.5967682218146672,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 552.1686126012355,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -30.02743372693658,
+      "selfVy": 18.92518708948046,
+      "weapon": 10,
+      "speed": 1400,
+      "before": {
+        "miss": 2.5142912120161527,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 2.5142912120161527,
+        "valid": true,
+        "within20": true
+      }
+    },
+    {
+      "distance": 372.1779500320554,
+      "angle": 0.5967682218146672,
+      "cadence": 100,
+      "age": 70,
+      "acceleration": 552.1686126012355,
+      "currentSpeed": 320,
+      "kind": "accelerating",
+      "selfVx": -30.02743372693658,
+      "selfVy": 18.92518708948046,
+      "weapon": 37,
+      "speed": 1450,
+      "before": {
+        "miss": 4.551891229223161,
+        "valid": true,
+        "within20": true
+      },
+      "after": {
+        "miss": 4.551891229223161,
+        "valid": true,
+        "within20": true
+      }
+    }
+  ]
+}

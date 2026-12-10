@@ -38,7 +38,7 @@ globalThis.__replacementHostTick=(time)=>{
 const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(cameraHeader)].length,1);const client=base.replace(cameraHeader,match=>probe+match);
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium',browser=await(name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
- const report={status:'failed',browser:name,client_sha256:sha(base),mode:'Full Rust host + configurable 0.9.6 aim; controlled native metadata and scene; no live game server'};
+ const report={status:'failed',browser:name,client_sha256:sha(base),mode:'Full Rust host + configurable 0.9.7 aim; controlled native metadata and scene; no live game server'};
  let debugPage;
  try{
   const context=await browser.newContext({viewport:{width:1280,height:800}});await context.routeWebSocket('**/*',ws=>ws.close());const page=await context.newPage(),errors=[];debugPage=page;
@@ -63,6 +63,9 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   report.statusOff=await page.evaluate(()=>__replacementHostTick(1000));assert.equal(report.statusOff.enabled,'false');assert.ok(report.statusOff.text.includes('ВЫКЛ'));
   await page.keyboard.press('Space');await page.waitForFunction(()=>__standaloneVisualAim.target?.id===9);
   report.statusOn=await page.evaluate(()=>__replacementHostTick(1008));assert.equal(report.statusOn.enabled,'true');assert.ok(report.statusOn.text.includes('ВКЛ'));
+  await page.evaluate(()=>{fixture.originalRead=__standaloneAimRead;const at=performance.now();const rows=[{sequence:1,at,type:0,id:7,generation:1,entityId:0,x:1000,y:1000,weapon:10,active:true},{sequence:2,at,type:0,id:9,generation:1,entityId:0,x:1180,y:1000,weapon:0,active:true}];globalThis.__standaloneAimRead=(after=0)=>({...fixture.originalRead(),weapon:37,profiles:{10:{speed:1400,range:900},37:{speed:1450,range:900}},feedEpoch:77,packetSequence:2,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});});
+  await page.waitForFunction(()=>__standaloneVisualAim.shot?.weapon===37&&__standaloneVisualAim.shot?.speed===1450);report.weaponSwitch=await page.evaluate(()=>({weapon:__standaloneVisualAim.shot.weapon,speed:__standaloneVisualAim.shot.speed}));
+  await page.evaluate(()=>{globalThis.__standaloneAimRead=fixture.originalRead;});await page.waitForFunction(()=>__standaloneVisualAim.shot?.weapon===10&&__standaloneVisualAim.shot?.speed===1400);
   const display=await page.evaluate(()=>__devastMod.menu.domElement.style.display);await page.keyboard.press('KeyM');assert.equal(await page.evaluate(()=>__devastMod.menu.domElement.style.display),display);await page.keyboard.press('KeyH');assert.notEqual(await page.evaluate(()=>__devastMod.menu.domElement.style.display),display);await page.keyboard.press('KeyH');
   await page.evaluate(()=>fixture.allied9=true);await page.waitForFunction(()=>__standaloneVisualAim.enabled&&__standaloneVisualAim.target===null&&__standaloneAimVector===null);
   await page.evaluate(()=>fixture.allied9=false);await page.waitForFunction(()=>__standaloneVisualAim.target?.id===9);

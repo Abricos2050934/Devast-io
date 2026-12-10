@@ -1,0 +1,13 @@
+✔ actual Wasm exports only the host controls and never starts the removed aim (73.735849ms)
+✔ menu, zoom, visual settings and clan labels still work through Wasm (92.440721ms)
+✔ new aim status is shown in the function list and its Keyboard binding persists (77.795636ms)
+✔ right-click doors retain native coordinates and send only the door command (23.215622ms)
+✔ the cleaned source and packed artifact contain no legacy runtime (471.190517ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 748.257667

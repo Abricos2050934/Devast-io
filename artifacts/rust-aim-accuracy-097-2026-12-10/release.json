@@ -1,0 +1,110 @@
+{
+  "status": "verified",
+  "version": "0.9.7",
+  "json_sha256": "e7c3385482fac1cf88163fcf872e26f8d2d1a6521f975e922c534f5fa9bfbd4f",
+  "client_sha256": "275fd3a48a8388312a5d1932f2897be8446f3d0b5812bf0bb1c7d147b2440f15",
+  "wasm_sha256": "e0f951801cb0326a72d21f7f8e109ef915f085dc194c846ef32f2301cea5b2cf",
+  "aim_payload_sha256": "06ea491277571b3f06caff58b5f9c488484e5e8e8a2bd2309594339760c172d6",
+  "script_rules": 5,
+  "unit_and_feature_checks": 11,
+  "full_client_browsers": [
+    "chromium",
+    "firefox"
+  ],
+  "controller_browsers": [
+    "chromium",
+    "firefox"
+  ],
+  "ak_laser_switch_verified": true,
+  "menu_key": "KeyH",
+  "manual_zoom_preserved": true,
+  "live_seconds": 71.005,
+  "runtime_errors": [],
+  "server_hit_rate_measured": false,
+  "accuracy_simulation": [
+    {
+      "seed": "0x9a71c",
+      "trend": {
+        "before": {
+          "cases": 240,
+          "within20": 213,
+          "meanMiss": 11.850424857540053
+        },
+        "after": {
+          "cases": 240,
+          "within20": 216,
+          "meanMiss": 10.013732931751479
+        }
+      },
+      "jittered": {
+        "cases": 480,
+        "before": {
+          "cases": 480,
+          "within20": 413,
+          "meanMiss": 15.828482828744395
+        },
+        "after": {
+          "cases": 480,
+          "within20": 413,
+          "meanMiss": 14.832852240295534
+        }
+      },
+      "regression_before": {
+        "opportunities": 320,
+        "solutions": 320,
+        "within20": 277,
+        "percent": 86.5625,
+        "meanMissWithNoSolutionPenalty": 17.470202567871066
+      },
+      "regression_after": {
+        "opportunities": 320,
+        "solutions": 320,
+        "within20": 277,
+        "percent": 86.5625,
+        "meanMissWithNoSolutionPenalty": 17.470202567871066
+      }
+    },
+    {
+      "seed": 5076523,
+      "trend": {
+        "before": {
+          "cases": 240,
+          "within20": 207,
+          "meanMiss": 23.50658089270429
+        },
+        "after": {
+          "cases": 240,
+          "within20": 211,
+          "meanMiss": 21.47098353124544
+        }
+      },
+      "jittered": {
+        "cases": 480,
+        "before": {
+          "cases": 480,
+          "within20": 414,
+          "meanMiss": 23.25249549602469
+        },
+        "after": {
+          "cases": 480,
+          "within20": 416,
+          "meanMiss": 21.87648676392409
+        }
+      },
+      "regression_before": {
+        "opportunities": 320,
+        "solutions": 320,
+        "within20": 277,
+        "percent": 86.5625,
+        "meanMissWithNoSolutionPenalty": 17.470202567871066
+      },
+      "regression_after": {
+        "opportunities": 320,
+        "solutions": 320,
+        "within20": 277,
+        "percent": 86.5625,
+        "meanMissWithNoSolutionPenalty": 17.470202567871066
+      }
+    }
+  ]
+}

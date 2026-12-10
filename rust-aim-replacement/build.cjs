@@ -31,6 +31,10 @@ function nativeHooks(native){
  const camera=one(all.filter(n=>n.type==='FunctionDeclaration'&&n.id?.name==='ρᚃ︋'),'camera');
  const ret=one(nodes(camera.body).filter(n=>n.type==='ReturnStatement'),'camera return');
  const input=one(all.filter(n=>n.type==='FunctionDeclaration'&&n.id?.name==='а９ߎ'),'native input');
+ const startup=one(all.filter(n=>n.type==='FunctionDeclaration'&&n.id?.name==='ᴉ๘ܗ'),'native UI startup');
+ // A cached script can run while an editor container exists but its children
+ // are still being parsed. Initialize native UI after the full DOM is ready.
+ edits.push({original_offset:startup.body.start+1,text:"if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',ᴉ๘ܗ,{once:true});return;}\n"});
  const file=name=>read(path.join(root,'standalone-aim',name));
  edits.push({original_offset:input.body.start+1,text:'\n'+file('native-input-hook.js')+'\n'});
  edits.push({original_offset:ret.start,text:'\n'+file('compat-0.9/native-camera-hook.js')+'\n'});
@@ -60,16 +64,18 @@ function build({skipCompile=false}={}){
  const display='function __modDisplayName(value,id){return typeof value==="string"?value+"#"+id:value;}\n';
  const assembled=require('../tools/build_client.cjs').assemble(Buffer.from(native),patches,symbols,'',runtime,read(path.join(root,'vendor/dat.gui.recovered.js')),display);
  const hooked=nativeHooks(assembled),motion=require('./motion.cjs').buildMotion(hooked);
- const payload=read(path.join(__dirname,'aim-0.9.6.js'));
- assert.equal(sha(payload),'353fd0ad4c597a94b1e5754971628b5f29bfb777fb03187ee0c306f4a6b76810','Pinned 0.9.6 aim payload required');
+ const payload=read(path.join(__dirname,'aim-0.9.7.js'));
+ assert.equal(sha(payload),'06ea491277571b3f06caff58b5f9c488484e5e8e8a2bd2309594339760c172d6','Pinned 0.9.7 aim payload required');
  const prior=require('../standalone-aim/combine-motion.cjs').predictionParts(read(path.join(__dirname,'aim-0.9.5.js')));
- assert.deepEqual(require('../standalone-aim/combine-motion.cjs').predictionParts(payload),prior,'Prediction math and settings remain identical to 0.9.5');
- const integration='\n;(()=>{const host=window.__devastMod,api=globalThis.__standaloneVisualAim;if(host&&api){let key=host.settings.StandaloneAimKey;api.setKey(key);Object.defineProperty(host.settings,"StandaloneAimKey",{enumerable:true,configurable:true,get:()=>key,set(value){api.setKey(value);key=value;}});const dispose=host.dispose.bind(host);host.dispose=()=>{globalThis.__standaloneVisualAim?.dispose();dispose();};}globalThis.__rustStandaloneAimBundle=Object.freeze({version:"0.9.6",host});})();\n';
- const client=motion.output+'\n;globalThis.__standaloneMotionInfo=Object.freeze({version:"rust-host-aim-0.9.6",patches:37});\n'+require('../standalone-aim/combine-motion.cjs').boundary+payload+integration;
- parse(client);const packed=packClient(Buffer.from(client),new URL(snapshot.source.script_url),990,{isolated:true});packed.override.data[0].matchUrl='*';
- fs.writeFileSync(path.join(dist,'host-runtime.js'),runtime);fs.writeFileSync(path.join(dist,'client.js'),client);fs.writeFileSync(path.join(dist,'Devast-io-Rust-New-Aim-0.9.6.json'),JSON.stringify(packed.override,null,2)+'\n');
+ const current=require('../standalone-aim/combine-motion.cjs').predictionParts(payload);
+ assert.deepEqual(current.settings,prior.settings,'No invented speed multiplier or latency');
+ assert.notEqual(current.factory,prior.factory,'0.9.7 must include its updated velocity estimator');
+ const integration='\n;(()=>{const host=window.__devastMod,api=globalThis.__standaloneVisualAim;if(host&&api){let key=host.settings.StandaloneAimKey;api.setKey(key);Object.defineProperty(host.settings,"StandaloneAimKey",{enumerable:true,configurable:true,get:()=>key,set(value){api.setKey(value);key=value;}});const dispose=host.dispose.bind(host);host.dispose=()=>{globalThis.__standaloneVisualAim?.dispose();dispose();};}globalThis.__rustStandaloneAimBundle=Object.freeze({version:"0.9.7",host});})();\n';
+ const client=motion.output+'\n;globalThis.__standaloneMotionInfo=Object.freeze({version:"rust-host-aim-0.9.7",patches:37});\n'+require('../standalone-aim/combine-motion.cjs').boundary+payload+integration;
+ parse(client);const packed=packClient(Buffer.from(client),new URL(snapshot.source.script_url),1010,{isolated:true});packed.override.data[0].matchUrl='*';
+ fs.writeFileSync(path.join(dist,'host-runtime.js'),runtime);fs.writeFileSync(path.join(dist,'client.js'),client);fs.writeFileSync(path.join(dist,'Devast-io-Rust-New-Aim-0.9.7.json'),JSON.stringify(packed.override,null,2)+'\n');
  fs.writeFileSync(path.join(dist,'motion.json'),JSON.stringify(motion.manifest,null,2)+'\n');
- const report={version:'rust-host-aim-0.9.6',status:'built-not-verified',client_sha256:sha(client),wasm_sha256:sha(wasm),aim_payload_sha256:sha(payload),source_snapshot:snapshot.source,removed_native_hooks:snapshot.removed_native_hooks,removed_settings:prepared.cleaned.removedSettings,rust_functions:prepared.manifest.functions.length,script_rules:packed.rules.length,motion_patches:37,bytes:Buffer.byteLength(client)};
+ const report={version:'rust-host-aim-0.9.7',status:'built-not-verified',client_sha256:sha(client),wasm_sha256:sha(wasm),aim_payload_sha256:sha(payload),source_snapshot:snapshot.source,removed_native_hooks:snapshot.removed_native_hooks,removed_settings:prepared.cleaned.removedSettings,rust_functions:prepared.manifest.functions.length,script_rules:packed.rules.length,motion_patches:37,bytes:Buffer.byteLength(client)};
  fs.writeFileSync(path.join(dist,'build.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));return report;
 }
 module.exports={prepare,build,nativeHooks};
