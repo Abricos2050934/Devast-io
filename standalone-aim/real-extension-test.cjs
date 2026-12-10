@@ -59,7 +59,7 @@ async function main(){
    // Keep the observed consent-provider failure in the report. It is not a
    // game/aim exception: require the exact message and every URL to be CMP.
    const urls=(e.stack||'').match(/https?:\/\/[^\s)]+/g)||[];
-   const consent=e.message==='invalid callback function'&&urls.length>0&&urls.every(u=>u.startsWith('https://cmp.inmobi.com/tcfv2/cmp2.js'));
+   const consent=['invalid callback function',"Cannot read properties of undefined (reading 'coreConfig')"].includes(e.message)&&urls.length>0&&urls.every(u=>u.startsWith('https://cmp.inmobi.com/tcfv2/cmp2.js'));
    const adAbort=e.message==='signal is aborted without reason'&&urls.length>0&&urls.every(u=>u.startsWith('https://api.adinplay.com/'));
    if(consent||adAbort){report.externalErrors??=[];if(report.externalErrors.length<20)report.externalErrors.push(detail);}
    else if(report.errors.length<20){report.errors.push(e.message.replace(/https?:\/\/[^\s]+/g,safeUrl).slice(0,300));report.errorDetails.push(detail);}

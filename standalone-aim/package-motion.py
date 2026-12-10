@@ -18,12 +18,16 @@ for browser in ['chromium','firefox']:
  for prefix in ['compat-browser','prediction-browser']:
   report=read(evidence/(prefix+'-'+browser+'.json'));assert report['status']=='passed' and report['payload_sha256']==payload
  signature=read(evidence/('signature-verification-'+browser+'.json'));assert signature['status']=='passed' and signature['motion']==dict(added=1,wrongGeneration=1,removed=0,reset=0,levelHelper='function')
+calibration=read(dist/'calibration-verification.json');assert calibration['status']=='passed' and calibration['calibration_source_sha256']==sha(root/'compat-0.9/shot-calibration.js')
+for browser in ['chromium','firefox']:
+ for case in read(evidence/('compat-browser-'+browser+'.json'))['cases']:assert case['calibratedGeometry']['side']==-39 and case['calibratedGeometry']['samples']>=3
+assert build['native_enhancements']==['native-read.js','native-camera-hook.js','decoded-angle-byte']
 assert len(read(config)['data'])==1 and len(read(config)['data'][0]['rules'])==8
-exports=pathlib.Path(args.exports);exports.mkdir(exist_ok=True,parents=True);final=exports/'Devast-io-Aim-0.9.2-Compatible.json';shutil.copy2(config,final);assert sha(final)==live['file_sha256'];read(final)
+exports=pathlib.Path(args.exports);exports.mkdir(exist_ok=True,parents=True);final=exports/'Devast-io-Aim-0.9.3-Hitbox.json';shutil.copy2(config,final);assert sha(final)==live['file_sha256'];read(final)
 manifest={**build,'live_seconds':live['observedSeconds'],'companion_resources':c,'limits':'Representative texture/CSS/helper overrides verified; user-specific configurations were not supplied. Live connection lifetime verified, not live hit accuracy. Raster-work reductions are not FPS measurements.'}
 (dist/'release.json').write_text(json.dumps(manifest,indent=2)+'\n')
-source=dist/'Devast-io-Aim-0.9.2-Compatible-source.zip'
-files=['combine-motion.cjs','pack-override.cjs','parser.cjs','motion-compat.test.cjs','compat-browser.test.cjs','prediction-browser.test.cjs','signature-browser.test.cjs','real-extension-test.cjs','package-motion.py','package.json','package-lock.json','native-read.js','native-input-hook.js','native-camera-hook.js','session-signatures.cjs','game/source.json','game/physics-contract.json','game/page.html.gz']
+source=dist/'Devast-io-Aim-0.9.3-Hitbox-source.zip'
+files=['combine-motion.cjs','pack-override.cjs','parser.cjs','motion-compat.test.cjs','compat-browser.test.cjs','prediction-browser.test.cjs','signature-browser.test.cjs','real-extension-test.cjs','package-motion.py','shot-calibration.test.cjs','package.json','package-lock.json','native-read.js','native-input-hook.js','native-camera-hook.js','session-signatures.cjs','game/source.json','game/physics-contract.json','game/page.html.gz']
 with zipfile.ZipFile(source,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
  for name in files:z.write(root/name,'standalone-aim/'+name)
  for folder in ['compat-0.9','vendor','tests']:
@@ -31,7 +35,7 @@ with zipfile.ZipFile(source,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
    if p.is_file():z.write(p,'standalone-aim/'+str(p.relative_to(root)))
  for name in ['tools/motion_auto_loader.cjs','resource-override/motion-patches.json']:z.write(project/name,name)
  z.write(original,'input/original-0.9.json')
-bundle=exports/'Devast-io-Aim-0.9.2-Compatible.zip'
+bundle=exports/'Devast-io-Aim-0.9.3-Hitbox.zip'
 with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
  z.write(final,final.name);z.write(dist/'client.js','client.js');z.write(dist/'release.json','release.json');z.write(root/'compat-0.9/README.md','README.md');z.write(source,source.name)
  for p in evidence.rglob('*'):

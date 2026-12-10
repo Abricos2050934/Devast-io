@@ -49,16 +49,32 @@ function motionPatches(native){
  return {patches:edits,review};
 }
 function compose(config){
- const {native,payload:oldPayload,client:input}=unpack(config),{patches,review}=motionPatches(native);
+ const {native:originalNative,payload:oldPayload,client:input}=unpack(config);
+ const {native,enhancements}=enhanceNative(originalNative),{patches,review}=motionPatches(native);
  const {payload,factory,settings}=updateController(oldPayload);
  const motion=applyPatches(native,patches);
  // Reversibility proves that the original aim/game hooks were not removed.
  const reverse=patches.map(p=>({before:p.after,after:p.before}));assert.equal(applyPatches(motion,reverse),native);
- const info={version:'0.9.2-motion-nearest-optimized',patches:patches.length,profile_sha256:sha(JSON.stringify(profile)),aim_payload_sha256:sha(payload)};
+ const info={version:'0.9.3-hitbox-ray-calibration',patches:patches.length,profile_sha256:sha(JSON.stringify(profile)),aim_payload_sha256:sha(payload)};
  const client=motion+'\n;globalThis.__standaloneMotionInfo=Object.freeze('+JSON.stringify(info)+');'+boundary+payload;
  new vm.Script(client);
  const script=require('./game/source.json').script_url,packed=packClient(Buffer.from(client),new URL(script),920,{isolated:true});
- return {client,payload,factory,override:packed.override,report:{version:info.version,input_client_sha256:sha(input),client_sha256:sha(client),aim_payload_sha256:sha(payload),original_aim_payload_sha256:sha(oldPayload),prediction_factory_sha256:sha(factory),prediction_factory_preserved_byte_identical:true,prediction_settings:settings,selection:'nearest visible actor to physical cursor every update',guides:'cached geometry; dirty-area clearing; 30 Hz cap; 1.5 DPR cap; reuse while enabled',motion_patches:patches.length,motion_reversible:true,review,isolated_loader:true,exact_resource_matches:true,document_write:false,parts:packed.rules.length-1}};
+ return {client,payload,factory,override:packed.override,report:{version:info.version,input_client_sha256:sha(input),client_sha256:sha(client),aim_payload_sha256:sha(payload),original_aim_payload_sha256:sha(oldPayload),prediction_factory_sha256:sha(factory),prediction_factory_preserved_byte_identical:true,prediction_settings:settings,selection:'nearest visible actor to physical cursor every update',guides:'native client radius; predicted circle; movement trail/vector; cached geometry; dirty-area clearing; 30 Hz cap; 1.5 DPR cap; 10 Hz diagnostic HUD',accuracy:'Passive confirmed lateral projectile-ray calibration; no fabricated muzzle forward offset or RTT',native_enhancements:enhancements,motion_patches:patches.length,motion_reversible:true,review,isolated_loader:true,exact_resource_matches:true,document_write:false,parts:packed.rules.length-1}};
+}
+function enhanceNative(original){
+ let native=original;const enhancements=[];
+ for(const name of ['native-read.js','native-camera-hook.js']){
+  const before=fs.readFileSync(path.join(__dirname,name),'utf8'),after=fs.readFileSync(path.join(__dirname,'compat-0.9',name),'utf8');
+  assert.equal(native.split(before).length,2,'Reviewed native adapter '+name);native=native.replace(before,()=>after);enhancements.push(name);
+ }
+ const nodes=[];function scan(n){if(!n?.type)return;nodes.push(n);for(const v of Object.values(n))if(Array.isArray(v))v.forEach(scan);else if(v?.type)scan(v);}
+ scan(parser.parse(native,{ecmaVersion:'latest'}));
+ const calls=nodes.filter(n=>n.type==='CallExpression'&&n.callee.type==='MemberExpression'&&n.callee.object.name==='globalThis'&&n.callee.property.name==='__standaloneAimCapture'&&n.arguments.length===9&&n.arguments.at(-1).value===true);
+ assert.equal(calls.length,1,'Decoded observation call');
+ const updates=nodes.filter(n=>n.type==='CallExpression'&&n.callee.name==='ѕᄁᄇ'&&n.arguments.length===13&&n.arguments[1].name==='ոι５'&&n.arguments[2].name==='ᅟс̜');
+ assert.equal(updates.length,1,'Decoded angle source');const argument=updates[0].arguments[10],call=calls[0],at=call.arguments.at(-1).end;
+ native=native.slice(0,at)+','+native.slice(argument.start,argument.end)+native.slice(at);enhancements.push('decoded-angle-byte');
+ return {native,enhancements};
 }
 function predictionParts(payload){
  const declarations=[];
@@ -72,7 +88,7 @@ function predictionParts(payload){
 function updateController(oldPayload){
  const {factory,settings}=predictionParts(oldPayload);
  let payload=fs.readFileSync(path.join(__dirname,'compat-0.9/controller.js'),'utf8');
- for(const [marker,value] of [['/*__PREDICTION_FACTORY__*/',factory],['/*__PREDICTION_SETTINGS__*/',JSON.stringify(settings)]]){assert.equal(payload.split(marker).length,2);payload=payload.replace(marker,()=>value);}
+ for(const [marker,value] of [['/*__PREDICTION_FACTORY__*/',factory],['/*__PREDICTION_SETTINGS__*/',JSON.stringify(settings)],['/*__SHOT_CALIBRATION__*/',fs.readFileSync(path.join(__dirname,'compat-0.9/shot-calibration.js'),'utf8').trim()]]){assert.equal(payload.split(marker).length,2);payload=payload.replace(marker,()=>value);}
  const check=predictionParts(payload);assert.equal(check.factory,factory);assert.deepEqual(check.settings,settings);
  return {payload,factory,settings};
 }

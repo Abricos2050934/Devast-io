@@ -19,7 +19,8 @@ function textOf(data){return Buffer.from(data.slice(data.indexOf(',')+1),'base64
 test('motion composition preserves the 0.9 prediction factory/settings and all numeric/input/camera adapters',()=>{
  assert.deepEqual(predictionParts(client.split(boundary)[1]),predictionParts(original.payload));assert.equal(report.prediction_factory_preserved_byte_identical,true);
  assert.equal(report.motion_reversible,true);assert.equal(report.motion_patches,require('../resource-override/motion-patches.json').patches.length);
- for(const name of ['native-read.js','native-input-hook.js','native-camera-hook.js'])assert.ok(client.includes(fs.readFileSync(path.join(root,name),'utf8').trim()),name);
+ for(const name of ['native-read.js','native-input-hook.js','native-camera-hook.js']){const file=name==='native-input-hook.js'?path.join(root,name):path.join(root,'compat-0.9',name);assert.ok(client.includes(fs.readFileSync(file,'utf8').trim()),name);}
+ assert.deepEqual(report.native_enhancements,['native-read.js','native-camera-hook.js','decoded-angle-byte']);
  assert.equal(client.split('function resetMotionMapBuildings(').length,2);
  assert.ok(client.includes('globalThis.__standaloneMotionInfo=Object.freeze('));
  assert.ok(!config.data[0].rules[0].file.includes('document.write'));

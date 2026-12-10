@@ -65,6 +65,7 @@ const client=base.replace(marker,marker+probe+motionProbe).replace('function œÅ·
   for(const key of['angleError','heldError','releaseError'])assert.ok(report.physics[key]<1e-10,key);
   report.camera=await page.evaluate(()=>__cameraContractProbe());
   assert.deepEqual(report.camera.players,[{id:9,entityId:0,generation:2,x:1130,y:960}]);
+  if(process.env.EXPECT_MOTION)assert.equal(report.camera.playerRadius,38,'radius is read from the native player descriptor');
   assert.equal(report.camera.ownId,7);assert.equal(report.camera.ownX,1000);assert.equal(report.camera.speed,1400);assert.equal(report.camera.range,900);
   const profiles=JSON.parse(fs.readFileSync(path.join(root,'game/physics-contract.json'))).reviewed_projectiles;
   report.projectiles=[];

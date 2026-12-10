@@ -8,12 +8,12 @@ const root=__dirname,dir=path.join(root,'dist/motion-compatible'),out=process.en
    const context=await browser.newContext({viewport:{width:640,height:400},deviceScaleFactor:dpr}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.setContent('<style>body{margin:0}canvas{display:block;width:640px;height:400px}</style><canvas id="can" width="640" height="400"></canvas>');
    await page.evaluate(()=>{
-    const f=globalThis.fixture={clock:1000,players:[{id:9,entityId:0,generation:1,x:1130,y:960},{id:10,entityId:0,generation:1,x:1170,y:1040},{id:99,entityId:0,generation:1,x:2100,y:1000}],vector:null,angle:null,calls:0,syntheticMoves:0,paint:{strokes:0,clears:0,pixels:0}};
+    const f=globalThis.fixture={clock:1000,players:[{id:9,entityId:0,generation:1,x:1130,y:960},{id:10,entityId:0,generation:1,x:1170,y:1040},{id:99,entityId:0,generation:1,x:2100,y:1000}],packetFeed:false,events:[],sequence:0,epoch:1,latest:new Map(),vector:null,angle:null,calls:0,syntheticMoves:0,paint:{strokes:0,clears:0,pixels:0}};
     let serial=0;const frames=new Map();Object.defineProperty(performance,'now',{value:()=>f.clock});
     globalThis.requestAnimationFrame=fn=>{frames.set(++serial,fn);return serial;};globalThis.cancelAnimationFrame=id=>frames.delete(id);
-    f.step=dt=>{f.clock+=dt;const callbacks=[...frames.values()];frames.clear();for(const fn of callbacks)fn(f.clock);};
+    f.step=dt=>{f.clock+=dt;if(f.packetFeed)for(const p of [{id:7,entityId:0,generation:1,x:1000,y:1000},...f.players]){const row={...p,sequence:++f.sequence,at:f.clock,type:0,weapon:p.id===7?10:0,active:true,state:1};f.events.push(row);f.latest.set(p.id,row);}const callbacks=[...frames.values()];frames.clear();for(const fn of callbacks)fn(f.clock);};
     globalThis.__standaloneAimSession=()=>({active:true,ownId:7});
-    globalThis.__standaloneAimRead=()=>({at:f.clock,ownId:7,ownX:1000,ownY:1000,cameraX:-680,cameraY:-800,scale:1,viewWidth:640,viewHeight:400,inputOriginX:321,inputOriginY:200,inputRatioX:1,inputRatioY:1,speed:1400,range:900,weapon:10,players:f.players});
+    globalThis.__standaloneAimRead=(after=0)=>({at:f.clock,ownId:7,ownX:1000,ownY:1000,cameraX:-680,cameraY:-800,scale:1,viewWidth:640,viewHeight:400,inputOriginX:321,inputOriginY:200,inputRatioX:1,inputRatioY:1,speed:1400,range:900,weapon:10,playerRadius:38,players:f.players,...(f.packetFeed?{feedEpoch:f.epoch,packetSequence:f.sequence,observations:f.events.filter(p=>p.sequence>after),serverPlayers:[...f.latest.values()],lastReceiveAt:f.clock,profiles:{10:{speed:1400,range:900}}}:{})});
     globalThis.__standaloneAimSetVector=(x,y)=>f.vector=Number.isFinite(x)?{x,y}:null;
     globalThis.__standaloneAimSyncAngle=(x,y)=>{f.calls++;__standaloneAimSetVector(x,y);return f.angle=Number.isFinite(x)?Math.atan2(y,x):null;};
     document.addEventListener('mousemove',e=>{if(!e.isTrusted)f.syntheticMoves++;});
@@ -36,18 +36,28 @@ const root=__dirname,dir=path.join(root,'dist/motion-compatible'),out=process.en
    assert.equal(await page.evaluate(()=>getComputedStyle(fixture.overlay).display),'none');
    await page.evaluate(()=>{fixture.players=fixture.savedPlayers;fixture.step(40);});assert.equal(await page.evaluate(()=>fixture.overlay===document.querySelector('[data-visual-aim-guides]')),true);
    await page.mouse.move(700,300);await page.evaluate(()=>fixture.step(40));assert.equal(await page.evaluate(()=>__standaloneVisualAim.target),null);
-   await page.mouse.move(420,150);await page.evaluate(()=>{for(let i=0;i<10;i++)fixture.step(40);});
+   await page.mouse.move(420,150);await page.evaluate(()=>{for(let i=0;i<20;i++)fixture.step(40);});
    const staticWork=await page.evaluate(()=>{const before={...fixture.paint},calls=fixture.calls;for(let i=0;i<120;i++)fixture.step(20);return {clears:fixture.paint.clears-before.clears,strokes:fixture.paint.strokes-before.strokes,nativeUpdates:fixture.calls-calls};});
    assert.equal(staticWork.strokes,0,'unchanged lines do not redraw');assert.ok(staticWork.nativeUpdates>=100,'drawing must not throttle native aim');
    const movingWork=await page.evaluate(()=>{const before={...fixture.paint};for(let i=0;i<120;i++){fixture.players[0].y=950+8*Math.sin(i/15);fixture.step(20);}return {clears:fixture.paint.clears-before.clears,strokes:fixture.paint.strokes-before.strokes,pixels:fixture.paint.pixels-before.pixels};});
    assert.ok(movingWork.clears>5&&movingWork.clears<=61,'moving guides are capped at 30 Hz');
    const fullSurfaceBaseline=640*400*dpr*dpr*120;assert.ok(movingWork.pixels<fullSurfaceBaseline*.25,'dirty-area clears reduce raster work by at least 75% in this scene');
-   const shot=await page.evaluate(()=>__standaloneVisualAim.shot);assert.ok(Math.abs(shot.nativeAngle-Math.atan2(shot.impactWorld.y-shot.launchWorld.y,shot.impactWorld.x-shot.launchWorld.x))<1e-10);
-   const guide=await page.evaluate(()=>{const c=document.querySelector('[data-visual-aim-guides]'),data=c.getContext('2d').getImageData(0,0,c.width,c.height).data,counts={cyan:0,amber:0,green:0},colors={cyan:[56,189,248],amber:[251,191,36],green:[74,222,128]};for(let i=0;i<data.length;i+=4)if(data[i+3]>64)for(const [key,rgb] of Object.entries(colors))if(rgb.every((v,k)=>Math.abs(data[i+k]-v)<8))counts[key]++;return {width:c.width,height:c.height,counts,syntheticMoves:fixture.syntheticMoves};});
+   await page.evaluate(()=>{for(let i=0;i<10;i++){fixture.players[0].y=950+i*3;fixture.step(40);}});
+   const shot=await page.evaluate(()=>__standaloneVisualAim.shot);assert.deepEqual(shot.hitbox,{radius:38,source:'native-client'});
+   const hud=await page.locator('[data-visual-aim-telemetry]').innerText();assert.ok(hud.includes('Цель #10')&&hud.includes('1400 ед/с')&&hud.includes('Возраст позиции'));
+assert.ok(Math.abs(shot.nativeAngle-Math.atan2(shot.impactWorld.y-shot.launchWorld.y,shot.impactWorld.x-shot.launchWorld.x))<1e-10);
+   const guide=await page.evaluate(()=>{const c=document.querySelector('[data-visual-aim-guides]'),data=c.getContext('2d').getImageData(0,0,c.width,c.height).data,counts={cyan:0,amber:0,green:0,hitbox:0,predicted:0},colors={cyan:[56,189,248],amber:[251,191,36],green:[74,222,128],hitbox:[251,113,133],predicted:[226,232,240]};for(let i=0;i<data.length;i+=4)if(data[i+3]>64)for(const [key,rgb] of Object.entries(colors))if(rgb.every((v,k)=>Math.abs(data[i+k]-v)<8))counts[key]++;return {width:c.width,height:c.height,counts,syntheticMoves:fixture.syntheticMoves};});
    assert.equal(guide.width,640*Math.min(dpr,1.5));assert.equal(guide.syntheticMoves,0);for(const count of Object.values(guide.counts))assert.ok(count>3);
-   await page.screenshot({path:path.join(out,'nearest-guides-'+name+'-dpr'+dpr+'.png')});
-   await page.keyboard.press('Space');assert.equal(await page.evaluate(()=>__standaloneVisualAim.enabled),false);assert.equal(await page.locator('[data-visual-aim-guides]').count(),0);assert.deepEqual(errors,[]);
-   report.cases.push({dpr,staticWork,movingWork,fullSurfaceBaseline,pixelReduction:1-movingWork.pixels/fullSurfaceBaseline,guide});await context.close();
+   await page.screenshot({path:path.join(out,'hitbox-guides-'+name+'-dpr'+dpr+'.png')});
+   await page.evaluate(()=>{fixture.packetFeed=true;for(let i=0;i<20;i++)fixture.step(40);});
+   assert.equal(await page.evaluate(()=>__standaloneVisualAim.shot.geometry),null);
+   await page.evaluate(()=>{for(let i=1;i<=3;i++){fixture.events.push({sequence:++fixture.sequence,at:fixture.clock,type:2,active:true,id:7,generation:55,entityId:i,x:1080,y:961,state:(140<<8)|1,angle:0});fixture.step(80);}});
+   const calibrated=await page.evaluate(()=>__standaloneVisualAim.shot);assert.equal(calibrated.geometry.side,-39);assert.equal(calibrated.geometry.samples,3);
+   assert.ok(Math.abs(Math.hypot(calibrated.launchWorld.x-1000,calibrated.launchWorld.y-1000)-39)<1e-7);
+   assert.ok(Math.abs(Math.hypot(calibrated.impactWorld.x-calibrated.launchWorld.x,calibrated.impactWorld.y-calibrated.launchWorld.y)-1400*calibrated.flightSeconds)<1e-7,'real calibrated profile reaches the same rendered impact point');
+   await page.evaluate(()=>fixture.step(120));assert.ok((await page.locator('[data-visual-aim-telemetry]').innerText()).includes('-39.0 ед'));
+   await page.keyboard.press('Space');assert.equal(await page.evaluate(()=>__standaloneVisualAim.enabled),false);assert.equal(await page.locator('[data-visual-aim-guides]').count(),0);assert.equal(await page.locator('[data-visual-aim-telemetry]').count(),0);assert.deepEqual(errors,[]);
+   report.cases.push({dpr,staticWork,movingWork,fullSurfaceBaseline,pixelReduction:1-movingWork.pixels/fullSurfaceBaseline,guide,calibratedGeometry:calibrated.geometry});await context.close();
   }
   report.status='passed';
  }catch(e){report.failure=e.stack;process.exitCode=1;}
