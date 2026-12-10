@@ -1,0 +1,11 @@
+✔ locked and invalid-key loader never requests or executes the script (99.491744ms)
+✔ valid key requests the private bundle once, verifies it and clears the key (23.04855ms)
+✔ changed payload and unavailable service fail closed without executing anything (21.635281ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.758338

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "file_sha256": "7e961f478dc39da20e099003f3abca708cdbb7f7a468d781077fce0969d61701",
+  "browser": "138.0.7204.183",
+  "observedSeconds": 71.168,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "keyGateBefore": {
+    "state": "locked",
+    "modPresent": false,
+    "aimPresent": false
+  },
+  "invalidKeyBlocked": true,
+  "validKeyStarted": true,
+  "privateBundleRequests": 1,
+  "exactBootstrapVerified": true,
+  "exactPartPathsVerified": true,
+  "simulatedStaleTabURL": true,
+  "toggledOff": true,
+  "errors": []
+}

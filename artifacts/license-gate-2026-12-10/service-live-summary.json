@@ -1,0 +1,17 @@
+{
+  "origin": "https://devast-script-access-abr205-20261210.honestthyme4096.chatgpt.site",
+  "checks": [
+    "health",
+    "anonymous_/api/bundle",
+    "anonymous_/api/admin/keys",
+    "anonymous_/client.js",
+    "invalid_key_denied",
+    "private_release_upload",
+    "valid_key_download_matches_source",
+    "one_time_session",
+    "revocation_blocks_issued_grant"
+  ],
+  "status": "passed",
+  "client_sha256": "275fd3a48a8388312a5d1932f2897be8446f3d0b5812bf0bb1c7d147b2440f15",
+  "owner_key_created": true
+}

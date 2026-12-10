@@ -1,0 +1,1 @@
+CREATE TABLE sessions(token_hash TEXT PRIMARY KEY,license_id TEXT NOT NULL REFERENCES licenses(id),release_sha TEXT NOT NULL REFERENCES releases(sha),origin TEXT NOT NULL,expires_at INTEGER NOT NULL,used_at INTEGER);

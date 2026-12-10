@@ -1,0 +1,14 @@
+✔ loader contains only the key form and service endpoint, never a game payload or key list (28.215113ms)
+✔ no bundle can be fetched without a valid license and one-time session (216.822637ms)
+✔ license secrets are stored only as keyed hashes; listing never returns plaintext keys (12.03573ms)
+✔ expired, revoked, cross-origin and expired-session grants cannot load a bundle (23.247649ms)
+✔ sessions stay pinned to a verified release during updates (10.803968ms)
+✔ invalid attempts, oversized requests and malformed JSON fail closed (32.861521ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 349.359677

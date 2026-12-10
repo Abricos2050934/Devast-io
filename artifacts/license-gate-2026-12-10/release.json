@@ -1,0 +1,20 @@
+{
+  "status": "deployed-and-verified",
+  "project_id": "appgprj_6b1aa36ebf10819188224745c97583c2",
+  "url": "https://devast-script-access-abr205-20261210.honestthyme4096.chatgpt.site/",
+  "source_commit": "c654bafec99e3a12ff37627bfe053b4704e55458",
+  "version_id": "appgprj_6b1aa36ebf10819188224745c97583c2~appgver_6544e99fb3308191a46edcc363b76311",
+  "deployment_id": "appgdep_6b1ac79916cc81918151be2af2787e38",
+  "runtime_secret_names": [
+    "KEY_PEPPER",
+    "ADMIN_TOKEN_HASH"
+  ],
+  "client_sha256": "275fd3a48a8388312a5d1932f2897be8446f3d0b5812bf0bb1c7d147b2440f15",
+  "loader_json_sha256": "7e961f478dc39da20e099003f3abca708cdbb7f7a468d781077fce0969d61701",
+  "game_live_seconds": 71.168,
+  "server_checks": 6,
+  "loader_component_checks": 3,
+  "public_http_checks": 9,
+  "one_rule_loader_only": true,
+  "private_r2_payload": true
+}
