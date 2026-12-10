@@ -29,16 +29,22 @@ globalThis.__physicsContractProbe=()=>{
 `;
 const marker='/* Standalone numeric physics snapshot */';assert.equal(base.split(marker).length,2);
 const cameraProbe=`
-globalThis.__cameraContractProbe=(weapon=10)=>{
+globalThis.__cameraContractProbe=(weapon=10,clanCase=null)=>{
  const actors=ᴌрމ.ԁᚄ̆[ᴎ٣‌],active=ᴌрމ[ᴌᄉ٢][ᴎ٣‌],savedOwn={...І̄︆.ⲅ̜ࡈ};
+ const savedMetadata=І̄︆.ⲥܘ３[9],savedClan=І̄︆.а︂๐[3];
  try{
+  if(clanCase){
+   І̄︆.ⲅ̜ࡈ.ᴎ̆๘=clanCase==='solo'?-1:3;
+   І̄︆.ⲥܘ３[9]={...savedMetadata,ᴎ̆๘:clanCase==='enemy'?4:3,іࡅࠅ:clanCase==='stale'?10:11};
+   І̄︆.а︂๐[3]={...savedClan,ᅟс̜:11};
+  }
   const own={ոι５:7,id:0,ᅟс̜:1,x:1000,y:1000,о༨̇:weapon<<8};
   const enemy={ոι５:9,id:0,ᅟс̜:2,x:1130,y:960};
   // The inactive pooled actor must never become a selectable target.
   ᴌрމ.ԁᚄ̆[ᴎ٣‌]=[own,enemy,{ոι５:99,id:0,ᅟс̜:1,x:1131,y:960}];
   ᴌрމ[ᴌᄉ٢][ᴎ٣‌]={...active,ⲥᄅߓ:[0,1],border:2};
   І̄︆.ⲅ̜ࡈ.id=7;ρᚃ︋();return globalThis.__standaloneAimView;
- }finally{ᴌрމ.ԁᚄ̆[ᴎ٣‌]=actors;ᴌрމ[ᴌᄉ٢][ᴎ٣‌]=active;Object.assign(І̄︆.ⲅ̜ࡈ,savedOwn);}
+ }finally{ᴌрމ.ԁᚄ̆[ᴎ٣‌]=actors;ᴌрމ[ᴌᄉ٢][ᴎ٣‌]=active;Object.assign(І̄︆.ⲅ̜ࡈ,savedOwn);if(clanCase){І̄︆.ⲥܘ３[9]=savedMetadata;І̄︆.а︂๐[3]=savedClan;}}
 };
 `;
 const motionProbe=process.env.EXPECT_MOTION?`
@@ -55,16 +61,25 @@ const client=base.replace(marker,marker+probe+motionProbe).replace('function ρ�
  const report={browser:name,browserVersion:browser.version(),mode:'actual native signature and angle functions; isolated browser fixture; no live server',status:'failed'};
  try{
   const context=await browser.newContext();await context.routeWebSocket('**/*',ws=>ws.close());const page=await context.newPage();
+  report.pageErrors=[];page.on('pageerror',e=>report.pageErrors.push(e.message.slice(0,200)));
   await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.href===source.page_url)return r.fulfill({status:200,contentType:'text/html',body:zlib.gunzipSync(fs.readFileSync(path.join(root,'game/page.html.gz')))});if(u.href===source.script_url)return r.fulfill({status:200,contentType:'text/javascript',body:client});if(u.hostname==='webgames.io'&&u.pathname==='/js/widget.min.js')return r.fulfill({status:200,contentType:'text/javascript',body:'window.Widget={init(){},filter:v=>v,isBlocked:0};'});return r.fulfill({status:204,body:''});});
+  report.phase='initializing-client';
   await page.goto(source.page_url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!globalThis.__signatureProbe&&!!globalThis.__standaloneVisualAim);
-  await page.waitForFunction(()=>__physicsContractReady());
+  report.phase='waiting-for-native-input';await page.waitForFunction(()=>__physicsContractReady());report.phase='checking-contracts';
   report.cases=await page.evaluate(()=>__signatureProbe());assert.equal(report.cases.length,3);
   for(const c of report.cases){assert.equal(c.changedWithoutFix,true);assert.equal(c.scopedEqualsNativeClear,true);assert.equal(c.flagRestored,true);}
   report.physics=await page.evaluate(()=>__physicsContractProbe());assert.ok(report.physics.weapon>=0);assert.equal(report.physics.speed,1400);assert.equal(report.physics.range,900);
   assert.deepEqual(report.physics.spear,{weapon:5,speed:500,range:600});
   for(const key of['angleError','heldError','releaseError'])assert.ok(report.physics[key]<1e-10,key);
   report.camera=await page.evaluate(()=>__cameraContractProbe());
-  assert.deepEqual(report.camera.players,[{id:9,entityId:0,generation:2,x:1130,y:960}]);
+  assert.deepEqual(report.camera.players,[{id:9,entityId:0,generation:2,x:1130,y:960,...(process.env.EXPECT_CLAN?{clanAlly:false}:{})}]);
+  if(process.env.EXPECT_CLAN){
+   report.clanCases={};
+   for(const name of ['ally','enemy','stale','solo']){
+    const frame=await page.evaluate(name=>__cameraContractProbe(10,name),name);
+    report.clanCases[name]=frame.players[0].clanAlly;assert.equal(frame.players[0].clanAlly,name==='ally');
+   }
+  }
   if(process.env.EXPECT_MOTION)assert.equal(report.camera.playerRadius,38,'radius is read from the native player descriptor');
   assert.equal(report.camera.ownId,7);assert.equal(report.camera.ownX,1000);assert.equal(report.camera.speed,1400);assert.equal(report.camera.range,900);
   const profiles=JSON.parse(fs.readFileSync(path.join(root,'game/physics-contract.json'))).reviewed_projectiles;

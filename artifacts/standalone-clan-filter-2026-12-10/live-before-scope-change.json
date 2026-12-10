@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "file_sha256": "7ac8bb2ed8fd2826d0e22080fdb7f4217fbdd9015dc976d84e3bdec18c40dd8a",
+  "browser": "138.0.7204.183",
+  "observedSeconds": 70.95,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "exactBootstrapVerified": true,
+  "exactPartPathsVerified": true,
+  "toggledOff": true,
+  "errors": [],
+  "note": "Same 0.9.5 game client/payload, before changing only RO group scope and file IDs."
+}

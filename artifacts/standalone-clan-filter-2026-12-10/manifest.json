@@ -1,0 +1,19 @@
+{
+  "aim_only": true,
+  "skin_rules": 0,
+  "script_rules": 8,
+  "version": "0.9.5-clan-allies",
+  "json_sha256": "1c27b8acd0c0a5afd46e82405b9e989101469d67e6372821d417cd96459779e9",
+  "client_sha256": "94f142f439b0df58ca1a1fecdeeb924dfdabd5954587fec157a9d7714d8fe44a",
+  "controller_payload_sha256": "de40bc0618d0c51902ddd38aecf2db1372f0e14586c68d5912575cb5f20f2b71",
+  "native_clan_snapshot_tests": 3,
+  "ro_composition_tests": 6,
+  "controller_browsers": [
+    "chromium",
+    "firefox"
+  ],
+  "native_contract_browsers": [
+    "chromium",
+    "firefox"
+  ]
+}

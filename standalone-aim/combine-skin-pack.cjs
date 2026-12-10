@@ -14,7 +14,7 @@ function combine(aim,pack,indexes){
  let next=Math.max(...numbers)+1000;
  const rules=structuredClone([...aim.data[0].rules,...selected.flatMap(g=>g.rules)]);
  for(const rule of rules)if('fileId' in rule)rule.fileId='f'+next++;
- return {v:1,data:[{...structuredClone(aim.data[0]),id:'d'+next,on:true,rules}]};
+ return {v:1,data:[{...structuredClone(aim.data[0]),id:'d'+next,matchUrl:'https://devast.io/*',on:true,rules}]};
 }
 if(require.main===module){
  const [aimFile,packFile,outFile,...groups]=process.argv.slice(2);

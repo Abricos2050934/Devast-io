@@ -22,10 +22,22 @@ const root=__dirname,dir=path.join(root,'dist/motion-compatible'),out=process.en
     CanvasRenderingContext2D.prototype.clearRect=function(x,y,w,h){if(this.canvas.hasAttribute('data-visual-aim-guides')){f.paint.clears++;f.paint.pixels+=Math.max(0,w*h)*this.getTransform().a**2;}return clear.call(this,x,y,w,h);};
    });
    await page.addScriptTag({content:payload});await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim);
+   await page.evaluate(()=>{const input=document.createElement('input');input.id='chat-test';document.body.append(input);input.focus();});
+   await page.keyboard.press('Space');assert.equal(await page.evaluate(()=>__standaloneVisualAim.enabled),false,'typing in chat must not enable aim');
+   await page.evaluate(()=>{document.getElementById('chat-test').remove();const hud=document.createElement('div');hud.id='hud-test';hud.style.cssText='position:fixed;left:340px;top:140px;width:40px;height:40px;z-index:3';document.body.append(hud);});
    // Both players are farther than the old 36-pixel acquire radius.
    await page.mouse.move(350,150);await page.keyboard.press('Space');await page.evaluate(()=>fixture.step(40));
    assert.equal(await page.evaluate(()=>__standaloneVisualAim.target.id),9);
    assert.deepEqual(await page.evaluate(()=>{const c=document.querySelector('[data-visual-aim-guides]');return [getComputedStyle(c).backgroundColor,c.style.getPropertyPriority('background-color'),getComputedStyle(document.getElementById('can')).backgroundColor];}),['rgba(0, 0, 0, 0)','important','rgb(0, 0, 0)']);
+   await page.evaluate(()=>{document.getElementById('hud-test').remove();fixture.players[0].clanAlly=true;fixture.step(40);});
+   assert.equal(await page.evaluate(()=>__standaloneVisualAim.target.id),10,'nearer clan ally is excluded');
+   await page.evaluate(()=>{fixture.players[1].clanAlly=true;fixture.step(40);});
+   assert.equal(await page.evaluate(()=>__standaloneVisualAim.target),null,'all visible players are allies');
+   assert.equal(await page.evaluate(()=>fixture.vector),null,'release native direction when target joins the clan');
+   assert.equal(await page.evaluate(()=>__standaloneVisualAim.enabled),true,'wait for enemies without disabling aim');
+   await page.evaluate(()=>{fixture.players[0].clanAlly=false;fixture.step(40);});
+   assert.equal(await page.evaluate(()=>__standaloneVisualAim.target.id),9,'former ally becomes eligible immediately');
+   await page.evaluate(()=>{fixture.players[1].clanAlly=false;});
    await page.mouse.move(500,250);await page.evaluate(()=>fixture.step(40));assert.equal(await page.evaluate(()=>__standaloneVisualAim.target.id),10);
    // A stationary cursor must still follow whichever actor becomes nearer.
    await page.evaluate(()=>{fixture.players[0].x=1180;fixture.players[0].y=1050;fixture.players[1].x=1100;fixture.players[1].y=950;fixture.step(40);});

@@ -55,10 +55,14 @@ function compose(config){
  const motion=applyPatches(native,patches);
  // Reversibility proves that the original aim/game hooks were not removed.
  const reverse=patches.map(p=>({before:p.after,after:p.before}));assert.equal(applyPatches(motion,reverse),native);
- const info={version:'0.9.4-skin-overlay-compat',patches:patches.length,profile_sha256:sha(JSON.stringify(profile)),aim_payload_sha256:sha(payload)};
+ const info={version:'0.9.5-clan-allies',patches:patches.length,profile_sha256:sha(JSON.stringify(profile)),aim_payload_sha256:sha(payload)};
  const client=motion+'\n;globalThis.__standaloneMotionInfo=Object.freeze('+JSON.stringify(info)+');'+boundary+payload;
  new vm.Script(client);
- const script=require('./game/source.json').script_url,packed=packClient(Buffer.from(client),new URL(script),920,{isolated:true});
+ const script=require('./game/source.json').script_url,packed=packClient(Buffer.from(client),new URL(script),950,{isolated:true});
+ // RO may still report about:blank as the tab URL during the first script
+ // request. These are file-only rules with exact owned resource URLs; they
+ // need no tab URL filter and never inject CSS or JS into unrelated pages.
+ packed.override.data[0].matchUrl='*';
  return {client,payload,factory,override:packed.override,report:{version:info.version,input_client_sha256:sha(input),client_sha256:sha(client),aim_payload_sha256:sha(payload),original_aim_payload_sha256:sha(oldPayload),prediction_factory_sha256:sha(factory),prediction_factory_preserved_byte_identical:true,prediction_settings:settings,selection:'nearest visible actor to physical cursor every update',guides:'native client radius; predicted circle; movement trail/vector; cached geometry; dirty-area clearing; 30 Hz cap; 1.5 DPR cap; 10 Hz diagnostic HUD',accuracy:'Passive confirmed lateral projectile-ray calibration; no fabricated muzzle forward offset or RTT',native_enhancements:enhancements,motion_patches:patches.length,motion_reversible:true,review,isolated_loader:true,exact_resource_matches:true,document_write:false,parts:packed.rules.length-1}};
 }
 function enhanceNative(original){

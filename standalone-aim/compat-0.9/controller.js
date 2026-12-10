@@ -137,7 +137,9 @@
     canvas.dispatchEvent(new MouseEvent('mousemove', {bubbles: true, clientX, clientY, buttons: pointer?.buttons || 0, view: window}));
     return globalThis.__standaloneAimSyncAngle?.(direction?.x, direction?.y);
   }
-  function editable(target) { return target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName || ''); }
+  function editable(target) {
+    return !!(target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName || '')) && target.getClientRects().length > 0;
+  }
   document.addEventListener('pointermove', event => {
     pointer = {x: event.clientX, y: event.clientY, buttons: event.buttons};
   }, capture);
@@ -158,7 +160,8 @@
     if (document.hidden || document.pointerLockElement) return;
     let session; try { const state=globalThis.__standaloneAimSession?.();session=state?(state.active?state:null):globalThis.__standaloneAimRead?.(); } catch { return; }
     if (!session || !Number.isInteger(session.ownId) || session.ownId <= 0) return;
-    const under = (pointer && document.elementFromPoint(pointer.x, pointer.y)) || document.getElementById('can');
+    // Use the native game canvas even when the physical cursor is over HUD.
+    const under = document.getElementById('can');
     if (!(under instanceof HTMLCanvasElement) || !under.width || !under.height) return;
     spaceClaimed = true; claim(event);
     canvas = under; enabled = true; locked = null; ownId = session.ownId;
@@ -219,7 +222,7 @@
       }
       const scaleX = native.scale * rect.width / native.viewWidth, scaleY = native.scale * rect.height / native.viewHeight;
       const project = p => ({x: (p.x + native.cameraX) * scaleX, y: (p.y + native.cameraY) * scaleY});
-      const players = native.players.filter(p => Number.isInteger(p.id) && p.id > 0 && p.id !== ownId &&
+      const players = native.players.filter(p => p.clanAlly !== true && Number.isInteger(p.id) && p.id > 0 && p.id !== ownId &&
         Number.isInteger(p.entityId) && Number.isInteger(p.generation) && Number.isFinite(p.x) && Number.isFinite(p.y));
       let target = null, nearest = Infinity;
       if (pointer) {

@@ -44,6 +44,25 @@ test('owned exact URLs do not capture source queries, unrelated assets or a newe
   assert.equal(redirected(scope,url+'?other-resource=1'),undefined);
  }
 });
+test('exact script rules also work before RO has updated the new tab URL',()=>{
+ const scope=dispatcher(config.data),main=config.data[0].rules[0];
+ const scoped=dispatcher([{...config.data[0],matchUrl:'https://devast.io/*'}]);
+ assert.equal(scoped.bgapp.handleRequest(main.match.replace('**:','https:'),'about:blank',1,'cold-tab'),undefined);
+ assert.equal(config.data[0].matchUrl,'*');
+ for(const tab of ['about:blank','chrome://newtab/','https://devast.io/']){
+  const result=scope.bgapp.handleRequest(main.match.replace('**:','https:'),tab,1,'first-script');
+  assert.equal(textOf(result.redirectUrl),main.file);
+  assert.equal(scope.bgapp.handleRequest('https://example.com/js/game.js',tab,1,'unrelated'),undefined);
+ }
+ assert.ok(config.data[0].rules.every(r=>r.type==='fileOverride'),'no global fileInject rules');
+});
+test('adding a skin pack keeps its file injections scoped to the game origin',()=>{
+ const {combine}=require('./combine-skin-pack.cjs');
+ const helper={type:'fileInject',fileType:'css',fileName:'skin.css',fileId:'f1',file:'canvas{background:#000!important}',injectLocation:'head',on:true};
+ const result=combine(config,{v:1,data:[{matchUrl:'https://devast.io/*',on:true,rules:[helper]}]},[0]);
+ assert.equal(result.data[0].matchUrl,'https://devast.io/*');assert.equal(result.data[0].rules.at(-1).file,helper.file);
+ const scope=dispatcher(result.data);assert.equal(scope.bgapp.handleRequest(config.data[0].rules[0].match.replace('**:','https:'),'https://example.com/',1,'external-tab'),undefined);
+});
 test('isolated loader can start after parsing, keeps existing DOM and runs the same client once',()=>{
  let context,code,loads=0,writes=0;const kept={texture:true,customStyle:true},children=[];
  const byPath=new Map(config.data[0].rules.slice(1).map(r=>[r.match.replace('**://devast.io',''),r.file]));

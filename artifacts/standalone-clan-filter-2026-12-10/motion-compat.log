@@ -1,0 +1,14 @@
+✔ motion composition preserves the 0.9 prediction factory/settings and all numeric/input/camera adapters (487.655941ms)
+✔ actual Resource Override dispatcher keeps texture, CSS, helper JS and URL redirects in both group orders (702.463378ms)
+✔ owned exact URLs do not capture source queries, unrelated assets or a newer game script (9.450217ms)
+✔ exact script rules also work before RO has updated the new tab URL (45.866359ms)
+✔ adding a skin pack keeps its file injections scoped to the game origin (46.243905ms)
+✔ isolated loader can start after parsing, keeps existing DOM and runs the same client once (3199.667154ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4546.304006

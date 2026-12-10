@@ -1,0 +1,84 @@
+{
+  "status": "failed",
+  "failure": "Browser errors or failed Space release",
+  "file_sha256": "1c27b8acd0c0a5afd46e82405b9e989101469d67e6372821d417cd96459779e9",
+  "browser": "138.0.7204.183",
+  "observedSeconds": 70.287,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "exactBootstrapVerified": true,
+  "exactPartPathsVerified": true,
+  "simulatedStaleTabURL": true,
+  "toggledOff": true,
+  "errors": [
+    "false"
+  ],
+  "errorDetails": [
+    {
+      "message": "false",
+      "stack": ""
+    }
+  ],
+  "trace": [
+    {
+      "url": "/js/rQB3c3ka82zrO6gW2.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 1582
+    },
+    {
+      "url": "/__standalone_aim/94f142f439b0df58/part0.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 866802
+    },
+    {
+      "url": "/__standalone_aim/94f142f439b0df58/part1.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 866802
+    },
+    {
+      "url": "/__standalone_aim/94f142f439b0df58/part2.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 866802
+    },
+    {
+      "url": "/__standalone_aim/94f142f439b0df58/part3.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 866802
+    },
+    {
+      "url": "/__standalone_aim/94f142f439b0df58/part4.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 866802
+    },
+    {
+      "url": "/__standalone_aim/94f142f439b0df58/part5.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 866802
+    },
+    {
+      "url": "/__standalone_aim/94f142f439b0df58/part6.js",
+      "queryKeys": [],
+      "tabOrigin": "null",
+      "tabPath": "blank",
+      "redirectLength": 89662
+    }
+  ],
+  "functional_checks_passed": true,
+  "aim_runtime_errors": [],
+  "targetAcquired": false,
+  "note": "70-second session, Space, native feed and all exact redirects pass. Strict page-error gate fails on a single unattributed, stackless false exception. It is retained and is not classified as an external error or suppressed."
+}

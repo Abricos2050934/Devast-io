@@ -43,9 +43,13 @@ async function main(){
   })),expectedBootstrap);
   report.exactBootstrapVerified=true;
   await manager.waitForTimeout(1000);
+  if(process.env.RO_STALE_TAB){
+   await manager.evaluate(()=>new Promise(resolve=>chrome.runtime.getBackgroundPage(bg=>{bg.bgapp.tabUrlTracker.getUrlFromId=()=> 'about:blank';resolve();})));
+   report.simulatedStaleTabURL=true;
+  }
   await manager.evaluate(()=>new Promise(resolve=>chrome.runtime.getBackgroundPage(bg=>{
    bg.__aimTrace=[];const original=bg.bgapp.handleRequest;
-   bg.bgapp.handleRequest=function(url,...args){const result=original.call(this,url,...args);if(url.startsWith('https://devast.io/js/')||url.startsWith('https://devast.io/__standalone_aim/')||url.startsWith('https://devast.io/compat-'))bg.__aimTrace.push({url:new URL(url).pathname,redirectLength:result?.redirectUrl?.length});return result};resolve();
+   bg.bgapp.handleRequest=function(url,...args){const result=original.call(this,url,...args);if(url.startsWith('https://devast.io/js/')||url.startsWith('https://devast.io/__standalone_aim/')||url.startsWith('https://devast.io/compat-')){const request=new URL(url);let tab;try{tab=new URL(args[0]);}catch{}bg.__aimTrace.push({url:request.pathname,queryKeys:[...request.searchParams.keys()],tabOrigin:tab?.origin,tabPath:tab?.pathname,redirectLength:result?.redirectUrl?.length});}return result};resolve();
   })));
   progress('imported');
   const page=await context.newPage(),assets=new Set();

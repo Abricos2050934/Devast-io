@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "failure": "Embedded aim or native server list did not initialize",
+  "lastState": {
+    "aimPresent": false,
+    "sessionType": "undefined",
+    "readType": "undefined",
+    "servers": 17
+  },
+  "trace": [
+    {
+      "url": "/js/rQB3c3ka82zrO6gW2.js"
+    }
+  ],
+  "errors": []
+}

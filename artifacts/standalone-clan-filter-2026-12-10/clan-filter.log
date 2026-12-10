@@ -1,0 +1,11 @@
+✔ native snapshot copies current clan membership and never mutates actors or metadata (14.0924ms)
+✔ clan join, leave, dissolution and reused membership slots update the next frame (1.748781ms)
+✔ incomplete same-clan metadata stays excluded until membership is known (16.116038ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.027808
