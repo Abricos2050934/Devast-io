@@ -72,9 +72,9 @@ function clean(){
   const n=nodes(parse(source)).find(n=>n.type==='ExpressionStatement'&&n.expression.type==='CallExpression'&&n.expression.callee.name==='listen'&&n.expression.arguments[0]?.name==='window'&&n.expression.arguments[1]?.value===event);assert.ok(n,event);
   cut(n.start,n.end,`listen(window,${JSON.stringify(event)},${callback},true);`);
  }
- source=source.replace(/this\.ModMenuKey = "KeyH";/,'this.ModMenuKey = "KeyM";');
- once('      this.ModMenuKey = "KeyM";','      this.ModMenuKey = "KeyM";\n      this.StandaloneAimKey = "Space";');
+ once('      this.ModMenuKey = "KeyH";','      this.ModMenuKey = "KeyH";\n      this.StandaloneAimKey = "Space";');
  const keyDecl=nodes(parse(source)).find(n=>n.type==='VariableDeclaration'&&n.declarations.some(d=>d.id.name==='keySettings'));assert.ok(keyDecl);cut(keyDecl.end,keyDecl.end,"\n  keySettings.push('StandaloneAimKey');");
+ once('  const usedKeys = new Set();',"  MOD.ModMenuKey='KeyH';\n  for(const key of keySettings)if(key!=='ModMenuKey'&&MOD[key]==='KeyH')MOD[key]=defaults[key];\n  const usedKeys = new Set();");
  const labels=nodes(parse(source)).find(n=>n.type==='VariableDeclaration'&&n.declarations.some(d=>d.id.name==='functionLabels'));assert.ok(labels);cut(labels.end,labels.end,"\n  functionLabels.splice(1,0,['StandaloneAim','AimBot']);");
  once('const on = key !== null && MOD[key] === true;',"const on = key==='StandaloneAim' ? globalThis.__standaloneVisualAim?.enabled===true : key !== null && MOD[key] === true;");
  once('      row.dataset.enabled = String(on);',"      row.dataset.enabled = String(on);\n      if(key==='StandaloneAim')row.textContent='• AimBot — '+(on?'ВКЛ':'ВЫКЛ');");

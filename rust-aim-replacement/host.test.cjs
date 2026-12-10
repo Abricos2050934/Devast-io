@@ -16,6 +16,8 @@ test('menu, zoom, visual settings and clan labels still work through Wasm',()=>{
   assert.equal(Object.keys(gui.__folders).some(n=>/aim|jitter/i.test(n)),false);
   f.mod.setSetting('zoomFactor',1.5);assert.equal(f.mod.zoomOffset(0),.5);
   f.mod.setSetting('NicknameColor','#123456');assert.equal(f.mod.settings.NicknameColor,'#123456');
+  assert.equal(f.mod.settings.ModMenuKey,'KeyH');
+  const previous=fixture({saved:{'DevastILM:settings:v3':JSON.stringify({ModMenuKey:'KeyM',StandaloneAimKey:'KeyH'})}});try{assert.equal(previous.mod.settings.ModMenuKey,'KeyH');assert.equal(previous.mod.settings.StandaloneAimKey,'Space');}finally{previous.mod.dispose();}
   assert.equal(f.mod.settings.StandaloneAimKey,'Space');
   f.mod.setSetting('XrayKey','KeyV');assert.equal(f.mod.settings.XrayKey,'KeyV');
   Object.assign(f.world['ᅠᏧ‍'],{а༤̘:3});f.world['ᴎ︃ᄉ'][1].а༤̘=3;f.world['ᴎ︃ᄉ'][1].ᴌ̗ⲟ=9;f.world['ﾠࡅ‍'][3]={ոᚄރ:9,name:'Team'};
