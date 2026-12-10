@@ -42,18 +42,24 @@ globalThis.__replacementHostTick=(time)=>{
 const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(cameraHeader)].length,1);const client=base.replace(cameraHeader,match=>probe+match);
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium',browser=await(name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
- const report={status:'failed',browser:name,client_sha256:sha(base),mode:'Full Rust host + configurable 0.9.7 aim; controlled native metadata and scene; no live game server',optionalAnimations:process.env.OPTIONAL_ANIMATIONS==='1'};
+ const report={status:'failed',browser:name,client_sha256:sha(base),mode:'Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server',optionalAnimations:process.env.OPTIONAL_ANIMATIONS==='1'};
  let debugPage;
  try{
   const context=await browser.newContext({viewport:{width:1280,height:800}});await context.routeWebSocket('**/*',ws=>ws.close());const page=await context.newPage(),errors=[];debugPage=page;
   page.on('pageerror',e=>{errors.push(e.message);(report.pageErrors??=[]).push(e.stack||e.message);});await page.addInitScript(()=>{document.addEventListener('pointermove',e=>globalThis.__fixturePointer={x:e.clientX,y:e.clientY},true);document.addEventListener('pointerout',e=>{if(e.relatedTarget===null)globalThis.__fixturePointer=null;},true);});
   await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.href===source.page_url)return r.fulfill({contentType:'text/html',body:zlib.gunzipSync(fs.readFileSync(path.join(root,'standalone-aim/game/page.html.gz'))).toString().replace('</head>','<style>html,body{margin:0;overflow:hidden}#can{position:fixed;left:0;top:0;width:100vw;height:100vh}</style></head>')});if(u.href===source.script_url)return r.fulfill({contentType:'text/javascript',body:client});if(/\.(mp3|wav|ogg)$/i.test(u.pathname))return r.fulfill({contentType:'audio/wav',body:silentWav});if(u.hostname==='webgames.io'&&u.pathname==='/js/widget.min.js')return r.fulfill({contentType:'text/javascript',body:'window.Widget={init(){},filter:v=>v,isBlocked:0};'});return r.fulfill({status:204,body:''});});
+  await page.addInitScript(()=>{
+   const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(...args){const c=get.apply(this,args);if(!c||!this.hasAttribute('data-visual-aim-guides'))return c;let trace={lines:0,arcs:0,ellipses:0};
+    for(const name of ['beginPath','lineTo','arc','ellipse','stroke']){const original=c[name];c[name]=function(...values){if(name==='beginPath')trace={lines:0,arcs:0,ellipses:0};if(name==='lineTo')trace.lines++;if(name==='arc')trace.arcs++;if(name==='ellipse')trace.ellipses++;if(name==='stroke')globalThis.__guideTrace={...trace,width:this.lineWidth};return original.apply(this,values);};}return c;};
+  });
   await page.goto(source.page_url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&!!window.__devastMod&&!!window.__devastRustInfo&&typeof globalThis.__standaloneAimRead==='function'&&document.getElementById('can')?.width>0,null,{timeout:60000});
   await page.setViewportSize({width:1281,height:800});await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(100);
   report.host=await page.evaluate(()=>({info:__devastRustInfo,keys:Object.keys(__devastMod),settings:Object.keys(__devastMod.settings),errors:__devastMod.diagnostics.errors}));
   assert.equal(report.host.info.profile,'non-aim-host');assert.equal(report.host.info.functions,182);assert.deepEqual(report.host.errors,[]);
   for(const name of ['aim','aimModule','targets','trackPacket','beforeFire','onMove','nativePacketAngle'])assert.ok(!report.host.keys.includes(name),name);
   for(const key of ['AimBotEnabled','AimbotKey','JitterEnabled','AntiAimbot'])assert.ok(!report.host.settings.includes(key));
+  await page.waitForFunction(()=>!!__devastMod.menu.__folders.AimBot);
+  report.aimControls=await page.evaluate(()=>__devastMod.menu.__folders.AimBot.__controllers.map(c=>c.property));assert.equal(report.aimControls.length,7);
   report.zoom=await page.evaluate(()=>__replacementZoomProbe());assert.equal(report.zoom.frames,144);assert.ok(report.zoom.maxError<1e-8,'environment offsets must not change user zoom');
   report.native={};for(const kind of ['ally','enemy','stale','solo']){
    const p=await page.evaluate(kind=>__replacementNativeProbe(kind),kind);assert.equal(p.frame.players[0].clanAlly,kind==='ally');assert.equal(p.frame.playerRadius,38);assert.equal(p.legacyTransport,'undefined');assert.ok(Math.abs(p.angle-Math.atan2(120,450))<1e-10);report.native[kind]=p.frame.players[0].clanAlly;
@@ -74,6 +80,12 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   await page.evaluate(()=>fixture.allied9=true);await page.waitForFunction(()=>__standaloneVisualAim.enabled&&__standaloneVisualAim.target===null&&__standaloneAimVector===null);
   await page.evaluate(()=>fixture.allied9=false);await page.waitForFunction(()=>__standaloneVisualAim.target?.id===9);
   report.guides=await page.evaluate(()=>({count:document.querySelectorAll('[data-visual-aim-guides]').length,background:getComputedStyle(document.querySelector('[data-visual-aim-guides]')).backgroundColor}));assert.equal(report.guides.count,1);assert.equal(report.guides.background,'rgba(0, 0, 0, 0)');
+  report.line=await page.evaluate(()=>({...__guideTrace,telemetry:document.querySelectorAll('[data-visual-aim-telemetry]').length}));assert.deepEqual(report.line,{lines:1,arcs:0,ellipses:0,width:1,telemetry:0});
+  await page.evaluate(()=>__devastMod.menu.__folders.AimBot.__controllers.find(c=>c.property==='bulletSpeedCoefficient').setValue(2));
+  await page.waitForFunction(()=>__standaloneVisualAim.shot?.speed===2800);report.tunedSpeed=await page.evaluate(()=>__standaloneVisualAim.shot.speed);
+  await page.evaluate(()=>__standaloneVisualAim.configure({maxDistance:100}));await page.waitForFunction(()=>__standaloneVisualAim.target===null&&__standaloneAimVector===null);
+  await page.evaluate(()=>__standaloneVisualAim.resetSettings());await page.waitForFunction(()=>__standaloneVisualAim.target?.id===9);
+  report.invalidSettings=await page.evaluate(()=>{let blocked=0;for(const value of [NaN,Infinity,-1,4])try{__standaloneVisualAim.configure({bulletSpeedCoefficient:value});}catch{blocked++;}return blocked;});assert.equal(report.invalidSettings,4);
   await page.keyboard.press('Space');assert.equal(await page.evaluate(()=>__standaloneVisualAim.enabled),false);
   await page.evaluate(()=>{__devastMod.setSetting('StandaloneAimKey','KeyQ');if(__standaloneVisualAim.key!=='KeyQ')throw Error('Aim conflict setter not applied');__devastMod.setSetting('FAutoLootKey','KeyQ');if(__standaloneVisualAim.key!=='Space')throw Error('Reverse key conflict not applied');const c=__devastMod.menu.__folders.Keyboard.__controllers.find(c=>c.property==='StandaloneAimKey');c.domElement.querySelector('input').click();});
   await page.keyboard.press('F8');assert.equal(await page.evaluate(()=>__standaloneVisualAim.key),'F8');assert.equal(await page.evaluate(()=>__standaloneVisualAim.enabled),false,'binding capture must not toggle aim');
@@ -81,8 +93,11 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   await page.mouse.move(800,350);await page.mouse.move(840,400);await page.keyboard.press('F8');await page.waitForFunction(()=>__standaloneVisualAim.target?.id===9);
   report.reboundStatus=await page.evaluate(()=>__replacementHostTick(1016));assert.equal(report.reboundStatus.enabled,'true');
   await page.keyboard.press('F8');assert.equal(await page.evaluate(()=>__standaloneVisualAim.enabled),false);
+  await page.evaluate(()=>__standaloneVisualAim.configure({distanceCoefficient:1.1,bulletSpeedCoefficient:1.2,maxDistance:700,predictionLatencyMs:15}));
   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>globalThis.__standaloneVisualAim?.key==='F8'&&!!window.__devastMod&&typeof globalThis.__standaloneAimRead==='function'&&document.getElementById('can')?.width>0,null,{timeout:60000});
   await page.setViewportSize({width:1281,height:800});await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(100);
+  report.restoredAimSettings=await page.evaluate(()=>__standaloneVisualAim.settings);assert.equal(report.restoredAimSettings.distanceCoefficient,1.1);assert.equal(report.restoredAimSettings.bulletSpeedCoefficient,1.2);assert.equal(report.restoredAimSettings.maxDistance,700);assert.equal(report.restoredAimSettings.predictionLatencyMs,15);
+  await page.evaluate(()=>__standaloneVisualAim.resetSettings());assert.equal(await page.evaluate(()=>__standaloneVisualAim.settings.bulletSpeedCoefficient),1);
   report.restoredKey=await page.evaluate(()=>__devastMod.settings.StandaloneAimKey);assert.equal(report.restoredKey,'F8');
   await page.evaluate(()=>{document.activeElement?.blur();globalThis.__standaloneAimSession=()=>({active:true,ownId:7});globalThis.__standaloneAimRead=()=>({at:performance.now(),ownId:7,ownX:1000,ownY:1000,cameraX:-360,cameraY:-600,scale:1,viewWidth:1280,viewHeight:800,inputOriginX:641,inputOriginY:400,inputRatioX:1,inputRatioY:1,speed:1400,range:900,weapon:10,playerRadius:38,players:[{id:9,entityId:0,generation:1,x:1180,y:1000,clanAlly:false}]});});
   await page.mouse.move(800,400);await page.mouse.move(840,400);await page.keyboard.press('F8');await page.waitForFunction(()=>__standaloneVisualAim.enabled);await page.waitForFunction(()=>__standaloneVisualAim.target?.id===9);

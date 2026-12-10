@@ -1,0 +1,29 @@
+{
+  "status": "published-and-locally-live-verified",
+  "version": "0.9.8",
+  "sha256": "6bc6f239459fa1c74a773c921f94a1e0a4808ab1336cc029fbe78039e2c68428",
+  "bytes": 6657245,
+  "defaultAnimations": "native",
+  "optionalAnimations": "separate JSON",
+  "lineWidthCssPx": 1,
+  "menu": "H → AimBot",
+  "productionDownloadCheck": "Not performed: no usable production test key; no new key issued",
+  "aim_payload_sha256": "9f3b622b47e746c3f36ec047578e4edb518fca3fee643d5998a42b75fc724f52",
+  "loader_json_sha256": "4ec106b170b11b18c33f946fcdd4c0fb4e6820bb74c037c5d74980b8039a96bf",
+  "optional_json_sha256": "4d1ff95bf0f9ee924faa9424d8df13d3b2b3ea69a2874a2e8acd0b2e7d567e7c",
+  "embedded_motion_patches": 0,
+  "live_seconds": 70.145,
+  "controlled_browser_modes": [
+    "normal",
+    "optional"
+  ],
+  "settings_persistence_verified": true,
+  "single_stroke_verified": true,
+  "geometry": {
+    "lines": 1,
+    "width": 1,
+    "arcs": 0,
+    "ellipses": 0,
+    "telemetry": 0
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "status": "passed",
+  "browser": "chromium",
+  "client_sha256": "fd2b1e8a52ff0905c124c901802335386bf295109f32229d2a9fc07ea647a545",
+  "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
+  "optionalAnimations": true,
+  "host": {
+    "info": {
+      "backend": "Rust/WebAssembly",
+      "profile": "non-aim-host",
+      "functions": 182,
+      "wasmSha256": "e0f951801cb0326a72d21f7f8e109ef915f085dc194c846ef32f2301cea5b2cf"
+    },
+    "keys": [
+      "settings",
+      "observeWireSend",
+      "loot",
+      "diagnostics",
+      "chat",
+      "clipboard",
+      "copyNickname",
+      "reconnect",
+      "observeSocket",
+      "observeCloseRequest",
+      "observeDeath",
+      "highlightMine",
+      "beginPlay",
+      "guardPlayCallback",
+      "guardHandshakeCallback",
+      "guardHandshakeCallbacks",
+      "connectionInfo",
+      "step",
+      "setSetting",
+      "openUnderMouse",
+      "doorInteraction",
+      "clanColor",
+      "prepareClanTag",
+      "playerLabel",
+      "preparePlayerLabel",
+      "observePlayerSpawn",
+      "observePlayerLeave",
+      "zoomOffset",
+      "render",
+      "records",
+      "menu",
+      "playerList",
+      "overlay",
+      "functionList",
+      "dispose"
+    ],
+    "settings": [
+      "SAutoLootEnabled",
+      "FAutoLootEnabled",
+      "LootDataEnabled",
+      "AutoTakeEnabled",
+      "AutoBuiledEnabled",
+      "AntiKickEnabled",
+      "HidePlayerLabels",
+      "OpenEverythingByClick",
+      "RightClickDoors",
+      "ShowBuildingOwner",
+      "AutoBuiledKey",
+      "SAutoLootKey",
+      "FAutoLootKey",
+      "AutoTakeKey",
+      "ShowMines",
+      "ShowWires",
+      "ShowPlayerHitbox",
+      "XrayBuildings",
+      "Xraytransparency",
+      "XrayKey",
+      "PlayersListKey",
+      "PlayersListEnabled",
+      "SpamChatEnabled",
+      "SpamChatText",
+      "PlayerId",
+      "ModMenuKey",
+      "StandaloneAimKey",
+      "hit",
+      "ShowPosition",
+      "ShowNamesOnMap",
+      "KarmaAboveHead",
+      "TeamClanColor",
+      "EnemyClanColor",
+      "NicknameColor",
+      "AutoOpenSlotsInv",
+      "token",
+      "userId",
+      "tokenId",
+      "Token",
+      "zoomFactor",
+      "showFunctionList"
+    ],
+    "errors": []
+  },
+  "aimControls": [
+    "maxDistance",
+    "distanceCoefficient",
+    "bulletSpeedCoefficient",
+    "predictionAutoSpeed",
+    "manualBulletSpeed",
+    "predictionLatencyMs",
+    "reset"
+  ],
+  "zoom": {
+    "frames": 144,
+    "maxError": 0
+  },
+  "native": {
+    "ally": true,
+    "enemy": false,
+    "stale": false,
+    "solo": false
+  },
+  "statusOff": {
+    "enabled": "false",
+    "text": "• AimBot — ВЫКЛ"
+  },
+  "statusOn": {
+    "enabled": "true",
+    "text": "• AimBot — ВКЛ"
+  },
+  "weaponSwitch": {
+    "weapon": 37,
+    "speed": 1450
+  },
+  "guides": {
+    "count": 1,
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "line": {
+    "lines": 1,
+    "arcs": 0,
+    "ellipses": 0,
+    "width": 1,
+    "telemetry": 0
+  },
+  "tunedSpeed": 2800,
+  "invalidSettings": 4,
+  "reboundStatus": {
+    "enabled": "true",
+    "text": "• AimBot — ВКЛ"
+  },
+  "restoredAimSettings": {
+    "predictionAutoSpeed": true,
+    "predictionLatencyMs": 15,
+    "bulletSpeedCoefficient": 1.2,
+    "manualBulletSpeed": 1500,
+    "distanceCoefficient": 1.1,
+    "maxDistance": 700,
+    "VideoAimEnabled": false,
+    "videoPingMs": 90,
+    "videoPingSteps": 125,
+    "videoAimSteps": 2,
+    "videoDelayMs": 1,
+    "videoDelaySendMs": 20
+  },
+  "restoredKey": "F8",
+  "disposed": {
+    "aimEnabled": false,
+    "guides": 0,
+    "errors": []
+  }
+}

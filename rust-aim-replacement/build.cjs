@@ -70,19 +70,19 @@ function build({skipCompile=false}={}){
  const display='function __modDisplayName(value,id){return typeof value==="string"?value+"#"+id:value;}\n';
  const assembled=require('../tools/build_client.cjs').assemble(Buffer.from(native),patches,symbols,'',runtime,read(path.join(root,'vendor/dat.gui.recovered.js')),display);
  const hooked=nativeHooks(assembled);
- const payload=read(path.join(__dirname,'aim-0.9.7.js'));
- assert.equal(sha(payload),'06ea491277571b3f06caff58b5f9c488484e5e8e8a2bd2309594339760c172d6','Pinned 0.9.7 aim payload required');
+ const payload=read(path.join(__dirname,'aim-0.9.8.js'));
+ assert.equal(sha(payload),'9f3b622b47e746c3f36ec047578e4edb518fca3fee643d5998a42b75fc724f52','Pinned 0.9.8 aim payload required');
  const prior=require('../standalone-aim/combine-motion.cjs').predictionParts(read(path.join(__dirname,'aim-0.9.5.js')));
  const current=require('../standalone-aim/combine-motion.cjs').predictionParts(payload);
- assert.deepEqual(current.settings,prior.settings,'No invented speed multiplier or latency');
+ assert.equal(current.settings.bulletSpeedCoefficient,1,'Neutral default bullet multiplier');assert.equal(current.settings.distanceCoefficient,1,'Neutral default prediction multiplier');assert.equal(current.settings.predictionLatencyMs,0,'No invented delay');
  assert.notEqual(current.factory,prior.factory,'0.9.7 must include its updated velocity estimator');
- const integration='\n;(()=>{const host=window.__devastMod,api=globalThis.__standaloneVisualAim;if(host&&api){let key=host.settings.StandaloneAimKey;api.setKey(key);Object.defineProperty(host.settings,"StandaloneAimKey",{enumerable:true,configurable:true,get:()=>key,set(value){api.setKey(value);key=value;}});const dispose=host.dispose.bind(host);host.dispose=()=>{globalThis.__standaloneVisualAim?.dispose();dispose();};}globalThis.__rustStandaloneAimBundle=Object.freeze({version:"0.9.7",host});})();\n';
+ const integration='\n;(()=>{const host=window.__devastMod,api=globalThis.__standaloneVisualAim;if(host&&api){let key=host.settings.StandaloneAimKey;api.setKey(key);Object.defineProperty(host.settings,"StandaloneAimKey",{enumerable:true,configurable:true,get:()=>key,set(value){api.setKey(value);key=value;}});const mount=()=>api.attachMenu(host.menu);if(host.menu)mount();else window.addEventListener("DOMContentLoaded",mount,{once:true});const dispose=host.dispose.bind(host);host.dispose=()=>{globalThis.__standaloneVisualAim?.dispose();dispose();};}globalThis.__rustStandaloneAimBundle=Object.freeze({version:"0.9.8",host});})();\n';
  const client=hooked+require('../standalone-aim/combine-motion.cjs').boundary+payload+integration;
  parse(client);const packed=packClient(Buffer.from(client),new URL(snapshot.source.script_url),1010,{isolated:true,clientPatch:true});packed.override.data[0].matchUrl='*';
- fs.writeFileSync(path.join(dist,'host-runtime.js'),runtime);fs.writeFileSync(path.join(dist,'client.js'),client);fs.writeFileSync(path.join(dist,'Devast-io-Rust-New-Aim-0.9.7.json'),JSON.stringify(packed.override,null,2)+'\n');
+ fs.writeFileSync(path.join(dist,'host-runtime.js'),runtime);fs.writeFileSync(path.join(dist,'client.js'),client);fs.writeFileSync(path.join(dist,'Devast-io-Rust-New-Aim-0.9.8.json'),JSON.stringify(packed.override,null,2)+'\n');
  const optional=require('./optional-motion.cjs').build(client,dist);
  fs.writeFileSync(path.join(dist,'motion.json'),JSON.stringify(optional.manifest,null,2)+'\n');
- const report={version:'rust-host-aim-0.9.7',status:'built-not-verified',client_sha256:sha(client),wasm_sha256:sha(wasm),aim_payload_sha256:sha(payload),source_snapshot:snapshot.source,removed_native_hooks:snapshot.removed_native_hooks,removed_settings:prepared.cleaned.removedSettings,rust_functions:prepared.manifest.functions.length,script_rules:packed.rules.length,motion_patches:0,optional_motion_patches:optional.manifest.patches.length,bytes:Buffer.byteLength(client)};
+ const report={version:'rust-host-aim-0.9.8',status:'built-not-verified',client_sha256:sha(client),wasm_sha256:sha(wasm),aim_payload_sha256:sha(payload),source_snapshot:snapshot.source,removed_native_hooks:snapshot.removed_native_hooks,removed_settings:prepared.cleaned.removedSettings,rust_functions:prepared.manifest.functions.length,script_rules:packed.rules.length,motion_patches:0,optional_motion_patches:optional.manifest.patches.length,bytes:Buffer.byteLength(client)};
  fs.writeFileSync(path.join(dist,'build.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));return report;
 }
 module.exports={prepare,build,nativeHooks};

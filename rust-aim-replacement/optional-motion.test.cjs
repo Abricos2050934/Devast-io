@@ -15,6 +15,6 @@ test('separate animation module patches exact client, retains aim/zoom, and skip
  assert.equal(patch.apply(source+' '),source+' ');assert.equal(context.__devastOptionalMotionStatus.state,'incompatible');
  const output=patch.apply(source);assert.notEqual(output,source);assert.equal(checksum(output),JSON.parse(read('motion.json')).output_checksum);new vm.Script(output);
  assert.equal(context.__devastOptionalMotionStatus.state,'applied');assert.equal(context.__standaloneMotionInfo.patches,36);
- const aim=fs.readFileSync(path.join(__dirname,'aim-0.9.7.js'),'utf8');assert.ok(source.includes(aim));assert.ok(output.includes(aim));
+ const aim=fs.readFileSync(path.join(__dirname,'aim-0.9.8.js'),'utf8');assert.ok(source.includes(aim));assert.ok(output.includes(aim));
  assert.ok(output.includes('ܐ๒̝=(__responsiveMod?__responsiveMod.zoomOffset(0):('));
 });

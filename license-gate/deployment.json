@@ -8,13 +8,10 @@
     "KEY_PEPPER",
     "ADMIN_TOKEN_HASH"
   ],
-  "client_sha256": "ae8ed2abb87073840fb42a65a9d37d043e25de7e7fc4be58c8caa6b2d102b78b",
+  "client_sha256": "6bc6f239459fa1c74a773c921f94a1e0a4808ab1336cc029fbe78039e2c68428",
   "loader_json_sha256": "4ec106b170b11b18c33f946fcdd4c0fb4e6820bb74c037c5d74980b8039a96bf",
-  "client_release_version": "0.9.7-optional-animations",
+  "client_release_version": "0.9.8",
   "animations": "optional separate Resource Override module",
-  "game_live_seconds_by_mode": {
-    "normal": 70.406,
-    "optional": 70.17
-  },
-  "game_live_transport": "local full-client Resource Override; licensed delivery component-tested"
+  "game_live_transport": "local full-client Resource Override; licensed delivery component-tested",
+  "game_live_seconds": 70.145
 }

@@ -102,6 +102,10 @@ async function main(){
   while(!ready&&Date.now()<readyDeadline){await dismissConsent();ready=await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&typeof globalThis.__standaloneAimSession==='function'&&document.getElementById('servers')?.options.length>1,null,{timeout:1000}).then(()=>true,()=>false);}
   if(!ready)throw Error('Embedded aim or native server list did not initialize');
   report.composedFeatures=await page.evaluate(()=>({motion:globalThis.__standaloneMotionInfo,optional:globalThis.__devastOptionalMotionStatus,loader:globalThis.__standaloneAimLoadState?{state:__standaloneAimLoadState.state,client:__standaloneAimLoadState.client,error:__standaloneAimLoadState.error}:null}));
+  if(process.env.RO_AIM_TUNING){
+   report.aimTuning=await page.evaluate(()=>({version:__standaloneVisualAim.version,controls:__devastMod.menu.__folders.AimBot?.__controllers.map(c=>c.property),settings:__standaloneVisualAim.settings}));
+   if(report.aimTuning.version!=='0.9.8'||report.aimTuning.controls?.length!==7||report.aimTuning.settings.bulletSpeedCoefficient!==1)throw Error('Aim tuning controls/defaults are missing');
+  }
   if(process.env.EXPECT_MOTION==='0'&&report.composedFeatures.motion)throw Error('Animations were disabled without the optional module');
   if(process.env.EXPECT_MOTION==='optional'&&(report.composedFeatures.motion?.patches!==36||report.composedFeatures.optional?.state!=='applied'))throw Error('Optional animation module did not apply');
   if(process.env.EXPECT_MOTION==='1'&&(!report.composedFeatures.motion||report.composedFeatures.motion.patches!==37||report.composedFeatures.loader?.state!=='loaded'))throw Error('Composed motion/isolated loader did not initialize');

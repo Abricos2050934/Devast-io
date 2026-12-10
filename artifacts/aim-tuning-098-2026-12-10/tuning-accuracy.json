@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "mode": "independent synthetic trajectories, not a server hit-rate guarantee",
+  "stationary": {
+    "scenes": 240,
+    "beforeMeanMiss": 4.396123401668248,
+    "afterMeanMiss": 0.30647051950381227
+  },
+  "regression": {
+    "70859": {
+      "before": {
+        "opportunities": 320,
+        "solutions": 320,
+        "within20": 276,
+        "percent": 86.25,
+        "meanMissWithNoSolutionPenalty": 17.96570112812835
+      },
+      "after": {
+        "opportunities": 320,
+        "solutions": 320,
+        "within20": 276,
+        "percent": 86.25,
+        "meanMissWithNoSolutionPenalty": 17.96570112812835
+      }
+    },
+    "8581401": {
+      "before": {
+        "opportunities": 320,
+        "solutions": 320,
+        "within20": 277,
+        "percent": 86.5625,
+        "meanMissWithNoSolutionPenalty": 17.470202567871066
+      },
+      "after": {
+        "opportunities": 320,
+        "solutions": 320,
+        "within20": 277,
+        "percent": 86.5625,
+        "meanMissWithNoSolutionPenalty": 17.470202567871066
+      }
+    }
+  }
+}

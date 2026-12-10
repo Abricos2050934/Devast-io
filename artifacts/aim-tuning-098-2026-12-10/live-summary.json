@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "file_sha256": "08a282ec3f2f96549e0198d566a07005001165fc7addf9470065c08d08ad8b54",
+  "transport": "actual Resource Override UI import and webRequest redirects; no Playwright response replacement",
+  "observedSeconds": 70.145,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "composedFeatures": {
+    "loader": {
+      "state": "loaded",
+      "client": "6bc6f239459fa1c7"
+    }
+  },
+  "aimTuning": {
+    "version": "0.9.8",
+    "controls": [
+      "maxDistance",
+      "distanceCoefficient",
+      "bulletSpeedCoefficient",
+      "predictionAutoSpeed",
+      "manualBulletSpeed",
+      "predictionLatencyMs",
+      "reset"
+    ],
+    "settings": {
+      "predictionAutoSpeed": true,
+      "predictionLatencyMs": 0,
+      "bulletSpeedCoefficient": 1,
+      "manualBulletSpeed": 1500,
+      "distanceCoefficient": 1,
+      "maxDistance": 0,
+      "VideoAimEnabled": false,
+      "videoPingMs": 90,
+      "videoPingSteps": 125,
+      "videoAimSteps": 2,
+      "videoDelayMs": 1,
+      "videoDelaySendMs": 20
+    }
+  },
+  "errors": [],
+  "toggledOff": true,
+  "licenseDelivery": "Full locally built client; no new production key issued"
+}

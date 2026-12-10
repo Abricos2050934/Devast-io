@@ -18,10 +18,10 @@ function trajectory(c,t){
  return {x:1000+d,y:1000+v*t};
 }
 function shooter(c,t){return c.kind==='orbit'?{x:1000+140*(Math.cos(c.phase+t)-Math.cos(c.phase)),y:1000+140*(Math.sin(c.phase+t)-Math.sin(c.phase))}:{x:1000+c.walk*t,y:1000+50*t};}
-function benchmark(source,seed=0x51a7e,count=800){
+function benchmark(source,seed=0x51a7e,count=800,overrides={}){
  const context=vm.createContext({});vm.runInContext(source,context);const rows=[];
  for(const [index,c]of cases(seed,count).entries()){
-  let now=0;const settings={predictionAutoSpeed:true,predictionLatencyMs:c.rtt,bulletSpeedCoefficient:1.5},aim=context.__createBallisticAim(settings,()=>now);
+  let now=0;const settings={predictionAutoSpeed:true,predictionLatencyMs:c.rtt,bulletSpeedCoefficient:1.5,...overrides},aim=context.__createBallisticAim(settings,()=>now);
   let lastSnapshot=null;
   for(let at=-800;at<=0;at+=c.interval){
    // Ensure the final authoritative sample is at t=0 at every server rate.

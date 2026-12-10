@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),
 const {sha}=require('../standalone-aim/pack-override.cjs'),{boundary}=require('../standalone-aim/combine-motion.cjs');
 const dir=path.join(__dirname,'dist'),read=f=>fs.readFileSync(f,'utf8');
 function audit(){
- const client=read(path.join(dir,'client.js')),config=JSON.parse(read(path.join(dir,'Devast-io-Rust-New-Aim-0.9.7.json'))),payload=read(path.join(__dirname,'aim-0.9.7.js'));
+ const client=read(path.join(dir,'client.js')),config=JSON.parse(read(path.join(dir,'Devast-io-Rust-New-Aim-0.9.8.json'))),payload=read(path.join(__dirname,'aim-0.9.8.js'));
  const pieces=client.split(boundary);assert.equal(pieces.length,2);assert.ok(pieces[1].startsWith(payload));
  const host=read(path.join(dir,'host.js')),rust=['generated.rs','lib.rs','frame.rs'].map(f=>read(path.join(__dirname,'profile/src',f))).join('\n'),manifest=JSON.parse(read(path.join(__dirname,'profile/function-manifest.json')));
  assert.deepEqual(manifest.programs.map(p=>p.name),['non-aim-host.js','empty.js','bootstrap.js']);
@@ -19,10 +19,10 @@ function audit(){
  const chunks=config.data[0].rules.slice(1).map(r=>{const m=r.file.match(/\.chunks\.push\(("[A-Za-z0-9+/=]+")\);/);assert.ok(m);return JSON.parse(m[1]);});
  assert.equal(zlib.gunzipSync(Buffer.from(chunks.join(''),'base64'),{maxOutputLength:16*1024*1024}).toString(),client);
  assert.ok(config.data[0].rules.every(r=>r.type==='fileOverride'));assert.equal(config.data[0].matchUrl,'*');
- assert.equal(sha(payload),'06ea491277571b3f06caff58b5f9c488484e5e8e8a2bd2309594339760c172d6');
+ assert.equal(sha(payload),'9f3b622b47e746c3f36ec047578e4edb518fca3fee643d5998a42b75fc724f52');
  const parts=require('../standalone-aim/combine-motion.cjs').predictionParts(payload),prior=require('../standalone-aim/combine-motion.cjs').predictionParts(read(path.join(__dirname,'aim-0.9.6.js')));
- assert.deepEqual(parts.settings,prior.settings);assert.notEqual(parts.factory,prior.factory);
- const result={status:'passed',client_sha256:sha(client),wasm_sha256:sha(wasm),json_sha256:sha(fs.readFileSync(path.join(dir,'Devast-io-Rust-New-Aim-0.9.7.json'))),aim_payload_sha256:sha(payload),exact_097_payload:true,checked_legacy_tokens:forbidden,legacy_tokens_absent_from_host_rust_wasm_native:true,legacy_rust_modules_excluded:true,legacy_native_hooks_absent:true,embedded_wasm_modules:1,rust_functions:manifest.functions.length,script_rules:config.data[0].rules.length,unpacked_client_identical:true};
+ assert.equal(parts.settings.bulletSpeedCoefficient,1);assert.equal(parts.settings.distanceCoefficient,1);assert.notEqual(parts.factory,prior.factory);
+ const result={status:'passed',client_sha256:sha(client),wasm_sha256:sha(wasm),json_sha256:sha(fs.readFileSync(path.join(dir,'Devast-io-Rust-New-Aim-0.9.8.json'))),aim_payload_sha256:sha(payload),exact_098_payload:true,checked_legacy_tokens:forbidden,legacy_tokens_absent_from_host_rust_wasm_native:true,legacy_rust_modules_excluded:true,legacy_native_hooks_absent:true,embedded_wasm_modules:1,rust_functions:manifest.functions.length,script_rules:config.data[0].rules.length,unpacked_client_identical:true};
  fs.writeFileSync(path.join(dir,'audit.json'),JSON.stringify(result,null,2)+'\n');return result;
 }
 module.exports={audit};if(require.main===module)console.log(JSON.stringify(audit()));
