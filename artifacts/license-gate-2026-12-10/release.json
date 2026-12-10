@@ -16,5 +16,9 @@
   "loader_component_checks": 3,
   "public_http_checks": 9,
   "one_rule_loader_only": true,
-  "private_r2_payload": true
+  "private_r2_payload": true,
+  "historical_deployment": true,
+  "current_download_version": "0.9.8",
+  "current_download_requires_key": false,
+  "current_download_sha256": "57ef2b43108d93c5c601482206e3731212373508f96d9e2e289f9a1ce1731543"
 }

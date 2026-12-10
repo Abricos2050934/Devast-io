@@ -1,21 +1,21 @@
 {
-  "status": "published-and-locally-live-verified",
+  "status": "local-checks-passed-live-session-failed",
   "version": "0.9.8",
-  "sha256": "6bc6f239459fa1c74a773c921f94a1e0a4808ab1336cc029fbe78039e2c68428",
-  "bytes": 6657245,
+  "sha256": "ced65deb9ad05b599922ba09d132ed3d2731329b67bb601c18baa4d8625a6451",
+  "bytes": 6657282,
   "defaultAnimations": "native",
-  "optionalAnimations": "separate JSON",
+  "optionalAnimations": "previous optional JSON requires rebuild for the new client hash",
   "lineWidthCssPx": 1,
   "menu": "H → AimBot",
-  "productionDownloadCheck": "Not performed: no usable production test key; no new key issued",
+  "productionDownloadCheck": "Not applicable to embedded JSON",
   "aim_payload_sha256": "9f3b622b47e746c3f36ec047578e4edb518fca3fee643d5998a42b75fc724f52",
-  "loader_json_sha256": "4ec106b170b11b18c33f946fcdd4c0fb4e6820bb74c037c5d74980b8039a96bf",
+  "loader_json_sha256": "57ef2b43108d93c5c601482206e3731212373508f96d9e2e289f9a1ce1731543",
   "optional_json_sha256": "4d1ff95bf0f9ee924faa9424d8df13d3b2b3ea69a2874a2e8acd0b2e7d567e7c",
   "embedded_motion_patches": 0,
-  "live_seconds": 70.145,
+  "live_seconds": null,
   "controlled_browser_modes": [
-    "normal",
-    "optional"
+    "chromium",
+    "firefox"
   ],
   "settings_persistence_verified": true,
   "single_stroke_verified": true,
@@ -25,5 +25,10 @@
     "arcs": 0,
     "ellipses": 0,
     "telemetry": 0
-  }
+  },
+  "delivery": "embedded-resource-override",
+  "key_required": false,
+  "native_integrity_checks": "restored",
+  "json_sha256": "57ef2b43108d93c5c601482206e3731212373508f96d9e2e289f9a1ce1731543",
+  "live_verification": "failed: session ended shortly after join"
 }
