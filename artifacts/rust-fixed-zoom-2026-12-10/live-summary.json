@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "file_sha256": "87158d5794cea61a393db999095a747a152f1873cb5c747cf30b5bd5d654adaf",
+  "browser": "138.0.7204.183",
+  "observedSeconds": 70.171,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "exactBootstrapVerified": true,
+  "exactPartPathsVerified": true,
+  "simulatedStaleTabURL": true,
+  "toggledOff": true,
+  "errors": [],
+  "aim_enabled_during_entire_soak": true,
+  "dungeon_traversal_tested": false
+}

@@ -15,6 +15,7 @@ function audit(){
  const wasm=fs.readFileSync(path.join(__dirname,'profile/pkg/mod_bg.wasm'));
  for(const token of forbidden)assert.equal(wasm.indexOf(Buffer.from(token)),-1,'Old token in Wasm: '+token);
  const encoded=[...client.matchAll(/atob\(("AGFzbQ[A-Za-z0-9+/=]*")\)/g)];assert.equal(encoded.length,1);assert.deepEqual(Buffer.from(JSON.parse(encoded[0][1]),'base64'),wasm);
+ assert.ok(client.includes('ܐ๒̝=(__responsiveMod?__responsiveMod.zoomOffset(0):('),'Native zone zoom must be bypassed while the host is installed');
  const chunks=config.data[0].rules.slice(1).map(r=>{const m=r.file.match(/\.chunks\.push\(("[A-Za-z0-9+/=]+")\);/);assert.ok(m);return JSON.parse(m[1]);});
  assert.equal(zlib.gunzipSync(Buffer.from(chunks.join(''),'base64'),{maxOutputLength:16*1024*1024}).toString(),client);
  assert.ok(config.data[0].rules.every(r=>r.type==='fileOverride'));assert.equal(config.data[0].matchUrl,'*');

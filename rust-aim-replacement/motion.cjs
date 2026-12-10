@@ -27,7 +27,10 @@ function buildMotion(client,patchList=profile.patches){
    const assignment=unique(inside('ⲣރࡆ',n=>n.type==='AssignmentExpression'&&n.left.name==='ܐ๒̝'),'zoom');
    assert.equal(assignment.right.type,'CallExpression');assert.equal(assignment.right.arguments.length,3);
    const target=assignment.right.arguments[1];assert.ok(client.slice(target.start,target.end).includes('__responsiveMod.zoomOffset'),'Rust zoom must survive');
-   add(assignment.start,assignment.end,client.slice(assignment.left.start,assignment.left.end)+'=('+client.slice(target.start,target.end)+')','instant-zoom-preserve-settings');
+   // World rendering restores the native base scale at the end of each frame.
+   // Apply only the chosen multiplier; biome/dungeon offsets and impulses must
+   // not change it. Keep the unmodified calculation when no mod is installed.
+   add(assignment.start,assignment.end,client.slice(assignment.left.start,assignment.left.end)+'=(__responsiveMod?__responsiveMod.zoomOffset(0):('+client.slice(target.start,target.end)+'))','instant-zoom-lock-user-scale');
   }else if(i===33){
    const f=fn('ԁࡇ༨'),statement=f.body.body[0];assert.equal(statement.type,'ExpressionStatement');
    assert.ok(client.slice(statement.start,statement.end).includes('__standaloneAimResetFeed'));

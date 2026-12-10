@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "browser": "firefox",
+  "client_sha256": "2b5e38d96ae02a098543802941c3e314f2614657249f87b1b9c19d0480c3dab8",
+  "mode": "Full Rust host + configurable 0.9.6 aim; controlled native metadata and scene; no live game server",
+  "host": {
+    "info": {
+      "backend": "Rust/WebAssembly",
+      "profile": "non-aim-host",
+      "functions": 182,
+      "wasmSha256": "e0f951801cb0326a72d21f7f8e109ef915f085dc194c846ef32f2301cea5b2cf"
+    },
+    "keys": [
+      "settings",
+      "observeWireSend",
+      "loot",
+      "diagnostics",
+      "chat",
+      "clipboard",
+      "copyNickname",
+      "reconnect",
+      "observeSocket",
+      "observeCloseRequest",
+      "observeDeath",
+      "highlightMine",
+      "beginPlay",
+      "guardPlayCallback",
+      "guardHandshakeCallback",
+      "guardHandshakeCallbacks",
+      "connectionInfo",
+      "step",
+      "setSetting",
+      "openUnderMouse",
+      "doorInteraction",
+      "clanColor",
+      "prepareClanTag",
+      "playerLabel",
+      "preparePlayerLabel",
+      "observePlayerSpawn",
+      "observePlayerLeave",
+      "zoomOffset",
+      "render",
+      "records",
+      "menu",
+      "playerList",
+      "overlay",
+      "functionList",
+      "dispose"
+    ],
+    "settings": [
+      "SAutoLootEnabled",
+      "FAutoLootEnabled",
+      "LootDataEnabled",
+      "AutoTakeEnabled",
+      "AutoBuiledEnabled",
+      "AntiKickEnabled",
+      "HidePlayerLabels",
+      "OpenEverythingByClick",
+      "RightClickDoors",
+      "ShowBuildingOwner",
+      "AutoBuiledKey",
+      "SAutoLootKey",
+      "FAutoLootKey",
+      "AutoTakeKey",
+      "ShowMines",
+      "ShowWires",
+      "ShowPlayerHitbox",
+      "XrayBuildings",
+      "Xraytransparency",
+      "XrayKey",
+      "PlayersListKey",
+      "PlayersListEnabled",
+      "SpamChatEnabled",
+      "SpamChatText",
+      "PlayerId",
+      "ModMenuKey",
+      "StandaloneAimKey",
+      "hit",
+      "ShowPosition",
+      "ShowNamesOnMap",
+      "KarmaAboveHead",
+      "TeamClanColor",
+      "EnemyClanColor",
+      "NicknameColor",
+      "AutoOpenSlotsInv",
+      "token",
+      "userId",
+      "tokenId",
+      "Token",
+      "zoomFactor",
+      "showFunctionList"
+    ],
+    "errors": []
+  },
+  "zoom": {
+    "frames": 144,
+    "maxError": 0
+  },
+  "native": {
+    "ally": true,
+    "enemy": false,
+    "stale": false,
+    "solo": false
+  },
+  "statusOff": {
+    "enabled": "false",
+    "text": "• AimBot — ВЫКЛ"
+  },
+  "statusOn": {
+    "enabled": "true",
+    "text": "• AimBot — ВКЛ"
+  },
+  "guides": {
+    "count": 1,
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "reboundStatus": {
+    "enabled": "true",
+    "text": "• AimBot — ВКЛ"
+  },
+  "restoredKey": "F8",
+  "disposed": {
+    "aimEnabled": false,
+    "guides": 0,
+    "errors": []
+  }
+}

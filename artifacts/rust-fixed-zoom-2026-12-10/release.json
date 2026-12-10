@@ -1,0 +1,21 @@
+{
+  "status": "verified",
+  "variant": "0.9.6-H-FixedZoom",
+  "json_sha256": "87158d5794cea61a393db999095a747a152f1873cb5c747cf30b5bd5d654adaf",
+  "client_sha256": "2b5e38d96ae02a098543802941c3e314f2614657249f87b1b9c19d0480c3dab8",
+  "wasm_sha256": "e0f951801cb0326a72d21f7f8e109ef915f085dc194c846ef32f2301cea5b2cf",
+  "aim_payload_sha256": "353fd0ad4c597a94b1e5754971628b5f29bfb777fb03187ee0c306f4a6b76810",
+  "script_rules": 5,
+  "unit_and_feature_checks_this_change": 11,
+  "browsers": [
+    "chromium",
+    "firefox"
+  ],
+  "zoom_frames": 144,
+  "zone_scale_errors_before": 142,
+  "zone_scale_errors_after": 0,
+  "menu_key": "KeyH",
+  "live_seconds": 70.171,
+  "runtime_errors_in_live_session": [],
+  "note": "One initial controlled Chromium run reported a null appendChild page error. The next controlled run and live session completed without errors; no page errors were filtered."
+}
