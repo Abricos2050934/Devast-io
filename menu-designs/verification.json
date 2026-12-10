@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "source": "Real repaired 0.9.8 client and its dat.GUI controls",
+  "folders": [
+    "Visuals",
+    "Zoom",
+    "Automation",
+    "Keyboard",
+    "Players",
+    "Token changer",
+    "Chat",
+    "Connection",
+    "Config",
+    "AimBot"
+  ],
+  "variants": [
+    "paper",
+    "terminal",
+    "industrial",
+    "arcade",
+    "mono",
+    "glass"
+  ],
+  "allFoldersPreserved": true
+}

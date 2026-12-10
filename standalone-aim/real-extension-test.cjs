@@ -134,6 +134,11 @@ async function main(){
   report.pendingAssets=assets.size;await page.screenshot({path:path.join(out,'menu.png')});progress('menu-ready');
   if(process.env.DEVAST_SERVER){const selected=await page.locator('#servers option').evaluateAll((opts,s)=>opts.find(o=>!o.disabled&&o.textContent.toLowerCase().includes(s.toLowerCase()))?.value,process.env.DEVAST_SERVER);if(selected===undefined)throw Error('Requested server unavailable');await page.locator('#servers').selectOption(selected);}
   await page.locator('#nicknameInput').fill('AimCheck');const box=await page.locator('#nicknameInput').boundingBox();
+  // Native canvas buttons update their hover state in the render loop.
+  // Give that loop a frame after moving from the HTML nickname input.
+  await page.mouse.move(box.x+box.width/2,box.y+box.height+80);
+  await page.waitForTimeout(200);
+  report.playSurface=await page.evaluate(({x,y})=>{const el=document.elementFromPoint(x,y);return {x,y,tag:el?.tagName,id:el?.id};},{x:box.x+box.width/2,y:box.y+box.height+80});
   await page.mouse.click(box.x+box.width/2,box.y+box.height+80);progress('play-clicked');
   let entered=false;const enterDeadline=Date.now()+120000;
   while(!entered&&Date.now()<enterDeadline){
@@ -185,6 +190,7 @@ async function main(){
   }
   report.toggledOn=await page.evaluate(()=>({enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error}));
   if(!report.toggledOn.enabled)throw Error('Space did not enable the embedded aim');
+  if(process.env.RO_SPIDER_CHECK){await page.keyboard.press('KeyJ');if(!await page.evaluate(()=>globalThis.__devastSpider?.enabled))throw Error('J did not enable Spider');report.spiderEnabled=true;}
   if(process.env.RO_RUST_VISUALS){await page.waitForFunction(()=>__devastMod.functionList?.querySelector('[data-function="StandaloneAim"]')?.dataset.enabled==='true');report.functionListOn=true;}
   await page.screenshot({path:path.join(out,'with-aim-on.png')});progress('joined',{host:server.host,ownId:own.ownId});
   await acquireVisiblePlayer();
@@ -196,6 +202,7 @@ async function main(){
    const state=await page.evaluate(()=>({physics:globalThis.__standaloneAimRead?.(),session:globalThis.__standaloneAimSession?.(),aim:{enabled:__standaloneVisualAim.enabled,status:__standaloneVisualAim.status,error:__standaloneVisualAim.error,target:__standaloneVisualAim.target,angle:__standaloneVisualAim.shot?.nativeAngle}}));
    const sample={elapsedSeconds:(Date.now()-soakAt)/1000,ownId:state.physics?.ownId??(state.session?.active?state.session.ownId:null),aim:state.aim,socketClosed:server.closed,incoming:server.incoming,outgoing:server.outgoing,visiblePlayers:state.physics?.players?.length??0,nativeFeed:state.physics?{sequence:state.physics.packetSequence,epoch:state.physics.feedEpoch,own:state.physics.serverPlayers?.find(p=>p.id===own.ownId),observerError:state.physics.observerError}:null};report.samples.push(sample);
    if(process.env.RO_RUST_VISUALS){sample.loot=await page.evaluate(()=>{const info=__devastMod.connectionInfo();return {fast:__devastMod.settings.FAutoLootEnabled,slow:__devastMod.settings.SAutoLootEnabled,buffered:info.socketBufferedBytes,deferred:info.automationTransport.deferred.loot,commands:info.modCommandsByOpcode[12]||0,requests:info.pickupRequests.requests.length,drops:__devastMod.records.filter(r=>r.type===1).map(r=>({id:r.e.id,x:r.e.x,y:r.e.y}))};});}
+   if(process.env.RO_SPIDER_CHECK){sample.spider=await page.evaluate(()=>({enabled:__devastSpider.enabled,angle:__devastSpider.angle,speed:__devastSpider.speed}));if(!sample.spider.enabled)throw Error('Spider disabled during live observation');}
    if(report.samples.length%10===1)progress('observing',sample);
    if(server.closed||server.death||sample.ownId!==own.ownId)throw Error('Original game session ended before observation deadline');
    if(process.env.RO_LOOT_NAV&&sample.loot?.commands>0&&!report.fastLootSent){report.fastLootSent=sample.loot.commands;await page.keyboard.press('KeyX');report.switchedToSlowAfterFast=true;}
@@ -204,6 +211,7 @@ async function main(){
    if(report.samples.length%10===5){const key=['d','s','a','w'][Math.floor(report.samples.length/10)%4];await page.keyboard.down(key);await page.waitForTimeout(500);await page.keyboard.up(key);}
   }
   if(!report.samples.some(s=>s.nativeFeed?.sequence>0&&s.nativeFeed?.own))throw Error('Decoded native player observations were not received');
+  if(process.env.RO_SPIDER_CHECK&&!report.samples.some(s=>s.spider?.angle>90))throw Error('Spider did not rotate');
   report.observedSeconds=(Date.now()-soakAt)/1000;report.sameSocket=true;report.sameOwnId=true;
   await page.screenshot({path:path.join(out,'after-70-seconds.png')});
   if(await page.evaluate(()=>__standaloneVisualAim.enabled))await page.keyboard.press('Space');
@@ -220,7 +228,11 @@ async function main(){
   report.status='passed';progress('passed',{seconds:report.observedSeconds});
  }catch(e){
   report.status='failed';report.failure=e.message.slice(0,500);process.exitCode=1;const pages=context.pages(),last=pages.at(-1);
-  report.lastState=await last?.evaluate(()=>({aimPresent:!!globalThis.__standaloneVisualAim,aimStatus:globalThis.__standaloneVisualAim?.status,sessionType:typeof globalThis.__standaloneAimSession,session:globalThis.__standaloneAimSession?.(),readType:typeof globalThis.__standaloneAimRead,servers:document.getElementById('servers')?.options.length})).catch(()=>null);
+  report.lastState=await last?.evaluate(()=>{
+   const connection=globalThis.__devastMod?.connectionInfo?.();
+   return {aimPresent:!!globalThis.__standaloneVisualAim,aimStatus:globalThis.__standaloneVisualAim?.status,sessionType:typeof globalThis.__standaloneAimSession,session:globalThis.__standaloneAimSession?.(),readType:typeof globalThis.__standaloneAimRead,servers:document.getElementById('servers')?.options.length,
+    connection:connection?{state:connection.state,phase:connection.phase,integrityFlag:connection.integrityFlag,socketState:connection.socketState,lastFailureCode:connection.lastFailureCode,firstServerDeath:connection.firstServerDeath,firstConnectionEnd:connection.firstConnectionEnd,events:connection.events}:null};
+  }).catch(()=>null);
   const manager=pages.find(p=>p.url().startsWith('chrome-extension://'));
   if(manager)report.trace=await manager.evaluate(()=>new Promise(r=>chrome.runtime.getBackgroundPage(bg=>r(bg.__aimTrace)))).catch(()=>null);
   await last?.screenshot({path:path.join(out,'failure.png'),timeout:5000}).catch(()=>{});progress('failed',{failure:report.failure});

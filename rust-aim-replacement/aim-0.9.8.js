@@ -324,9 +324,31 @@
     if(!t || at<last.at || at-last.at>maxGap || meta.generation!==undefined&&t.generation!==undefined&&meta.generation!==t.generation){
       t={samples:[],weapon:-1,generation:meta.generation};tracks.set(key,t);last=null;
     }
-    if(last && (Math.hypot(x-last.x,y-last.y)>200 || at-last.at>=8&&Math.hypot(x-last.x,y-last.y)/(at-last.at)*1000>maxSpeed)){t.samples=[];last=null;t.curve=null;}
+    if(last && (Math.hypot(x-last.x,y-last.y)>200 || at-last.at>=8&&Math.hypot(x-last.x,y-last.y)/(at-last.at)*1000>maxSpeed)){t.samples=[];last=null;t.curve=null;t.stopAnchor=null;}
     if(meta.weapon!==undefined)t.weapon=meta.weapon;
     if(meta.generation!==undefined)t.generation=meta.generation;
+    // Server displacement, not held movement keys, establishes a stop.
+    // Freeze lead on the first stopped sample; discard old trajectory fits
+    // only after a second stable observation, so quantized strafe extrema
+    // do not destroy otherwise continuous motion history.
+    const previous=t.samples.at(-2),dt=last?at-last.at:0;
+    if(last&&dt>=16&&dt<=250){
+      if(t.stopAnchor){
+        if(Math.hypot(x-t.stopAnchor.x,y-t.stopAnchor.y)>1){
+          if(t.stopPackets>=2){t.samples=[last];t.curve=null;}
+          t.stopAnchor=null;t.stopPackets=0;
+        }else{
+          t.stopPackets++;
+          if(t.stopPackets===2){t.samples=[last];t.curve=null;}
+        }
+      }else if(previous&&Math.hypot(last.x-previous.x,last.y-previous.y)>=2&&Math.hypot(x-last.x,y-last.y)<=.5){
+        let expected=null;
+        if(t.curve?.streak>=2){const c=t.curve,a=c.angle+c.omega*dt/1000;expected={x:c.cx+c.radius*Math.cos(a)-last.x,y:c.cy+c.radius*Math.sin(a)-last.y};}
+        else{const samples=t.timedSamples??sampleTimes(t.samples),period=fitStrafe(samples)??fitDriftingStrafe(samples);if(period)expected=period.offset(dt/1000);}
+        // A predictable strafe/circle extremum is not a new collision.
+        if(!expected||Math.hypot(x-last.x-expected.x,y-last.y-expected.y)>2){t.stopAnchor={x,y};t.stopPackets=1;}
+      }
+    }
     const newObservation=!last||at-t.observationAt>=8;
     if(!newObservation)t.samples[t.samples.length-1]={x,y,at};
     else {t.samples.push({x,y,at});t.observationAt=at;}
@@ -393,7 +415,7 @@
         }
       }
     }
-    const tail=s.filter(p=>last.at-p.at<=400),stationary=tail.length>=4&&last.at-tail[0].at>=250&&tail.every(p=>Math.hypot(p.x-last.x,p.y-last.y)<=1);
+    const tail=s.filter(p=>last.at-p.at<=400),stationary=!!t.stopAnchor&&Math.hypot(last.x-t.stopAnchor.x,last.y-t.stopAnchor.y)<=1||tail.length>=4&&last.at-tail[0].at>=250&&tail.every(p=>Math.hypot(p.x-last.x,p.y-last.y)<=1);
     if(stationary){vx=0;vy=0;}
     const curve=!stationary&&t.curve?.streak>=2?t.curve:null;
     if(curve){vx=-curve.radius*curve.omega*Math.sin(curve.angle);vy=curve.radius*curve.omega*Math.cos(curve.angle);}

@@ -54,6 +54,12 @@ function nativeHooks(native){
 }
 function build({skipCompile=false}={}){
  const prepared=prepare(),snapshot=JSON.parse(read(path.join(base,'snapshot.json'))),patches=JSON.parse(read(path.join(base,'profile.json')));
+ // This modified host requires all three reviewed signature operations.
+ // 438578e8 removed them while retaining the host; local browser scenes still
+ // passed, but the shipped client ended its session immediately after entry.
+ assert.deepEqual(patches.operations.filter(op=>op.id.startsWith('native-integrity-signature-')).map(op=>op.id).sort(),
+  ['native-integrity-signature-0','native-integrity-signature-1','native-integrity-signature-2'],
+  'Incomplete reviewed signature compatibility; refusing to package a broken entry client');
  const native=zlib.gunzipSync(fs.readFileSync(path.join(base,'native.js.gz'))).toString();assert.equal(sha(native),snapshot.native_sha256);
  if(!skipCompile){run(process.env.CARGO||'cargo',['build','--manifest-path',path.join(profile,'Cargo.toml'),'--target','wasm32-unknown-unknown','--release','--locked','--offline']);run(process.env.WASM_BINDGEN||'wasm-bindgen',[path.join(profile,'target/wasm32-unknown-unknown/release/devast_owned_mod.wasm'),'--target','no-modules','--out-dir',path.join(profile,'pkg'),'--out-name','mod']);}
  const wasm=fs.readFileSync(path.join(profile,'pkg/mod_bg.wasm')),glue=read(path.join(profile,'pkg/mod.js')).replace('document.currentScript !== null','document.currentScript != null');
@@ -71,18 +77,21 @@ function build({skipCompile=false}={}){
  const assembled=require('../tools/build_client.cjs').assemble(Buffer.from(native),patches,symbols,'',runtime,read(path.join(root,'vendor/dat.gui.recovered.js')),display);
  const hooked=nativeHooks(assembled);
  const payload=read(path.join(__dirname,'aim-0.9.8.js'));
- assert.equal(sha(payload),'9f3b622b47e746c3f36ec047578e4edb518fca3fee643d5998a42b75fc724f52','Pinned 0.9.8 aim payload required');
+ assert.equal(sha(payload),'23edbf91312d704ea534fd65a5dccdd83471ea3f8d7e378531edccbe4270b375','Pinned 0.9.8 aim payload required');
  const prior=require('../standalone-aim/combine-motion.cjs').predictionParts(read(path.join(__dirname,'aim-0.9.5.js')));
  const current=require('../standalone-aim/combine-motion.cjs').predictionParts(payload);
  assert.equal(current.settings.bulletSpeedCoefficient,1,'Neutral default bullet multiplier');assert.equal(current.settings.distanceCoefficient,1,'Neutral default prediction multiplier');assert.equal(current.settings.predictionLatencyMs,0,'No invented delay');
  assert.notEqual(current.factory,prior.factory,'0.9.7 must include its updated velocity estimator');
  const integration='\n;(()=>{const host=window.__devastMod,api=globalThis.__standaloneVisualAim;if(host&&api){let key=host.settings.StandaloneAimKey;api.setKey(key);Object.defineProperty(host.settings,"StandaloneAimKey",{enumerable:true,configurable:true,get:()=>key,set(value){api.setKey(value);key=value;}});const mount=()=>api.attachMenu(host.menu);if(host.menu)mount();else window.addEventListener("DOMContentLoaded",mount,{once:true});const dispose=host.dispose.bind(host);host.dispose=()=>{globalThis.__standaloneVisualAim?.dispose();dispose();};}globalThis.__rustStandaloneAimBundle=Object.freeze({version:"0.9.8",host});})();\n';
- const client=hooked+require('../standalone-aim/combine-motion.cjs').boundary+payload+integration;
+ const baseClient=require('./spider.cjs').install(hooked+require('../standalone-aim/combine-motion.cjs').boundary+payload+integration)+require('./menu-theme.cjs').payload();
+ const motion=require('./motion.cjs').buildMotion(baseClient,undefined,{skipZoom:true});
+ const client=require('./clan-glow.cjs').install(motion.output+'\n;globalThis.__standaloneMotionInfo=Object.freeze({version:"galaxy-spiner-wall-animations-disabled",patches:36});\n');
+ fs.writeFileSync(path.join(dist,'base-client.js'),baseClient);
  parse(client);const packed=packClient(Buffer.from(client),new URL(snapshot.source.script_url),1010,{isolated:true,clientPatch:true});packed.override.data[0].matchUrl='*';
  fs.writeFileSync(path.join(dist,'host-runtime.js'),runtime);fs.writeFileSync(path.join(dist,'client.js'),client);fs.writeFileSync(path.join(dist,'Devast-io-Rust-New-Aim-0.9.8.json'),JSON.stringify(packed.override,null,2)+'\n');
- const optional=require('./optional-motion.cjs').build(client,dist);
+ const optional=require('./optional-motion.cjs').build(baseClient,dist);
  fs.writeFileSync(path.join(dist,'motion.json'),JSON.stringify(optional.manifest,null,2)+'\n');
- const report={version:'rust-host-aim-0.9.8',status:'built-not-verified',client_sha256:sha(client),wasm_sha256:sha(wasm),aim_payload_sha256:sha(payload),source_snapshot:snapshot.source,removed_native_hooks:snapshot.removed_native_hooks,removed_settings:prepared.cleaned.removedSettings,rust_functions:prepared.manifest.functions.length,script_rules:packed.rules.length,motion_patches:0,optional_motion_patches:optional.manifest.patches.length,bytes:Buffer.byteLength(client)};
+ const report={version:'rust-host-aim-0.9.8',status:'built-not-verified',client_sha256:sha(client),wasm_sha256:sha(wasm),aim_payload_sha256:sha(payload),source_snapshot:snapshot.source,removed_native_hooks:snapshot.removed_native_hooks,removed_settings:prepared.cleaned.removedSettings,rust_functions:prepared.manifest.functions.length,script_rules:packed.rules.length,motion_patches:36,clan_glow:true,optional_motion_patches:optional.manifest.patches.length,bytes:Buffer.byteLength(client)};
  fs.writeFileSync(path.join(dist,'build.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));return report;
 }
 module.exports={prepare,build,nativeHooks};

@@ -1,0 +1,2 @@
+.dg.main{--panel:#211d18;--border:#4b4030;--text:#f2e9d8;--muted:#b3a58b;--accent:#edbc6c;--tint:#403220;--item:#30291f;--content:#28221b;--selected:#493821;--input:#1c1813;--line:#3a3024;--radius:6px;--item-radius:2px;background-image:radial-gradient(#edbc6c0d .7px,transparent .7px)!important;background-size:9px 9px!important}
+.dg.main .dv-mark{border-radius:2px}.dg.main li.title:before{content:'▱'}.dg.main .dv-brand strong{letter-spacing:4px}.dg.main ul:not(.closed)>li.title{box-shadow:inset 3px 0 var(--accent)}

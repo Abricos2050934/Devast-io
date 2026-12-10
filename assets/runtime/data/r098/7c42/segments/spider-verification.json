@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "folders": [
+    "Visuals",
+    "Zoom",
+    "Automation",
+    "Keyboard",
+    "Players",
+    "Token changer",
+    "Chat",
+    "Connection",
+    "Config",
+    "AimBot",
+    "Spiner"
+  ],
+  "rotation": {
+    "enabled": true,
+    "angle": 88.09200000040232,
+    "vector": {
+      "x": 33.29472763369008,
+      "y": 999.4455768633919
+    }
+  },
+  "manualFirePriority": true,
+  "aimPriority": true,
+  "keyToggle": true,
+  "speedPersisted": true,
+  "sessionEndResets": true,
+  "disposeClears": true
+}

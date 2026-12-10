@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "model": "previous",
+      "kind": "straight",
+      "errorAfterFirstStoppedPacket": 0,
+      "errorAfterCollisionNoise": 4.192912638481695
+    },
+    {
+      "model": "previous",
+      "kind": "circle",
+      "errorAfterFirstStoppedPacket": 0,
+      "errorAfterCollisionNoise": 3.4486908830455785
+    },
+    {
+      "model": "previous",
+      "kind": "strafe",
+      "errorAfterFirstStoppedPacket": 0,
+      "errorAfterCollisionNoise": 3.9455758113684323
+    },
+    {
+      "model": "fixed",
+      "kind": "straight",
+      "errorAfterFirstStoppedPacket": 0,
+      "errorAfterCollisionNoise": 0
+    },
+    {
+      "model": "fixed",
+      "kind": "circle",
+      "errorAfterFirstStoppedPacket": 0,
+      "errorAfterCollisionNoise": 0
+    },
+    {
+      "model": "fixed",
+      "kind": "strafe",
+      "errorAfterFirstStoppedPacket": 0,
+      "errorAfterCollisionNoise": 3.9455758113684323
+    }
+  ],
+  "slide": true,
+  "restart": true
+}
