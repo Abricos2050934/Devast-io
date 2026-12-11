@@ -1,0 +1,6 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),{test}=require('node:test');
+const native=fs.readFileSync(path.join(__dirname,'../standalone-aim/vendor/resource-override/importExport.js'),'utf8');
+function importNative(data){const messages=[],toasts=[],app={util:{showToast:s=>toasts.push(s)}},context=vm.createContext({window:{app},$:{isArray:Array.isArray},chrome:{runtime:{sendMessage:m=>messages.push(m)}}});vm.runInContext(native,context);app.import(data,1);return {messages,toasts};}
+function config(){return require('./build-loader.cjs').build('https://gate.example');}
+test('generated access JSON is accepted by the actual Resource Override importer',()=>{const c=config(),r=importNative(c.data);assert.match(c.data[0].id,/^d\d+$/);assert.match(c.data[0].rules[0].fileId,/^f\d+$/);assert.equal(r.messages.length,1);assert.equal(r.toasts[0],'Load Succeeded!');assert.equal(r.messages[0].action,'import');});
+test('old alphabetic IDs reproduce the user import failure',()=>{for(const which of ['domain','file']){const c=config();if(which==='domain')c.data[0].id='daccessv2';else c.data[0].rules[0].fileId='faccessv2';const r=importNative(c.data);assert.equal(r.messages.length,0);assert.match(r.toasts[0],/Invalid Resource Override JSON/);}});
