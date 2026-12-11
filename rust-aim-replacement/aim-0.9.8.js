@@ -497,7 +497,7 @@
   }
   function offsetIntercept(rx,ry,vx,vy,speed,muzzle,side) {
     if(![rx,ry,vx,vy,speed,muzzle,side].every(Number.isFinite)||speed<=0)return null;
-    const c=rx*rx+ry*ry-muzzle*muzzle-side*side;if(Math.abs(c)<1e-10)return 0;
+    const c=rx*rx+ry*ry-muzzle*muzzle-side*side;if(c<=0)return 0;
     const a=vx*vx+vy*vy-speed*speed,b=2*(rx*vx+ry*vy-speed*muzzle);
     let roots;
     if(Math.abs(a)<1e-8*Math.max(speed*speed,1))roots=Math.abs(b)>1e-9?[-c/b]:[];
@@ -506,12 +506,7 @@
   }
   function nonlinearFlight(gap, speed, targetSpeed, limit, radialMinimum=speed) {
     let lo=0, remaining=gap(0);
-    if (Math.abs(remaining)<=.005) return 0;
-    if (remaining<0) {
-      // Being inside the muzzle's radial reach is not a t=0 intersection.
-      // Find a genuine crossing from this side with bounded sphere tracing.
-      const original=gap;gap=t=>-original(t);remaining=-remaining;radialMinimum=-Infinity;
-    }
+    if (remaining<=0) return 0;
     if (radialMinimum>=targetSpeed) {
       // The expanding reach of the bullet overtakes every position along
       // the predicted path at most once when the gap can only decrease.
@@ -612,30 +607,13 @@
       }else flight=null;
       if(flight===null){exactFallback=true;flight=exactFlight();}
     }else flight=exactFlight();
-    let contactPoint=null;
-    const contactRadius=Number.isFinite(profile.targetRadius)?Math.max(0,Math.min(24,profile.targetRadius)):0;
-    if((flight===null||flight>limit)&&contactRadius>0&&distance<=Math.hypot(muzzle,side)+contactRadius){
-      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??(Math.hypot(target.vx,target.vy)+(target.acceleration?Math.hypot(target.acceleration.x,target.acceleration.y)*.16:0))))*lead;
-      const gap=t=>{const p=position(t);return Math.abs(Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side))-contactRadius;};
-      // A point already in the conservative inner target disk is reachable now.
-      flight=gap(0)<=0?0:nonlinearFlight(gap,model.speed,speedBound,limit,-Infinity);
-      if(flight!==null&&flight<=limit){
-        const p=position(flight),dx=p.x-ox,dy=p.y-oy,d=Math.hypot(dx,dy),reach=Math.hypot(model.speed*flight+muzzle,side);
-        if(d>1e-9)contactPoint={x:ox+dx/d*reach,y:oy+dy/d*reach};
-        else if(reach<=contactRadius)contactPoint={x:ox+reach,y:oy};
-      }
-      if(!contactPoint)return unavailable;
-    }
     if(flight===null || flight>limit)return unavailable;
-    const {x,y}=contactPoint??position(flight),radians=Math.atan2(y-oy,x-ox)-Math.atan2(side,model.speed*flight+muzzle),angle=radians*180/Math.PI;
+    const {x,y}=position(flight),radians=Math.atan2(y-oy,x-ox)-Math.atan2(side,model.speed*flight+muzzle),angle=radians*180/Math.PI;
     // A lateral hand offset changes both the launch point and the direction.
     // Keep the legacy origin convention unless the new side profile is used.
     const launch=profile.side===undefined&&profile.forward===undefined?{x:ox,y:oy}:{x:ox+Math.cos(radians)*muzzle-Math.sin(radians)*side,y:oy+Math.sin(radians)*muzzle+Math.cos(radians)*side};
-    const rayX=ox+Math.cos(radians)*(model.speed*flight+muzzle)-Math.sin(radians)*side;
-    const rayY=oy+Math.sin(radians)*(model.speed*flight+muzzle)+Math.cos(radians)*side;
-    if(Math.hypot(rayX-x,rayY-y)>.05)return unavailable;
     const velocity=(m,strafe)=>({x:strafe?.vx??m.vx,y:strafe?.vy??m.vy});
-    return {valid:true,status:'tracking',aimPointMode:contactPoint?'close-contact':'center',angle,radians,x,y,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
+    return {valid:true,status:'tracking',angle,radians,x,y,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
       delaySeconds:delay,selfVelocity:velocity(launchMotion,selfStrafe),launchCenter:{x:ox,y:oy},bulletTravel:model.speed*flight,weaponRange:profile.range,targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
   }
   return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
@@ -713,7 +691,7 @@ function createShotCalibration(){
   const subscriptions = new AbortController();
   const capture = {capture: true, signal: subscriptions.signal};
   let canvas = null, pointer = null, enabled = false, disposed = false;
-  let freshUpdatePending=false,lastNativeRenderAt=-Infinity;
+  let freshUpdatePending=false;
   function requestFreshUpdate(){
     if(!enabled||disposed||freshUpdatePending)return;freshUpdatePending=true;
     queueMicrotask(()=>{freshUpdatePending=false;if(enabled&&!disposed&&globalThis[bootKey]===owner)updateAim(performance.now(),true);});
@@ -815,15 +793,10 @@ function createShotCalibration(){
   window.addEventListener('blur', () => { spaceClaimed = false; release(); }, {signal: subscriptions.signal});
   document.addEventListener('visibilitychange', () => { if (document.hidden) { spaceClaimed = false; release(); } }, capture);
   document.addEventListener('focusin', event => { if (editable(event.target)) release(); }, capture);
-  const renderOwner=()=>{
-    if(globalThis[bootKey]!==owner||disposed||!enabled)return;
-    lastNativeRenderAt=performance.now();updateAim(lastNativeRenderAt,true);
-  };
-  globalThis.__standaloneAimBeforeRender=renderOwner;
   function tick(at) {
     frame = null; if (disposed || !enabled) return;
     frame = requestAnimationFrame(tick);
-    if (at - lastNativeRenderAt > 50 && at - lastAt >= config.interval) updateAim(at);
+    if (at - lastAt >= config.interval) updateAim(at);
   }
   function updateAim(at,fresh=false) {
     if (at < lastAt || !fresh&&at===lastAt) return; lastAt = at;
@@ -893,7 +866,7 @@ function createShotCalibration(){
       const weapon=Number.isInteger(native.weapon)&&native.weapon>=0?native.weapon:selfMotion?.weapon;
       const baseProfile=native.profiles?.[weapon]||{speed:native.speed,range:native.range};
       const network=settings.networkCompensationEnabled?globalThis.__devastAngleFeedback?.info():null;
-      const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,targetRadius:Number.isFinite(native.playerRadius)?Math.max(0,Math.min(24,native.playerRadius*.5)):0,...(network?.delayMs!==null&&Number.isFinite(network?.delayMs)?{networkDelayMs:network.delayMs}:{}),...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
+      const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,...(network?.delayMs!==null&&Number.isFinite(network?.delayMs)?{networkDelayMs:network.delayMs}:{}),...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
       const projectile=Number.isFinite(profile.speed)&&profile.speed>0&&Number.isFinite(profile.range)&&profile.range>0;
       const solution=projectile?predictor.resolve('p:'+ownId,'p:'+target.id,profile):null;
       if(projectile&&!solution?.valid){
@@ -965,7 +938,6 @@ function createShotCalibration(){
       if (globalThis.__standaloneVisualAim === api) delete globalThis.__standaloneVisualAim;
       if (globalThis[bootKey] === owner) delete globalThis[bootKey];
       if (globalThis.__standaloneAimOnObservation===observationOwner)delete globalThis.__standaloneAimOnObservation;
-      if (globalThis.__standaloneAimBeforeRender===renderOwner)delete globalThis.__standaloneAimBeforeRender;
     }
   };
   globalThis.__standaloneVisualAim = api;

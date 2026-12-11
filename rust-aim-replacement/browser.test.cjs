@@ -19,13 +19,6 @@ globalThis.__replacementLootProbe=()=>{
   return {packets:__fixtureLootPackets.length,ids:[...new Set(__fixtureLootPackets.map(p=>p[1]))],errors:__devastMod.diagnostics.errors};
  }finally{delete globalThis.__fixtureLootPackets;е͏٠.state=saved.state;Object.assign(І̄︆.ⲅ̜ࡈ,saved.own);ᴌрމ.ԁᚄ̆[1]=saved.group;ᴌрމ.border[1]=saved.border;__devastMod.setSetting('FAutoLootEnabled',saved.enabled);__devastFastLootState.allItems=saved.all;}
 };
-globalThis.__replacementFramePoseProbe=()=>{
- const saved={own:{...І̄︆.ⲅ̜ࡈ},group:ᴌрމ.ԁᚄ̆[0],border:ᴌрމ.border[0]};
- try{
-  І̄︆.ⲅ̜ࡈ.id=7;const actors=[{ոι５:7,id:0,angle:-.7},{ոι５:9,id:0,angle:.3}];ᴌрމ.ԁᚄ̆[0]=actors;ᴌрމ.border[0]={border:2,ⲥᄅߓ:[0,1]};
-  __standaloneAimBeforeRender();return {ownAngle:actors[0].angle,enemyAngle:actors[1].angle,shotAngle:__standaloneVisualAim.shot?.nativeAngle};
- }finally{Object.assign(І̄︆.ⲅ̜ࡈ,saved.own);ᴌрމ.ԁᚄ̆[0]=saved.group;ᴌрމ.border[0]=saved.border;}
-};
 globalThis.__replacementWeaponProbe=()=>ρ︃︍[ᴎ٣‌].ﾠࡂс.map((p,id)=>({id,image:p?.ܐ٠३?.src,speed:Number(p?.і༩ܖ)*1000,range:Number(p?.path)})).filter(p=>/day-(AK47|laser-(pistol|submachine|sniper))\\.png$/.test(p.image||''));
 globalThis.__replacementNativeProbe=(kind)=>{
  const saved={own:{...І̄︆.ⲅ̜ࡈ},actors:ᴌрމ.ԁᚄ̆[ᴎ٣‌],active:ᴌрމ[ᴌᄉ٢][ᴎ٣‌],meta:І̄︆.ⲥܘ３[9],clan:І̄︆.а︂๐[3]};
@@ -160,17 +153,6 @@ const client=fixtureBase.replace(cameraHeader,match=>probe+match);
     control.setValue(true);return {automatic,disabled};
    }finally{globalThis.__devastAngleFeedback=saved;}
   });assert.equal(report.networkCompensation.automatic,.18);assert.equal(report.networkCompensation.disabled,0);
-  if(process.env.NATIVE_FRAME_VERIFY==='1'){report.renderPose=await page.evaluate(()=>__replacementFramePoseProbe());assert.ok(Number.isFinite(report.renderPose.shotAngle));assert.ok(Math.abs(report.renderPose.ownAngle-report.renderPose.shotAngle)<1e-10);assert.equal(report.renderPose.enemyAngle,.3);}
-  if(process.env.CLOSE_RANGE_VERIFY==='1'){
-   report.closeRange=await page.evaluate(async()=>{
-    const read=__standaloneAimRead;
-    try{
-     globalThis.__standaloneAimRead=()=>{const f=read();return {...f,playerRadius:38,profiles:{10:{speed:1400,range:900,forward:0,side:39}},players:[{id:9,entityId:0,generation:99,x:1020,y:1000,clanAlly:false}]};};
-     document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:660,clientY:400,bubbles:true}));await Promise.resolve();
-     const s=__standaloneVisualAim.shot;return s?{mode:s.mode,flight:s.flightSeconds,rayError:Math.hypot(s.launchWorld.x+Math.cos(s.nativeAngle)*s.speed*s.flightSeconds-s.impactWorld.x,s.launchWorld.y+Math.sin(s.nativeAngle)*s.speed*s.flightSeconds-s.impactWorld.y),impact:s.impactWorld}:null;
-    }finally{globalThis.__standaloneAimRead=read;document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));}
-   });assert.ok(report.closeRange);assert.equal(report.closeRange.mode,'projectile');assert.ok(report.closeRange.rayError<1e-6);assert.ok(Math.abs(report.closeRange.impact.x-1039)<1e-6);
-  }
   report.packetResponse=await page.evaluate(async()=>{
     const originalRead=globalThis.__standaloneAimRead,originalSync=globalThis.__standaloneAimSyncAngle;
     let moves=0,sequence=1000,y=1060;const epoch=901;
@@ -221,7 +203,7 @@ const client=fixtureBase.replace(cameraHeader,match=>probe+match);
   report.restoredKey=await page.evaluate(()=>__devastMod.settings.StandaloneAimKey);assert.equal(report.restoredKey,'F8');
   await page.evaluate(()=>{document.activeElement?.blur();globalThis.__standaloneAimSession=()=>({active:true,ownId:7});globalThis.__standaloneAimRead=()=>({at:performance.now(),ownId:7,ownX:1000,ownY:1000,cameraX:-360,cameraY:-600,scale:1,viewWidth:1280,viewHeight:800,inputOriginX:641,inputOriginY:400,inputRatioX:1,inputRatioY:1,speed:1400,range:900,weapon:10,playerRadius:38,players:[{id:9,entityId:0,generation:1,x:1180,y:1000,clanAlly:false}]});});
   await page.mouse.move(800,400);await page.mouse.move(840,400);await page.keyboard.press('F8');await page.waitForFunction(()=>__standaloneVisualAim.enabled);await page.waitForFunction(()=>__standaloneVisualAim.target?.id===9);
-  report.disposed=await page.evaluate(()=>{const api=__standaloneVisualAim;__devastMod.dispose();return {nativeHook:typeof globalThis.__standaloneAimBeforeRender,aimEnabled:api.enabled,guides:document.querySelectorAll('[data-visual-aim-guides]').length,errors:__devastMod.diagnostics.errors};});assert.equal(report.disposed.aimEnabled,false);assert.equal(report.disposed.guides,0);assert.deepEqual(report.disposed.errors,[]);if(process.env.NATIVE_FRAME_VERIFY==='1')assert.equal(report.disposed.nativeHook,'undefined');
+  report.disposed=await page.evaluate(()=>{const api=__standaloneVisualAim;__devastMod.dispose();return {nativeHook:typeof globalThis.__standaloneAimBeforeRender,aimEnabled:api.enabled,guides:document.querySelectorAll('[data-visual-aim-guides]').length,errors:__devastMod.diagnostics.errors};});assert.equal(report.disposed.aimEnabled,false);assert.equal(report.disposed.guides,0);assert.deepEqual(report.disposed.errors,[]);assert.equal(report.disposed.nativeHook,'undefined');
   assert.deepEqual(errors,[]);report.status='passed';
  }catch(e){report.debug=await debugPage?.evaluate(()=>({enabled:__standaloneVisualAim?.enabled,status:__standaloneVisualAim?.status,error:__standaloneVisualAim?.error,key:__standaloneVisualAim?.key,vector:__standaloneAimVector,rect:document.getElementById('can')?.getBoundingClientRect().toJSON(),pointer:globalThis.__fixturePointer,active:document.activeElement?.tagName,hidden:document.hidden,session:__standaloneAimSession?.(),read:__standaloneAimRead?.()})).catch(()=>null);report.failure=e.stack;process.exitCode=1;}
  finally{fs.writeFileSync(path.join(dist,'browser-'+name+(process.env.OPTIONAL_ANIMATIONS==='1'?'-optional':'')+'.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));await browser.close();}

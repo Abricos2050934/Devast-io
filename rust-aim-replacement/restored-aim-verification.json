@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "client_sha256": "4c6f1d4e05e31562fdeeef005fe4bf8e86c211c6cbf4e2e1a498f076f18f8a7a",
+  "json_sha256": "f2ee98d53187cdaf724c3b4b47ce315493a847c774f19bcd0c9ff591641a96c5",
+  "aimRestoredFromCommit": "aeb6045",
+  "aimSource_sha256": "643ea8aead4e3cea7e2292fc1ff14733b8a3a06d5a46628fa4ac4c594ee3a6af",
+  "exactAimSourceMatch": true,
+  "removed": [
+    "pre-render aim callback",
+    "forced own pose synchronization",
+    "subsequent close-range solver changes"
+  ],
+  "preserved": [
+    "purple accordion menu",
+    "all 11 tabs",
+    "fast loot sweep",
+    "Spiner",
+    "extended zoom",
+    "angle acknowledgement compensation"
+  ],
+  "browser": {
+    "layout": "purple-accordion",
+    "allTabsPreserved": true,
+    "fastLoot": {
+      "packets": 32,
+      "ids": [
+        1003,
+        1004,
+        1012,
+        1021,
+        1029,
+        1000,
+        1002,
+        1005,
+        1006,
+        1008,
+        1010,
+        1011,
+        1013,
+        1016,
+        1018,
+        1019,
+        1020,
+        1022,
+        1023,
+        1024,
+        1026,
+        1027,
+        1028,
+        1030,
+        1031,
+        1001,
+        1007,
+        1009,
+        1014,
+        1017,
+        1025,
+        1015
+      ],
+      "errors": []
+    },
+    "packetResponse": {
+      "firstY": 1060,
+      "secondY": 970,
+      "firstGuideY": 460,
+      "secondGuideY": 370,
+      "firstImpactY": 460,
+      "secondImpactY": 370,
+      "firstMoves": 1,
+      "secondMoves": 1
+    },
+    "pointerSnap": {
+      "left": {
+        "id": 11,
+        "angle": 3.141592653589793
+      },
+      "right": {
+        "id": 9,
+        "angle": 0
+      }
+    },
+    "networkCompensation": {
+      "automatic": 0.18,
+      "disabled": 0
+    },
+    "zoom": {
+      "frames": 384,
+      "maxError": 0
+    },
+    "nativeHookAfterDispose": "undefined",
+    "errors": []
+  },
+  "unitTests": [
+    "tuning.test.cjs",
+    "angle-feedback.test.cjs",
+    "fast-loot-sweep.test.cjs"
+  ],
+  "scope": "Exact requested aim rollback with controlled native browser verification; no new live-server claim."
+}
