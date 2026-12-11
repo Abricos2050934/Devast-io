@@ -6,7 +6,17 @@
 <script nonce="__NONCE__">
 (()=>{'use strict';const $=id=>document.getElementById(id);let password='',keys=[],fresh='',generation=0;
 const message=text=>{$('status').textContent=text;};
-async function api(url,options={}){const response=await fetch(url,{...options,cache:'no-store',credentials:'omit',headers:{Authorization:'Bearer '+password,...options.headers}});let data;try{data=await response.json();}catch{throw Error('Сервис вернул неверный ответ');}if(!response.ok)throw Error(response.status===401?'Неверный пароль администратора':response.status===429?'Слишком много попыток. Подождите минуту.':'Операция не выполнена: '+data.error);return data;}
+async function api(url,options={}){
+ const response=await fetch(url,{...options,cache:'no-store',credentials:'same-origin',headers:{Authorization:'Bearer '+password,...options.headers}});
+ const sessionMessage='Сессия входа в Sites недоступна. Перезагрузите панель и войдите в ChatGPT в этом браузере.';
+ if(!(response.headers.get('Content-Type')||'').toLowerCase().includes('application/json')){
+  if(response.status===401||response.status===403||response.redirected)throw Error(sessionMessage);
+  throw Error('Сервис вернул не ответ API (HTTP '+response.status+'). Перезагрузите панель.');
+ }
+ let data;try{data=await response.json();}catch{throw Error('Сервис вернул повреждённый ответ (HTTP '+response.status+'). Повторите позже.');}
+ if(!response.ok)throw Error(response.status===401?(data.error==='admin_required'?'Неверный пароль администратора':sessionMessage):response.status===429?'Слишком много попыток. Подождите минуту.':'Операция не выполнена: '+data.error);
+ return data;
+}
 function render(){const q=$('search').value.toLowerCase();$('keys').replaceChildren();for(const k of keys.filter(k=>(k.label+' '+k.hint).toLowerCase().includes(q))){const card=document.createElement('div');card.className='card';const info=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('p');name.textContent=k.label||'Без заметки';const state=k.revoked?'Отозван':k.expires&&k.expires<=Date.now()?'Истёк':'Действует';meta.textContent=state+' · …'+k.hint+' · '+(k.expires?new Date(k.expires).toLocaleString():'без срока');info.append(name,meta);card.append(info);if(!k.revoked){const button=document.createElement('button');button.textContent='Отозвать';button.className='revoke';button.onclick=async()=>{if(!confirm('Отозвать ключ '+(k.label||'…'+k.hint)+'?'))return;button.disabled=true;const g=generation;try{await api('/manage/keys/'+k.id+'/revoke',{method:'POST'});if(g===generation)await refresh();}catch(e){message(e.message);}finally{button.disabled=false;}};card.append(button);}$('keys').append(card);}if(!$('keys').children.length)$('keys').textContent='Ключей не найдено';}
 async function refresh(){const g=generation;const data=await api('/manage/keys');if(g!==generation)return;keys=data.keys;render();}
 $('loginForm').onsubmit=async e=>{e.preventDefault();password=$('admin').value;const g=++generation;try{await refresh();if(g!==generation)return;$('admin').value='';$('login').hidden=true;$('dashboard').hidden=false;$('logout').hidden=false;message('Вход выполнен.');const data=await api('/manage/build');if(g===generation)$('release').textContent=data.build?'Текущая версия: '+data.build.version:'Сборка ещё не загружена';}catch(e){password='';message(e.message);}};

@@ -1,1 +1,14 @@
-{"project_id":"appgprj_6b1b8ed955ec8191985455cae706e267","url":"https://devast-access-v2-abr205-20261211.beautifullilac128.chatgpt.site","source_commit":"dfbf0faac3a24a7f4e2f0ace4163fca2fc0c790e","deployment_id":"appgdep_6b1b9067ccd88191935c066a11d5593a","version_id":"appgprj_6b1b8ed955ec8191985455cae706e267~appgver_bcf80e546f0c8191b4fdd5b36f4ee46f","status":"deployed-owner-private-awaiting-game-access-approval","runtime_secret_names":["GATE_PEPPER","GATE_ADMIN_HASH"],"client_sha256":"094765d6bde7a444a9eb06beff88de0cd02f69bd13a0ec4bf1aadc3da26de38e"}
+{
+  "project_id": "appgprj_6b1b8ed955ec8191985455cae706e267",
+  "url": "https://devast-access-v2-abr205-20261211.beautifullilac128.chatgpt.site",
+  "source_commit": "b00610a43925f1191c06e1e610a0a7f27f625a0b",
+  "deployment_id": "appgdep_6b1b938660e88191a65641afbaa0f5d2",
+  "version_id": "appgprj_6b1b8ed955ec8191985455cae706e267~appgver_dd84e82bafd48191b2be39f97806e93d",
+  "status": "deployed-owner-private-awaiting-game-access-approval",
+  "runtime_secret_names": [
+    "GATE_PEPPER",
+    "GATE_ADMIN_HASH"
+  ],
+  "client_sha256": "094765d6bde7a444a9eb06beff88de0cd02f69bd13a0ec4bf1aadc3da26de38e",
+  "admin_session_fix": true
+}
