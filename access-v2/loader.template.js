@@ -14,6 +14,7 @@
   state.state='checking';button.disabled=true;input.disabled=true;status.textContent='Проверяем ключ…';
   try{
    const response=await call('/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
+   if(!response.headers.get('Content-Type')?.toLowerCase().includes('application/json'))throw Error('Сервис ключей закрыт авторизацией ChatGPT или вернул неверный ответ. Обратитесь к владельцу сервиса.');
    if(!response.ok)throw Error(response.status===403?'Неверный ключ, срок истёк или доступ отозван.':response.status===429?'Слишком много попыток. Подождите минуту.':'Сервис недоступен. Повторите позже.');
    const grant=await response.json();
    if(!/^[a-f0-9]{64}$/.test(grant.ticket)||!/^[a-f0-9]{64}$/.test(grant.sha256)||!Number.isInteger(grant.bytes)||grant.bytes<10||grant.bytes>10*1024*1024)throw Error('Неверные данные загрузки.');
@@ -24,7 +25,7 @@
    input.value='';state.state='executing';status.textContent='Запускаем…';
    (0,eval)(new TextDecoder().decode(bytes)+'\n//# sourceURL=https://devast.io/js/access-v2-'+grant.sha256.slice(0,12)+'.js');
    state.state='loaded';state.version=grant.version;root.remove();
-  }catch(e){if(state.state==='executing'){state.state='failed';button.textContent='Перезагрузить';status.textContent='Ошибка запуска. Перезагрузите страницу.';}else{state.state='locked';status.textContent=e.name==='AbortError'?'Сервис не ответил вовремя. Повторите попытку.':e.message||'Ошибка доступа.';}}
+  }catch(e){if(state.state==='executing'){state.state='failed';button.textContent='Перезагрузить';status.textContent='Ошибка запуска. Перезагрузите страницу.';}else{state.state='locked';status.textContent=e.name==='AbortError'?'Сервис не ответил вовремя. Повторите попытку.':['TypeError','NetworkError'].includes(e.name)?'Не удалось связаться с сервисом ключей. Возможны блокировка доступа, сети или CORS. Обратитесь к владельцу сервиса.':e.message||'Ошибка доступа.';}}
   finally{button.disabled=false;input.disabled=false;}
  });
 })();

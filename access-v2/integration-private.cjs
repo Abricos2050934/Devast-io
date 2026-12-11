@@ -9,13 +9,15 @@ const {chromium}=require('../node_modules/playwright-core');
  const ownerKey=secret.key;assert.ok(/^DV2_[a-f0-9]{64}$/.test(ownerKey),'A current test key is required through hidden stdin');
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined,args:['--no-sandbox']});
  let contextPage;
- const report={status:'failed',testDriverPrivateServiceAccess:true,embeddedGamePayload:false,unlockRequests:0,loadRequests:0};
+ const report={status:'failed',testDriverPrivateServiceAccess:!!secret.bypass,embeddedGamePayload:false,unlockRequests:0,loadRequests:0};
  try{
   const context=await browser.newContext({viewport:{width:1280,height:800}});await context.routeWebSocket('**/*',ws=>ws.close());const page=await context.newPage();contextPage=page;
+  if(!secret.bypass)page.on('response',async response=>{const url=new URL(response.url());if(url.origin!==service)return;report.serviceResponses??=[];report.serviceResponses.push({path:url.pathname,status:response.status(),type:response.headers()['content-type']});if(url.pathname==='/load'&&response.ok()){const b=await response.body();report.downloadedBytes=b.length;report.downloadedSha256=crypto.createHash('sha256').update(b).digest('hex');}});
   await page.route('**/*',async route=>{
    const request=route.request(),url=new URL(request.url());
    if(url.origin===service){
     if(url.pathname==='/unlock')report.unlockRequests++;if(url.pathname==='/load')report.loadRequests++;
+    if(!secret.bypass)return route.continue();
     const headers={...request.headers(),'user-agent':'Mozilla/5.0 DevastAccessVerifier/2.0','OAI-Sites-Authorization':'Bearer '+secret.bypass};delete headers.host;
     let response;try{response=await context.request.fetch(request.url(),{method:request.method(),headers,data:request.postDataBuffer(),failOnStatusCode:false});}catch{report.forwardingFailure='Service forwarding failed';return route.abort();}
     report.serviceResponses??=[];report.serviceResponses.push({path:url.pathname,status:response.status(),type:response.headers()['content-type']});
@@ -39,6 +41,6 @@ const {chromium}=require('../node_modules/playwright-core');
   report.after=await page.evaluate(()=>({gate:__devastAccessV2.state,version:__devastAccessV2.version,galaxy:!!document.querySelector('[data-devast-theme="galaxy"]'),spiner:!!__devastMod.menu.__folders.Spiner,animations:__standaloneMotionInfo.patches,glow:typeof __devastDrawClanGlow,folders:Object.keys(__devastMod.menu.__folders)}));
   assert.equal(report.loadRequests,1);assert.equal(report.after.galaxy,true);assert.equal(report.after.spiner,true);assert.equal(report.after.animations,36);assert.equal(report.after.glow,'function');assert.equal(report.after.folders.length,11);
   assert.equal(report.downloadedSha256,'094765d6bde7a444a9eb06beff88de0cd02f69bd13a0ec4bf1aadc3da26de38e');assert.equal(await page.locator('#devast-access-v2').count(),0);report.status='passed';
- }catch(e){report.loaderState=await contextPage?.evaluate(()=>({state:__devastAccessV2.state,message:document.getElementById('devast-access-v2')?.shadowRoot?.querySelector('.status')?.textContent})).catch(()=>null);report.failure=e.message.replaceAll(secret.bypass,'[redacted]').replaceAll(secret.key,'[redacted-key]');throw Error(report.failure);}
- finally{fs.writeFileSync(path.join(__dirname,'integration-check.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));await browser.close();}
+ }catch(e){report.loaderState=await contextPage?.evaluate(()=>({state:__devastAccessV2.state,message:document.getElementById('devast-access-v2')?.shadowRoot?.querySelector('.status')?.textContent})).catch(()=>null);report.failure=e.message.replaceAll(secret.key,'[redacted-key]');if(secret.bypass)report.failure=report.failure.replaceAll(secret.bypass,'[redacted]');throw Error(report.failure);}
+ finally{fs.writeFileSync(path.join(__dirname,secret.bypass?'integration-check.json':'integration-public-check.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));await browser.close();}
 })().catch(e=>{console.error(e.message);process.exitCode=1;});

@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "testDriverPrivateServiceAccess": false,
+  "embeddedGamePayload": false,
+  "unlockRequests": 2,
+  "loadRequests": 1,
+  "before": {
+    "gate": "locked",
+    "game": "undefined",
+    "mod": "undefined",
+    "aim": "undefined"
+  },
+  "serviceResponses": [
+    {
+      "path": "/unlock",
+      "status": 403,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/unlock",
+      "status": 200,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/load",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8"
+    }
+  ],
+  "invalidKeyDenied": true,
+  "downloadedBytes": 6675070,
+  "downloadedSha256": "094765d6bde7a444a9eb06beff88de0cd02f69bd13a0ec4bf1aadc3da26de38e",
+  "after": {
+    "gate": "loaded",
+    "version": "0.9.8-galaxy-spiner-wall-clan-motion",
+    "galaxy": true,
+    "spiner": true,
+    "animations": 36,
+    "glow": "function",
+    "folders": [
+      "Visuals",
+      "Zoom",
+      "Automation",
+      "Keyboard",
+      "Players",
+      "Token changer",
+      "Chat",
+      "Connection",
+      "Config",
+      "AimBot",
+      "Spiner"
+    ]
+  }
+}
