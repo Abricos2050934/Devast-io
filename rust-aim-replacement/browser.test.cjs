@@ -15,6 +15,21 @@ globalThis.__replacementNativeProbe=(kind)=>{
   І̄︆.ⲥܘ３[9]={...saved.meta,ᴎ̆๘:kind==='enemy'?4:3,іࡅࠅ:kind==='stale'?10:11};І̄︆.а︂๐[3]={...saved.clan,ᅟс̜:11};
   ᴌрމ.ԁᚄ̆[ᴎ٣‌]=[{ոι５:7,id:0,ᅟс̜:1,x:1000,y:1000,о༨̇:10<<8},{ոι５:9,id:0,ᅟс̜:2,x:1180,y:1000}];
   ᴌрމ[ᴌᄉ٢][ᴎ٣‌]={...saved.active,ⲥᄅߓ:[0,1],border:2};ρᚃ︋();
+  if(kind==='camera'){
+   const savedInput={x:ᴌсࡈ.x,y:ᴌсࡈ.y,rawX:ᴌсࡈ.ᴇіߌ,rawY:ᴌсࡈ.ⲥ̜́,angle:ᴌсࡈ.angle,distance:ᴌсࡈ.ᅠ१ࠃ,offsetX:рߓ︃,offsetY:ᴇ︈̇};
+   try{
+    ᴌсࡈ.x=ɑεߍ+1000;ᴌсࡈ.y=ⲅࡀ༠+400;ᴌсࡈ.ᴇіߌ=ᴌсࡈ.x*ԁࡄރ;ᴌсࡈ.ⲥ̜́=ᴌсࡈ.y*ԁࡄރ;ᴌсࡈ.ᅠ१ࠃ=Math.hypot(1000,400);
+    let baseline=null,maxCameraError=0,maxInputError=0,maxAngleError=0;
+    for(const mode of ['spiner','aim'])for(const a of [0,Math.PI/2,Math.PI,-Math.PI/2]){
+     __standaloneAimSetVector();__devastSpiderSyncAngle();
+     const angle=(mode==='aim'?__standaloneAimSyncAngle:__devastSpiderSyncAngle)(Math.cos(a)*1024,Math.sin(a)*1024);
+     maxAngleError=Math.max(maxAngleError,Math.abs(Math.atan2(Math.sin(angle-a),Math.cos(angle-a))));
+     maxInputError=Math.max(maxInputError,Math.abs(ᴌсࡈ.x-(ɑεߍ+1000)),Math.abs(ᴌсࡈ.y-(ⲅࡀ༠+400)));
+     рߓ︃=0;ᴇ︈̇=0;ρᚃ︋();const camera=[рߓ︃,ᴇ︈̇];baseline??=camera;maxCameraError=Math.max(maxCameraError,Math.hypot(camera[0]-baseline[0],camera[1]-baseline[1]));
+    }
+    return {maxCameraError,maxInputError,maxAngleError,lookAhead:Math.hypot(...baseline)};
+   }finally{__standaloneAimSetVector();__devastSpiderSyncAngle();Object.assign(ᴌсࡈ,{x:savedInput.x,y:savedInput.y,ᴇіߌ:savedInput.rawX,ⲥ̜́:savedInput.rawY,angle:savedInput.angle,ᅠ१ࠃ:savedInput.distance});рߓ︃=savedInput.offsetX;ᴇ︈̇=savedInput.offsetY;}
+  }
   const frame=__standaloneAimView,angle=__standaloneAimSyncAngle(450,120);__standaloneAimSetVector();
   return {frame,angle,legacyTransport:typeof е͏٠.օއ๑.__devastAimTransport};
  }finally{Object.assign(І̄︆.ⲅ̜ࡈ,saved.own);ᴌрމ.ԁᚄ̆[ᴎ٣‌]=saved.actors;ᴌрމ[ᴌᄉ٢][ᴎ٣‌]=saved.active;І̄︆.ⲥܘ３[9]=saved.meta;І̄︆.а︂๐[3]=saved.clan;}
@@ -70,6 +85,7 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   await page.evaluate(()=>{__devastMod.menu.__folders.Keyboard.close();__devastMod.menu.__folders.Zoom.open();});
   await page.evaluate(()=>{const input=__devastMod.menu.__folders.Zoom.__controllers.find(c=>c.property==='zoomFactor').domElement.querySelector('input');input.focus();input.select();});await page.keyboard.type('4.5');await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>__devastZoom.factor),4.5);
   report.zoomAngles=await page.evaluate(()=>{let error=0;for(const zoom of [.05,1,25]){__devastZoom.setFactor(zoom);for(const [x,y]of [[1024,0],[150,80],[-150,80],[-150,-80],[150,-80],[0,1024]]){const angle=__standaloneAimSyncAngle(x,y),expected=Math.atan2(y,x);error=Math.max(error,Math.abs(Math.atan2(Math.sin(angle-expected),Math.cos(angle-expected))));}}__standaloneAimSetVector();__devastZoom.setFactor(1);return {maxError:error};});assert.ok(report.zoomAngles.maxError<1e-10);
+  report.camera=await page.evaluate(()=>__replacementNativeProbe('camera'));assert.ok(report.camera.lookAhead>0);assert.ok(report.camera.maxCameraError<1e-10);assert.ok(report.camera.maxInputError<1e-10);assert.ok(report.camera.maxAngleError<1e-10);
   report.native={};for(const kind of ['ally','enemy','stale','solo']){
    const p=await page.evaluate(kind=>__replacementNativeProbe(kind),kind);assert.equal(p.frame.players[0].clanAlly,kind==='ally');assert.equal(p.frame.playerRadius,38);assert.equal(p.legacyTransport,'undefined');assert.ok(Math.abs(p.angle-Math.atan2(120,450))<1e-10);report.native[kind]=p.frame.players[0].clanAlly;
   }
@@ -83,6 +99,16 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   await page.keyboard.press('Space');await page.waitForFunction(()=>__standaloneVisualAim.target?.id===9);
   report.zoomWheel=await page.evaluate(()=>{__devastZoom.setFactor(8);document.getElementById('can').dispatchEvent(new WheelEvent('wheel',{deltaY:-100,bubbles:true,cancelable:true}));const factor=__devastZoom.factor;__devastZoom.setFactor(1);return factor;});assert.ok(report.zoomWheel>8);
   report.statusOn=await page.evaluate(()=>__replacementHostTick(1008));assert.equal(report.statusOn.enabled,'true');assert.ok(report.statusOn.text.includes('ВКЛ'));
+  report.pointerSnap=await page.evaluate(async()=>{
+   const read=__standaloneAimRead;
+   try{
+    globalThis.__standaloneAimRead=()=>{const f=read();return {...f,players:[...f.players,{id:11,entityId:0,generation:1,x:900,y:1000,clanAlly:false}]};};
+    document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:540,clientY:400,bubbles:true}));await Promise.resolve();
+    const left={id:__standaloneVisualAim.target?.id,angle:__standaloneVisualAim.shot?.nativeAngle};
+    document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();
+    const right={id:__standaloneVisualAim.target?.id,angle:__standaloneVisualAim.shot?.nativeAngle};return {left,right};
+   }finally{globalThis.__standaloneAimRead=read;}
+  });assert.equal(report.pointerSnap.left.id,11);assert.equal(report.pointerSnap.right.id,9);assert.ok(Math.abs(Math.cos(report.pointerSnap.left.angle)+1)<.01);assert.ok(Math.abs(report.pointerSnap.right.angle)<.1);
   report.packetResponse=await page.evaluate(async()=>{
     const originalRead=globalThis.__standaloneAimRead,originalSync=globalThis.__standaloneAimSyncAngle;
     let moves=0,sequence=1000,y=1060;const epoch=901;

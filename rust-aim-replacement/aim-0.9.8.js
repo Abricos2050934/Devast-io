@@ -738,6 +738,7 @@ function createShotCalibration(){
   }
   document.addEventListener('pointermove', event => {
     pointer = {x: event.clientX, y: event.clientY, buttons: event.buttons};
+    requestFreshUpdate();
   }, capture);
   document.addEventListener('pointerout', event => {
     if (event.relatedTarget === null) { pointer = null; if (enabled) dropTarget('outside-canvas'); }

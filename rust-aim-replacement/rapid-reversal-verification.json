@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "client_sha256": "0ea74ebb4a4b019df4ddfd4cdf568f29b28080a1532fc841759a14e91f1a0f7b",
-  "json_sha256": "6e0cc69a7e75b4bab6aee0159b668c26e01fd649c4a41048dc3a414e01007bbc",
+  "client_sha256": "954c62aa9b81132b90d037cb52bd8c964d8bb9a1cd18f1e893978b97cc130cef",
+  "json_sha256": "d52b54515da032d93175395f4888a450dceee2960dd483500fcd94398e61f9c5",
   "keySystem": false,
   "packetResponse": {
     "firstY": 1060,
@@ -59,16 +59,32 @@
         true
       ],
       "factor": 25
+    },
+    "cameraIndependentOfFacing": {
+      "maxCameraError": 0,
+      "maxInputError": 0,
+      "maxAngleError": 0,
+      "lookAhead": 11.912735252007135
+    },
+    "pointerSnapWithoutRAF": {
+      "left": {
+        "id": 11,
+        "angle": 3.141592653589793
+      },
+      "right": {
+        "id": 9,
+        "angle": 0
+      }
     }
   },
   "live": {
-    "seconds": 70.143,
+    "seconds": 70.394,
     "sameSocket": true,
     "sameActor": true,
     "aimEnabled": true,
     "spinerEnabled": true,
     "pageErrors": [],
     "exactExtensionPayloadVerified": true,
-    "limitation": "No nearby target during this session; prediction accuracy is covered by controlled tests, not a measured live hit rate."
+    "limitation": "Live session checks entry, rotation and connection stability. Camera independence and snap aiming are verified in the controlled native browser scene; live hit rate was not measured."
   }
 }
