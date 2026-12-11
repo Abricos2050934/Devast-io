@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "cipher": "AES-256-GCM",
+  "kdf": "scrypt",
+  "files": 24,
+  "encrypted_bytes": 1915786,
+  "encrypted_sha256": "a4ff427f868f3f1f1bed5648e38c6c0f3a27f0eb69f0b12f3eb73b11bb94bc2e",
+  "created_utc": "2026-12-11T06:18:42.124885+00:00",
+  "site_source_commit": "b00610a43925f1191c06e1e610a0a7f27f625a0b",
+  "project_id": "appgprj_6b1b8ed955ec8191985455cae706e267",
+  "password_in_repository": false
+}
