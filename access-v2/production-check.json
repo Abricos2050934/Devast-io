@@ -1,0 +1,12 @@
+{
+  "status": "passed-through-private-service-access",
+  "client_sha256": "094765d6bde7a444a9eb06beff88de0cd02f69bd13a0ec4bf1aadc3da26de38e",
+  "bytes": 6675070,
+  "anonymous_load_denied": true,
+  "anonymous_admin_denied": true,
+  "invalid_key_denied": true,
+  "one_time_download_verified": true,
+  "concurrent_replay_denied": true,
+  "revoked_key_and_ticket_denied": true,
+  "public_game_access_pending": true
+}
