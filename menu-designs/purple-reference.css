@@ -1,0 +1,71 @@
+/* Narrow purple accordion based on the user's screenshot. */
+.dg.main.dv-workbench {
+  position: fixed !important; top: 8px !important; right: 8px !important;
+  width: 280px !important; max-width: calc(100vw - 16px) !important;
+  height: auto !important; max-height: calc(100vh - 16px) !important;
+  margin: 0 !important; padding: 0 !important; float: none !important;
+  overflow: auto !important; box-sizing: border-box !important;
+  border: 1px solid #6834bc !important; border-radius: 2px !important;
+  background: linear-gradient(115deg, #26065e, #3e109c 75%, #330c83) !important;
+  box-shadow: 0 4px 14px #100025a0 !important;
+  color: #f0dcff !important; font: 11px/24px Arial, sans-serif !important;
+}
+.dg.main.dv-workbench .dv-menu-header { display: none !important; }
+.dg.main.dv-workbench > ul {
+  position: static !important; width: 100% !important; height: auto !important;
+  margin: 0 !important; padding: 0 !important; background: transparent !important;
+}
+.dg.main.dv-workbench .folder { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+.dg.main.dv-workbench .folder > .dg > ul {
+  border-radius: 0 !important; background: transparent !important; overflow: visible !important;
+}
+.dg.main.dv-workbench li.title {
+  display: block !important; height: 25px !important; line-height: 25px !important;
+  margin: 0 !important; padding: 0 10px !important; border: 0 !important;
+  border-bottom: 1px solid #aa5cf926 !important; border-radius: 0 !important;
+  background: linear-gradient(90deg, #3a0c8b6b, #4614ac80) !important;
+  color: #f1ddff !important; font-size: 11px !important; font-weight: 400 !important;
+  letter-spacing: 0 !important; box-shadow: none !important;
+}
+.dg.main.dv-workbench li.title:before { display: none !important; }
+.dg.main.dv-workbench li.title:after { font-size: 11px !important; color: #c59cec !important; opacity: .7; }
+.dg.main.dv-workbench li.title:hover,
+.dg.main.dv-workbench ul:not(.closed) > li.title { background: #6225bb !important; color: #fff !important; box-shadow: none !important; }
+.dg.main.dv-workbench ul.closed > li:not(.title) { display: none !important; }
+.dg.main.dv-workbench .folder .folder li.title { padding-left: 18px !important; background: #2b076e !important; }
+.dg.main.dv-workbench .cr {
+  min-height: 25px !important; height: auto !important; line-height: 25px !important;
+  padding: 0 9px !important; border: 0 !important; border-top: 1px solid #8e44dc1f !important;
+  background: #220750ad !important; color: #efdcff !important; font-size: 11px !important;
+}
+.dg.main.dv-workbench .property-name { width: 58% !important; color: #e6cfff !important; }
+.dg.main.dv-workbench .c { width: 42% !important; }
+.dg.main.dv-workbench .c input[type=text] {
+  height: 19px !important; margin-top: 3px !important; padding: 0 4px !important;
+  border: 1px solid #7443ad !important; border-radius: 1px !important;
+  background: #19053b !important; color: #eab9ff !important; font: 10px/17px Arial, sans-serif !important;
+}
+.dg.main.dv-workbench .c input[type=text]:focus { outline: 1px solid #c46aff !important; box-shadow: none !important; }
+.dg.main.dv-workbench .slider { height: 9px !important; margin-top: 8px !important; border-radius: 0 !important; background: #1b0641 !important; }
+.dg.main.dv-workbench .slider-fg { border-radius: 0 !important; background: #a44fe1 !important; box-shadow: none !important; }
+.dg.main.dv-workbench .c input[type=checkbox] {
+  appearance: none !important; width: 23px !important; height: 13px !important;
+  position: relative !important; margin: 6px 0 !important; border: 1px solid #9861c8 !important;
+  border-radius: 1px !important; background: #1e0744 !important; cursor: pointer;
+}
+.dg.main.dv-workbench .c input[type=checkbox]:before {
+  content: '' !important; position: absolute !important; left: 2px !important; top: 2px !important;
+  width: 7px !important; height: 7px !important; border-radius: 0 !important; background: #715184 !important;
+}
+.dg.main.dv-workbench .c input[type=checkbox]:checked { background: #8d32c6 !important; border-color: #d78aff !important; box-shadow: none !important; }
+.dg.main.dv-workbench .c input[type=checkbox]:checked:before { left: 12px !important; background: #f0caff !important; }
+.dg.main.dv-workbench .cr.function { min-height: 22px !important; line-height: 22px !important; margin: 4px 6px !important; border: 1px solid #7642a6 !important; border-radius: 1px !important; background: #4a1689 !important; }
+.dg.main.dv-workbench .cr.function .property-name { width: 100% !important; color: #eed4ff !important; }
+.dg.main.dv-workbench .close-button {
+  position: static !important; width: 100% !important; height: 22px !important; line-height: 22px !important;
+  margin: 0 !important; border: 0 !important; border-top: 1px solid #8f4bd04d !important;
+  border-radius: 0 !important; background: #230657 !important; font-size: 0 !important;
+}
+.dg.main.dv-workbench .close-button:after { content: 'Скрыть · H'; color: #d1a5eb; font: 10px/22px Arial, sans-serif; }
+.dg.main.dv-workbench::-webkit-scrollbar { width: 4px; }
+.dg.main.dv-workbench::-webkit-scrollbar-thumb { background: #a158dc; border-radius: 0; }

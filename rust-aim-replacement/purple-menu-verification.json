@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "client_sha256": "291bd1b4e5af4cf323447aaf2155914873e31183b3261debabc28089fc69605f",
+  "json_sha256": "8690e3f0de51940303f33c148f182d2dcb85f0faea19b93b7f09dcfe9f77608f",
+  "reference": "User-provided screenshot of a narrow purple menu.",
+  "layout": "purple-accordion",
+  "widthPx": 280,
+  "tabs": [
+    "Visuals",
+    "Zoom",
+    "Automation",
+    "Keyboard",
+    "Players",
+    "Token changer",
+    "Chat",
+    "Connection",
+    "Config",
+    "AimBot",
+    "Spiner"
+  ],
+  "allFoldersPreserved": true,
+  "allTabsClicked": true,
+  "mobile": {
+    "x": 72,
+    "y": 8,
+    "width": 280,
+    "height": 630
+  },
+  "closeAndReopenH": true,
+  "regressions": {
+    "errors": [],
+    "ownPose": {
+      "ownAngle": 0,
+      "enemyAngle": 0.3,
+      "shotAngle": 0
+    },
+    "packetResponse": {
+      "firstY": 1060,
+      "secondY": 970,
+      "firstGuideY": 460,
+      "secondGuideY": 370,
+      "firstImpactY": 460,
+      "secondImpactY": 370,
+      "firstMoves": 1,
+      "secondMoves": 1
+    },
+    "fastLoot": {
+      "packets": 32,
+      "ids": [
+        1003,
+        1004,
+        1012,
+        1021,
+        1029,
+        1000,
+        1002,
+        1005,
+        1006,
+        1008,
+        1010,
+        1011,
+        1013,
+        1016,
+        1018,
+        1019,
+        1020,
+        1022,
+        1023,
+        1024,
+        1026,
+        1027,
+        1028,
+        1030,
+        1031,
+        1001,
+        1007,
+        1009,
+        1014,
+        1017,
+        1025,
+        1015
+      ],
+      "errors": []
+    },
+    "networkCompensation": {
+      "automatic": 0.18,
+      "disabled": 0
+    },
+    "zoom": {
+      "frames": 384,
+      "maxError": 0
+    }
+  },
+  "scope": "Menu-only change; gameplay code retained. Verified in controlled native browser fixture, no new live-server claim."
+}

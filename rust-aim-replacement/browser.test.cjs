@@ -95,14 +95,17 @@ const client=fixtureBase.replace(cameraHeader,match=>probe+match);
   await page.setViewportSize({width:1281,height:800});await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(100);
   if(process.env.WORKBENCH_VERIFY==='1'){
    await page.waitForFunction(()=>!!globalThis.__devastMenuWorkbench);
-   await page.evaluate(()=>{__devastMod.menu.domElement.style.display='';__devastMod.menu.open();__devastMenuWorkbench.select('Automation');});
-   report.workbench=await page.evaluate(()=>({tabs:__devastMenuWorkbench.tabs(),folders:Object.keys(__devastMod.menu.__folders),root:__devastMod.menu.domElement.outerHTML.slice(0,1700),state:__devastFastLootState,rows:[...__devastMod.menu.domElement.querySelectorAll('[data-dv-page]')].map(e=>({tag:e.tagName,cls:e.className,name:e.dataset.dvPage,visible:!!e.getClientRects().length}))}));
-   assert.deepEqual(report.workbench.tabs,report.workbench.folders);assert.equal(report.workbench.rows.filter(r=>r.visible).length,1);
-   report.fastLootNative=await page.evaluate(()=>__replacementLootProbe());assert.equal(report.fastLootNative.packets,32);assert.equal(report.fastLootNative.ids.length,32);assert.deepEqual(report.fastLootNative.errors,[]);
-   for(let i=0;i<report.workbench.tabs.length;i++){await page.locator('.dv-pages .dv-page-button').nth(i).click();assert.equal(await page.evaluate(()=>__devastMenuWorkbench.active),report.workbench.tabs[i]);}
+   await page.evaluate(()=>{__devastMod.menu.domElement.style.display='';__devastMod.menu.open();});
+   const accordion=await page.evaluate(()=>__devastMod.menu.domElement.dataset.menuLayout==='purple-accordion');
+   if(accordion){await page.evaluate(()=>{for(const folder of Object.values(__devastMod.menu.__folders))folder.close();});await page.locator('.dg.main').screenshot({path:'/workspace/Devast-0.9.8-Purple-Menu-Closed.png'});}
    await page.evaluate(()=>__devastMenuWorkbench.select('Automation'));
+   report.workbench=await page.evaluate(()=>({layout:__devastMod.menu.domElement.dataset.menuLayout||'compact-grid',tabs:__devastMenuWorkbench.tabs(),folders:Object.keys(__devastMod.menu.__folders),root:__devastMod.menu.domElement.outerHTML.slice(0,1700),state:__devastFastLootState,rows:[...__devastMod.menu.domElement.querySelectorAll('[data-dv-page]')].map(e=>({tag:e.tagName,cls:e.className,name:e.dataset.dvPage,visible:!!e.getClientRects().length}))}));
+   assert.deepEqual(report.workbench.tabs,report.workbench.folders);assert.equal(report.workbench.rows.filter(r=>r.visible).length,accordion?report.workbench.tabs.length:1);
+   report.fastLootNative=await page.evaluate(()=>__replacementLootProbe());assert.equal(report.fastLootNative.packets,32);assert.equal(report.fastLootNative.ids.length,32);assert.deepEqual(report.fastLootNative.errors,[]);
+   for(let i=0;i<report.workbench.tabs.length;i++){await page.locator(accordion?'.dg.main>ul>li.folder>.dg>ul>.title':'.dv-pages .dv-page-button').nth(i).click();assert.equal(await page.evaluate(()=>__devastMenuWorkbench.active),report.workbench.tabs[i]);}
+   await page.evaluate(()=>{if(__devastMod.menu.domElement.dataset.menuLayout==='purple-accordion')for(const folder of Object.values(__devastMod.menu.__folders))folder.close();__devastMenuWorkbench.select('Automation');});
    await page.setViewportSize({width:360,height:700});report.workbench.mobile=await page.locator('.dg.main').boundingBox();assert.ok(report.workbench.mobile.x>=0&&report.workbench.mobile.width<=340);await page.setViewportSize({width:1280,height:800});
-   await page.locator('.dg.main').screenshot({path:'/workspace/Devast-0.9.8-Menu-Workbench.png'});
+   await page.locator('.dg.main').screenshot({path:accordion?'/workspace/Devast-0.9.8-Purple-Menu-Open.png':'/workspace/Devast-0.9.8-Menu-Workbench.png'});
    await page.locator('.dg.main .close-button').click();assert.equal(await page.locator('.dg.main').isVisible(),false);await page.keyboard.press('KeyH');assert.equal(await page.locator('.dg.main').isVisible(),true);report.workbench.closeAndReopen=true;
   }
   report.host=await page.evaluate(()=>({info:__devastRustInfo,keys:Object.keys(__devastMod),settings:Object.keys(__devastMod.settings),errors:__devastMod.diagnostics.errors}));
