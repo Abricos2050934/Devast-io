@@ -1,9 +1,21 @@
 {
   "status": "passed",
-  "client_sha256": "d26d142197827eafedf2f5945972d0f4395fdb86dc98f4daf1e7418088edb48e",
-  "json_sha256": "ebc9915d7e92b86cf0b5fced8ba699f56f1d338977489eecdee5d6d56629cb53",
+  "client_sha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
+  "json_sha256": "aca029038c6beaeb1542816f6b8bd78a2a34b13163fe5a8786915824ec8930e1",
   "keySystem": false,
-  "synthetic": {
+  "packetResponse": {
+    "firstY": 1060,
+    "secondY": 970,
+    "firstGuideY": 460,
+    "secondGuideY": 370,
+    "firstImpactY": 460,
+    "secondImpactY": 370,
+    "firstMoves": 1,
+    "secondMoves": 1
+  },
+  "predictionTests": {
+    "firstUnexpectedTurn": "passed",
+    "normalCircle": "passed",
     "rapidReversalCases": 5,
     "wallResponse": "passed",
     "tuningRegression": "passed"
@@ -30,7 +42,7 @@
     "errors": []
   },
   "live": {
-    "seconds": 70.829,
+    "seconds": 70.021,
     "sameSocket": true,
     "sameActor": true,
     "aimEnabled": true,

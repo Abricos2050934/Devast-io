@@ -50,7 +50,7 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.href===source.page_url)return r.fulfill({contentType:'text/html',body:zlib.gunzipSync(fs.readFileSync(path.join(root,'standalone-aim/game/page.html.gz'))).toString().replace('</head>','<style>html,body{margin:0;overflow:hidden}#can{position:fixed;left:0;top:0;width:100vw;height:100vh}</style></head>')});if(u.href===source.script_url)return r.fulfill({contentType:'text/javascript',body:client});if(/\.(mp3|wav|ogg)$/i.test(u.pathname))return r.fulfill({contentType:'audio/wav',body:silentWav});if(u.hostname==='webgames.io'&&u.pathname==='/js/widget.min.js')return r.fulfill({contentType:'text/javascript',body:'window.Widget={init(){},filter:v=>v,isBlocked:0};'});return r.fulfill({status:204,body:''});});
   await page.addInitScript(()=>{
    const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(...args){const c=get.apply(this,args);if(!c||!this.hasAttribute('data-visual-aim-guides'))return c;let trace={lines:0,arcs:0,ellipses:0};
-    for(const name of ['beginPath','lineTo','arc','ellipse','stroke']){const original=c[name];c[name]=function(...values){if(name==='beginPath')trace={lines:0,arcs:0,ellipses:0};if(name==='lineTo')trace.lines++;if(name==='arc')trace.arcs++;if(name==='ellipse')trace.ellipses++;if(name==='stroke')globalThis.__guideTrace={...trace,width:this.lineWidth};return original.apply(this,values);};}return c;};
+    for(const name of ['beginPath','lineTo','arc','ellipse','stroke']){const original=c[name];c[name]=function(...values){if(name==='beginPath')trace={lines:0,arcs:0,ellipses:0};if(name==='lineTo'){trace.lines++;globalThis.__guideEndpoint={x:values[0],y:values[1]};}if(name==='arc')trace.arcs++;if(name==='ellipse')trace.ellipses++;if(name==='stroke')globalThis.__guideTrace={...trace,width:this.lineWidth};return original.apply(this,values);};}return c;};
   });
   await page.goto(source.page_url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&!!window.__devastMod&&!!window.__devastRustInfo&&typeof globalThis.__standaloneAimRead==='function'&&document.getElementById('can')?.width>0,null,{timeout:60000});
   await page.setViewportSize({width:1281,height:800});await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(100);
@@ -77,6 +77,25 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   report.statusOff=await page.evaluate(()=>__replacementHostTick(1000));assert.equal(report.statusOff.enabled,'false');assert.ok(report.statusOff.text.includes('ВЫКЛ'));
   await page.keyboard.press('Space');await page.waitForFunction(()=>__standaloneVisualAim.target?.id===9);
   report.statusOn=await page.evaluate(()=>__replacementHostTick(1008));assert.equal(report.statusOn.enabled,'true');assert.ok(report.statusOn.text.includes('ВКЛ'));
+  report.packetResponse=await page.evaluate(async()=>{
+    const originalRead=globalThis.__standaloneAimRead,originalSync=globalThis.__standaloneAimSyncAngle;
+    let moves=0,sequence=1000,y=1060;const epoch=901;
+    globalThis.__standaloneAimSyncAngle=(...args)=>{moves++;return originalSync(...args);};
+    const rows=[];const own=()=>({sequence:++sequence,at:performance.now(),type:0,id:7,generation:99,entityId:0,x:1000,y:1000,weapon:10,active:true});
+    const enemy=()=>({sequence:++sequence,at:performance.now(),type:0,id:9,generation:99,entityId:0,x:1180,y,weapon:0,active:true});
+    globalThis.__standaloneAimRead=(after=0)=>({...originalRead(),players:[{id:9,entityId:0,generation:99,x:1180,y,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:sequence,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
+    try{
+      rows.push(own(),enemy());for(const row of rows)__standaloneAimOnObservation(row,{feedEpoch:epoch,ownId:7});
+      await Promise.resolve();const first=__standaloneVisualAim.shot,firstGuide={...__guideEndpoint},firstMoves=moves;
+      y=970;const next=enemy();rows.push(next);__standaloneAimOnObservation(next,{feedEpoch:epoch,ownId:7});
+      await Promise.resolve();const second=__standaloneVisualAim.shot,secondGuide={...__guideEndpoint};
+      return {firstY:first.impactWorld.y,secondY:second.impactWorld.y,firstGuideY:firstGuide.y,secondGuideY:secondGuide.y,firstImpactY:first.impact.y,secondImpactY:second.impact.y,firstMoves,secondMoves:moves-firstMoves};
+    }finally{globalThis.__standaloneAimRead=originalRead;globalThis.__standaloneAimSyncAngle=originalSync;}
+  });
+  assert.equal(report.packetResponse.firstY,1060);assert.equal(report.packetResponse.secondY,970);
+  assert.equal(report.packetResponse.firstGuideY,report.packetResponse.firstImpactY);assert.equal(report.packetResponse.secondGuideY,report.packetResponse.secondImpactY);
+  assert.equal(report.packetResponse.firstMoves,1,'one packet burst produces one calculation');assert.equal(report.packetResponse.secondMoves,1,'next update is applied without waiting for RAF or the 30 Hz guide timer');
+
   await page.evaluate(()=>{fixture.originalRead=__standaloneAimRead;const at=performance.now();const rows=[{sequence:1,at,type:0,id:7,generation:1,entityId:0,x:1000,y:1000,weapon:10,active:true},{sequence:2,at,type:0,id:9,generation:1,entityId:0,x:1180,y:1000,weapon:0,active:true}];globalThis.__standaloneAimRead=(after=0)=>({...fixture.originalRead(),weapon:37,profiles:{10:{speed:1400,range:900},37:{speed:1450,range:900}},feedEpoch:77,packetSequence:2,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});});
   await page.waitForFunction(()=>__standaloneVisualAim.shot?.weapon===37&&__standaloneVisualAim.shot?.speed===1450);report.weaponSwitch=await page.evaluate(()=>({weapon:__standaloneVisualAim.shot.weapon,speed:__standaloneVisualAim.shot.speed}));
   await page.evaluate(()=>{globalThis.__standaloneAimRead=fixture.originalRead;});await page.waitForFunction(()=>__standaloneVisualAim.shot?.weapon===10&&__standaloneVisualAim.shot?.speed===1400);

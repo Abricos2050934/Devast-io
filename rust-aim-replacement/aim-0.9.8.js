@@ -5,7 +5,7 @@
   const bootKey = Symbol.for('standalone.visual-aim.boot'), owner = {};
   globalThis[bootKey] = owner;
   let toggleKey='Space';
-  const config = Object.freeze({get key(){return toggleKey;}, interval:20, guideInterval:1000/30});
+  const config = Object.freeze({get key(){return toggleKey;}, interval:0, guideInterval:0});
   const settings = Object.seal({"rapidReversalEnabled":true,"rapidReversalKey":"NoKey","predictionAutoSpeed":true,"predictionLatencyMs":0,"bulletSpeedCoefficient":1,"manualBulletSpeed":1500,"distanceCoefficient":1,"maxDistance":0,"VideoAimEnabled":false,"videoPingMs":90,"videoPingSteps":125,"videoAimSteps":2,"videoDelayMs":1,"videoDelaySendMs":20});
   const defaults=Object.freeze({...settings}),storageKey='DevastAim:tuning:v1';
   const limits={predictionLatencyMs:[0,300],bulletSpeedCoefficient:[.25,3],manualBulletSpeed:[100,20000],distanceCoefficient:[0,2],maxDistance:[0,5000]};
@@ -310,7 +310,7 @@
     };
   }
   function strafe(key, motion) {
-    if(motion.stationary)return null;
+    if(motion.stationary||motion.abruptTurn)return null;
     if (motion.curve) return null;
     const track = tracks.get(key);
     if (track.strafe === undefined) {
@@ -350,9 +350,20 @@
     if(!t || at<last.at || at-last.at>maxGap || meta.generation!==undefined&&t.generation!==undefined&&meta.generation!==t.generation){
       t={samples:[],weapon:-1,generation:meta.generation};tracks.set(key,t);last=null;
     }
-    if(last && (Math.hypot(x-last.x,y-last.y)>200 || at-last.at>=8&&Math.hypot(x-last.x,y-last.y)/(at-last.at)*1000>maxSpeed)){t.samples=[];last=null;t.curve=null;t.stopAnchor=null;t.reversal=null;}
+    if(last && (Math.hypot(x-last.x,y-last.y)>200 || at-last.at>=8&&Math.hypot(x-last.x,y-last.y)/(at-last.at)*1000>maxSpeed)){t.samples=[];last=null;t.curve=null;t.stopAnchor=null;t.reversal=null;t.abruptUntil=-Infinity;}
     if(meta.weapon!==undefined)t.weapon=meta.weapon;
     if(meta.generation!==undefined)t.generation=meta.generation;
+    const older=t.samples.at(-2),turnDt=last?at-last.at:0;
+    if(older&&turnDt>=16&&turnDt<=200){
+      const ax=last.x-older.x,ay=last.y-older.y,bx=x-last.x,by=y-last.y;
+      const priorLength=Math.hypot(ax,ay),nextLength=Math.hypot(bx,by);
+      if(priorLength>=2&&nextLength>=2&&(ax*bx+ay*by)<.5*priorLength*nextLength){
+        let expected=null;
+        if(t.curve?.streak>=2){const c=t.curve,angle=c.angle+c.omega*turnDt/1000;expected={x:c.cx+c.radius*Math.cos(angle)-last.x,y:c.cy+c.radius*Math.sin(angle)-last.y};}
+        else{const timed=t.timedSamples??sampleTimes(t.samples),fit=fitStrafe(timed)??fitDriftingStrafe(timed);if(fit)expected=fit.offset(turnDt/1000);}
+        if(!expected||Math.hypot(bx-expected.x,by-expected.y)>2){t.abruptUntil=at+100;t.curve=null;}
+      }
+    }
     // Server displacement, not held movement keys, establishes a stop.
     // Freeze lead on the first stopped sample; discard old trajectory fits
     // only after a second stable observation, so quantized strafe extrema
@@ -444,9 +455,10 @@
     }
     const tail=s.filter(p=>last.at-p.at<=400),stationary=!!t.stopAnchor&&Math.hypot(last.x-t.stopAnchor.x,last.y-t.stopAnchor.y)<=1||tail.length>=4&&last.at-tail[0].at>=250&&tail.every(p=>Math.hypot(p.x-last.x,p.y-last.y)<=1);
     if(stationary){vx=0;vy=0;}
-    const curve=!stationary&&t.curve?.streak>=2?t.curve:null;
+    const abruptTurn=at<=(t.abruptUntil??-Infinity);
+    const curve=!stationary&&!abruptTurn&&t.curve?.streak>=2?t.curve:null;
     if(curve){vx=-curve.radius*curve.omega*Math.sin(curve.angle);vy=curve.radius*curve.omega*Math.cos(curve.angle);}
-    return {x:last.x,y:last.y,vx,vy,age:(at-last.at)/1000,weapon:t.weapon,samples:s.length,curve,stationary};
+    return {x:last.x,y:last.y,vx,vy,age:(at-last.at)/1000,weapon:t.weapon,samples:s.length,curve,stationary,abruptTurn};
   }
   function projectile(key,weapon,speed,nominal) {
     const at=clock();
@@ -639,8 +651,8 @@ function createShotCalibration(){
   const calibrator=makeCalibration();
   if (globalThis[bootKey] !== owner) return;
   function acceptObservation(row,meta){
-    if(row.sequence<=afterSequence)return;
-    if(feedEpoch!==meta.feedEpoch){predictor.reset();calibrator.reset();inactivePlayers.clear();serverObservedIds.clear();feedEpoch=meta.feedEpoch;}
+    if(feedEpoch!==meta.feedEpoch){predictor.reset();calibrator.reset();inactivePlayers.clear();serverObservedIds.clear();afterSequence=0;feedEpoch=meta.feedEpoch;}
+    if(row.sequence<=afterSequence)return false;
     const previousClock=predictionClock;predictionClock=row.at;
     try{
       if(row.type===0){
@@ -652,12 +664,18 @@ function createShotCalibration(){
       }
       afterSequence=row.sequence;
     }finally{predictionClock=previousClock;}
+    return true;
   }
-  const observationOwner=(row,meta)=>{if(globalThis[bootKey]===owner)acceptObservation(row,meta);};
+  const observationOwner=(row,meta)=>{if(globalThis[bootKey]!==owner)return;const accepted=acceptObservation(row,meta);if(accepted&&row.type===0&&(row.id===ownId||row.id===locked?.id))requestFreshUpdate();};
   globalThis.__standaloneAimOnObservation=observationOwner;
   const subscriptions = new AbortController();
   const capture = {capture: true, signal: subscriptions.signal};
   let canvas = null, pointer = null, enabled = false, disposed = false;
+  let freshUpdatePending=false;
+  function requestFreshUpdate(){
+    if(!enabled||disposed||freshUpdatePending)return;freshUpdatePending=true;
+    queueMicrotask(()=>{freshUpdatePending=false;if(enabled&&!disposed&&globalThis[bootKey]===owner)updateAim(performance.now(),true);});
+  }
   let frame = null, lastAt = -Infinity, status = 'idle', error = null, spaceClaimed = false;
   let locked = null, ownId = null, lastShot = null, commanding = false;
   let overlay = null, overlayContext = null, lastGuide = null, guideBounds = null;
@@ -669,7 +687,7 @@ function createShotCalibration(){
     if (destroy) guideBounds = null;
   }
   function drawGuides(rect, aim, launch) {
-    const at=performance.now();if(guideVisible&&at-guideAt<config.guideInterval)return;
+    const at=performance.now();
     const ratio=Math.min(1.5,Math.max(1,window.devicePixelRatio||1)),points=[launch.x,launch.y,aim.x,aim.y];
     const layout=`${rect.left},${rect.top},${rect.width},${rect.height},${ratio}`;
     if(guideVisible&&layout===guideLayout&&lastGuide&&points.every((v,i)=>Math.abs(v-lastGuide[i])<.25))return;
@@ -723,7 +741,7 @@ function createShotCalibration(){
     pointer = {x: event.clientX, y: event.clientY, buttons: event.buttons};
     // A thrown weapon may release on pointerup. Both native input edges must
     // see a freshly calculated direction; no click or throw is synthesized.
-    if (event.button === 0 && enabled && locked) updateAim(performance.now());
+    if (event.button === 0 && enabled && locked) updateAim(performance.now(),true);
   }, capture);
   function keyConflict(code){return ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyJ'].includes(code)||code===toggleKey||Object.entries(globalThis.__devastMod?.settings||{}).some(([key,value])=>key.endsWith('Key')&&value===code);}
   let reversalKeyInput=null,reversalKeyController=null,reversalKeyboard=null,capturingReversalKey=false;
@@ -759,8 +777,8 @@ function createShotCalibration(){
     frame = requestAnimationFrame(tick);
     if (at - lastAt >= config.interval) updateAim(at);
   }
-  function updateAim(at) {
-    if (at <= lastAt) return; lastAt = at;
+  function updateAim(at,fresh=false) {
+    if (at < lastAt || !fresh&&at===lastAt) return; lastAt = at;
     if (document.hidden || document.pointerLockElement || !canvas?.isConnected || editable(document.activeElement)) { release(); return; }
     const rect = canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) { release('outside-canvas'); return; }
@@ -777,7 +795,7 @@ function createShotCalibration(){
       const solveAt=Math.max(at,performance.now());
       const serverFeed=Array.isArray(native.observations);
       if(serverFeed){
-        if(feedEpoch!==native.feedEpoch){predictor.reset();calibrator.reset();inactivePlayers.clear();serverObservedIds.clear();feedEpoch=native.feedEpoch;}
+        if(feedEpoch!==native.feedEpoch){predictor.reset();calibrator.reset();inactivePlayers.clear();serverObservedIds.clear();afterSequence=0;feedEpoch=native.feedEpoch;}
         for(const row of native.observations)acceptObservation(row,native);
         afterSequence=Math.max(afterSequence,native.packetSequence);
       }else{
