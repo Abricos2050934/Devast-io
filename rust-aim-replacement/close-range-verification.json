@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "client_sha256": "cac72495ef571d2278cbc1949e12374d8e26b075787dd89ea4147092b788a351",
+  "json_sha256": "9fd9c9450bb5a8a44d4a633fa0728f54e2aa6f6fb75446ef1e882b2119ba8a9b",
+  "unitTests": {
+    "status": "passed",
+    "tests": 6,
+    "geometryScenarios": 75,
+    "ordinaryDistances": [
+      45,
+      65,
+      90,
+      150,
+      450,
+      850
+    ],
+    "ordinaryAnglesPreserved": true,
+    "genuinePositiveTimeRoots": true,
+    "curvedMotion": true,
+    "invalidCenterHitRejected": true
+  },
+  "browser": {
+    "closeRange": {
+      "mode": "projectile",
+      "flight": 0,
+      "rayError": 0,
+      "impact": {
+        "x": 1039,
+        "y": 1000
+      }
+    },
+    "ownPose": {
+      "ownAngle": 0,
+      "enemyAngle": 0.3,
+      "shotAngle": 0
+    },
+    "packetResponse": {
+      "firstY": 1060,
+      "secondY": 970,
+      "firstGuideY": 460,
+      "secondGuideY": 370,
+      "firstImpactY": 460,
+      "secondImpactY": 370,
+      "firstMoves": 1,
+      "secondMoves": 1
+    },
+    "layout": "purple-accordion",
+    "allFoldersPreserved": true,
+    "fastLoot": {
+      "packets": 32,
+      "ids": [
+        1003,
+        1004,
+        1012,
+        1021,
+        1029,
+        1000,
+        1002,
+        1005,
+        1006,
+        1008,
+        1010,
+        1011,
+        1013,
+        1016,
+        1018,
+        1019,
+        1020,
+        1022,
+        1023,
+        1024,
+        1026,
+        1027,
+        1028,
+        1030,
+        1031,
+        1001,
+        1007,
+        1009,
+        1014,
+        1017,
+        1025,
+        1015
+      ],
+      "errors": []
+    },
+    "errors": []
+  },
+  "regressions": [
+    "tuning.test.cjs",
+    "prediction-precision.test.cjs",
+    "moving-shooter.test.cjs",
+    "adaptive-distance.test.cjs",
+    "rapid-reversal.test.cjs",
+    "angle-feedback.test.cjs"
+  ],
+  "limits": [
+    "Conservative client-side contact geometry does not modify authoritative hitboxes or collision.",
+    "No live close-combat hit-rate measurement for this build."
+  ]
+}

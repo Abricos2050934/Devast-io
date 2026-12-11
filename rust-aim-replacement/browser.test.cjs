@@ -161,6 +161,16 @@ const client=fixtureBase.replace(cameraHeader,match=>probe+match);
    }finally{globalThis.__devastAngleFeedback=saved;}
   });assert.equal(report.networkCompensation.automatic,.18);assert.equal(report.networkCompensation.disabled,0);
   if(process.env.NATIVE_FRAME_VERIFY==='1'){report.renderPose=await page.evaluate(()=>__replacementFramePoseProbe());assert.ok(Number.isFinite(report.renderPose.shotAngle));assert.ok(Math.abs(report.renderPose.ownAngle-report.renderPose.shotAngle)<1e-10);assert.equal(report.renderPose.enemyAngle,.3);}
+  if(process.env.CLOSE_RANGE_VERIFY==='1'){
+   report.closeRange=await page.evaluate(async()=>{
+    const read=__standaloneAimRead;
+    try{
+     globalThis.__standaloneAimRead=()=>{const f=read();return {...f,playerRadius:38,profiles:{10:{speed:1400,range:900,forward:0,side:39}},players:[{id:9,entityId:0,generation:99,x:1020,y:1000,clanAlly:false}]};};
+     document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:660,clientY:400,bubbles:true}));await Promise.resolve();
+     const s=__standaloneVisualAim.shot;return s?{mode:s.mode,flight:s.flightSeconds,rayError:Math.hypot(s.launchWorld.x+Math.cos(s.nativeAngle)*s.speed*s.flightSeconds-s.impactWorld.x,s.launchWorld.y+Math.sin(s.nativeAngle)*s.speed*s.flightSeconds-s.impactWorld.y),impact:s.impactWorld}:null;
+    }finally{globalThis.__standaloneAimRead=read;document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));}
+   });assert.ok(report.closeRange);assert.equal(report.closeRange.mode,'projectile');assert.ok(report.closeRange.rayError<1e-6);assert.ok(Math.abs(report.closeRange.impact.x-1039)<1e-6);
+  }
   report.packetResponse=await page.evaluate(async()=>{
     const originalRead=globalThis.__standaloneAimRead,originalSync=globalThis.__standaloneAimSyncAngle;
     let moves=0,sequence=1000,y=1060;const epoch=901;
