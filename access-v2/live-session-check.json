@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "transport": "actual Resource Override UI import and webRequest redirects; no Playwright response replacement",
+  "file_sha256": "07f289ff99d38fd381f353222f9cf330e38571699a2273cb9c325245748e6516",
+  "browser": "138.0.7204.183",
+  "extension": {
+    "id": "ikmjckoknohhkhjdfogfdlfdaagkbdkl",
+    "version": "1.3.2"
+  },
+  "keyAccepted": true,
+  "joined": true,
+  "observedSeconds": 70.184,
+  "sameSocket": true,
+  "sameOwnId": true,
+  "toggledOn": {
+    "enabled": true,
+    "status": "waiting-target",
+    "error": null
+  },
+  "toggledOff": true,
+  "errors": [],
+  "server": "losangeles2.devast.io",
+  "api_service_access_token_used": false,
+  "full_report_note": "Only a temporary key created with the owner admin API was used; revoked after verification."
+}

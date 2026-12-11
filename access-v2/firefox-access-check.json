@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "browser": "Firefox",
+  "apiMocked": false,
+  "privateServiceCredential": false,
+  "results": [
+    {
+      "entry": "https://devast.io/",
+      "origin": "https://devast.io",
+      "secure": true,
+      "state": "loaded",
+      "mod": "object",
+      "folders": [
+        "Visuals",
+        "Zoom",
+        "Automation",
+        "Keyboard",
+        "Players",
+        "Token changer",
+        "Chat",
+        "Connection",
+        "Config",
+        "AimBot",
+        "Spiner"
+      ]
+    },
+    {
+      "entry": "http://devast.io/",
+      "origin": "https://devast.io",
+      "secure": true,
+      "state": "loaded",
+      "mod": "object",
+      "folders": [
+        "Visuals",
+        "Zoom",
+        "Automation",
+        "Keyboard",
+        "Players",
+        "Token changer",
+        "Chat",
+        "Connection",
+        "Config",
+        "AimBot",
+        "Spiner"
+      ]
+    }
+  ]
+}

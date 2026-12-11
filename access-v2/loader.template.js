@@ -1,6 +1,8 @@
 // Access V2: a gate only. No game code, WebAssembly or valid keys are embedded.
 (()=>{'use strict';
  const service=/*SERVICE*/'';
+ // Devast serves HTTP without redirecting. Keys and Web Crypto require HTTPS.
+ if(location.protocol==='http:'&&['devast.io','www.devast.io'].includes(location.hostname)){location.replace('https://'+location.host+location.pathname+location.search+location.hash);return;}
  if(globalThis.__devastAccessV2)return;const state={state:'locked'};globalThis.__devastAccessV2=state;
  const root=document.createElement('div');root.id='devast-access-v2';root.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:radial-gradient(ellipse at 10% 10%,#731357,#080c26 65%);padding:20px';
  const shadow=root.attachShadow({mode:'open'});shadow.innerHTML='<style>:host{font:16px/1.5 system-ui;color:#f2efff}*{box-sizing:border-box}.card{width:420px;max-width:calc(100vw - 40px);padding:28px;background:#10152cef;border:1px solid #7d48b4;border-radius:16px;box-shadow:0 0 35px #852bb633}h1{font-size:27px;margin:0 0 12px}p{color:#bfc9e8}label{display:block}input,button{font:inherit;width:100%;padding:12px;border:1px solid #626fa5;border-radius:8px;margin:9px 0}input{background:#060d24;color:#c0f7ff}button{background:#8eeaff;color:#071d2a;font-weight:700;cursor:pointer}button:disabled{opacity:.5}.status{min-height:26px;color:#ffb6d5}</style><main class="card"><h1>DEVAST · доступ</h1><p>Для запуска игры и скрипта введите ключ.</p><form><label for="key">Ключ доступа</label><input id="key" type="password" required maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Проверить и запустить</button></form><p class="status" role="status" aria-live="polite"></p></main>';
