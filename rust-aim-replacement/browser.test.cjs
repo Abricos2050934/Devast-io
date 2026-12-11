@@ -8,6 +8,17 @@ if(process.env.OPTIONAL_ANIMATIONS==='1'){
 // Real decodable fixture audio avoids browser-specific errors from empty 204s.
 const silentWav=Buffer.alloc(76);silentWav.write('RIFF',0);silentWav.writeUInt32LE(68,4);silentWav.write('WAVEfmt ',8);silentWav.writeUInt32LE(16,16);silentWav.writeUInt16LE(1,20);silentWav.writeUInt16LE(1,22);silentWav.writeUInt32LE(8000,24);silentWav.writeUInt32LE(16000,28);silentWav.writeUInt16LE(2,32);silentWav.writeUInt16LE(16,34);silentWav.write('data',36);silentWav.writeUInt32LE(32,40);
 const probe=`
+globalThis.__replacementLootProbe=()=>{
+ const saved={state:е͏٠.state,own:{...І̄︆.ⲅ̜ࡈ},group:ᴌрމ.ԁᚄ̆[1],border:ᴌрމ.border[1],enabled:__devastMod.settings.FAutoLootEnabled,all:__devastFastLootState.allItems};
+ try{
+  е͏٠.state=1;Object.assign(І̄︆.ⲅ̜ࡈ,{id:7,x:0,y:0});
+  const drops=Array.from({length:600},(_,id)=>({id,x:1000+id,y:0,о̙︁:0,о༨̇:99999,ᅟс̜:1}));for(let i=0;i<32;i++){const a=i*Math.PI/16;drops.push({id:1000+i,x:100*Math.cos(a),y:100*Math.sin(a),о̙︁:0,о༨̇:99999,ᅟс̜:1});}
+  ᴌрމ.ԁᚄ̆[1]=drops;ᴌрމ.border[1]={border:drops.length,ⲥᄅߓ:drops.map((_,i)=>i)};
+  globalThis.__fixtureLootPackets=[];__devastFastLootState.allItems=true;__devastMod.setSetting('FAutoLootEnabled',true);
+  for(const time of [1000,1025,1050,1075])__fixtureFastLootPump(time);
+  return {packets:__fixtureLootPackets.length,ids:[...new Set(__fixtureLootPackets.map(p=>p[1]))],errors:__devastMod.diagnostics.errors};
+ }finally{delete globalThis.__fixtureLootPackets;е͏٠.state=saved.state;Object.assign(І̄︆.ⲅ̜ࡈ,saved.own);ᴌрމ.ԁᚄ̆[1]=saved.group;ᴌрމ.border[1]=saved.border;__devastMod.setSetting('FAutoLootEnabled',saved.enabled);__devastFastLootState.allItems=saved.all;}
+};
 globalThis.__replacementWeaponProbe=()=>ρ︃︍[ᴎ٣‌].ﾠࡂс.map((p,id)=>({id,image:p?.ܐ٠३?.src,speed:Number(p?.і༩ܖ)*1000,range:Number(p?.path)})).filter(p=>/day-(AK47|laser-(pistol|submachine|sniper))\\.png$/.test(p.image||''));
 globalThis.__replacementNativeProbe=(kind)=>{
  const saved={own:{...І̄︆.ⲅ̜ࡈ},actors:ᴌрމ.ԁᚄ̆[ᴎ٣‌],active:ᴌрމ[ᴌᄉ٢][ᴎ٣‌],meta:І̄︆.ⲥܘ３[9],clan:І̄︆.а︂๐[3]};
@@ -55,7 +66,12 @@ globalThis.__replacementHostTick=(time)=>{
  }finally{е͏٠.state=state;Object.assign(І̄︆.ⲅ̜ࡈ,own);}
 };
 `;
-const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(cameraHeader)].length,1);const client=base.replace(cameraHeader,match=>probe+match);
+const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(cameraHeader)].length,1);let fixtureBase=base;
+if(process.env.WORKBENCH_VERIFY==='1'){
+ const send='function օއ๑(ﾠ︊︄) {';assert.equal(fixtureBase.split(send).length,2);fixtureBase=fixtureBase.replace(send,send+`if(globalThis.__fixtureLootPackets){const packet=JSON.parse(ﾠ︊︄);if(packet[0]===12){__fixtureLootPackets.push(packet);return;}}`);
+ const pump='return createFastLootSweep(env,read);';assert.equal(fixtureBase.split(pump).length,2);fixtureBase=fixtureBase.replace(pump,'return (globalThis.__fixtureFastLootPump=createFastLootSweep(env,read));');
+}
+const client=fixtureBase.replace(cameraHeader,match=>probe+match);
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium',browser=await(name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
  const report={status:'failed',browser:name,client_sha256:sha(base),mode:'Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server',optionalAnimations:process.env.OPTIONAL_ANIMATIONS==='1'};
@@ -70,6 +86,18 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   });
   await page.goto(source.page_url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&!!window.__devastMod&&!!window.__devastRustInfo&&typeof globalThis.__standaloneAimRead==='function'&&document.getElementById('can')?.width>0,null,{timeout:60000});
   await page.setViewportSize({width:1281,height:800});await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(100);
+  if(process.env.WORKBENCH_VERIFY==='1'){
+   await page.waitForFunction(()=>!!globalThis.__devastMenuWorkbench);
+   await page.evaluate(()=>{__devastMod.menu.domElement.style.display='';__devastMod.menu.open();__devastMenuWorkbench.select('Automation');});
+   report.workbench=await page.evaluate(()=>({tabs:__devastMenuWorkbench.tabs(),folders:Object.keys(__devastMod.menu.__folders),root:__devastMod.menu.domElement.outerHTML.slice(0,1700),state:__devastFastLootState,rows:[...__devastMod.menu.domElement.querySelectorAll('[data-dv-page]')].map(e=>({tag:e.tagName,cls:e.className,name:e.dataset.dvPage,visible:!!e.getClientRects().length}))}));
+   assert.deepEqual(report.workbench.tabs,report.workbench.folders);assert.equal(report.workbench.rows.filter(r=>r.visible).length,1);
+   report.fastLootNative=await page.evaluate(()=>__replacementLootProbe());assert.equal(report.fastLootNative.packets,32);assert.equal(report.fastLootNative.ids.length,32);assert.deepEqual(report.fastLootNative.errors,[]);
+   for(let i=0;i<report.workbench.tabs.length;i++){await page.locator('.dv-pages .dv-page-button').nth(i).click();assert.equal(await page.evaluate(()=>__devastMenuWorkbench.active),report.workbench.tabs[i]);}
+   await page.evaluate(()=>__devastMenuWorkbench.select('Automation'));
+   await page.setViewportSize({width:360,height:700});report.workbench.mobile=await page.locator('.dg.main').boundingBox();assert.ok(report.workbench.mobile.x>=0&&report.workbench.mobile.width<=340);await page.setViewportSize({width:1280,height:800});
+   await page.locator('.dg.main').screenshot({path:'/workspace/Devast-0.9.8-Menu-Workbench.png'});
+   await page.locator('.dg.main .close-button').click();assert.equal(await page.locator('.dg.main').isVisible(),false);await page.keyboard.press('KeyH');assert.equal(await page.locator('.dg.main').isVisible(),true);report.workbench.closeAndReopen=true;
+  }
   report.host=await page.evaluate(()=>({info:__devastRustInfo,keys:Object.keys(__devastMod),settings:Object.keys(__devastMod.settings),errors:__devastMod.diagnostics.errors}));
   assert.equal(report.host.info.profile,'non-aim-host');assert.equal(report.host.info.functions,182);assert.deepEqual(report.host.errors,[]);
   for(const name of ['aim','aimModule','targets','trackPacket','beforeFire','onMove','nativePacketAngle'])assert.ok(!report.host.keys.includes(name),name);

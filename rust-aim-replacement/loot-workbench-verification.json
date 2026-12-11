@@ -1,0 +1,126 @@
+{
+  "status": "passed-controlled-tests",
+  "client_sha256": "0d6df8450713f8314788062a1b7ce4a171fa5399dde38dbf8bd4b8a3ad4dad58",
+  "json_sha256": "393434e63ff2fca5eb198564a794ee139a099c172f065a1fc89d92cadbdad38b",
+  "fastLoot": {
+    "unitTests": "passed",
+    "nativeHostFixture": {
+      "packets": 32,
+      "ids": [
+        1003,
+        1004,
+        1012,
+        1021,
+        1029,
+        1000,
+        1002,
+        1005,
+        1006,
+        1008,
+        1010,
+        1011,
+        1013,
+        1016,
+        1018,
+        1019,
+        1020,
+        1022,
+        1023,
+        1024,
+        1026,
+        1027,
+        1028,
+        1030,
+        1031,
+        1001,
+        1007,
+        1009,
+        1014,
+        1017,
+        1025,
+        1015
+      ],
+      "errors": []
+    },
+    "requestSpanMs": 75,
+    "scope": "Test fixture intercepted pickup requests; not a measured live inventory acceptance time.",
+    "rangeSquared": 41000,
+    "maxBurst": 8,
+    "intervalMs": 25,
+    "perEntityRetryMs": 600,
+    "bufferHighWaterBytes": 4096,
+    "allItemsDefault": true,
+    "keysUnchanged": true
+  },
+  "menu": {
+    "size": [
+      370,
+      470
+    ],
+    "tabs": [
+      "Visuals",
+      "Zoom",
+      "Automation",
+      "Keyboard",
+      "Players",
+      "Token changer",
+      "Chat",
+      "Connection",
+      "Config",
+      "AimBot",
+      "Spiner"
+    ],
+    "allFoldersPreserved": true,
+    "allTabsClicked": true,
+    "mobile": {
+      "x": 10,
+      "y": 10,
+      "width": 340,
+      "height": 470
+    },
+    "closeAndReopenH": true,
+    "screenshot_sha256": "612a00e13ba6947c6b1b54f61dc234c857e7fac70140279363c2ac3aef4e73e7"
+  },
+  "browser": {
+    "status": "passed",
+    "errors": [],
+    "aimPointerSnap": {
+      "left": {
+        "id": 11,
+        "angle": 3.141592653589793
+      },
+      "right": {
+        "id": 9,
+        "angle": 0
+      }
+    },
+    "packetResponse": {
+      "firstY": 1060,
+      "secondY": 970,
+      "firstGuideY": 460,
+      "secondGuideY": 370,
+      "firstImpactY": 460,
+      "secondImpactY": 370,
+      "firstMoves": 1,
+      "secondMoves": 1
+    },
+    "networkCompensation": {
+      "automatic": 0.18,
+      "disabled": 0
+    },
+    "zoom": {
+      "frames": 384,
+      "maxError": 0
+    }
+  },
+  "liveGameplayCheck": {
+    "status": "passed",
+    "seconds": 70.648,
+    "sameSocket": true,
+    "sameActor": true,
+    "errors": [],
+    "testedJSON_sha256": "1219df2904f05c0cd52c4473c206a0ab1775a09dec68fc29fc9013f598852f5e",
+    "limitation": "Live run used the same pickup algorithm with the earlier large menu, before the user requested compact layout. Final compact build was verified in the native browser fixture. No drops stayed in pickup range long enough to confirm a live pickup."
+  },
+  "sources": "menu-references.md"
+}
