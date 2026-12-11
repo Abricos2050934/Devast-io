@@ -1,7 +1,7 @@
 {
-  "status": "passed-controlled-tests",
-  "client_sha256": "7dde75f9d770ad3aa235d588d44ee0baa0111a080219e8793173ad50be17fc32",
-  "json_sha256": "31cead1959dc220023e4adde431d3a93ec415202cc38a4f458c910b0de89cad1",
+  "status": "passed",
+  "client_sha256": "68095954f91bb843b149c24e1bd2501addb5527547b00ca71a954e55da78ee7f",
+  "json_sha256": "b594763909a82b1d4f9f6620880850c7862622dafead6189d6a6f3766407ed4b",
   "keySystem": false,
   "packetResponse": {
     "firstY": 1060,
@@ -69,7 +69,26 @@
       "selfVerticalSpeed": 60,
       "scope": "Known deterministic continuation after reversals. Error <1e-5 world units in predicted impact, not a live hit rate."
     },
-    "weaponSwitchSpeedIsolation": "passed: 1400/1450 late-projectile rejection; quantized sample acceptance"
+    "weaponSwitchSpeedIsolation": "passed: 1400/1450 late-projectile rejection; quantized sample acceptance",
+    "moderateUnexpectedTurns": {
+      "status": "passed",
+      "scenarios": 18,
+      "turnDegrees": [
+        -25,
+        25
+      ],
+      "distances": [
+        200,
+        500,
+        850
+      ],
+      "speeds": [
+        1400,
+        1450,
+        1500
+      ],
+      "scope": "First new observation uses newest leg; synthetic impact error <1e-6; not a measured live hit rate."
+    }
   },
   "browser": {
     "menu": {
@@ -113,7 +132,7 @@
       "maxCameraError": 0,
       "maxInputError": 0,
       "maxAngleError": 0,
-      "lookAhead": 11.845804543499916
+      "lookAhead": 11.91273525200728
     },
     "pointerSnapWithoutRAF": {
       "left": {
@@ -179,7 +198,32 @@
     }
   },
   "live": {
-    "status": "not-repeated-for-this-build",
-    "limitation": "Live AK/laser hit rate not measured. This release was checked with controlled native browser and prediction regressions."
+    "status": "passed",
+    "seconds": 70.816,
+    "sameSocket": true,
+    "sameActor": true,
+    "spinerEnabled": true,
+    "aimEnabled": true,
+    "exactExtensionPayloadVerified": true,
+    "pageErrors": [],
+    "outgoingMessagesPerSecond": 20.07,
+    "distinctOwnAnglesInServerObservations": 29,
+    "limitations": [
+      "Second player display smoothness not directly observed; server replication cadence and other client rendering are game-controlled.",
+      "No live AK/laser hit-rate measurement."
+    ]
+  },
+  "networkFacingTests": {
+    "status": "passed",
+    "originalManualCadencePreserved": true,
+    "nativePacketOpcode": 6,
+    "minimumAutomaticIntervalMs": {
+      "aim": 20,
+      "spiner": 40
+    },
+    "identicalDegreeDeduplication": true,
+    "spinerAnimationFrameUpdate": true,
+    "aimPriority": true,
+    "cleanDisposal": true
   }
 }

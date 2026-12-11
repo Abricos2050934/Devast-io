@@ -359,7 +359,7 @@
     if(older&&turnDt>=16&&turnDt<=200){
       const ax=last.x-older.x,ay=last.y-older.y,bx=x-last.x,by=y-last.y;
       const priorLength=Math.hypot(ax,ay),nextLength=Math.hypot(bx,by);
-      if(priorLength>=2&&nextLength>=2&&(ax*bx+ay*by)<.5*priorLength*nextLength){
+      if(priorLength>=2&&nextLength>=2&&(ax*bx+ay*by)<Math.cos(Math.PI/9)*priorLength*nextLength){
         let expected=null;
         if(t.curve?.streak>=2){const c=t.curve,angle=c.angle+c.omega*turnDt/1000;expected={x:c.cx+c.radius*Math.cos(angle)-last.x,y:c.cy+c.radius*Math.sin(angle)-last.y};}
         else{const timed=t.timedSamples??sampleTimes(t.samples),fit=fitStrafe(timed)??fitDriftingStrafe(timed);if(fit)expected=fit.offset(turnDt/1000);}
@@ -447,7 +447,7 @@
         // let pre-turn samples back into the fit one packet after a turn.
         for(let i=s.length-2;i>first;i--){
           const a=s[i-1],b=s[i],c=s[i+1],ax=b.x-a.x,ay=b.y-a.y,bx=c.x-b.x,by=c.y-b.y;
-          if(ax*bx+ay*by<=0 || Math.abs(ax*by-ay*bx)>.5*Math.hypot(ax,ay)*Math.hypot(bx,by)){first=i;break;}
+          if(ax*bx+ay*by<=0 || Math.abs(ax*by-ay*bx)>Math.sin(Math.PI/9)*Math.hypot(ax,ay)*Math.hypot(bx,by)){first=i;break;}
         }
         if(dx!==0||dy!==0){
           let st=0,sx=0,sy=0,stt=0,stx=0,sty=0,n=0;

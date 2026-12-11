@@ -1,14 +1,16 @@
 // Idle rotation based on the original Rust host Jitter: degrees/second,
-// 50 ms updates, J toggle, and a 150 ms release guard around manual fire.
+// Frame-synchronous local rotation; native rate-limited angle publication.
 (()=>{
  globalThis.__devastSpider?.dispose();
  const subscriptions=new AbortController(),signal=subscriptions.signal,save='DevastSpider:v1';
  const state={enabled:false,speed:360};
  try{const speed=JSON.parse(localStorage.getItem(save)||'{}').speed;if(Number.isFinite(speed))state.speed=Math.max(1,Math.min(3600,speed));}catch{}
+ let animation=null;
  let disposed=false,angle=0,last=null,own=null,epoch=null,pressed=false,fireUntil=-Infinity,folder=null,menu=null,control=null;
  const editable=el=>!!(el?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el?.tagName||''));
  function clear(){last=null;if(globalThis.__devastSpiderVector)globalThis.__devastSpiderSyncAngle?.();}
- function enable(value){state.enabled=!!value;clear();control?.updateDisplay();}
+ function enable(value){state.enabled=!!value;clear();if(!state.enabled&&animation!==null){cancelAnimationFrame(animation);animation=null;}if(state.enabled&&animation===null)animation=requestAnimationFrame(animate);control?.updateDisplay();}
+ function animate(){animation=null;if(disposed||!state.enabled)return;tick();if(state.enabled)animation=requestAnimationFrame(animate);}
  function pause(){clear();}
  function tick(){
   if(disposed||!state.enabled)return;
@@ -39,7 +41,7 @@
  document.addEventListener('pointerup',event=>{if(event.button===0){pressed=false;fireUntil=performance.now()+150;pause();}},{capture:true,signal});
  window.addEventListener('blur',()=>{pressed=false;enable(false);},{signal});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){pressed=false;enable(false);}},{signal});
- const timer=setInterval(()=>{attach();tick();},50);
+ const timer=setInterval(attach,50);
  const api={get enabled(){return state.enabled;},get speed(){return state.speed;},get angle(){return angle;},setEnabled:enable,
   dispose(){if(disposed)return;enable(false);disposed=true;clearInterval(timer);subscriptions.abort();if(folder&&menu?.removeFolder)menu.removeFolder(folder);if(globalThis.__devastSpider===api)delete globalThis.__devastSpider;}};
  globalThis.__devastSpider=api;attach();
