@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "client_sha256": "68095954f91bb843b149c24e1bd2501addb5527547b00ca71a954e55da78ee7f",
-  "json_sha256": "b594763909a82b1d4f9f6620880850c7862622dafead6189d6a6f3766407ed4b",
+  "client_sha256": "ee733c05d7768a576a64c070bda14f4ecec9392dd4c976b9dd24e0c1506d14a6",
+  "json_sha256": "fdc90d670798efd0d8156b5f7cc0058e3b762cb0c3c4e77b51b8187299338918",
   "keySystem": false,
   "packetResponse": {
     "firstY": 1060,
@@ -88,6 +88,25 @@
         1500
       ],
       "scope": "First new observation uses newest leg; synthetic impact error <1e-6; not a measured live hit rate."
+    },
+    "angleFeedback": {
+      "status": "passed",
+      "confirmedDelayScenarioMs": 180,
+      "speeds": [
+        1400,
+        1450,
+        1500
+      ],
+      "distances": [
+        150,
+        400,
+        850
+      ],
+      "selfTransverseSpeed": 300,
+      "oldMiss": 54,
+      "newSyntheticMissUpperBound": 1e-06,
+      "ambiguityIdentityExpirationUnstableChecks": "passed",
+      "meaning": "Estimate of command-to-authoritative-angle observation delay including server processing and replication, not exact RTT or separately measured projectile launch latency."
     }
   },
   "browser": {
@@ -169,7 +188,11 @@
         "speed": 1500,
         "range": 1100
       }
-    ]
+    ],
+    "networkCompensation": {
+      "automatic": 0.18,
+      "disabled": 0
+    }
   },
   "previousLiveVerification": {
     "client_sha256": "b8c7fcce16044b28f16e23eeb8104a9fc78e145c3bce4adb67e0aca32502c4a5",
@@ -199,18 +222,25 @@
   },
   "live": {
     "status": "passed",
-    "seconds": 70.816,
+    "seconds": 70.858,
     "sameSocket": true,
     "sameActor": true,
     "spinerEnabled": true,
     "aimEnabled": true,
     "exactExtensionPayloadVerified": true,
     "pageErrors": [],
-    "outgoingMessagesPerSecond": 20.07,
-    "distinctOwnAnglesInServerObservations": 29,
+    "confirmedEstimateSamples": 66,
+    "estimateMinMs": 312.29999999701977,
+    "estimateMaxMs": 331.70000000298023,
+    "lastEstimate": {
+      "source": "angle-echo-estimate",
+      "samples": 25,
+      "delayMs": 325.8999999985099,
+      "uncertaintyMs": 21.399999998509884
+    },
     "limitations": [
-      "Second player display smoothness not directly observed; server replication cadence and other client rendering are game-controlled.",
-      "No live AK/laser hit-rate measurement."
+      "No live AK/laser hit-rate measurement; nearby target absent.",
+      "Angle matching is a bounded passive estimate, not a server-provided timestamped ping acknowledgement."
     ]
   },
   "networkFacingTests": {

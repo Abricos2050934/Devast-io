@@ -111,6 +111,17 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
     const right={id:__standaloneVisualAim.target?.id,angle:__standaloneVisualAim.shot?.nativeAngle};return {left,right};
    }finally{globalThis.__standaloneAimRead=read;}
   });assert.equal(report.pointerSnap.left.id,11);assert.equal(report.pointerSnap.right.id,9);assert.ok(Math.abs(Math.cos(report.pointerSnap.left.angle)+1)<.01);assert.ok(Math.abs(report.pointerSnap.right.angle)<.1);
+  report.networkCompensation=await page.evaluate(async()=>{
+   const saved=globalThis.__devastAngleFeedback;
+   try{
+    globalThis.__devastAngleFeedback={info:()=>({source:'angle-echo-estimate',delayMs:180,uncertaintyMs:5,samples:10})};
+    const control=__devastMod.menu.__folders.AimBot.__folders['Сетевая компенсация'].__controllers.find(c=>c.property==='networkCompensationEnabled');
+    const move=()=>document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));
+    move();await Promise.resolve();const automatic=__standaloneVisualAim.shot?.prediction.delaySeconds;
+    control.setValue(false);move();await Promise.resolve();const disabled=__standaloneVisualAim.shot?.prediction.delaySeconds;
+    control.setValue(true);return {automatic,disabled};
+   }finally{globalThis.__devastAngleFeedback=saved;}
+  });assert.equal(report.networkCompensation.automatic,.18);assert.equal(report.networkCompensation.disabled,0);
   report.packetResponse=await page.evaluate(async()=>{
     const originalRead=globalThis.__standaloneAimRead,originalSync=globalThis.__standaloneAimSyncAngle;
     let moves=0,sequence=1000,y=1060;const epoch=901;

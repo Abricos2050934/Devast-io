@@ -6,7 +6,7 @@
   globalThis[bootKey] = owner;
   let toggleKey='Space';
   const config = Object.freeze({get key(){return toggleKey;}, interval:0, guideInterval:0});
-  const settings = Object.seal({"rapidReversalEnabled":true,"rapidReversalKey":"NoKey","predictionAutoSpeed":true,"predictionLatencyMs":0,"bulletSpeedCoefficient":1,"manualBulletSpeed":1500,"distanceCoefficient":1,"maxDistance":0,"VideoAimEnabled":false,"videoPingMs":90,"videoPingSteps":125,"videoAimSteps":2,"videoDelayMs":1,"videoDelaySendMs":20});
+  const settings = Object.seal({"networkCompensationEnabled":true,"rapidReversalEnabled":true,"rapidReversalKey":"NoKey","predictionAutoSpeed":true,"predictionLatencyMs":0,"bulletSpeedCoefficient":1,"manualBulletSpeed":1500,"distanceCoefficient":1,"maxDistance":0,"VideoAimEnabled":false,"videoPingMs":90,"videoPingSteps":125,"videoAimSteps":2,"videoDelayMs":1,"videoDelaySendMs":20});
   const defaults=Object.freeze({...settings}),storageKey='DevastAim:tuning:v1';
   const limits={predictionLatencyMs:[0,300],bulletSpeedCoefficient:[.25,3],manualBulletSpeed:[100,20000],distanceCoefficient:[0,2],maxDistance:[0,5000]};
   let refreshMenu=()=>{},resetReversals=()=>{};
@@ -14,12 +14,12 @@
     if(!values||typeof values!=='object'||Array.isArray(values))throw new TypeError('Expected aim settings');
     const next={};for(const [key,value]of Object.entries(values)){
       if(key==='rapidReversalKey'){if(typeof value!=='string'||value!=='NoKey'&&!/^(Key[A-Z]|Digit[0-9]|F(?:[1-9]|1[0-2]))$/.test(value))throw new TypeError('Invalid reversal key');if(value!=='NoKey'&&keyConflict(value))throw new RangeError('Клавиша уже используется');next[key]=value;}
-      else if(key==='predictionAutoSpeed'||key==='rapidReversalEnabled'){if(typeof value!=='boolean')throw new TypeError('Invalid automatic speed');next[key]=value;}
+      else if(key==='predictionAutoSpeed'||key==='rapidReversalEnabled'||key==='networkCompensationEnabled'){if(typeof value!=='boolean')throw new TypeError('Invalid automatic speed');next[key]=value;}
       else if(Object.hasOwn(limits,key)){const [lo,hi]=limits[key];if(typeof value!=='number'||!Number.isFinite(value)||value<lo||value>hi)throw new RangeError('Invalid aim setting: '+key);next[key]=value;}
       else throw new TypeError('Unknown aim setting: '+key);
     }
     if(Object.hasOwn(next,'rapidReversalEnabled')&&next.rapidReversalEnabled!==settings.rapidReversalEnabled)resetReversals();
-    Object.assign(settings,next);if(save)try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(['rapidReversalEnabled','rapidReversalKey','predictionAutoSpeed',...Object.keys(limits)].map(k=>[k,settings[k]]))));}catch{}
+    Object.assign(settings,next);if(save)try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(['networkCompensationEnabled','rapidReversalEnabled','rapidReversalKey','predictionAutoSpeed',...Object.keys(limits)].map(k=>[k,settings[k]]))));}catch{}
     refreshMenu();return {...settings};
   }
   try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');for(const [k,v]of Object.entries(saved)){try{configure({[k]:v},false);}catch{}}}catch{}
@@ -535,7 +535,8 @@
     if(!self||!target)return {valid:false,status:'stale-position'};
     const reversal=rapidReversal(targetKey,now);
     const timing=settings.VideoAimEnabled?timingInfo():null;
-    const delay=timing?timing.totalDelayMs/1000:(settings.predictionLatencyMs||0)/1000;
+    const networkDelay=settings.networkCompensationEnabled&&Number.isFinite(profile.networkDelayMs)&&profile.networkDelayMs>=0?Math.min(750,profile.networkDelayMs):0;
+    const delay=timing?timing.totalDelayMs/1000:(networkDelay+(settings.predictionLatencyMs||0))/1000;
     const selfStrafe=strafe(selfKey,self), targetStrafe=reversal?null:strafe(targetKey,target);
     function future(m,model,t) {
       if (model) {
@@ -613,7 +614,7 @@
     const launch=profile.side===undefined&&profile.forward===undefined?{x:ox,y:oy}:{x:ox+Math.cos(radians)*muzzle-Math.sin(radians)*side,y:oy+Math.sin(radians)*muzzle+Math.cos(radians)*side};
     const velocity=(m,strafe)=>({x:strafe?.vx??m.vx,y:strafe?.vy??m.vy});
     return {valid:true,status:'tracking',angle,radians,x,y,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
-      selfVelocity:velocity(launchMotion,selfStrafe),launchCenter:{x:ox,y:oy},bulletTravel:model.speed*flight,weaponRange:profile.range,targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
+      delaySeconds:delay,selfVelocity:velocity(launchMotion,selfStrafe),launchCenter:{x:ox,y:oy},bulletTravel:model.speed*flight,weaponRange:profile.range,targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
   }
   return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
 };
@@ -864,7 +865,8 @@ function createShotCalibration(){
       const selfMotion=retain(ownId,{x:native.ownX,y:native.ownY}),targetMotion=retain(target.id,target);
       const weapon=Number.isInteger(native.weapon)&&native.weapon>=0?native.weapon:selfMotion?.weapon;
       const baseProfile=native.profiles?.[weapon]||{speed:native.speed,range:native.range};
-      const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
+      const network=settings.networkCompensationEnabled?globalThis.__devastAngleFeedback?.info():null;
+      const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,...(network?.delayMs!==null&&Number.isFinite(network?.delayMs)?{networkDelayMs:network.delayMs}:{}),...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
       const projectile=Number.isFinite(profile.speed)&&profile.speed>0&&Number.isFinite(profile.range)&&profile.range>0;
       const solution=projectile?predictor.resolve('p:'+ownId,'p:'+target.id,profile):null;
       if(projectile&&!solution?.valid){
@@ -886,7 +888,7 @@ function createShotCalibration(){
         launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
         weapon,speed:solution?solution.speed:null,at,geometry,
         prediction:{model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
-          delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
+          delaySeconds:solution?.delaySeconds??0,network,
           snapshotAgeSeconds:targetMotion?.age??0,source:serverFeed&&serverObservedIds.has(ownId)&&serverObservedIds.has(target.id)?'native-packets':'render-fallback',speedSource:solution?.source}};
       drawGuides(rect,impact,launch);
     } catch (failure) { error = String(failure); release('aim-failed'); }
@@ -902,6 +904,10 @@ function createShotCalibration(){
     add('predictionAutoSpeed','Автоскорость пули',null,'Брать скорость из текущего оружия и подтверждённых наблюдений снарядов.');
     add('manualBulletSpeed','Ручная скорость',[100,20000,10],'Используется, когда автоскорость выключена. Игровые единицы в секунду.');
     add('predictionLatencyMs','Задержка, мс',[0,300,1],'Добавочная компенсация задержки. 0 — без ручной поправки.');
+    const networkFolder=menuFolder.addFolder('Сетевая компенсация');
+    const networkToggle=networkFolder.add(ui,'networkCompensationEnabled').name('По подтверждению угла').onChange(value=>configure({networkCompensationEnabled:value}));menuControls.push(networkToggle);
+    const networkStatus={get value(){const n=globalThis.__devastAngleFeedback?.info();return !settings.networkCompensationEnabled?'Выключена':n?.delayMs!==null&&Number.isFinite(n?.delayMs)?'Оценка '+Math.round(n.delayMs)+' ±'+Math.round(n.uncertaintyMs)+' мс':'Нет надёжных замеров';}};
+    const networkReadout=networkFolder.add(networkStatus,'value').name('Задержка').listen();const networkInput=networkReadout.domElement.querySelector('input');if(networkInput)networkInput.readOnly=true;
     const reversalFolder=menuFolder.addFolder('Анти-развороты W/S');
     const toggle=reversalFolder.add(ui,'rapidReversalEnabled').name('Включить');toggle.domElement.title='При частых разворотах сокращает упреждение; два согласованных наблюдения возвращают расчёт полного полёта пули.';menuControls.push(toggle);toggle.onChange(value=>configure({rapidReversalEnabled:value}));
     const activity={get mode(){return lastShot?.prediction.rapidReversal?'Частые развороты':'Обычный прогноз';}};
@@ -914,7 +920,7 @@ function createShotCalibration(){
     version:"0.9.8",
     get settings(){return Object.freeze({...settings});},
     configure,attachMenu,
-    resetSettings(){return configure(Object.fromEntries(["rapidReversalEnabled","predictionAutoSpeed",...Object.keys(limits)].map(k=>[k,defaults[k]])));},
+    resetSettings(){return configure(Object.fromEntries(["networkCompensationEnabled","rapidReversalEnabled","predictionAutoSpeed",...Object.keys(limits)].map(k=>[k,defaults[k]])));},
     get key() { return toggleKey; },
     setKey(value) {
       if(disposed)return false;
