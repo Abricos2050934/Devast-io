@@ -1,7 +1,7 @@
 {
-  "status": "passed",
-  "client_sha256": "954c62aa9b81132b90d037cb52bd8c964d8bb9a1cd18f1e893978b97cc130cef",
-  "json_sha256": "d52b54515da032d93175395f4888a450dceee2960dd483500fcd94398e61f9c5",
+  "status": "controlled-tests-passed; live-game-stable; external-ad-sdk-error",
+  "client_sha256": "b8c7fcce16044b28f16e23eeb8104a9fc78e145c3bce4adb67e0aca32502c4a5",
+  "json_sha256": "f79dc5e21ba745bbf333e460bfdadef53f0f924fbcdc8da8aa6580cf155a30b2",
   "keySystem": false,
   "packetResponse": {
     "firstY": 1060,
@@ -20,7 +20,28 @@
     "wallResponse": "passed",
     "tuningRegression": "passed",
     "confirmedAccelerationAndBraking": "passed: each miss < 70% of previous version on the two deterministic trajectories",
-    "analyticalRayQuadrantsAndLargeCoordinates": "passed"
+    "analyticalRayQuadrantsAndLargeCoordinates": "passed",
+    "movingShooter": {
+      "status": "passed",
+      "turnScenarios": 36,
+      "constantMovementScenarios": 9,
+      "outOfRange": "passed",
+      "speeds": [
+        1400,
+        1450,
+        1500
+      ],
+      "distances": [
+        200,
+        450,
+        800
+      ],
+      "lateralOffsets": [
+        0,
+        -13
+      ],
+      "result": "On deterministic shallow-turn trajectories, previous miss >5 units, new miss <1e-6; not a live hit-rate measurement."
+    }
   },
   "browser": {
     "menu": {
@@ -75,16 +96,57 @@
         "id": 9,
         "angle": 0
       }
-    }
+    },
+    "weaponProfiles": [
+      {
+        "id": 10,
+        "image": "img/day-AK47.png",
+        "speed": 1400,
+        "range": 900
+      },
+      {
+        "id": 34,
+        "image": "img/day-laser-pistol.png",
+        "speed": 1450,
+        "range": 900
+      },
+      {
+        "id": 37,
+        "image": "img/day-laser-submachine.png",
+        "speed": 1450,
+        "range": 900
+      },
+      {
+        "id": 53,
+        "image": "img/day-laser-sniper.png",
+        "speed": 1500,
+        "range": 1100
+      }
+    ]
   },
   "live": {
-    "seconds": 70.394,
+    "seconds": 70.015,
     "sameSocket": true,
     "sameActor": true,
     "aimEnabled": true,
     "spinerEnabled": true,
-    "pageErrors": [],
     "exactExtensionPayloadVerified": true,
-    "limitation": "Live session checks entry, rotation and connection stability. Camera independence and snap aiming are verified in the controlled native browser scene; live hit rate was not measured."
+    "toggledOff": true,
+    "harnessStatus": "failed",
+    "harnessFailure": "Browser errors or failed Space release",
+    "pageErrors": [
+      {
+        "message": "Uncaught (in promise) undefined",
+        "stack": "Uncaught (in promise) undefined\n    at g.onerror (https://imasdk.googleapis.com/[external-resource])"
+      }
+    ],
+    "limitation": "The 70-second game session stayed connected. Strict harness failed on an external Google IMA ad SDK unhandled rejection. Live AK/laser hit rate was not measured.",
+    "earlierAttempt": {
+      "seconds": 66.685,
+      "failure": "Spider disabled during live observation",
+      "sessionEnd": "dead",
+      "aimErrors": [],
+      "realTargetTracked": true
+    }
   }
 }

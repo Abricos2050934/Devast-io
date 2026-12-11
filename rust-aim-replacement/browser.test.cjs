@@ -8,6 +8,7 @@ if(process.env.OPTIONAL_ANIMATIONS==='1'){
 // Real decodable fixture audio avoids browser-specific errors from empty 204s.
 const silentWav=Buffer.alloc(76);silentWav.write('RIFF',0);silentWav.writeUInt32LE(68,4);silentWav.write('WAVEfmt ',8);silentWav.writeUInt32LE(16,16);silentWav.writeUInt16LE(1,20);silentWav.writeUInt16LE(1,22);silentWav.writeUInt32LE(8000,24);silentWav.writeUInt32LE(16000,28);silentWav.writeUInt16LE(2,32);silentWav.writeUInt16LE(16,34);silentWav.write('data',36);silentWav.writeUInt32LE(32,40);
 const probe=`
+globalThis.__replacementWeaponProbe=()=>ρ︃︍[ᴎ٣‌].ﾠࡂс.map((p,id)=>({id,image:p?.ܐ٠३?.src,speed:Number(p?.і༩ܖ)*1000,range:Number(p?.path)})).filter(p=>/day-(AK47|laser-(pistol|submachine|sniper))\\.png$/.test(p.image||''));
 globalThis.__replacementNativeProbe=(kind)=>{
  const saved={own:{...І̄︆.ⲅ̜ࡈ},actors:ᴌрމ.ԁᚄ̆[ᴎ٣‌],active:ᴌрމ[ᴌᄉ٢][ᴎ٣‌],meta:І̄︆.ⲥܘ３[9],clan:І̄︆.а︂๐[3]};
  try{
@@ -85,6 +86,7 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   await page.evaluate(()=>{__devastMod.menu.__folders.Keyboard.close();__devastMod.menu.__folders.Zoom.open();});
   await page.evaluate(()=>{const input=__devastMod.menu.__folders.Zoom.__controllers.find(c=>c.property==='zoomFactor').domElement.querySelector('input');input.focus();input.select();});await page.keyboard.type('4.5');await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>__devastZoom.factor),4.5);
   report.zoomAngles=await page.evaluate(()=>{let error=0;for(const zoom of [.05,1,25]){__devastZoom.setFactor(zoom);for(const [x,y]of [[1024,0],[150,80],[-150,80],[-150,-80],[150,-80],[0,1024]]){const angle=__standaloneAimSyncAngle(x,y),expected=Math.atan2(y,x);error=Math.max(error,Math.abs(Math.atan2(Math.sin(angle-expected),Math.cos(angle-expected))));}}__standaloneAimSetVector();__devastZoom.setFactor(1);return {maxError:error};});assert.ok(report.zoomAngles.maxError<1e-10);
+  report.weaponProfiles=await page.evaluate(()=>__replacementWeaponProbe());for(const [name,speed]of [['AK47',1400],['laser-pistol',1450],['laser-submachine',1450],['laser-sniper',1500]]){const profile=report.weaponProfiles.find(p=>p.image.endsWith('day-'+name+'.png'));assert.ok(profile,name);assert.equal(profile.speed,speed);assert.ok(profile.range>0);}
   report.camera=await page.evaluate(()=>__replacementNativeProbe('camera'));assert.ok(report.camera.lookAhead>0);assert.ok(report.camera.maxCameraError<1e-10);assert.ok(report.camera.maxInputError<1e-10);assert.ok(report.camera.maxAngleError<1e-10);
   report.native={};for(const kind of ['ally','enemy','stale','solo']){
    const p=await page.evaluate(kind=>__replacementNativeProbe(kind),kind);assert.equal(p.frame.players[0].clanAlly,kind==='ally');assert.equal(p.frame.playerRadius,38);assert.equal(p.legacyTransport,'undefined');assert.ok(Math.abs(p.angle-Math.atan2(120,450))<1e-10);report.native[kind]=p.frame.players[0].clanAlly;

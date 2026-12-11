@@ -462,7 +462,9 @@
     const curve=!stationary&&!abruptTurn&&t.curve?.streak>=2?t.curve:null;
     if(curve){vx=-curve.radius*curve.omega*Math.sin(curve.angle);vy=curve.radius*curve.omega*Math.cos(curve.angle);}
     const acceleration=!stationary&&!abruptTurn&&!curve&&t.trend?.streak>=3?{x:t.trend.ax,y:t.trend.ay}:null;
-    return {x:last.x,y:last.y,vx,vy,acceleration,age:(at-last.at)/1000,weapon:t.weapon,samples:s.length,curve,stationary,abruptTurn};
+    const previous=s.at(-2),latestDt=previous?(last.at-previous.at)/1000:0;
+    const latestVelocity=latestDt>=.016&&latestDt<=.2&&Math.hypot(last.x-previous.x,last.y-previous.y)>=2?{x:(last.x-previous.x)/latestDt,y:(last.y-previous.y)/latestDt}:null;
+    return {x:last.x,y:last.y,vx,vy,latestVelocity,acceleration,age:(at-last.at)/1000,weapon:t.weapon,samples:s.length,curve,stationary,abruptTurn};
   }
   function projectile(key,weapon,speed,nominal) {
     const at=clock();
@@ -544,7 +546,16 @@
       if(m.acceleration){const a=m.acceleration,amount=Math.hypot(a.x,a.y),speed=Math.hypot(m.vx,m.vy);let horizon=.16;if(m.vx*a.x+m.vy*a.y<0)horizon=Math.min(horizon,speed/amount);const h=Math.min(t,horizon),gain=h*t-.5*h*h;return {x:m.x+m.vx*t+a.x*gain,y:m.y+m.vy*t+a.y*gain};}
       return {x:m.x+m.vx*t,y:m.y+m.vy*t};
     }
-    const origin=future(self,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
+    // Local launch position needs the newest observed movement leg. A velocity
+    // averaged across an unmodelled shallow turn shifts the shot sideways.
+    let launchMotion=self;
+    const latest=self.latestVelocity;
+    if(latest&&!self.stationary&&!self.curve&&!selfStrafe&&!self.acceleration){
+      const speed=Math.hypot(self.vx,self.vy),recentSpeed=Math.hypot(latest.x,latest.y);
+      const changed=self.vx*latest.x+self.vy*latest.y<Math.cos(Math.PI/18)*speed*recentSpeed||Math.abs(recentSpeed-speed)>.2*Math.max(1,speed);
+      if(changed)launchMotion={...self,vx:latest.x,vy:latest.y};
+    }
+    const origin=future(launchMotion,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
     const lead=bounded(settings.distanceCoefficient,1,0,2);
     // A rapid reversal is observed movement, not knowledge of a remote keypress.
     // Bound the newest-direction correction to 20 ms so old velocity, latency
@@ -599,7 +610,7 @@
     const launch=profile.side===undefined&&profile.forward===undefined?{x:ox,y:oy}:{x:ox+Math.cos(radians)*muzzle-Math.sin(radians)*side,y:oy+Math.sin(radians)*muzzle+Math.cos(radians)*side};
     const velocity=(m,strafe)=>({x:strafe?.vx??m.vx,y:strafe?.vy??m.vy});
     return {valid:true,status:'tracking',angle,radians,x,y,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
-      selfVelocity:velocity(self,selfStrafe),targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
+      selfVelocity:velocity(launchMotion,selfStrafe),launchCenter:{x:ox,y:oy},bulletTravel:model.speed*flight,weaponRange:profile.range,targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
   }
   return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
 };
