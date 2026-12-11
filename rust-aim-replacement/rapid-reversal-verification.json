@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "client_sha256": "d26d142197827eafedf2f5945972d0f4395fdb86dc98f4daf1e7418088edb48e",
+  "json_sha256": "ebc9915d7e92b86cf0b5fced8ba699f56f1d338977489eecdee5d6d56629cb53",
+  "keySystem": false,
+  "synthetic": {
+    "rapidReversalCases": 5,
+    "wallResponse": "passed",
+    "tuningRegression": "passed"
+  },
+  "browser": {
+    "menu": {
+      "enabled": true,
+      "folder": true,
+      "keyboard": true
+    },
+    "keyCapture": {
+      "key": "F9",
+      "input": "F9",
+      "active": "BODY"
+    },
+    "savedKey": "F9",
+    "nativeHooks": {
+      "ally": true,
+      "enemy": false,
+      "stale": false,
+      "solo": false
+    },
+    "zoomMaxError": 0,
+    "errors": []
+  },
+  "live": {
+    "seconds": 70.829,
+    "sameSocket": true,
+    "sameActor": true,
+    "aimEnabled": true,
+    "spinerEnabled": true,
+    "pageErrors": []
+  }
+}

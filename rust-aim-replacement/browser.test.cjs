@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict'),{chromium,firefox}=require('playwright-core');
 const root=path.resolve(__dirname,'..'),dist=path.join(__dirname,'dist'),source=require('../standalone-aim/game/source.json'),{sha}=require('../standalone-aim/pack-override.cjs');
-let base=fs.readFileSync(path.join(dist,'client.js'),'utf8');
+let base=fs.readFileSync(process.env.AIM_CLIENT_FILE||path.join(dist,'client.js'),'utf8');
 if(process.env.OPTIONAL_ANIMATIONS==='1'){
  const context=require('node:vm').createContext({console});require('node:vm').runInContext(fs.readFileSync(path.join(dist,'optional-motion.js'),'utf8'),context);base=context.__devastOptionalClientPatch.apply(base);
  assert.equal(context.__devastOptionalMotionStatus.state,'applied');
@@ -59,6 +59,10 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   for(const name of ['aim','aimModule','targets','trackPacket','beforeFire','onMove','nativePacketAngle'])assert.ok(!report.host.keys.includes(name),name);
   for(const key of ['AimBotEnabled','AimbotKey','JitterEnabled','AntiAimbot'])assert.ok(!report.host.settings.includes(key));
   await page.waitForFunction(()=>!!__devastMod.menu.__folders.AimBot);
+  report.reversalMenu=await page.evaluate(()=>({enabled:__standaloneVisualAim.settings.rapidReversalEnabled,folder:!!__devastMod.menu.__folders.AimBot.__folders['Анти-развороты W/S'],keyboard:__devastMod.menu.__folders.Keyboard.__controllers.some(c=>c.property==='rapidReversalKey')}));assert.equal(report.reversalMenu.enabled,true);assert.equal(report.reversalMenu.folder,true);assert.equal(report.reversalMenu.keyboard,true);
+  await page.evaluate(()=>{__devastMod.menu.domElement.style.display='';__devastMod.menu.open();__devastMod.menu.__folders.Keyboard.open();const c=__devastMod.menu.__folders.Keyboard.__controllers.find(c=>c.property==='rapidReversalKey');c.domElement.querySelector('input').click();});await page.keyboard.press('F9');report.capture=await page.evaluate(()=>({key:__standaloneVisualAim.settings.rapidReversalKey,input:__devastMod.menu.__folders.Keyboard.__controllers.find(c=>c.property==='rapidReversalKey').domElement.querySelector('input').value,active:document.activeElement?.tagName}));assert.equal(await page.evaluate(()=>__standaloneVisualAim.settings.rapidReversalKey),'F9');assert.equal(await page.evaluate(()=>__standaloneVisualAim.settings.rapidReversalEnabled),true,'binding capture must not toggle');
+  await page.mouse.click(10,10);await page.keyboard.press('F9');assert.equal(await page.evaluate(()=>__standaloneVisualAim.settings.rapidReversalEnabled),false);await page.keyboard.press('F9');assert.equal(await page.evaluate(()=>__standaloneVisualAim.settings.rapidReversalEnabled),true);
+  await page.evaluate(()=>{const c=__devastMod.menu.__folders.AimBot.__folders['Анти-развороты W/S'].__controllers.find(c=>c.property==='rapidReversalEnabled');c.setValue(false);});assert.equal(await page.evaluate(()=>__standaloneVisualAim.settings.rapidReversalEnabled),false);await page.keyboard.press('F9');assert.equal(await page.evaluate(()=>__standaloneVisualAim.settings.rapidReversalEnabled),true);
   report.aimControls=await page.evaluate(()=>__devastMod.menu.__folders.AimBot.__controllers.map(c=>c.property));assert.equal(report.aimControls.length,7);
   report.zoom=await page.evaluate(()=>__replacementZoomProbe());assert.equal(report.zoom.frames,144);assert.ok(report.zoom.maxError<1e-8,'environment offsets must not change user zoom');
   report.native={};for(const kind of ['ally','enemy','stale','solo']){
@@ -96,6 +100,7 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   await page.evaluate(()=>__standaloneVisualAim.configure({distanceCoefficient:1.1,bulletSpeedCoefficient:1.2,maxDistance:700,predictionLatencyMs:15}));
   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>globalThis.__standaloneVisualAim?.key==='F8'&&!!window.__devastMod&&typeof globalThis.__standaloneAimRead==='function'&&document.getElementById('can')?.width>0,null,{timeout:60000});
   await page.setViewportSize({width:1281,height:800});await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(()=>__standaloneVisualAim.settings.rapidReversalKey),'F9','reversal binding persists on reload');
   report.restoredAimSettings=await page.evaluate(()=>__standaloneVisualAim.settings);assert.equal(report.restoredAimSettings.distanceCoefficient,1.1);assert.equal(report.restoredAimSettings.bulletSpeedCoefficient,1.2);assert.equal(report.restoredAimSettings.maxDistance,700);assert.equal(report.restoredAimSettings.predictionLatencyMs,15);
   await page.evaluate(()=>__standaloneVisualAim.resetSettings());assert.equal(await page.evaluate(()=>__standaloneVisualAim.settings.bulletSpeedCoefficient),1);
   report.restoredKey=await page.evaluate(()=>__devastMod.settings.StandaloneAimKey);assert.equal(report.restoredKey,'F8');

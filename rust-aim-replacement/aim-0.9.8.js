@@ -6,18 +6,20 @@
   globalThis[bootKey] = owner;
   let toggleKey='Space';
   const config = Object.freeze({get key(){return toggleKey;}, interval:20, guideInterval:1000/30});
-  const settings = Object.seal({"predictionAutoSpeed":true,"predictionLatencyMs":0,"bulletSpeedCoefficient":1,"manualBulletSpeed":1500,"distanceCoefficient":1,"maxDistance":0,"VideoAimEnabled":false,"videoPingMs":90,"videoPingSteps":125,"videoAimSteps":2,"videoDelayMs":1,"videoDelaySendMs":20});
+  const settings = Object.seal({"rapidReversalEnabled":true,"rapidReversalKey":"NoKey","predictionAutoSpeed":true,"predictionLatencyMs":0,"bulletSpeedCoefficient":1,"manualBulletSpeed":1500,"distanceCoefficient":1,"maxDistance":0,"VideoAimEnabled":false,"videoPingMs":90,"videoPingSteps":125,"videoAimSteps":2,"videoDelayMs":1,"videoDelaySendMs":20});
   const defaults=Object.freeze({...settings}),storageKey='DevastAim:tuning:v1';
   const limits={predictionLatencyMs:[0,300],bulletSpeedCoefficient:[.25,3],manualBulletSpeed:[100,20000],distanceCoefficient:[0,2],maxDistance:[0,5000]};
-  let refreshMenu=()=>{};
+  let refreshMenu=()=>{},resetReversals=()=>{};
   function configure(values,save=true){
     if(!values||typeof values!=='object'||Array.isArray(values))throw new TypeError('Expected aim settings');
     const next={};for(const [key,value]of Object.entries(values)){
-      if(key==='predictionAutoSpeed'){if(typeof value!=='boolean')throw new TypeError('Invalid automatic speed');next[key]=value;}
+      if(key==='rapidReversalKey'){if(typeof value!=='string'||value!=='NoKey'&&!/^(Key[A-Z]|Digit[0-9]|F(?:[1-9]|1[0-2]))$/.test(value))throw new TypeError('Invalid reversal key');if(value!=='NoKey'&&keyConflict(value))throw new RangeError('Клавиша уже используется');next[key]=value;}
+      else if(key==='predictionAutoSpeed'||key==='rapidReversalEnabled'){if(typeof value!=='boolean')throw new TypeError('Invalid automatic speed');next[key]=value;}
       else if(Object.hasOwn(limits,key)){const [lo,hi]=limits[key];if(typeof value!=='number'||!Number.isFinite(value)||value<lo||value>hi)throw new RangeError('Invalid aim setting: '+key);next[key]=value;}
       else throw new TypeError('Unknown aim setting: '+key);
     }
-    Object.assign(settings,next);if(save)try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(['predictionAutoSpeed',...Object.keys(limits)].map(k=>[k,settings[k]]))));}catch{}
+    if(Object.hasOwn(next,'rapidReversalEnabled')&&next.rapidReversalEnabled!==settings.rapidReversalEnabled)resetReversals();
+    Object.assign(settings,next);if(save)try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(['rapidReversalEnabled','rapidReversalKey','predictionAutoSpeed',...Object.keys(limits)].map(k=>[k,settings[k]]))));}catch{}
     refreshMenu();return {...settings};
   }
   try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');for(const [k,v]of Object.entries(saved)){try{configure({[k]:v},false);}catch{}}}catch{}
@@ -317,6 +319,30 @@
     }
     return track.strafe;
   }
+  function observeReversal(t,last,x,y,at) {
+    const dt=last?at-last.at:0;
+    if(dt<16)return;
+    if(dt>200){t.reversal=null;return;}
+    const dx=x-last.x,dy=y-last.y,length=Math.hypot(dx,dy);
+    let r=t.reversal;
+    if(!r)r=t.reversal={flips:[],direction:null,lastMoveAt:-Infinity,until:-Infinity,vx:0,vy:0};
+    if(length<1.5){r.vx=0;r.vy=0;return;}
+    const direction={x:dx/length,y:dy/length};
+    if(r.direction&&at-r.lastMoveAt<=220){
+      const dot=direction.x*r.direction.x+direction.y*r.direction.y;
+      const cross=Math.abs(direction.x*r.direction.y-direction.y*r.direction.x);
+      if(dot<-.85&&cross<.3){
+        if(r.flips.length&&at-r.flips.at(-1)>220)r.flips=[];
+        r.flips.push(at);r.flips=r.flips.filter(time=>at-time<=500);
+        if(r.flips.length>=2)r.until=at+350;
+      }
+    }
+    r.direction=direction;r.lastMoveAt=at;r.vx=dx*1000/dt;r.vy=dy*1000/dt;
+  }
+  function rapidReversal(key,at=clock()) {
+    const r=tracks.get(key)?.reversal;
+    return settings.rapidReversalEnabled&&r&&at<=r.until?{active:true,vx:r.vx,vy:r.vy,until:r.until}:null;
+  }
   function track(key,x,y,active,meta={}) {
     if(!active){tracks.delete(key);return;}
     if(!Number.isFinite(x)||!Number.isFinite(y))return;
@@ -324,13 +350,14 @@
     if(!t || at<last.at || at-last.at>maxGap || meta.generation!==undefined&&t.generation!==undefined&&meta.generation!==t.generation){
       t={samples:[],weapon:-1,generation:meta.generation};tracks.set(key,t);last=null;
     }
-    if(last && (Math.hypot(x-last.x,y-last.y)>200 || at-last.at>=8&&Math.hypot(x-last.x,y-last.y)/(at-last.at)*1000>maxSpeed)){t.samples=[];last=null;t.curve=null;t.stopAnchor=null;}
+    if(last && (Math.hypot(x-last.x,y-last.y)>200 || at-last.at>=8&&Math.hypot(x-last.x,y-last.y)/(at-last.at)*1000>maxSpeed)){t.samples=[];last=null;t.curve=null;t.stopAnchor=null;t.reversal=null;}
     if(meta.weapon!==undefined)t.weapon=meta.weapon;
     if(meta.generation!==undefined)t.generation=meta.generation;
     // Server displacement, not held movement keys, establishes a stop.
     // Freeze lead on the first stopped sample; discard old trajectory fits
     // only after a second stable observation, so quantized strafe extrema
     // do not destroy otherwise continuous motion history.
+    if(last&&settings.rapidReversalEnabled)observeReversal(t,last,x,y,at);
     const previous=t.samples.at(-2),dt=last?at-last.at:0;
     if(last&&dt>=16&&dt<=250){
       if(t.stopAnchor){
@@ -485,9 +512,10 @@
   function resolve(selfKey,targetKey,profile={}) {
     const now=clock(),self=motion(selfKey,now),target=motion(targetKey,now);
     if(!self||!target)return {valid:false,status:'stale-position'};
+    const reversal=rapidReversal(targetKey,now);
     const timing=settings.VideoAimEnabled?timingInfo():null;
     const delay=timing?timing.totalDelayMs/1000:(settings.predictionLatencyMs||0)/1000;
-    const selfStrafe=strafe(selfKey,self), targetStrafe=strafe(targetKey,target);
+    const selfStrafe=strafe(selfKey,self), targetStrafe=reversal?null:strafe(targetKey,target);
     function future(m,model,t) {
       if (model) {
         const offset = model.offset(t);
@@ -501,17 +529,20 @@
     }
     const origin=future(self,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
     const lead=bounded(settings.distanceCoefficient,1,0,2);
-    const position=t=>future(target,targetStrafe,target.age+delay+t*lead);
+    // A rapid reversal is observed movement, not knowledge of a remote keypress.
+    // Bound the newest-direction correction to 20 ms so old velocity, latency
+    // tuning and long flight time cannot fling the point away from this player.
+    const position=t=>reversal?{x:target.x+reversal.vx*Math.min(.02,target.age+delay+t*lead),y:target.y+reversal.vy*Math.min(.02,target.age+delay+t*lead)}:future(target,targetStrafe,target.age+delay+t*lead);
     const initial=position(0),distance=Math.hypot(initial.x-ox,initial.y-oy);
     const weapon=Number.isInteger(profile.weapon)&&profile.weapon>=0?profile.weapon:self.weapon;
     const model=speedFor(weapon,profile),muzzle=profile.forward??profile.muzzle??0,side=profile.side??0;
-    const motionModel=target.curve?'circle':targetStrafe?.name??'linear';
+    const motionModel=reversal?'rapid-reversal':target.curve?'circle':targetStrafe?.name??'linear';
     const unavailable={valid:false,status:'unreachable',distance,...model};
     if(!Number.isFinite(model.speed)||model.speed<=0||!Number.isFinite(muzzle)||profile.forward===undefined&&muzzle<0||!Number.isFinite(side))return unavailable;
     const limit=Math.min(3,profile.range>0?profile.range/model.speed:3);
     const exactFlight=()=>{
       if(motionModel==='linear')return offsetIntercept(initial.x-ox,initial.y-oy,target.vx*lead,target.vy*lead,model.speed,muzzle,side);
-      const speedBound=(targetStrafe?.speed??Math.hypot(target.vx,target.vy))*lead;
+      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead;
       const gap=t=>{
         const p=position(t);
         return Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side);
@@ -525,7 +556,7 @@
       // point. A bounded Newton step avoids unbounded fixed-point oscillation.
       let candidate=Math.max(0,(distance-muzzle)/model.speed);
       const gap=(t)=>{const p=position(t);return Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side);};
-      const speedBound=(targetStrafe?.speed??Math.hypot(target.vx,target.vy))*lead;
+      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead;
       const radialMinimum=side===0?model.speed:model.speed*muzzle/Math.hypot(muzzle,side);
       if(speedBound<(motionModel==='linear'?model.speed:radialMinimum)&&candidate<=limit){
         for(let step=1;step<=timing.aimSteps;step++){
@@ -551,13 +582,14 @@
     const launch=profile.side===undefined&&profile.forward===undefined?{x:ox,y:oy}:{x:ox+Math.cos(radians)*muzzle-Math.sin(radians)*side,y:oy+Math.sin(radians)*muzzle+Math.cos(radians)*side};
     const velocity=(m,strafe)=>({x:strafe?.vx??m.vx,y:strafe?.vy??m.vy});
     return {valid:true,status:'tracking',angle,x,y,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
-      selfVelocity:velocity(self,selfStrafe),targetVelocity:velocity(target,targetStrafe),...(timing?{video:{...timing,iterations,exactFallback}}:{})};
+      selfVelocity:velocity(self,selfStrafe),targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
   }
-  return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
+  return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
 };
   let predictionClock=0, afterSequence=0, feedEpoch=null, fallbackAt=-Infinity;
   const inactivePlayers=new Set(),serverObservedIds=new Set();
   const predictor=createPrediction(settings,()=>predictionClock);
+  resetReversals=()=>predictor.resetReversals();
   const makeCalibration=// Passive lateral-ray calibration. A projectile's forward travel is unknown at
 // receipt, but its perpendicular distance from a stationary shooter is not.
 // Never infer a forward muzzle offset or a network RTT from these samples.
@@ -693,8 +725,17 @@ function createShotCalibration(){
     // see a freshly calculated direction; no click or throw is synthesized.
     if (event.button === 0 && enabled && locked) updateAim(performance.now());
   }, capture);
+  function keyConflict(code){return ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyJ'].includes(code)||code===toggleKey||Object.entries(globalThis.__devastMod?.settings||{}).some(([key,value])=>key.endsWith('Key')&&value===code);}
+  let reversalKeyInput=null,reversalKeyController=null,reversalKeyboard=null,capturingReversalKey=false;
   function claim(event) { event.preventDefault(); event.stopImmediatePropagation(); }
   document.addEventListener('keydown', event => {
+    if(capturingReversalKey){
+      if(document.activeElement!==reversalKeyInput){capturingReversalKey=false;refreshMenu();}
+      else{claim(event);if(event.repeat)return;if(event.code==='Escape'){capturingReversalKey=false;refreshMenu();reversalKeyInput.blur();return;}try{configure({rapidReversalKey:['Backspace','Delete'].includes(event.code)?'NoKey':event.code});capturingReversalKey=false;reversalKeyInput.blur();}catch(failure){reversalKeyInput.value=failure.message;}return;}
+    }
+    if(event.code===settings.rapidReversalKey&&settings.rapidReversalKey!=='NoKey'&&!event.isComposing&&!editable(event.target)&&!document.hidden&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!keyConflict(event.code)){
+      claim(event);if(!event.repeat)configure({rapidReversalEnabled:!settings.rapidReversalEnabled});return;
+    }
     if (event.code !== config.key || event.isComposing || editable(event.target) || event.ctrlKey && !config.key.startsWith('Control') || event.altKey && !config.key.startsWith('Alt') || event.metaKey && !config.key.startsWith('Meta')) return;
     if (event.repeat) { if (spaceClaimed) claim(event); return; }
     if (enabled) { spaceClaimed = true; claim(event); release(); return; }
@@ -803,7 +844,7 @@ function createShotCalibration(){
       lastShot = {target: {...locked}, mode: solution ? 'projectile' : 'direct', origin, launch, impact, input,
         launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
         weapon,speed:solution?solution.speed:null,at,geometry,
-        prediction:{model:solution?.motionModel||'direct',vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
+        prediction:{model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
           delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
           snapshotAgeSeconds:targetMotion?.age??0,source:serverFeed&&serverObservedIds.has(ownId)&&serverObservedIds.has(target.id)?'native-packets':'render-fallback',speedSource:solution?.source}};
       drawGuides(rect,impact,launch);
@@ -820,17 +861,24 @@ function createShotCalibration(){
     add('predictionAutoSpeed','Автоскорость пули',null,'Брать скорость из текущего оружия и подтверждённых наблюдений снарядов.');
     add('manualBulletSpeed','Ручная скорость',[100,20000,10],'Используется, когда автоскорость выключена. Игровые единицы в секунду.');
     add('predictionLatencyMs','Задержка, мс',[0,300,1],'Добавочная компенсация задержки. 0 — без ручной поправки.');
+    const reversalFolder=menuFolder.addFolder('Анти-развороты W/S');
+    const toggle=reversalFolder.add(ui,'rapidReversalEnabled').name('Включить');toggle.domElement.title='По частым разворотам координат временно уменьшает упреждение. После стабилизации возвращает обычный расчёт.';menuControls.push(toggle);toggle.onChange(value=>configure({rapidReversalEnabled:value}));
+    const activity={get mode(){return lastShot?.prediction.rapidReversal?'Частые развороты':'Обычный прогноз';}};
+    const stateControl=reversalFolder.add(activity,'mode').name('Сейчас').listen();const stateInput=stateControl.domElement.querySelector('input');if(stateInput)stateInput.readOnly=true;
+    reversalKeyboard=root.__folders?.Keyboard;
+    if(reversalKeyboard){reversalKeyController=reversalKeyboard.add(ui,'rapidReversalKey').name('Анти-развороты');reversalKeyController.onChange(value=>{try{configure({rapidReversalKey:value});}catch{ui.rapidReversalKey=settings.rapidReversalKey;reversalKeyController.updateDisplay();}});menuControls.push(reversalKeyController);reversalKeyInput=reversalKeyController.domElement.querySelector('input');if(reversalKeyInput){reversalKeyInput.readOnly=true;reversalKeyInput.title='Нажмите и выберите свободную клавишу. Delete — убрать, Escape — отменить.';reversalKeyInput.addEventListener('click',()=>{capturingReversalKey=true;reversalKeyInput.value='Нажмите клавишу';reversalKeyInput.focus();},{signal:subscriptions.signal});reversalKeyInput.addEventListener('blur',()=>{capturingReversalKey=false;refreshMenu();},{signal:subscriptions.signal});}}
     menuFolder.add(ui,'reset').name('Сбросить настройки');refreshMenu=()=>{for(const c of menuControls){ui[c.property]=settings[c.property];c.updateDisplay();}};return true;
   }
   const api = {
     version:"0.9.8",
     get settings(){return Object.freeze({...settings});},
     configure,attachMenu,
-    resetSettings(){return configure(Object.fromEntries(["predictionAutoSpeed",...Object.keys(limits)].map(k=>[k,defaults[k]])));},
+    resetSettings(){return configure(Object.fromEntries(["rapidReversalEnabled","predictionAutoSpeed",...Object.keys(limits)].map(k=>[k,defaults[k]])));},
     get key() { return toggleKey; },
     setKey(value) {
       if(disposed)return false;
       if(typeof value!=='string'||value!=='NoKey'&&!/^(Key[A-Z]|Digit[0-9]|F(?:[1-9]|1[0-2])|Space|Escape|Tab|Backquote|Minus|Equal|BracketLeft|BracketRight|Backslash|Semicolon|Quote|Comma|Period|Slash|Arrow(?:Up|Down|Left|Right)|(?:Shift|Control|Alt|Meta)(?:Left|Right)|Enter|Backspace|Delete|Insert|Home|End|PageUp|PageDown|Numpad\w+)$/.test(value))throw new TypeError('Invalid aim key code');
+      if(value!=='NoKey'&&value===settings.rapidReversalKey)configure({rapidReversalKey:'NoKey'});
       toggleKey=value;spaceClaimed=false;if(value==='NoKey')release('unbound');return value;
     },
     get enabled() { return enabled; }, get status() { return status; }, get error() { return error; },
@@ -838,6 +886,7 @@ function createShotCalibration(){
     get shot() { return lastShot ? structuredClone(lastShot) : null; },
     dispose() {
       if (disposed) return; release('disposed'); disposed = true; subscriptions.abort();
+      if(reversalKeyController&&reversalKeyboard?.remove)reversalKeyboard.remove(reversalKeyController);reversalKeyController=null;capturingReversalKey=false;
       if(menuFolder&&menuRoot?.removeFolder)menuRoot.removeFolder(menuFolder);menuFolder=null;menuControls=[];
       if (globalThis.__standaloneVisualAim === api) delete globalThis.__standaloneVisualAim;
       if (globalThis[bootKey] === owner) delete globalThis[bootKey];
