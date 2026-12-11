@@ -1,7 +1,7 @@
 {
-  "status": "controlled-tests-passed; live-game-stable; external-ad-sdk-error",
-  "client_sha256": "b8c7fcce16044b28f16e23eeb8104a9fc78e145c3bce4adb67e0aca32502c4a5",
-  "json_sha256": "f79dc5e21ba745bbf333e460bfdadef53f0f924fbcdc8da8aa6580cf155a30b2",
+  "status": "passed-controlled-tests",
+  "client_sha256": "7dde75f9d770ad3aa235d588d44ee0baa0111a080219e8793173ad50be17fc32",
+  "json_sha256": "31cead1959dc220023e4adde431d3a93ec415202cc38a4f458c910b0de89cad1",
   "keySystem": false,
   "packetResponse": {
     "firstY": 1060,
@@ -41,7 +41,35 @@
         -13
       ],
       "result": "On deterministic shallow-turn trajectories, previous miss >5 units, new miss <1e-6; not a live hit-rate measurement."
-    }
+    },
+    "adaptiveDistance": {
+      "status": "passed",
+      "scenarios": 108,
+      "distances": [
+        120,
+        300,
+        600,
+        850
+      ],
+      "speeds": [
+        1400,
+        1450,
+        1500
+      ],
+      "explicitDelayMs": [
+        0,
+        60,
+        120
+      ],
+      "selfHorizontalSpeeds": [
+        -150,
+        0,
+        150
+      ],
+      "selfVerticalSpeed": 60,
+      "scope": "Known deterministic continuation after reversals. Error <1e-5 world units in predicted impact, not a live hit rate."
+    },
+    "weaponSwitchSpeedIsolation": "passed: 1400/1450 late-projectile rejection; quantized sample acceptance"
   },
   "browser": {
     "menu": {
@@ -85,7 +113,7 @@
       "maxCameraError": 0,
       "maxInputError": 0,
       "maxAngleError": 0,
-      "lookAhead": 11.912735252007135
+      "lookAhead": 11.845804543499916
     },
     "pointerSnapWithoutRAF": {
       "left": {
@@ -124,7 +152,8 @@
       }
     ]
   },
-  "live": {
+  "previousLiveVerification": {
+    "client_sha256": "b8c7fcce16044b28f16e23eeb8104a9fc78e145c3bce4adb67e0aca32502c4a5",
     "seconds": 70.015,
     "sameSocket": true,
     "sameActor": true,
@@ -148,5 +177,9 @@
       "aimErrors": [],
       "realTargetTracked": true
     }
+  },
+  "live": {
+    "status": "not-repeated-for-this-build",
+    "limitation": "Live AK/laser hit rate not measured. This release was checked with controlled native browser and prediction regressions."
   }
 }

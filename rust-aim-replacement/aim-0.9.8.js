@@ -325,9 +325,11 @@
     if(dt>200){t.reversal=null;return;}
     const dx=x-last.x,dy=y-last.y,length=Math.hypot(dx,dy);
     let r=t.reversal;
-    if(!r)r=t.reversal={flips:[],direction:null,lastMoveAt:-Infinity,until:-Infinity,vx:0,vy:0};
-    if(length<1.5){r.vx=0;r.vy=0;return;}
+    if(!r)r=t.reversal={flips:[],direction:null,lastMoveAt:-Infinity,until:-Infinity,vx:0,vy:0,steady:0};
+    if(length<1.5){r.vx=0;r.vy=0;r.steady=0;return;}
     const direction={x:dx/length,y:dy/length};
+    const aligned=r.direction&&at-r.lastMoveAt<=200&&direction.x*r.direction.x+direction.y*r.direction.y>.98;
+    r.steady=aligned?(r.steady||0)+1:1;
     if(r.direction&&at-r.lastMoveAt<=220){
       const dot=direction.x*r.direction.x+direction.y*r.direction.y;
       const cross=Math.abs(direction.x*r.direction.y-direction.y*r.direction.x);
@@ -341,7 +343,7 @@
   }
   function rapidReversal(key,at=clock()) {
     const r=tracks.get(key)?.reversal;
-    return settings.rapidReversalEnabled&&r&&at<=r.until?{active:true,vx:r.vx,vy:r.vy,until:r.until}:null;
+    return settings.rapidReversalEnabled&&r&&at<=r.until?{active:true,vx:r.vx,vy:r.vy,until:r.until,confirmed:r.steady>=2}:null;
   }
   function track(key,x,y,active,meta={}) {
     if(!active){tracks.delete(key);return;}
@@ -472,8 +474,9 @@
     projectiles.set(key,at);
     while(projectiles.size>256)projectiles.delete(projectiles.keys().next().value);
     // A packet for a projectile fired before a weapon switch must not teach the
-    // newly equipped weapon a radically different speed.
-    if(nominal>0&&Math.abs(speed-nominal)>.3*nominal)return;
+    // newly equipped weapon a different speed (including AK ↔ laser switches).
+    // Native projectile speed is quantized in increments of ten units/s.
+    if(nominal>0&&Math.abs(speed-nominal)>Math.max(10,.02*nominal))return;
     let sample=speeds.get(weapon);if(!sample){sample=[];speeds.set(weapon,sample);}
     sample.push({speed,at});if(sample.length>9)sample.shift();
     if(speeds.size>128)speeds.delete(speeds.keys().next().value);
@@ -558,9 +561,9 @@
     const origin=future(launchMotion,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
     const lead=bounded(settings.distanceCoefficient,1,0,2);
     // A rapid reversal is observed movement, not knowledge of a remote keypress.
-    // Bound the newest-direction correction to 20 ms so old velocity, latency
-    // tuning and long flight time cannot fling the point away from this player.
-    const position=t=>reversal?{x:target.x+reversal.vx*Math.min(.02,target.age+delay+t*lead),y:target.y+reversal.vy*Math.min(.02,target.age+delay+t*lead)}:future(target,targetStrafe,target.age+delay+t*lead);
+    // While flips continue, keep the short correction. Two aligned observations
+    // restore distance-dependent flight lead instead of suppressing it for 350 ms.
+    const position=t=>reversal?{x:target.x+reversal.vx*(reversal.confirmed?target.age+delay+t*lead:Math.min(.02,target.age+delay+t*lead)),y:target.y+reversal.vy*(reversal.confirmed?target.age+delay+t*lead:Math.min(.02,target.age+delay+t*lead))}:future(target,targetStrafe,target.age+delay+t*lead);
     const initial=position(0),distance=Math.hypot(initial.x-ox,initial.y-oy);
     const weapon=Number.isInteger(profile.weapon)&&profile.weapon>=0?profile.weapon:self.weapon;
     const model=speedFor(weapon,profile),muzzle=profile.forward??profile.muzzle??0,side=profile.side??0;
@@ -638,7 +641,7 @@ function createShotCalibration(){
   seen.add(key);while(seen.size>256)seen.delete(seen.values().next().value);
   const own=self.at(-1),speed=(row.state>>>8)*10;
   if(!own||own.id!==row.id||own.weapon!==weapon||row.at-own.at>80||row.at<own.at||self.length<6||row.at-self[0].at<300)return;
-  if(!(nominal>0)||Math.abs(speed-nominal)>.3*nominal)return;
+  if(!(nominal>0)||Math.abs(speed-nominal)>Math.max(10,.02*nominal))return;
   // Stable rendered/server own positions are required over the whole window.
   if(self.some(p=>Math.hypot(p.x-own.x,p.y-own.y)>2))return;
   const dx=row.x-own.x,dy=row.y-own.y,distance=Math.hypot(dx,dy);
@@ -900,7 +903,7 @@ function createShotCalibration(){
     add('manualBulletSpeed','Ручная скорость',[100,20000,10],'Используется, когда автоскорость выключена. Игровые единицы в секунду.');
     add('predictionLatencyMs','Задержка, мс',[0,300,1],'Добавочная компенсация задержки. 0 — без ручной поправки.');
     const reversalFolder=menuFolder.addFolder('Анти-развороты W/S');
-    const toggle=reversalFolder.add(ui,'rapidReversalEnabled').name('Включить');toggle.domElement.title='По частым разворотам координат временно уменьшает упреждение. После стабилизации возвращает обычный расчёт.';menuControls.push(toggle);toggle.onChange(value=>configure({rapidReversalEnabled:value}));
+    const toggle=reversalFolder.add(ui,'rapidReversalEnabled').name('Включить');toggle.domElement.title='При частых разворотах сокращает упреждение; два согласованных наблюдения возвращают расчёт полного полёта пули.';menuControls.push(toggle);toggle.onChange(value=>configure({rapidReversalEnabled:value}));
     const activity={get mode(){return lastShot?.prediction.rapidReversal?'Частые развороты':'Обычный прогноз';}};
     const stateControl=reversalFolder.add(activity,'mode').name('Сейчас').listen();const stateInput=stateControl.domElement.querySelector('input');if(stateInput)stateInput.readOnly=true;
     reversalKeyboard=root.__folders?.Keyboard;
