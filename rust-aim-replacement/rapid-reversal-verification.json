@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "client_sha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "json_sha256": "aca029038c6beaeb1542816f6b8bd78a2a34b13163fe5a8786915824ec8930e1",
+  "client_sha256": "0ea74ebb4a4b019df4ddfd4cdf568f29b28080a1532fc841759a14e91f1a0f7b",
+  "json_sha256": "6e0cc69a7e75b4bab6aee0159b668c26e01fd649c4a41048dc3a414e01007bbc",
   "keySystem": false,
   "packetResponse": {
     "firstY": 1060,
@@ -18,7 +18,9 @@
     "normalCircle": "passed",
     "rapidReversalCases": 5,
     "wallResponse": "passed",
-    "tuningRegression": "passed"
+    "tuningRegression": "passed",
+    "confirmedAccelerationAndBraking": "passed: each miss < 70% of previous version on the two deterministic trajectories",
+    "analyticalRayQuadrantsAndLargeCoordinates": "passed"
   },
   "browser": {
     "menu": {
@@ -39,14 +41,34 @@
       "solo": false
     },
     "zoomMaxError": 0,
-    "errors": []
+    "errors": [],
+    "zoom": {
+      "frames": 384,
+      "maxError": 0
+    },
+    "zoomAngles": {
+      "maxError": 0
+    },
+    "restoredZoom": 4.5,
+    "wheelAbovePreviousLimit": 8.841367344605182,
+    "zoomValidation": {
+      "rejected": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "factor": 25
+    }
   },
   "live": {
-    "seconds": 70.021,
+    "seconds": 70.143,
     "sameSocket": true,
     "sameActor": true,
     "aimEnabled": true,
     "spinerEnabled": true,
-    "pageErrors": []
+    "pageErrors": [],
+    "exactExtensionPayloadVerified": true,
+    "limitation": "No nearby target during this session; prediction accuracy is covered by controlled tests, not a measured live hit rate."
   }
 }

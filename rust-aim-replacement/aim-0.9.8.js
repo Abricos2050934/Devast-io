@@ -398,6 +398,9 @@
     // Coalesced packets refine one observation; they cannot confirm a new window.
     if(curve){curve.streak=before&&before.omega*curve.omega>0&&Math.abs(before.radius-curve.radius)<.15*curve.radius&&Math.hypot(before.cx-curve.cx,before.cy-curve.cy)<Math.max(8,.15*curve.radius)?before.streak+(newObservation?1:0):1;}
     t.curve=curve;
+    const priorTrend=t.trend,trend=recentVelocity(t.timedSamples??=sampleTimes(t.samples));
+    if(trend){const magnitude=Math.hypot(trend.ax,trend.ay);trend.streak=priorTrend&&Math.hypot(trend.ax-priorTrend.ax,trend.ay-priorTrend.ay)<=Math.max(20,magnitude*.06)?priorTrend.streak+(newObservation?1:0):1;}
+    t.trend=trend;
   }
   function recentVelocity(samples) {
     // Detect a sustained straight acceleration/braking trend. The derivative
@@ -426,7 +429,7 @@
     const n=terms.length,d=n*stt-st*st,lx=(n*stx-st*sx)/d,ly=(n*sty-st*sy)/d,ox=(sx-lx*st)/n,oy=(sy-ly*st)/n;
     const linearError=terms.reduce((sum,p)=>sum+(p.x-ox-lx*p.t)**2+(p.y-oy-ly*p.t)**2,0)/n;
     if(error>1.5**2||linearError<.8**2||error*4>=linearError)return null;
-    return {vx,vy};
+    return {vx,vy,ax,ay};
   }
   function motion(key,at=clock()) {
     const t=tracks.get(key),last=t?.samples.at(-1);
@@ -449,7 +452,7 @@
           for(let i=first;i<s.length;i++){const p=s[i],t=(p.at-last.at)/1000;st+=t;sx+=p.x;sy+=p.y;stt+=t*t;stx+=t*p.x;sty+=t*p.y;n++;}
           const d=n*stt-st*st;
           if(d>1e-10){vx=(n*stx-st*sx)/d;vy=(n*sty-st*sy)/d;}
-          const trend=recentVelocity(s);if(trend){vx=trend.vx;vy=trend.vy;}
+          const trend=t.trend;if(trend){vx=trend.vx;vy=trend.vy;}
         }
       }
     }
@@ -458,7 +461,8 @@
     const abruptTurn=at<=(t.abruptUntil??-Infinity);
     const curve=!stationary&&!abruptTurn&&t.curve?.streak>=2?t.curve:null;
     if(curve){vx=-curve.radius*curve.omega*Math.sin(curve.angle);vy=curve.radius*curve.omega*Math.cos(curve.angle);}
-    return {x:last.x,y:last.y,vx,vy,age:(at-last.at)/1000,weapon:t.weapon,samples:s.length,curve,stationary,abruptTurn};
+    const acceleration=!stationary&&!abruptTurn&&!curve&&t.trend?.streak>=3?{x:t.trend.ax,y:t.trend.ay}:null;
+    return {x:last.x,y:last.y,vx,vy,acceleration,age:(at-last.at)/1000,weapon:t.weapon,samples:s.length,curve,stationary,abruptTurn};
   }
   function projectile(key,weapon,speed,nominal) {
     const at=clock();
@@ -537,6 +541,7 @@
         const c=m.curve,a=c.angle+c.omega*t;
         return {x:c.cx+c.radius*Math.cos(a),y:c.cy+c.radius*Math.sin(a)};
       }
+      if(m.acceleration){const a=m.acceleration,amount=Math.hypot(a.x,a.y),speed=Math.hypot(m.vx,m.vy);let horizon=.16;if(m.vx*a.x+m.vy*a.y<0)horizon=Math.min(horizon,speed/amount);const h=Math.min(t,horizon),gain=h*t-.5*h*h;return {x:m.x+m.vx*t+a.x*gain,y:m.y+m.vy*t+a.y*gain};}
       return {x:m.x+m.vx*t,y:m.y+m.vy*t};
     }
     const origin=future(self,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
@@ -548,13 +553,13 @@
     const initial=position(0),distance=Math.hypot(initial.x-ox,initial.y-oy);
     const weapon=Number.isInteger(profile.weapon)&&profile.weapon>=0?profile.weapon:self.weapon;
     const model=speedFor(weapon,profile),muzzle=profile.forward??profile.muzzle??0,side=profile.side??0;
-    const motionModel=reversal?'rapid-reversal':target.curve?'circle':targetStrafe?.name??'linear';
+    const motionModel=reversal?'rapid-reversal':target.curve?'circle':targetStrafe?.name??(target.acceleration?'accelerating-linear':'linear');
     const unavailable={valid:false,status:'unreachable',distance,...model};
     if(!Number.isFinite(model.speed)||model.speed<=0||!Number.isFinite(muzzle)||profile.forward===undefined&&muzzle<0||!Number.isFinite(side))return unavailable;
     const limit=Math.min(3,profile.range>0?profile.range/model.speed:3);
     const exactFlight=()=>{
       if(motionModel==='linear')return offsetIntercept(initial.x-ox,initial.y-oy,target.vx*lead,target.vy*lead,model.speed,muzzle,side);
-      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead;
+      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??(Math.hypot(target.vx,target.vy)+(target.acceleration?Math.hypot(target.acceleration.x,target.acceleration.y)*.16:0))))*lead;
       const gap=t=>{
         const p=position(t);
         return Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side);
@@ -568,7 +573,7 @@
       // point. A bounded Newton step avoids unbounded fixed-point oscillation.
       let candidate=Math.max(0,(distance-muzzle)/model.speed);
       const gap=(t)=>{const p=position(t);return Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side);};
-      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead;
+      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??(Math.hypot(target.vx,target.vy)+(target.acceleration?Math.hypot(target.acceleration.x,target.acceleration.y)*.16:0))))*lead;
       const radialMinimum=side===0?model.speed:model.speed*muzzle/Math.hypot(muzzle,side);
       if(speedBound<(motionModel==='linear'?model.speed:radialMinimum)&&candidate<=limit){
         for(let step=1;step<=timing.aimSteps;step++){
@@ -593,7 +598,7 @@
     // Keep the legacy origin convention unless the new side profile is used.
     const launch=profile.side===undefined&&profile.forward===undefined?{x:ox,y:oy}:{x:ox+Math.cos(radians)*muzzle-Math.sin(radians)*side,y:oy+Math.sin(radians)*muzzle+Math.cos(radians)*side};
     const velocity=(m,strafe)=>({x:strafe?.vx??m.vx,y:strafe?.vy??m.vy});
-    return {valid:true,status:'tracking',angle,x,y,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
+    return {valid:true,status:'tracking',angle,radians,x,y,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
       selfVelocity:velocity(self,selfStrafe),targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
   }
   return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
@@ -856,8 +861,11 @@ function createShotCalibration(){
       if (![impact.x, impact.y, launch.x, launch.y].every(Number.isFinite)) { dropTarget('invalid-solution'); return; }
       const input = {x: (native.inputOriginX + impactWorld.x - launchWorld.x) * native.scale / native.inputRatioX,
         y: (native.inputOriginY + impactWorld.y - launchWorld.y) * native.scale / native.inputRatioY};
-      const nativeAngle = move(rect.left + input.x, rect.top + input.y,
-        {x: impactWorld.x - launchWorld.x, y: impactWorld.y - launchWorld.y});
+      const radians=Number.isFinite(solution?.radians)?solution.radians:Math.atan2(impactWorld.y-launchWorld.y,impactWorld.x-launchWorld.x);
+      // The analytical shot angle is independent of zoom, CSS scale and DPR.
+      // A fixed-length vector avoids loss of precision near coincident points.
+      const direction={x:Math.cos(radians)*1024,y:Math.sin(radians)*1024};
+      const nativeAngle = move(rect.left + input.x, rect.top + input.y,direction);
       commanding = true; status = solution ? 'tracking' : 'tracking-direct';
       lastShot = {target: {...locked}, mode: solution ? 'projectile' : 'direct', origin, launch, impact, input,
         launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
