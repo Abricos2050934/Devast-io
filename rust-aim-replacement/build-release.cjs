@@ -1,6 +1,6 @@
 // Reproducible current release; intermediate clients stay in ignored dist/.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process');
-const {sha,packClient}=require('../standalone-aim/pack-override.cjs');
+const {sha}=require('../standalone-aim/pack-override.cjs');
 const root=path.resolve(__dirname,'..'),dist=path.join(__dirname,'dist'),out=path.join(root,'assets/runtime/data/r098/7c42/segments');
 const repair=spawnSync(process.execPath,[path.join(__dirname,'repair-098.cjs')],{cwd:root,encoding:'utf8'});assert.equal(repair.status,0,repair.stderr);
 const repaired=fs.readFileSync(path.join(dist,'entry-fix/client.js'),'utf8'),read=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
@@ -11,6 +11,15 @@ const companion=require('./optional-motion.cjs').build(base,dist);fs.writeFileSy
 const motion=require('./motion.cjs').buildMotion(base,undefined,{skipZoom:true});require('./motion.cjs').verifyMotion(base,motion.manifest,motion.output);
 const disabled=motion.output+'\n;globalThis.__standaloneMotionInfo=Object.freeze({version:"galaxy-spiner-wall-animations-disabled",patches:36});\n';
 const client=require('./clan-glow.cjs').install(disabled);
-const packed=packClient(Buffer.from(client),new URL(require('./native-base/snapshot.json').source.script_url),1010,{isolated:true,clientPatch:false});packed.override.data[0].matchUrl='*';
-fs.mkdirSync(out,{recursive:true});const file=path.join(out,'manifest.json');fs.writeFileSync(file,JSON.stringify(packed.override,null,2)+'\n');fs.writeFileSync(path.join(dist,'client.js'),client);
-fs.writeFileSync(path.join(out,'checksums.json'),JSON.stringify({json_sha256:sha(fs.readFileSync(file)),client_sha256:sha(client),motionProfileEntries:36,exactMotionEdits:motion.review.length,clanColors:'existing-own-enemy'},null,2)+'\n');console.log(file);
+// The public import contains only the key form and service URL.
+// Keep the full client exclusively in ignored build output for private upload.
+const privateDir=path.join(dist,'private-release');fs.mkdirSync(privateDir,{recursive:true});
+fs.writeFileSync(path.join(privateDir,'client.js'),client);fs.writeFileSync(path.join(dist,'client.js'),client);
+const service=require('../access-v2/deployment.json').url;
+const loaderDir=path.join(dist,'access-loader');
+const loader=spawnSync(process.execPath,[path.join(root,'access-v2/build-loader.cjs'),service,loaderDir],{cwd:root,encoding:'utf8'});assert.equal(loader.status,0,loader.stderr);
+const bytes=fs.readFileSync(path.join(loaderDir,'Devast-Access-V2.json'));
+const config=JSON.parse(bytes);assert.equal(config.data[0].rules.length,1);
+for(const marker of ['AGFzbQ','__devastRustInfo','__createBallisticAim','__devastSpiderSyncAngle'])assert.ok(!bytes.includes(Buffer.from(marker)),'No client code in public loader: '+marker);
+fs.mkdirSync(out,{recursive:true});const file=path.join(out,'manifest.json');fs.writeFileSync(file,bytes);fs.writeFileSync(path.join(out,'access.json'),bytes);
+fs.writeFileSync(path.join(out,'checksums.json'),JSON.stringify({json_sha256:sha(bytes),loader_bytes:bytes.length,embedded_game_payload:false,key_service:service,private_client_sha256:sha(client),motionProfileEntries:36,exactMotionEdits:motion.review.length,clanColors:'existing-own-enemy'},null,2)+'\n');console.log(file);

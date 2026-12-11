@@ -1,6 +1,9 @@
 {
-  "json_sha256": "26ed9e1671690b7b4b28e6a3a9f8797ff825978078680fa4177cbdc006fd23f1",
-  "client_sha256": "094765d6bde7a444a9eb06beff88de0cd02f69bd13a0ec4bf1aadc3da26de38e",
+  "json_sha256": "c2521d9c3fed98dff75d179e9e10a14ed6bfb98f7c2e243aac7e504dfa2bc51b",
+  "loader_bytes": 5070,
+  "embedded_game_payload": false,
+  "key_service": "https://devast-access-v2-abr205-20261211.beautifullilac128.chatgpt.site",
+  "private_client_sha256": "094765d6bde7a444a9eb06beff88de0cd02f69bd13a0ec4bf1aadc3da26de38e",
   "motionProfileEntries": 36,
   "exactMotionEdits": 37,
   "clanColors": "existing-own-enemy"
