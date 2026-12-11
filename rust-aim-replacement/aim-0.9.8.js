@@ -691,7 +691,7 @@ function createShotCalibration(){
   const subscriptions = new AbortController();
   const capture = {capture: true, signal: subscriptions.signal};
   let canvas = null, pointer = null, enabled = false, disposed = false;
-  let freshUpdatePending=false;
+  let freshUpdatePending=false,lastNativeRenderAt=-Infinity;
   function requestFreshUpdate(){
     if(!enabled||disposed||freshUpdatePending)return;freshUpdatePending=true;
     queueMicrotask(()=>{freshUpdatePending=false;if(enabled&&!disposed&&globalThis[bootKey]===owner)updateAim(performance.now(),true);});
@@ -793,10 +793,15 @@ function createShotCalibration(){
   window.addEventListener('blur', () => { spaceClaimed = false; release(); }, {signal: subscriptions.signal});
   document.addEventListener('visibilitychange', () => { if (document.hidden) { spaceClaimed = false; release(); } }, capture);
   document.addEventListener('focusin', event => { if (editable(event.target)) release(); }, capture);
+  const renderOwner=()=>{
+    if(globalThis[bootKey]!==owner||disposed||!enabled)return;
+    lastNativeRenderAt=performance.now();updateAim(lastNativeRenderAt,true);
+  };
+  globalThis.__standaloneAimBeforeRender=renderOwner;
   function tick(at) {
     frame = null; if (disposed || !enabled) return;
     frame = requestAnimationFrame(tick);
-    if (at - lastAt >= config.interval) updateAim(at);
+    if (at - lastNativeRenderAt > 50 && at - lastAt >= config.interval) updateAim(at);
   }
   function updateAim(at,fresh=false) {
     if (at < lastAt || !fresh&&at===lastAt) return; lastAt = at;
@@ -938,6 +943,7 @@ function createShotCalibration(){
       if (globalThis.__standaloneVisualAim === api) delete globalThis.__standaloneVisualAim;
       if (globalThis[bootKey] === owner) delete globalThis[bootKey];
       if (globalThis.__standaloneAimOnObservation===observationOwner)delete globalThis.__standaloneAimOnObservation;
+      if (globalThis.__standaloneAimBeforeRender===renderOwner)delete globalThis.__standaloneAimBeforeRender;
     }
   };
   globalThis.__standaloneVisualAim = api;

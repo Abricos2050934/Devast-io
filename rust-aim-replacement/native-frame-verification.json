@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "client_sha256": "c811722bfae9f81e24b2abdde97949f98ea50909fb8cc9b5ec9449afa2f8b105",
+  "json_sha256": "247abe8a4fd7d62c205328be2ec927ac669d5d6b64594680415cce8b512992c0",
+  "referenceVideo": {
+    "repository": "Abricos2050934/Devast-io",
+    "commit": "8ba20424e1bcb0fed4fd8940e2050b4feae2a433",
+    "path": "videos/Screenrecorder-2026-12-11-21-32-47-954.mp4",
+    "durationSeconds": 24.95474,
+    "width": 2400,
+    "height": 1080,
+    "review": "Overview samples across the video and detailed consecutive samples from 2.5–4 seconds; visual reference, not recovered source code or a hit-rate benchmark."
+  },
+  "nativeRender": {
+    "stage": "after current camera snapshot, before world draw",
+    "renderPose": {
+      "ownAngle": 0,
+      "enemyAngle": 0.3,
+      "shotAngle": 0
+    },
+    "fallbackRAFGapMs": 50,
+    "onlyOwnPoseChanged": true,
+    "nativeHookAfterDispose": "undefined"
+  },
+  "regressions": {
+    "browser": "passed",
+    "errors": [],
+    "packetResponse": {
+      "firstY": 1060,
+      "secondY": 970,
+      "firstGuideY": 460,
+      "secondGuideY": 370,
+      "firstImpactY": 460,
+      "secondImpactY": 370,
+      "firstMoves": 1,
+      "secondMoves": 1
+    },
+    "pointerSnap": {
+      "left": {
+        "id": 11,
+        "angle": 3.141592653589793
+      },
+      "right": {
+        "id": 9,
+        "angle": 0
+      }
+    },
+    "fastLootNative": {
+      "packets": 32,
+      "ids": [
+        1003,
+        1004,
+        1012,
+        1021,
+        1029,
+        1000,
+        1002,
+        1005,
+        1006,
+        1008,
+        1010,
+        1011,
+        1013,
+        1016,
+        1018,
+        1019,
+        1020,
+        1022,
+        1023,
+        1024,
+        1026,
+        1027,
+        1028,
+        1030,
+        1031,
+        1001,
+        1007,
+        1009,
+        1014,
+        1017,
+        1025,
+        1015
+      ],
+      "errors": []
+    },
+    "allTabsPreserved": true,
+    "networkCompensation": {
+      "automatic": 0.18,
+      "disabled": 0
+    }
+  },
+  "live": {
+    "status": "passed",
+    "seconds": 70.88,
+    "sameSocket": true,
+    "sameActor": true,
+    "errors": [],
+    "exactExtensionPayloadVerified": true,
+    "limitation": "No nearby target for live hit-rate or side-by-side reference-video comparison; simultaneous pose/aim update is covered by controlled native scene."
+  }
+}
