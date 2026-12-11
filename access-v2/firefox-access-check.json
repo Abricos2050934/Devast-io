@@ -6,9 +6,13 @@
   "results": [
     {
       "entry": "https://devast.io/",
+      "directCrossSiteBlocked": false,
+      "invalidKeyDenied": true,
       "origin": "https://devast.io",
       "secure": true,
       "state": "loaded",
+      "transport": "direct",
+      "build": "2.1-bridge",
       "mod": "object",
       "folders": [
         "Visuals",
@@ -26,9 +30,61 @@
     },
     {
       "entry": "http://devast.io/",
+      "directCrossSiteBlocked": false,
+      "invalidKeyDenied": true,
       "origin": "https://devast.io",
       "secure": true,
       "state": "loaded",
+      "transport": "direct",
+      "build": "2.1-bridge",
+      "mod": "object",
+      "folders": [
+        "Visuals",
+        "Zoom",
+        "Automation",
+        "Keyboard",
+        "Players",
+        "Token changer",
+        "Chat",
+        "Connection",
+        "Config",
+        "AimBot",
+        "Spiner"
+      ]
+    },
+    {
+      "entry": "https://devast.io/",
+      "directCrossSiteBlocked": true,
+      "invalidKeyDenied": true,
+      "origin": "https://devast.io",
+      "secure": true,
+      "state": "loaded",
+      "transport": "bridge",
+      "build": "2.1-bridge",
+      "mod": "object",
+      "folders": [
+        "Visuals",
+        "Zoom",
+        "Automation",
+        "Keyboard",
+        "Players",
+        "Token changer",
+        "Chat",
+        "Connection",
+        "Config",
+        "AimBot",
+        "Spiner"
+      ]
+    },
+    {
+      "entry": "http://devast.io/",
+      "directCrossSiteBlocked": true,
+      "invalidKeyDenied": true,
+      "origin": "https://devast.io",
+      "secure": true,
+      "state": "loaded",
+      "transport": "bridge",
+      "build": "2.1-bridge",
       "mod": "object",
       "folders": [
         "Visuals",

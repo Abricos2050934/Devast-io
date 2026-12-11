@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Devast — проверка доступа</title>
+<script nonce="__NONCE__">
+(()=>{'use strict';
+ const nonce=location.hash.slice(1),allowed=new Set(['https://devast.io','https://www.devast.io']);let busy=false;
+ if(!/^[a-f0-9]{64}$/.test(nonce)||parent===window)return;
+ const notify=(target,message,transfer=[])=>parent.postMessage({channel:'devast-access-v2',nonce,...message},target,transfer);
+ async function request(url,options){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);try{return await fetch(url,{...options,credentials:'omit',cache:'no-store',signal:controller.signal});}finally{clearTimeout(timer);}}
+ addEventListener('message',async event=>{
+  const data=event.data;if(event.source!==parent||!allowed.has(event.origin)||data?.channel!=='devast-access-v2'||data.nonce!==nonce||data.type!=='key'||busy)return;
+  if(typeof data.key!=='string'||data.key.length>100)return;busy=true;
+  try{
+   const response=await request('/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:data.key})});
+   if(!response.headers.get('Content-Type')?.includes('application/json'))throw Error('Сервис вернул не ответ API (HTTP '+response.status+').');
+   if(!response.ok)throw Error(response.status===403?'Неверный ключ, срок истёк или доступ отозван.':response.status===429?'Слишком много попыток. Подождите минуту.':'Сервис недоступен (HTTP '+response.status+').');
+   const grant=await response.json();if(!/^[a-f0-9]{64}$/.test(grant.ticket)||!/^[a-f0-9]{64}$/.test(grant.sha256)||!Number.isInteger(grant.bytes)||grant.bytes<10||grant.bytes>10*1024*1024)throw Error('Неверные данные загрузки.');
+   // POST sends this Site's Origin even for a same-origin download.
+   const download=await request('/load',{method:'POST',headers:{Authorization:'Bearer '+grant.ticket},body:''});if(!download.ok)throw Error('Разрешение загрузки недействительно (HTTP '+download.status+').');
+   const bytes=await download.arrayBuffer();if(bytes.byteLength!==grant.bytes)throw Error('Сборка загружена не полностью.');
+   notify(event.origin,{type:'loaded',grant:{sha256:grant.sha256,bytes:grant.bytes,version:grant.version},bytes},[bytes]);
+  }catch(e){notify(event.origin,{type:'error',message:e.name==='AbortError'?'Сервис не ответил вовремя.':e.message.slice(0,200)});}
+ });
+ // The recipient is restricted, including when document.referrer is suppressed.
+ for(const origin of allowed)notify(origin,{type:'ready'});
+})();
+</script>

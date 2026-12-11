@@ -1,4 +1,5 @@
 const PAGE=/*ADMIN_PAGE*/'';
+const BRIDGE=/*BRIDGE_PAGE*/'';
 const encoder=new TextEncoder();
 const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
 export const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',typeof value==='string'?encoder.encode(value):value)),v=>v.toString(16).padStart(2,'0')).join('');
@@ -17,6 +18,7 @@ export function application({clock=()=>Date.now()}={}){return {async fetch(req,e
   if(origin&&!permitted)deny(403,'origin_denied');
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:h});
   if(url.pathname==='/health'&&req.method==='GET')return json({ok:true,version:2});
+  if(url.pathname==='/connect'&&req.method==='GET'){const nonce=token();return new Response(BRIDGE.replaceAll('__NONCE__',nonce),{headers:{...h,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':`default-src 'none'; script-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors https://devast.io https://www.devast.io`}});}
   if(url.pathname==='/'&&req.method==='GET'){const nonce=token();return new Response(PAGE.replaceAll('__NONCE__',nonce),{headers:{...h,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':`default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`}});}
   if(!env.DB||!env.BUCKET||!env.GATE_PEPPER||!env.GATE_ADMIN_HASH)deny(503,'unavailable');
   const now=clock();
@@ -55,7 +57,7 @@ export function application({clock=()=>Date.now()}={}){return {async fetch(req,e
    const cleanup=env.DB.batch([env.DB.prepare('DELETE FROM gate_tickets WHERE expires<?').bind(now-86400000),env.DB.prepare('DELETE FROM gate_limits WHERE started<?').bind(now-86400000)]).catch(()=>{});ctx?.waitUntil?.(cleanup);
    return json({ticket,expires,sha256:release.digest,version:release.version,bytes:release.bytes});
   }
-  if(url.pathname==='/load'&&req.method==='GET'){
+  if(url.pathname==='/load'&&['GET','POST'].includes(req.method)){
    if(!permitted)deny(403,'origin_required');const auth=req.headers.get('Authorization')||'';if(!/^Bearer [a-f0-9]{64}$/.test(auth))deny(401,'ticket_required');
    const row=await env.DB.prepare('DELETE FROM gate_tickets WHERE digest=? AND origin=? AND expires>? AND EXISTS(SELECT 1 FROM gate_keys k WHERE k.id=gate_tickets.key_id AND k.revoked IS NULL AND (k.expires IS NULL OR k.expires>?)) RETURNING release_digest').bind(await keyed(env,'ticket:'+auth.slice(7)),origin,now,now).first();if(!row)deny(401,'ticket_denied');
    const data=await env.BUCKET.get('private/'+row.release_digest);if(!data)deny(503,'build_unavailable');

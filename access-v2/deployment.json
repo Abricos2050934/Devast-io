@@ -1,9 +1,9 @@
 {
   "project_id": "appgprj_6b1b8ed955ec8191985455cae706e267",
   "url": "https://devast-access-v2-abr205-20261211.beautifullilac128.chatgpt.site",
-  "source_commit": "b00610a43925f1191c06e1e610a0a7f27f625a0b",
-  "deployment_id": "appgdep_6b1ba5129980819189e2bd02ad7fe4ed",
-  "version_id": "appgprj_6b1b8ed955ec8191985455cae706e267~appgver_dd84e82bafd48191b2be39f97806e93d",
+  "source_commit": "532907f090f235a9ac0e07ff196e9dd7f40880c4",
+  "deployment_id": "appgdep_6b1bac6a3bf4819195c516abcebc0cf3",
+  "version_id": "appgprj_6b1b8ed955ec8191985455cae706e267~appgver_7454a8dd91f4819196d03478c47c2dd0",
   "status": "deployed-public-key-gated",
   "runtime_secret_names": [
     "GATE_PEPPER",
@@ -11,5 +11,6 @@
   ],
   "client_sha256": "094765d6bde7a444a9eb06beff88de0cd02f69bd13a0ec4bf1aadc3da26de38e",
   "admin_session_fix": true,
-  "access_mode": "public"
+  "access_mode": "public",
+  "same_origin_bridge": true
 }

@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "devast-access",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    "UPSTREAM_ORIGIN": "https://devast-access-v2-abr205-20261211.beautifullilac128.chatgpt.site"
+  }
+}
