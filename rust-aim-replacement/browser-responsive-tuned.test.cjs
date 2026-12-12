@@ -52,7 +52,6 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
    const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(...args){const c=get.apply(this,args);if(!c||!this.hasAttribute('data-visual-aim-guides'))return c;let trace={lines:0,arcs:0,ellipses:0};
     for(const name of ['beginPath','lineTo','arc','ellipse','stroke']){const original=c[name];c[name]=function(...values){if(name==='beginPath')trace={lines:0,arcs:0,ellipses:0};if(name==='lineTo'){trace.lines++;globalThis.__guideEndpoint={x:values[0],y:values[1]};}if(name==='arc')trace.arcs++;if(name==='ellipse')trace.ellipses++;if(name==='stroke')globalThis.__guideTrace={...trace,width:this.lineWidth};return original.apply(this,values);};}return c;};
   });
-  await page.addInitScript(()=>{if(!localStorage.getItem('legacyAimSeed')){localStorage.setItem('legacyAimSeed','1');localStorage.setItem('DevastAim:tuning:v1',JSON.stringify({targetPredictionCoefficient:2,maxPredictionMs:25,selfMotionMs:250,selfMotionCoefficient:2,muzzleForward:100,muzzleSide:100,spearMuzzleSide:-100,autoSelfMotion:true}));}});
   await page.goto(source.page_url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!globalThis.__standaloneVisualAim&&!!window.__devastMod&&!!window.__devastRustInfo&&typeof globalThis.__standaloneAimRead==='function'&&document.getElementById('can')?.width>0,null,{timeout:60000});
   await page.setViewportSize({width:1281,height:800});await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(100);
   report.host=await page.evaluate(()=>({info:__devastRustInfo,keys:Object.keys(__devastMod),settings:Object.keys(__devastMod.settings),errors:__devastMod.diagnostics.errors}));
@@ -88,22 +87,13 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
     const right={id:__standaloneVisualAim.target?.id,angle:__standaloneVisualAim.shot?.nativeAngle};return {left,right};
    }finally{globalThis.__standaloneAimRead=read;}
   });assert.equal(report.pointerSnap.left.id,11);assert.equal(report.pointerSnap.right.id,9);assert.ok(Math.abs(Math.cos(report.pointerSnap.left.angle)+1)<.01);assert.ok(Math.abs(report.pointerSnap.right.angle)<.1);
-  report.nativeRay=await page.evaluate(async()=>{
-   const sync=__standaloneAimSyncAngle;const offset=.025;let calls=0;
-   try{globalThis.__standaloneAimSyncAngle=(x,y)=>{calls++;return sync(x*Math.cos(offset)-y*Math.sin(offset),x*Math.sin(offset)+y*Math.cos(offset));};
-    document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();
-    const s=__standaloneVisualAim.shot,a=s.nativeAngle;
-    return {calls,cross:(s.impactWorld.x-s.launchWorld.x)*Math.sin(a)-(s.impactWorld.y-s.launchWorld.y)*Math.cos(a),guideError:Math.abs(__guideEndpoint.y-s.impact.y),predictionDifference:Math.hypot(s.predictedImpactWorld.x-s.impactWorld.x,s.predictedImpactWorld.y-s.impactWorld.y)};
-   }finally{globalThis.__standaloneAimSyncAngle=sync;}
-  });assert.ok(Math.abs(report.nativeRay.cross)<1e-8);assert.ok(report.nativeRay.guideError<1e-8);assert.ok(report.nativeRay.predictionDifference<1e-8);assert.equal(report.nativeRay.calls,2);
-  report.removedControls=await page.evaluate(()=>{const removed=['targetPredictionCoefficient','maxPredictionMs','selfMotionMs','selfMotionCoefficient','muzzleForward','muzzleSide','spearMuzzleSide','autoSelfMotion'];return {present:removed.filter(k=>k in __standaloneVisualAim.settings),rejected:removed.filter(k=>{try{__standaloneVisualAim.configure({[k]:1});return false;}catch{return true;}}).length};});assert.equal(report.removedControls.present.length,0);assert.equal(report.removedControls.rejected,8);
   report.packetResponse=await page.evaluate(async()=>{
     const originalRead=globalThis.__standaloneAimRead,originalSync=globalThis.__standaloneAimSyncAngle;
-    let moves=0,sequence=1000,y=1060,targetId=9,targetGeneration=99,nativeX=1000,nativeY=1000;const epoch=901;
+    let moves=0,sequence=1000,y=1060,targetId=9,targetGeneration=99;const epoch=901;
     globalThis.__standaloneAimSyncAngle=(...args)=>{moves++;return originalSync(...args);};
     const rows=[];const own=()=>({sequence:++sequence,at:performance.now(),type:0,id:7,generation:99,entityId:0,x:1000,y:1000,weapon:10,active:true});
     const enemy=()=>({sequence:++sequence,at:performance.now(),type:0,id:targetId,generation:99,entityId:0,x:1180,y,weapon:0,active:true});
-    globalThis.__standaloneAimRead=(after=0)=>({...originalRead(),ownX:nativeX,ownY:nativeY,players:[{id:targetId,entityId:0,generation:targetGeneration,x:1180,y,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:sequence,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
+    globalThis.__standaloneAimRead=(after=0)=>({...originalRead(),players:[{id:targetId,entityId:0,generation:targetGeneration,x:1180,y,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:sequence,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
     try{
       rows.push(own(),enemy());for(const row of rows)__standaloneAimOnObservation(row,{feedEpoch:epoch,ownId:7});
       await Promise.resolve();const first=__standaloneVisualAim.shot,firstGuide={...__guideEndpoint},firstMoves=moves;
@@ -111,11 +101,9 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
       await Promise.resolve();const second=__standaloneVisualAim.shot,secondGuide={...__guideEndpoint};
       const previousMoves=moves;targetId=12;y=1000;const appeared=enemy();rows.push(appeared);__standaloneAimOnObservation(appeared,{feedEpoch:epoch,ownId:7});await Promise.resolve();const acquired=__standaloneVisualAim.target?.id;
       const appearanceMoves=moves-previousMoves;targetGeneration=100;y=1005;document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();const incarnation={generation:__standaloneVisualAim.target?.generation,vx:__standaloneVisualAim.shot?.prediction.vx,vy:__standaloneVisualAim.shot?.prediction.vy};
-      const anchors=[];for(const [x,z]of [[1030,1000],[970,1000],[1000,1030],[1000,970]]){nativeX=x;nativeY=z;document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();const shot=__standaloneVisualAim.shot;anchors.push({x,z,launch:shot.launchWorld,angle:shot.nativeAngle,expected:Math.atan2(shot.impactWorld.y-z,shot.impactWorld.x-x)});}
-      return {anchors,incarnation,acquired,appearanceMoves,firstY:first.impactWorld.y,secondY:second.impactWorld.y,firstGuideY:firstGuide.y,secondGuideY:secondGuide.y,firstImpactY:first.impact.y,secondImpactY:second.impact.y,firstMoves,secondMoves:previousMoves-firstMoves};
+      return {incarnation,acquired,appearanceMoves,firstY:first.impactWorld.y,secondY:second.impactWorld.y,firstGuideY:firstGuide.y,secondGuideY:secondGuide.y,firstImpactY:first.impact.y,secondImpactY:second.impact.y,firstMoves,secondMoves:previousMoves-firstMoves};
     }finally{globalThis.__standaloneAimRead=originalRead;globalThis.__standaloneAimSyncAngle=originalSync;}
   });
-  for(const a of report.packetResponse.anchors){assert.equal(a.launch.x,a.x);assert.equal(a.launch.y,a.z);assert.ok(Math.abs(a.angle-a.expected)<1e-8);}
   assert.equal(report.packetResponse.incarnation.generation,100);assert.equal(report.packetResponse.incarnation.vx,0);assert.equal(report.packetResponse.incarnation.vy,0);assert.equal(report.packetResponse.acquired,12);assert.equal(report.packetResponse.appearanceMoves,1);
   assert.equal(report.packetResponse.firstY,1060);assert.equal(report.packetResponse.secondY,970);
   assert.equal(report.packetResponse.firstGuideY,report.packetResponse.firstImpactY);assert.equal(report.packetResponse.secondGuideY,report.packetResponse.secondImpactY);

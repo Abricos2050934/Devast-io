@@ -551,11 +551,7 @@
       }
       return {x:m.x+m.vx*t,y:m.y+m.vy*t};
     }
-    // Native rendering already supplies the current shooter position. Do not
-    // extrapolate that position by the age of an older server observation again.
-    const observedOrigin=profile.shooterPosition;
-    const anchored=Number.isFinite(observedOrigin?.x)&&Number.isFinite(observedOrigin?.y);
-    const origin=anchored?{x:observedOrigin.x,y:observedOrigin.y}:future(self,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
+    const origin=future(self,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
     const lead=bounded(settings.distanceCoefficient,1,0,2);
     // A rapid reversal is observed movement, not knowledge of a remote keypress.
     // Bound the newest-direction correction to 20 ms so old velocity, latency
@@ -609,7 +605,7 @@
     // Keep the legacy origin convention unless the new side profile is used.
     const launch=profile.side===undefined&&profile.forward===undefined?{x:ox,y:oy}:{x:ox+Math.cos(radians)*muzzle-Math.sin(radians)*side,y:oy+Math.sin(radians)*muzzle+Math.cos(radians)*side};
     const velocity=(m,strafe)=>({x:strafe?.vx??m.vx,y:strafe?.vy??m.vy});
-    return {valid:true,status:'tracking',angle,x,y,ox:launch.x,oy:launch.y,distance,flight,muzzleForward:muzzle,muzzleSide:side,motionModel,...model,
+    return {valid:true,status:'tracking',angle,x,y,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
       selfVelocity:velocity(self,selfStrafe),targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
   }
   return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
@@ -738,23 +734,8 @@ function createShotCalibration(){
   function dropTarget(reason = 'waiting-target') {
     locked = null; status = reason; clearCommand(); clearGuides();
   }
-  function move(clientX, clientY, direction, desiredAngle) {
-    if (typeof globalThis.__standaloneAimSyncAngle === 'function') {
-      let x=direction?.x,y=direction?.y;
-      let applied=globalThis.__standaloneAimSyncAngle(x,y);
-      // The predicted guide point is authoritative. Correct native input to
-      // its angle rather than rotating the guide toward a different angle.
-      if(Number.isFinite(desiredAngle)&&Number.isFinite(x)&&Number.isFinite(y)){
-        for(let i=0;i<2&&Number.isFinite(applied);i++){
-          const error=Math.atan2(Math.sin(desiredAngle-applied),Math.cos(desiredAngle-applied));
-          if(Math.abs(error)<1e-8)break;
-          const c=Math.cos(error),s=Math.sin(error),nextX=x*c-y*s;
-          y=x*s+y*c;x=nextX;
-          applied=globalThis.__standaloneAimSyncAngle(x,y);
-        }
-      }
-      return applied;
-    }
+  function move(clientX, clientY, direction) {
+    if (typeof globalThis.__standaloneAimSyncAngle === 'function') return globalThis.__standaloneAimSyncAngle(direction?.x,direction?.y);
     globalThis.__standaloneAimSetVector?.(direction?.x, direction?.y);
     canvas.dispatchEvent(new MouseEvent('mousemove', {bubbles: true, clientX, clientY, buttons: pointer?.buttons || 0, view: window}));
     return globalThis.__standaloneAimSyncAngle?.(direction?.x, direction?.y);
@@ -881,25 +862,23 @@ function createShotCalibration(){
       const selfMotion=retain(ownId,{x:native.ownX,y:native.ownY}),targetMotion=retain(target.id,target);
       const weapon=Number.isInteger(native.weapon)&&native.weapon>=0?native.weapon:selfMotion?.weapon;
       const baseProfile=native.profiles?.[weapon]||{speed:native.speed,range:native.range};
-      const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,shooterPosition:{x:native.ownX,y:native.ownY},...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
+      const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
       const projectile=Number.isFinite(profile.speed)&&profile.speed>0&&Number.isFinite(profile.range)&&profile.range>0;
       const solution=projectile?predictor.resolve('p:'+ownId,'p:'+target.id,profile):null;
       if(projectile&&!solution?.valid){
         status=solution?.status||'stale-position';clearCommand();clearGuides();return;
       }
-      let impactWorld=solution?{x:solution.x,y:solution.y}:{x:target.x,y:target.y};
-      let launchWorld=solution?{x:solution.ox,y:solution.oy}:{x:native.ownX,y:native.ownY};
-      let impact = project(impactWorld), launch = project(launchWorld);
+      const impactWorld=solution?{x:solution.x,y:solution.y}:{x:target.x,y:target.y};
+      const launchWorld=solution?{x:solution.ox,y:solution.oy}:{x:native.ownX,y:native.ownY};
+      const impact = project(impactWorld), launch = project(launchWorld);
       if (![impact.x, impact.y, launch.x, launch.y].every(Number.isFinite)) { dropTarget('invalid-solution'); return; }
       const input = {x: (native.inputOriginX + impactWorld.x - launchWorld.x) * native.scale / native.inputRatioX,
         y: (native.inputOriginY + impactWorld.y - launchWorld.y) * native.scale / native.inputRatioY};
       const nativeAngle = move(rect.left + input.x, rect.top + input.y,
-        {x: impactWorld.x - launchWorld.x, y: impactWorld.y - launchWorld.y},
-        solution?solution.angle*Math.PI/180:Math.atan2(impactWorld.y-launchWorld.y,impactWorld.x-launchWorld.x));
-      const predictedImpactWorld={...impactWorld};
+        {x: impactWorld.x - launchWorld.x, y: impactWorld.y - launchWorld.y});
       commanding = true; status = solution ? 'tracking' : 'tracking-direct';
       lastShot = {target: {...locked}, mode: solution ? 'projectile' : 'direct', origin, launch, impact, input,
-        launchWorld, impactWorld, predictedImpactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
+        launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
         weapon,speed:solution?solution.speed:null,at,geometry,
         prediction:{model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
           delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
