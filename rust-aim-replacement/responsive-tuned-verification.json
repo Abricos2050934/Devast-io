@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "6226fe4cec2030d0dd27175e9cda7f316d4eb5eb460b5099829c4dbe93a1531e",
-  "overrideSha256": "d3a70ac5c19c903d195a1af7fdaef33ceb58e05da2a9753dcf22e98684a94992",
+  "clientSha256": "ea2cc7c29b652d6088ba2377eb9ec50f95561b38ffeeb2061488245ee4b9b41c",
+  "overrideSha256": "769df1f6fd6a2f897c43860412cbbeef13cfbafed06fe35fcd9091e84ca44495",
   "onlyAimChanged": true,
   "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
-  "unitTests": 8,
+  "unitTests": 10,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "6226fe4cec2030d0dd27175e9cda7f316d4eb5eb460b5099829c4dbe93a1531e",
+    "client_sha256": "ea2cc7c29b652d6088ba2377eb9ec50f95561b38ffeeb2061488245ee4b9b41c",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -211,6 +211,13 @@
         "angle": 0
       }
     },
+    "stopResponse": {
+      "moving": 1121.0697566966214,
+      "stopped": 1071,
+      "guideY": 471,
+      "impactY": 471,
+      "moves": 1
+    },
     "packetResponse": {
       "incarnation": {
         "generation": 100,
@@ -272,7 +279,7 @@
       "errors": []
     }
   },
-  "limitations": "Latest build tested on synthetic trajectories and in a controlled browser scene. Live connection check belongs to previous build, identified separately; live hit rate is not measured.",
+  "limitations": "Reaction begins after receipt of a position showing a stop; unseen remote input cannot be inferred. Controlled/browser tests passed, live server hit accuracy not measured.",
   "previousBuildLiveCheck": {
     "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
     "result": {
@@ -366,5 +373,25 @@
     ]
   },
   "restoredFrom": "1a0cdf8",
-  "restoreCheck": "Full JS SHA-256 exactly matches the pre-movement-fixes build"
+  "restoreCheck": "Base is restored 1a0cdf8 with only immediate stop recognition added in motion(); no menu, shooter compensation or shot-angle changes",
+  "stopResponse": {
+    "scenarios": 24,
+    "resumeOnFirstMovement": true,
+    "exactStopThreshold": 0.5,
+    "nearStopThreshold": 1,
+    "minimumPriorStepForNearStop": 8,
+    "nativeBrowser": {
+      "moving": 1121.0697566966214,
+      "stopped": 1071,
+      "guideY": 471,
+      "impactY": 471,
+      "moves": 1
+    }
+  },
+  "videoEvidence": {
+    "file": "VID_20261212_175912.mp4",
+    "durationSeconds": 3.564,
+    "observed": "Target moves toward right boundary and line direction settles afterwards. Video alone does not establish server packet timing.",
+    "inspection": "Video Understanding frames, 0\u20132 seconds and 2.25\u20132.75 seconds; an intermediate pagination request timed out."
+  }
 }

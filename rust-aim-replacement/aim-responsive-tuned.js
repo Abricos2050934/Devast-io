@@ -458,7 +458,13 @@
         }
       }
     }
-    const tail=s.filter(p=>last.at-p.at<=400),stationary=!!t.stopAnchor&&Math.hypot(last.x-t.stopAnchor.x,last.y-t.stopAnchor.y)<=1||tail.length>=4&&last.at-tail[0].at>=250&&tail.every(p=>Math.hypot(p.x-last.x,p.y-last.y)<=1);
+    // A newly received unchanged position stops lead immediately, even when
+    // a historical strafe/circle fit still predicts continued movement.
+    // Keep that history for a genuine strafe extremum followed by movement.
+    const prior=s.at(-2),earlier=s.at(-3),latestDistance=prior?Math.hypot(last.x-prior.x,last.y-prior.y):Infinity;
+    const suddenNearStop=latestDistance<=1&&!!earlier&&Math.hypot(prior.x-earlier.x,prior.y-earlier.y)>=8;
+    const latestStop=!!prior&&last.at-prior.at>=16&&last.at-prior.at<=maxGap&&(latestDistance<=.5||suddenNearStop);
+    const tail=s.filter(p=>last.at-p.at<=400),stationary=latestStop||!!t.stopAnchor&&Math.hypot(last.x-t.stopAnchor.x,last.y-t.stopAnchor.y)<=1||tail.length>=4&&last.at-tail[0].at>=250&&tail.every(p=>Math.hypot(p.x-last.x,p.y-last.y)<=1);
     if(stationary){vx=0;vy=0;}
     const abruptTurn=at<=(t.abruptUntil??-Infinity);
     const curve=!stationary&&!abruptTurn&&t.curve?.streak>=2?t.curve:null;

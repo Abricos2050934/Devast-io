@@ -87,6 +87,16 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
     const right={id:__standaloneVisualAim.target?.id,angle:__standaloneVisualAim.shot?.nativeAngle};return {left,right};
    }finally{globalThis.__standaloneAimRead=read;}
   });assert.equal(report.pointerSnap.left.id,11);assert.equal(report.pointerSnap.right.id,9);assert.ok(Math.abs(Math.cos(report.pointerSnap.left.angle)+1)<.01);assert.ok(Math.abs(report.pointerSnap.right.angle)<.1);
+  report.stopResponse=await page.evaluate(async()=>{
+   const read=__standaloneAimRead,sync=__standaloneAimSyncAngle,epoch=920,base=performance.now()-450;let y=1070,moves=0;
+   const rows=[];for(let i=0;i<8;i++){rows.push({sequence:2*i+1,at:base+i*50,type:0,id:7,generation:99,entityId:0,x:1000,y:1000,weapon:10,active:true});rows.push({sequence:2*i+2,at:base+i*50,type:0,id:9,generation:99,entityId:0,x:1180,y:1000+i*10,weapon:0,active:true});}
+   globalThis.__standaloneAimSyncAngle=(...args)=>{moves++;return sync(...args);};
+   globalThis.__standaloneAimRead=(after=0)=>({...read(),players:[{id:9,entityId:0,generation:99,x:1180,y,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:rows.at(-1).sequence,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
+   try{for(const r of rows)__standaloneAimOnObservation(r,{feedEpoch:epoch,ownId:7});await Promise.resolve();const moving=__standaloneVisualAim.shot.impactWorld.y,priorMoves=moves;
+    y=1071;const stop={...rows.at(-1),sequence:17,at:base+400,y};rows.push(stop);__standaloneAimOnObservation(stop,{feedEpoch:epoch,ownId:7});await Promise.resolve();const shot=__standaloneVisualAim.shot;
+    return {moving,stopped:shot.impactWorld.y,guideY:__guideEndpoint.y,impactY:shot.impact.y,moves:moves-priorMoves};
+   }finally{globalThis.__standaloneAimRead=read;globalThis.__standaloneAimSyncAngle=sync;}
+  });assert.ok(report.stopResponse.moving>1071);assert.equal(report.stopResponse.stopped,1071);assert.equal(report.stopResponse.guideY,report.stopResponse.impactY);assert.equal(report.stopResponse.moves,1);
   report.packetResponse=await page.evaluate(async()=>{
     const originalRead=globalThis.__standaloneAimRead,originalSync=globalThis.__standaloneAimSyncAngle;
     let moves=0,sequence=1000,y=1060,targetId=9,targetGeneration=99;const epoch=901;
