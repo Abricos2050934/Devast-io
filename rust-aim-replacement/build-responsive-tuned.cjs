@@ -1,4 +1,4 @@
-// Upgrade the aim module and five reviewed native facing/camera sites in the exact attachment.
+// Upgrade the aim module and seven reviewed native input/facing/fire/camera sites in the exact attachment.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict');
 const {packClient,sha}=require('../standalone-aim/pack-override.cjs');
 const [input,out]=process.argv.slice(2);if(!input||!out)throw Error('Usage: build-responsive-tuned.cjs original-responsive.json output-directory');

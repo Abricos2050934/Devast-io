@@ -25,19 +25,21 @@ globalThis.__replacementSnapProbe=()=>{
   е͏٠.state=1;І̄︆.ⲅ̜ࡈ.id=7;е͏٠.іࡉᴉ=()=>publishes++;
   const own={ոι５:7,id:0,ᅟс̜:1,x:1000,y:1000,о༨̇:10<<8,angle:0};
   ᴌрމ.ԁᚄ̆[ᴎ٣‌]=[own];ᴌрމ.border[ᴎ٣‌]={...saved.active,ⲥᄅߓ:[0],border:1};
-  ᴌсࡈ.ᅠ१ࠃ=10000;օρ̢.ᴏ̋ϲ=0;օρ̢.ι̉ކ=0;рߓ︃=0;ᴇ︈̇=0;
+  ᴌсࡈ.ᅠ१ࠃ=10000;ᴌсࡈ.x=ɑεߍ+1001;ᴌсࡈ.y=ⲅࡀ༠;օρ̢.ᴏ̋ϲ=0;օρ̢.ι̉ކ=0;рߓ︃=100;ᴇ︈̇=0;
   __standaloneAimSyncAngle(-100,0);const firstAngle=own.angle;ρᚃ︋();const firstCamera={x:рߓ︃,y:ᴇ︈̇};
   __standaloneAimSyncAngle(0,100);const secondAngle=own.angle;ρᚃ︋();const secondCamera={x:рߓ︃,y:ᴇ︈̇};
-  return {firstAngle,secondAngle,firstCamera,secondCamera,publishes};
+  __standaloneAimSetVector();const spin=[];
+  for(const a of [0,1.5,3.1,4.7]){__devastSpiderSyncAngle(Math.cos(a)*1000,Math.sin(a)*1000);ρᚃ︋();spin.push({x:рߓ︃,y:ᴇ︈̇,pointerX:ᴌсࡈ.x,pointerY:ᴌсࡈ.y});}__devastSpiderSyncAngle();
+  return {firstAngle,secondAngle,firstCamera,secondCamera,publishes,spin};
  }finally{е͏٠.state=saved.state;е͏٠.іࡉᴉ=saved.publish;Object.assign(І̄︆.ⲅ̜ࡈ,saved.own);Object.assign(ᴌсࡈ,saved.mouse);ᴌрމ.ԁᚄ̆[ᴎ٣‌]=saved.actors;ᴌрމ.border[ᴎ٣‌]=saved.active;рߓ︃=saved.cx;ᴇ︈̇=saved.cy;օρ̢.ᴏ̋ϲ=saved.shake;օρ̢.ι̉ކ=saved.jolt;globalThis.__standaloneAimView=saved.view;__standaloneAimSetVector();}
 };
-globalThis.__replacementWithNativeFacing=async callback=>{
+globalThis.__replacementWithNativeFacing=async (callback,nativeWire=false)=>{
  const saved={state:е͏٠.state,own:{...І̄︆.ⲅ̜ࡈ},actors:ᴌрމ.ԁᚄ̆[ᴎ٣‌],active:ᴌрމ.border[ᴎ٣‌],mouse:{...ᴌсࡈ},publish:е͏٠.іࡉᴉ,cx:рߓ︃,cy:ᴇ︈̇,shake:օρ̢.ᴏ̋ϲ,jolt:օρ̢.ι̉ކ,view:globalThis.__standaloneAimView};const publishes=[];
  try{
-  е͏٠.state=1;І̄︆.ⲅ̜ࡈ.id=7;е͏٠.іࡉᴉ=()=>publishes.push(ᴌсࡈ.angle);
+  е͏٠.state=1;І̄︆.ⲅ̜ࡈ.id=7;if(!nativeWire)е͏٠.іࡉᴉ=()=>publishes.push(ᴌсࡈ.angle);
   const own={ոι５:7,id:0,ᅟс̜:1,x:1000,y:1000,о༨̇:10<<8,angle:0};
   ᴌрމ.ԁᚄ̆[ᴎ٣‌]=[own];ᴌрމ.border[ᴎ٣‌]={...saved.active,ⲥᄅߓ:[0],border:1};
-  ᴌсࡈ.ᅠ१ࠃ=10000;օρ̢.ᴏ̋ϲ=0;օρ̢.ι̉ކ=0;
+  ᴌсࡈ.ᅠ१ࠃ=10000;ᴌсࡈ.x=ɑεߍ+1001;ᴌсࡈ.y=ⲅࡀ༠;օρ̢.ᴏ̋ϲ=0;օρ̢.ι̉ކ=0;рߓ︃=100;ᴇ︈̇=0;
   return await callback(()=>{const actorAngle=own.angle;ρᚃ︋();return {actorAngle,publishedAngle:publishes.at(-1),calls:publishes.length,cameraX:рߓ︃,cameraY:ᴇ︈̇};});
  }finally{е͏٠.state=saved.state;е͏٠.іࡉᴉ=saved.publish;Object.assign(І̄︆.ⲅ̜ࡈ,saved.own);Object.assign(ᴌсࡈ,saved.mouse);ᴌрމ.ԁᚄ̆[ᴎ٣‌]=saved.actors;ᴌрމ.border[ᴎ٣‌]=saved.active;рߓ︃=saved.cx;ᴇ︈̇=saved.cy;օρ̢.ᴏ̋ϲ=saved.shake;օρ̢.ι̉ކ=saved.jolt;globalThis.__standaloneAimView=saved.view;__standaloneAimSetVector();}
 };
@@ -61,7 +63,15 @@ globalThis.__replacementHostTick=(time)=>{
  }finally{е͏٠.state=state;Object.assign(І̄︆.ⲅ̜ࡈ,own);}
 };
 `;
-const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(cameraHeader)].length,1);const client=base.replace(cameraHeader,match=>probe+match).replace('  let menuRoot=null,menuFolder=null,menuControls=[];', '  globalThis.__replacementAimTick=(at)=>{const saved=lastAt;try{updateAim(at,true,false);}finally{lastAt=saved;}};\n  let menuRoot=null,menuFolder=null,menuControls=[];');
+const wireProbe=`
+globalThis.__replacementWireHarness=async callback=>{
+ const saved={socket:ᴑ༤̙,sender:ι̡ࡄ,codec:ⲟ४ᴎ.Ꮷᚈᴀ,clock:ᅟᚈᚁ,last:αܕࡅ,angle:ᴑ̍༠,wire:globalThis.__standaloneAimWireAngle};const packets=[];
+ try{ᴑ༤̙={readyState:1};ι̡ࡄ=p=>packets.push(Array.from(p));ⲟ४ᴎ.Ꮷᚈᴀ=p=>p;ᅟᚈᚁ=1000;αܕࡅ=0;ᴑ̍༠=0;delete globalThis.__standaloneAimWireAngle;
+  return await callback({packets,setClock:t=>{ᅟᚈᚁ=t;},fire:()=>е͏٠.ᴎ︇๖()});
+ }finally{ᴑ༤̙=saved.socket;ι̡ࡄ=saved.sender;ⲟ४ᴎ.Ꮷᚈᴀ=saved.codec;ᅟᚈᚁ=saved.clock;αܕࡅ=saved.last;ᴑ̍༠=saved.angle;if(saved.wire===undefined)delete globalThis.__standaloneAimWireAngle;else globalThis.__standaloneAimWireAngle=saved.wire;}
+};
+`;
+const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(cameraHeader)].length,1);const client=base.replace(cameraHeader,match=>probe+match).replace('function іࡉᴉ(__aimForce = false)',wireProbe+'function іࡉᴉ(__aimForce = false)').replace('  let menuRoot=null,menuFolder=null,menuControls=[];', '  globalThis.__replacementAimTick=(at)=>{const saved=lastAt;try{updateAim(at,true,false);}finally{lastAt=saved;}};\n  let menuRoot=null,menuFolder=null,menuControls=[];');
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium',browser=await(name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
  const report={status:'failed',browser:name,client_sha256:sha(base),mode:'Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server',optionalAnimations:process.env.OPTIONAL_ANIMATIONS==='1'};
@@ -88,9 +98,9 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   report.aimControls=await page.evaluate(()=>__devastMod.menu.__folders.AimBot.__controllers.map(c=>c.property));assert.equal(report.aimControls.length,7);
   report.zoom=await page.evaluate(()=>__replacementZoomProbe());assert.equal(report.zoom.frames,144);assert.ok(report.zoom.maxError<1e-8,'environment offsets must not change user zoom');
   report.native={};for(const kind of ['ally','enemy','stale','solo']){
-   const p=await page.evaluate(kind=>__replacementNativeProbe(kind),kind);assert.equal(p.frame.players[0].clanAlly,kind==='ally');assert.equal(p.frame.playerRadius,38);assert.equal(p.legacyTransport,'undefined');assert.ok(Math.abs(p.angle-Math.atan2(120,450))<1e-10);report.native[kind]=p.frame.players[0].clanAlly;report.nativeRadii={player:p.frame.playerRadius,projectile:p.projectileRadius};assert.equal(p.projectileRadius,4);
+   const p=await page.evaluate(kind=>__replacementNativeProbe(kind),kind);assert.equal(p.frame.players[0].clanAlly,kind==='ally');assert.equal(p.frame.playerRadius,38);assert.equal(p.legacyTransport,'undefined');assert.ok(Math.abs(p.angle-15*Math.PI/180)<1e-10);report.native[kind]=p.frame.players[0].clanAlly;report.nativeRadii={player:p.frame.playerRadius,projectile:p.projectileRadius};assert.equal(p.projectileRadius,4);
   }
-  report.nativeSnap=await page.evaluate(()=>__replacementSnapProbe());assert.ok(Math.abs(report.nativeSnap.firstAngle-Math.PI)<1e-8);assert.ok(Math.abs(report.nativeSnap.secondAngle-Math.PI/2)<1e-8);assert.ok(report.nativeSnap.firstCamera.x<0);assert.ok(Math.abs(report.nativeSnap.firstCamera.y)<1e-8);assert.ok(Math.abs(report.nativeSnap.secondCamera.x)<1e-8);assert.ok(Math.abs(report.nativeSnap.secondCamera.y+report.nativeSnap.firstCamera.x)<1e-8);assert.equal(report.nativeSnap.publishes,2);
+  report.nativeSnap=await page.evaluate(()=>__replacementSnapProbe());assert.ok(Math.abs(report.nativeSnap.firstAngle-Math.PI)<1e-8);assert.ok(Math.abs(report.nativeSnap.secondAngle-Math.PI/2)<1e-8);for(const point of [report.nativeSnap.firstCamera,report.nativeSnap.secondCamera,...report.nativeSnap.spin]){assert.ok(Math.abs(point.x-100)<1e-8);assert.ok(Math.abs(point.y)<1e-8);}assert.equal(report.nativeSnap.publishes,2);
   await page.evaluate(()=>{
    document.activeElement?.blur();globalThis.fixture={allied9:false};
    globalThis.__standaloneAimSession=()=>({active:true,ownId:7});
@@ -125,7 +135,7 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
    globalThis.__standaloneAimSyncAngle=(...args)=>{moves++;return sync(...args);};
    globalThis.__standaloneAimRead=(after=0)=>({...read(),at:frameAt,ownX:x,ownY:1000,weapon:10,players:[{id:9,entityId:0,generation:99,x:1180,y,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:sequence,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
    try{for(let i=0;i<7;i++){frameAt=base+i*20;x=1000+i*4;document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();}
-    const result=[];for(const [i,sign]of [-1,1,-1].entries()){frameAt=base+140+i*20;x+=4;y+=sign*4;const row={...rows.at(-1),at:frameAt,sequence:++sequence,y};rows.push(row);const prior=moves;__standaloneAimOnObservation(row,{feedEpoch:epoch,ownId:7});await Promise.resolve();const s=__standaloneVisualAim.shot;result.push({sign,ownVx:s.prediction.selfVx,targetVy:s.prediction.vy,leadY:s.collision.targetCenterWorld.y-y,rapid:s.prediction.rapidReversal,moves:moves-prior,guideError:Math.abs(__guideEndpoint.y-s.impact.y),angleError:Math.abs(s.nativeAngle-Math.atan2(s.impactWorld.y-s.launchWorld.y,s.impactWorld.x-s.launchWorld.x))});}return result;
+    const result=[];for(const [i,sign]of [-1,1,-1].entries()){frameAt=base+140+i*20;x+=4;y+=sign*4;const row={...rows.at(-1),at:frameAt,sequence:++sequence,y};rows.push(row);const prior=moves;__standaloneAimOnObservation(row,{feedEpoch:epoch,ownId:7});await Promise.resolve();const s=__standaloneVisualAim.shot;result.push({sign,ownVx:s.prediction.selfVx,targetVy:s.prediction.vy,leadY:s.collision.targetCenterWorld.y-y,rapid:s.prediction.rapidReversal,moves:moves-prior,guideError:Math.abs(__guideEndpoint.y-s.impact.y),angleError:Math.abs(Math.atan2(Math.sin(s.nativeAngle-Math.atan2(s.impactWorld.y-s.launchWorld.y,s.impactWorld.x-s.launchWorld.x)),Math.cos(s.nativeAngle-Math.atan2(s.impactWorld.y-s.launchWorld.y,s.impactWorld.x-s.launchWorld.x))))});}return result;
    }finally{globalThis.__standaloneAimRead=read;globalThis.__standaloneAimSyncAngle=sync;}
   });for(const row of report.crossingSnap){assert.ok(Math.abs(row.ownVx-200)<1e-6);assert.ok(Math.abs(row.targetVy-row.sign*200)<1e-6);assert.ok(row.leadY*row.sign>8);assert.equal(row.moves,1);assert.ok(row.guideError<1e-8);assert.ok(row.angleError<1e-8);}assert.equal(report.crossingSnap[2].rapid,true);
   report.sameTargetTurn=await page.evaluate(async()=>__replacementWithNativeFacing(async sampleNative=>{
@@ -148,7 +158,7 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
    assert.deepEqual(step.target,scenario.initialTarget,'keep the same player and generation');const rad=scenario.degree*Math.PI/180;
    assert.ok(Math.abs(step.vx-200*Math.cos(rad))<1e-6);assert.ok(Math.abs(step.vy-200*Math.sin(rad))<1e-6);assert.equal(step.model,'linear');
    assert.ok(Math.abs(step.actorAngle-step.angle)<1e-8);assert.ok(Math.abs(step.publishedAngle-step.angle)<1e-8);assert.equal(step.updates,1);assert.ok(step.guideError<.36);if(step.index===0)assert.ok(step.guideError<1e-8,'first turned point is drawn immediately');
-   assert.ok(Math.abs(step.cameraX-100*Math.cos(step.angle))<1e-8);assert.ok(Math.abs(step.cameraY-100*Math.sin(step.angle))<1e-8);
+   assert.ok(Math.abs(step.cameraX-100)<1e-8);assert.ok(Math.abs(step.cameraY)<1e-8);
   }
   report.steppedCharacter=await page.evaluate(async()=>__replacementWithNativeFacing(async sampleNative=>{
    const read=__standaloneAimRead,epoch=1100,base=performance.now()-180,rows=[];let y=1070,sequence=16;
@@ -167,6 +177,21 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   {const r=report.steppedCharacter;assert.equal(r.first.steering.mode,'stepped');
    for(const s of [...r.frames,r.unrelated]){assert.deepEqual(s.target,r.first.target);assert.equal(s.steering.held,true);assert.ok(Math.abs(s.angle-r.first.angle)<1e-10);assert.ok(Math.abs(s.actorAngle-r.first.angle)<1e-10);}
    assert.deepEqual(r.turned.target,r.first.target);assert.equal(r.turned.steering.held,false);assert.ok(Math.abs(r.turned.angle-r.first.angle)>.1);assert.ok(Math.abs(r.turned.actorAngle-r.turned.angle)<1e-10);assert.ok(Math.abs(r.turned.publishedAngle-r.turned.angle)<1e-10);
+  }
+  report.wireRay=await page.evaluate(async()=>__replacementWireHarness(async wire=>__replacementWithNativeFacing(async sampleNative=>{
+   const read=__standaloneAimRead,epoch=1200,base=performance.now()-180,rows=[];let y=1070,sequence=16;
+   for(let i=0;i<8;i++){rows.push({sequence:2*i+1,at:base-350+i*50,type:0,id:7,generation:99,entityId:0,x:1000,y:1000,weapon:10,active:true});rows.push({sequence:2*i+2,at:base-350+i*50,type:0,id:9,generation:99,entityId:0,x:1180,y:1000+i*10,weapon:0,active:true});}
+   globalThis.__standaloneAimRead=(after=0)=>({...read(),at:performance.now(),ownX:1000,ownY:1000,weapon:10,players:[{id:9,entityId:0,generation:99,x:1180,y,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:sequence,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
+   const sample=()=>{const s=__standaloneVisualAim.shot;const dx=s.impactWorld.x-s.launchWorld.x,dy=s.impactWorld.y-s.launchWorld.y;return {angle:s.nativeAngle,rayAngle:Math.atan2(dy,dx),requestedAngle:s.steering.requestedAngle,packet:wire.packets.filter(p=>p[0]===6).at(-1)?.[1],...sampleNative()};};
+   try{
+    document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();const first=sample();
+    wire.setClock(1005);y-=10;const row={...rows[15],sequence:++sequence,at:base+50,y};rows.push(row);__standaloneAimOnObservation(row,{feedEpoch:epoch,ownId:7});await Promise.resolve();const blocked=sample();
+    wire.fire();const firePackets=wire.packets.map(p=>p.slice());wire.setClock(1021);__replacementAimTick(performance.now()+1);const applied=sample();
+    return {first,blocked,applied,firePackets,packets:wire.packets.map(p=>p.slice())};
+   }finally{globalThis.__standaloneAimRead=read;}
+  },true)));
+  {const r=report.wireRay;for(const s of [r.first,r.blocked,r.applied]){const wire=s.packet*Math.PI/180;assert.ok(Math.abs(s.angle-wire)<1e-10);assert.ok(Math.abs(s.actorAngle-wire)<1e-10);assert.ok(Math.abs(Math.atan2(Math.sin(s.rayAngle-wire),Math.cos(s.rayAngle-wire)))<1e-10);assert.ok(Math.abs(s.cameraX-100)<1e-8);assert.ok(Math.abs(s.cameraY)<1e-8);}
+   assert.equal(r.blocked.angle,r.first.angle);assert.ok(Math.abs(r.blocked.requestedAngle-r.blocked.angle)>.1);assert.notEqual(r.applied.packet,r.first.packet);const fire=r.firePackets.findIndex(p=>p[0]===4);assert.ok(fire>0);assert.equal(r.firePackets.slice(0,fire).filter(p=>p[0]===6).at(-1)[1],r.blocked.packet);
   }
   report.localMovement=await page.evaluate(async()=>{
    const read=__standaloneAimRead,results=[];let epoch=940;

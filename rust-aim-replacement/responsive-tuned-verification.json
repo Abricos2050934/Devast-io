@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "8e1b4669676461fd6399bed10b982f487eacfdb3a04d515538a26ff5ea03b1f5",
-  "overrideSha256": "cc73434d94fc062295fc92029b83101ee977da3d3146b53f0edde63c0c88a5a3",
+  "clientSha256": "d0b567fd1aa2afba7d5cf9261dffb276223e30d858d0c1671824cce04c4c1836",
+  "overrideSha256": "d5a845b332359fe0188a74a4057c4ac1244ea35e6d661ece6600eb48d086eee0",
   "onlyAimChanged": false,
-  "preservationCheck": "Builder reverses all five native edits and restores original aim module, then asserts byte-for-byte equality with exact input client",
-  "unitTests": 28,
+  "preservationCheck": "Builder reverses all seven native edits and restores original aim module, then asserts byte-for-byte equality with exact input client",
+  "unitTests": 35,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "8e1b4669676461fd6399bed10b982f487eacfdb3a04d515538a26ff5ea03b1f5",
+    "client_sha256": "d0b567fd1aa2afba7d5cf9261dffb276223e30d858d0c1671824cce04c4c1836",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -201,14 +201,40 @@
       "firstAngle": 3.141592653589793,
       "secondAngle": 1.5707963267948966,
       "firstCamera": {
-        "x": -100,
-        "y": 1.2246467991473532e-14
+        "x": 100,
+        "y": 0
       },
       "secondCamera": {
-        "x": 6.123233995736766e-15,
-        "y": 100
+        "x": 100,
+        "y": 0
       },
-      "publishes": 2
+      "publishes": 2,
+      "spin": [
+        {
+          "x": 100,
+          "y": 0,
+          "pointerX": 1641,
+          "pointerY": 400
+        },
+        {
+          "x": 100,
+          "y": 0,
+          "pointerX": 1641,
+          "pointerY": 400
+        },
+        {
+          "x": 100,
+          "y": 0,
+          "pointerX": 1641,
+          "pointerY": 400
+        },
+        {
+          "x": 100,
+          "y": 0,
+          "pointerX": 1641,
+          "pointerY": 400
+        }
+      ]
     },
     "statusOff": {
       "enabled": "false",
@@ -231,55 +257,55 @@
     "coefficients": {
       "zero": {
         "speed": 1400,
-        "targetY": 1090.159999999404,
+        "targetY": 1090.1,
         "point": {
-          "x": 1153.1767282128405,
-          "y": 1076.7245211976576
+          "x": 1152.6212730866212,
+          "y": 1077.7644227718727
         },
-        "flight": 0.12236980215347962,
+        "flight": 0.12235061371876708,
         "distanceCoefficient": 0,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
-        "rayError": 0
+        "rayError": 4.263256414560601e-14
       },
       "half": {
         "speed": 1400,
-        "targetY": 1103.0730280710657,
+        "targetY": 1103.0108205470408,
         "point": {
-          "x": 1153.9661667092412,
-          "y": 1088.1653279067555
+          "x": 1153.625534720211,
+          "y": 1088.695743825114
         },
-        "flight": 0.12673028071065656,
+        "flight": 0.12670820546444855,
         "distanceCoefficient": 0.5,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
-        "rayError": 1.4210854715202004e-14
+        "rayError": 8.526512829121202e-14
       },
       "full": {
         "speed": 1400,
-        "targetY": 1116.8301374421794,
+        "targetY": 1116.7650784046527,
         "point": {
-          "x": 1154.8358460805168,
-          "y": 1100.4971843253495
+          "x": 1154.7813069568897,
+          "y": 1100.516156022839
         },
-        "flight": 0.13185068721387777,
+        "flight": 0.13182539202326324,
         "distanceCoefficient": 1,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
-        "rayError": 0
+        "rayError": 7.105427357601002e-14
       },
       "fast": {
         "speed": 2800,
-        "targetY": 1103.1559730554177,
+        "targetY": 1103.114500332855,
         "point": {
-          "x": 1153.9713404806114,
-          "y": 1088.2392413884693
+          "x": 1153.670149752148,
+          "y": 1088.7215023258127
         },
-        "flight": 0.06337986527857824,
+        "flight": 0.06337250166129485,
         "distanceCoefficient": 1,
         "bulletSpeedCoefficient": 2,
         "guideError": 0,
-        "rayError": 1.4210854715202004e-14
+        "rayError": 4.263256414560601e-14
       },
       "labels": [
         "BulletSpeedCoefficient",
@@ -291,31 +317,31 @@
         "sign": -1,
         "ownVx": 199.9999999999957,
         "targetVy": -199.99999999999574,
-        "leadY": -24.432611724237177,
+        "leadY": -24.48427310481361,
         "rapid": false,
         "moves": 1,
         "guideError": 0,
-        "angleError": 0
+        "angleError": 2.4492935982947064e-16
       },
       {
         "sign": 1,
         "ownVx": 200.00000000000293,
         "targetVy": 200,
-        "leadY": 21.44114497636724,
+        "leadY": 21.513359607352413,
         "rapid": true,
         "moves": 1,
         "guideError": 0,
-        "angleError": 0
+        "angleError": 9.43689570931383e-16
       },
       {
         "sign": -1,
         "ownVx": 200.00000000000293,
         "targetVy": -200,
-        "leadY": -16.446271263129006,
+        "leadY": -16.531691885912437,
         "rapid": true,
         "moves": 1,
         "guideError": 0,
-        "angleError": 0
+        "angleError": 3.469446951953614e-17
       }
     ],
     "sameTargetTurn": [
@@ -337,12 +363,12 @@
             "vx": 196.96155060244675,
             "vy": 34.72963553338672,
             "model": "linear",
-            "angle": 0.047950407409482095,
-            "actorAngle": 0.047950407409482095,
-            "publishedAngle": 0.047950407409482095,
+            "angle": 0.05235987755982988,
+            "actorAngle": 0.05235987755982988,
+            "publishedAngle": 0.05235987755982988,
             "calls": 2,
-            "cameraX": 99.88505994690762,
-            "cameraY": 4.793203459344482,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
             "guideError": 0
           },
@@ -356,14 +382,14 @@
             "vx": 196.96155060245627,
             "vy": 34.72963553339241,
             "model": "linear",
-            "angle": 0.047950407409488055,
-            "actorAngle": 0.047950407409488055,
-            "publishedAngle": 0.047950407409488055,
+            "angle": 0.05235987755982988,
+            "actorAngle": 0.05235987755982988,
+            "publishedAngle": 0.05235987755982988,
             "calls": 3,
-            "cameraX": 99.88505994690759,
-            "cameraY": 4.793203459345077,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 4.1740258326821776e-12
+            "guideError": 0.04623181840958974
           },
           {
             "index": 2,
@@ -375,14 +401,14 @@
             "vx": 196.96155060244104,
             "vy": 34.729635533385576,
             "model": "linear",
-            "angle": 0.04796751489332567,
-            "actorAngle": 0.04796751489332567,
-            "publishedAngle": 0.04796751489332567,
+            "angle": 0.05235987755982988,
+            "actorAngle": 0.05235987755982988,
+            "publishedAngle": 0.05235987755982988,
             "calls": 4,
-            "cameraX": 99.8849779326404,
-            "cameraY": 4.79491224069225,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.04654252668738603
+            "guideError": 0.04623181840276003
           },
           {
             "index": 3,
@@ -394,14 +420,14 @@
             "vx": 196.9615506024365,
             "vy": 34.729635533385576,
             "model": "linear",
-            "angle": 0.04796751489332555,
-            "actorAngle": 0.04796751489332555,
-            "publishedAngle": 0.04796751489332555,
+            "angle": 0.05235987755982988,
+            "actorAngle": 0.05235987755982988,
+            "publishedAngle": 0.05235987755982988,
             "calls": 5,
-            "cameraX": 99.8849779326404,
-            "cameraY": 4.794912240692238,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.046542526685797156
+            "guideError": 0.06934777241610456
           },
           {
             "index": 4,
@@ -413,14 +439,14 @@
             "vx": 196.96155060244104,
             "vy": 34.729635533385576,
             "model": "linear",
-            "angle": 0.04797606691225768,
-            "actorAngle": 0.04797606691225768,
-            "publishedAngle": 0.04797606691225768,
+            "angle": 0.05235987755982988,
+            "actorAngle": 0.05235987755982988,
+            "publishedAngle": 0.05235987755982988,
             "calls": 6,
-            "cameraX": 99.8849369228075,
-            "cameraY": 4.795766458739201,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.06981380381092078
+            "guideError": 0.06934777241746694
           }
         ]
       },
@@ -442,12 +468,12 @@
             "vx": 193.18516525781885,
             "vy": -51.76380902050254,
             "model": "linear",
-            "angle": -0.07163020840175295,
-            "actorAngle": -0.07163020840175295,
-            "publishedAngle": -0.07163020840175295,
+            "angle": 6.213372137099814,
+            "actorAngle": 6.213372137099814,
+            "publishedAngle": 6.213372137099814,
             "calls": 8,
-            "cameraX": 99.74356533511936,
-            "cameraY": -7.15689696997074,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
             "guideError": 0
           },
@@ -461,14 +487,14 @@
             "vx": 193.18516525781888,
             "vy": -51.763809020496865,
             "model": "linear",
-            "angle": -0.07163020840174683,
-            "actorAngle": -0.07163020840174683,
-            "publishedAngle": -0.07163020840174683,
+            "angle": 6.213372137099814,
+            "actorAngle": 6.213372137099814,
+            "publishedAngle": 6.213372137099814,
             "calls": 9,
-            "cameraX": 99.7435653351194,
-            "cameraY": -7.15689696997013,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 1.946005200878027e-12
+            "guideError": 4.547473508864641e-13
           },
           {
             "index": 2,
@@ -480,14 +506,14 @@
             "vx": 193.18516525781428,
             "vy": -51.76380902050367,
             "model": "linear",
-            "angle": -0.07163020840175456,
-            "actorAngle": -0.07163020840175456,
-            "publishedAngle": -0.07163020840175456,
+            "angle": 6.213372137099814,
+            "actorAngle": 6.213372137099814,
+            "publishedAngle": 6.213372137099814,
             "calls": 10,
-            "cameraX": 99.74356533511934,
-            "cameraY": -7.156896969970901,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 2.2991740043103942e-12
+            "guideError": 2.049518613753201e-12
           },
           {
             "index": 3,
@@ -499,14 +525,14 @@
             "vx": 193.18516525780973,
             "vy": -51.76380902050367,
             "model": "linear",
-            "angle": -0.07164305379317153,
-            "actorAngle": -0.07164305379317153,
-            "publishedAngle": -0.07164305379317153,
+            "angle": 6.213372137099814,
+            "actorAngle": 6.213372137099814,
+            "publishedAngle": 6.213372137099814,
             "calls": 11,
-            "cameraX": 99.74347339374738,
-            "cameraY": -7.158178214518459,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.023193687171577177
+            "guideError": 3.6450773090749405e-12
           },
           {
             "index": 4,
@@ -518,14 +544,14 @@
             "vx": 193.18516525781428,
             "vy": -51.76380902050367,
             "model": "linear",
-            "angle": -0.07164305379317121,
-            "actorAngle": -0.07164305379317121,
-            "publishedAngle": -0.07164305379317121,
+            "angle": 6.213372137099814,
+            "actorAngle": 6.213372137099814,
+            "publishedAngle": 6.213372137099814,
             "calls": 12,
-            "cameraX": 99.7434733937474,
-            "cameraY": -7.158178214518427,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.023193687172900518
+            "guideError": 0.022844147461264574
           }
         ]
       },
@@ -547,12 +573,12 @@
             "vx": 141.4213562373163,
             "vy": 141.42135623731062,
             "model": "linear",
-            "angle": 0.20306291247089228,
-            "actorAngle": 0.20306291247089228,
-            "publishedAngle": 0.20306291247089228,
+            "angle": 0.20943951023931953,
+            "actorAngle": 0.20943951023931953,
+            "publishedAngle": 0.20943951023931953,
             "calls": 14,
-            "cameraX": 97.94534748110316,
-            "cameraY": 20.16702523442563,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
             "guideError": 0
           },
@@ -566,14 +592,14 @@
             "vx": 141.42135623732582,
             "vy": 141.42135623731446,
             "model": "linear",
-            "angle": 0.20306291247089525,
-            "actorAngle": 0.20306291247089525,
-            "publishedAngle": 0.20306291247089525,
+            "angle": 0.20943951023931953,
+            "actorAngle": 0.20943951023931953,
+            "publishedAngle": 0.20943951023931953,
             "calls": 15,
-            "cameraX": 97.9453474811031,
-            "cameraY": 20.16702523442592,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 3.7637040252882e-12
+            "guideError": 3.701375270816176e-12
           },
           {
             "index": 2,
@@ -585,14 +611,14 @@
             "vx": 141.4213562373106,
             "vy": 141.42135623730604,
             "model": "linear",
-            "angle": 0.2030629124708888,
-            "actorAngle": 0.2030629124708888,
-            "publishedAngle": 0.2030629124708888,
+            "angle": 0.20943951023931953,
+            "actorAngle": 0.20943951023931953,
+            "publishedAngle": 0.20943951023931953,
             "calls": 16,
-            "cameraX": 97.94534748110323,
-            "cameraY": 20.167025234425292,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 3.15877605077044e-12
+            "guideError": 3.255495599495669e-12
           },
           {
             "index": 3,
@@ -604,14 +630,14 @@
             "vx": 141.42135623730604,
             "vy": 141.4213562373106,
             "model": "linear",
-            "angle": 0.20306291247089267,
-            "actorAngle": 0.20306291247089267,
-            "publishedAngle": 0.20306291247089267,
+            "angle": 0.20943951023931953,
+            "actorAngle": 0.20943951023931953,
+            "publishedAngle": 0.20943951023931953,
             "calls": 17,
-            "cameraX": 97.94534748110314,
-            "cameraY": 20.16702523442567,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 3.9250782041635985e-12
+            "guideError": 4.192563418333925e-12
           },
           {
             "index": 4,
@@ -623,14 +649,14 @@
             "vx": 141.4213562373106,
             "vy": 141.42135623730604,
             "model": "linear",
-            "angle": 0.2031794635921192,
-            "actorAngle": 0.2031794635921192,
-            "publishedAngle": 0.2031794635921192,
+            "angle": 0.20943951023931953,
+            "actorAngle": 0.20943951023931953,
+            "publishedAngle": 0.20943951023931953,
             "calls": 18,
-            "cameraX": 97.94299632645277,
-            "cameraY": 20.17844073749158,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.06627040998995955
+            "guideError": 0.05690209380612707
           }
         ]
       },
@@ -652,12 +678,12 @@
             "vx": 0,
             "vy": -199.99999999999997,
             "model": "linear",
-            "angle": -0.3219281850269193,
-            "actorAngle": -0.3219281850269193,
-            "publishedAngle": -0.3219281850269193,
+            "angle": 5.969026041820607,
+            "actorAngle": 5.969026041820607,
+            "publishedAngle": 5.969026041820607,
             "calls": 20,
-            "cameraX": 94.86271113466888,
-            "cameraY": -31.639627623920724,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
             "guideError": 0
           },
@@ -671,14 +697,14 @@
             "vx": 7.579122514774403e-12,
             "vy": -199.99999999999622,
             "model": "linear",
-            "angle": -0.3219281850269134,
-            "actorAngle": -0.3219281850269134,
-            "publishedAngle": -0.3219281850269134,
+            "angle": 5.969026041820607,
+            "actorAngle": 5.969026041820607,
+            "publishedAngle": 5.969026041820607,
             "calls": 21,
-            "cameraX": 94.86271113466907,
-            "cameraY": -31.63962762392017,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 2.3738508636848907e-12
+            "guideError": 0.006628268961220071
           },
           {
             "index": 2,
@@ -690,14 +716,14 @@
             "vx": 0,
             "vy": -199.99999999999994,
             "model": "linear",
-            "angle": -0.3219281850269193,
-            "actorAngle": -0.3219281850269193,
-            "publishedAngle": -0.3219281850269193,
+            "angle": 5.969026041820607,
+            "actorAngle": 5.969026041820607,
+            "publishedAngle": 5.969026041820607,
             "calls": 22,
-            "cameraX": 94.86271113466888,
-            "cameraY": -31.639627623920724,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0
+            "guideError": 0.013258107015530407
           },
           {
             "index": 3,
@@ -709,14 +735,14 @@
             "vx": 0,
             "vy": -199.99999999999994,
             "model": "linear",
-            "angle": -0.322003583023704,
-            "actorAngle": -0.322003583023704,
-            "publishedAngle": -0.322003583023704,
+            "angle": 5.969026041820607,
+            "actorAngle": 5.969026041820607,
+            "publishedAngle": 5.969026041820607,
             "calls": 23,
-            "cameraX": 94.86032530048877,
-            "cameraY": -31.646779992369677,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.018814804495472078
+            "guideError": 0.013258107015530407
           },
           {
             "index": 4,
@@ -728,14 +754,14 @@
             "vx": 0,
             "vy": -199.99999999999994,
             "model": "linear",
-            "angle": -0.322003583023704,
-            "actorAngle": -0.322003583023704,
-            "publishedAngle": -0.322003583023704,
+            "angle": 5.969026041820607,
+            "actorAngle": 5.969026041820607,
+            "publishedAngle": 5.969026041820607,
             "calls": 24,
-            "cameraX": 94.86032530048877,
-            "cameraY": -31.646779992369677,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.018814804495472078
+            "guideError": 0.013258107015530407
           }
         ]
       },
@@ -776,14 +802,14 @@
             "vx": -199.99999999999244,
             "vy": 3.789561257387201e-12,
             "model": "linear",
-            "angle": 5.35059831612256e-15,
-            "actorAngle": 5.35059831612256e-15,
-            "publishedAngle": 5.35059831612256e-15,
+            "angle": 0,
+            "actorAngle": 0,
+            "publishedAngle": 0,
             "calls": 27,
             "cameraX": 100,
-            "cameraY": 5.35059831612256e-13,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.01750000025913323
+            "guideError": 1.5916157281026244e-12
           },
           {
             "index": 2,
@@ -802,7 +828,7 @@
             "cameraX": 100,
             "cameraY": 0,
             "updates": 1,
-            "guideError": 0.017500000260724846
+            "guideError": 0
           },
           {
             "index": 3,
@@ -821,7 +847,7 @@
             "cameraX": 100,
             "cameraY": 0,
             "updates": 1,
-            "guideError": 0.017500000260724846
+            "guideError": 0.03500000052144969
           },
           {
             "index": 4,
@@ -840,7 +866,7 @@
             "cameraX": 100,
             "cameraY": 0,
             "updates": 1,
-            "guideError": 0.035000000521677066
+            "guideError": 0.03500000052144969
           }
         ]
       }
@@ -852,17 +878,20 @@
           "entityId": 0,
           "generation": 99
         },
-        "angle": 0.6391213251660934,
+        "angle": 0.6457718232379019,
         "steering": {
           "mode": "stepped",
-          "committedAt": 1775,
-          "held": false
+          "committedAt": 2045.1000000014901,
+          "held": false,
+          "requestedAngle": 0.6391213251660933,
+          "appliedAngle": 0.6457718232379019,
+          "wireAligned": true
         },
-        "actorAngle": 0.6391213251660934,
-        "publishedAngle": 0.6391213251660934,
+        "actorAngle": 0.6457718232379019,
+        "publishedAngle": 0.6457718232379019,
         "calls": 1,
-        "cameraX": 80.26201887852179,
-        "cameraY": 59.64904295580787
+        "cameraX": 100,
+        "cameraY": 0
       },
       "frames": [
         {
@@ -871,17 +900,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 2,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         },
         {
           "target": {
@@ -889,17 +921,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 3,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         },
         {
           "target": {
@@ -907,17 +942,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 4,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         },
         {
           "target": {
@@ -925,17 +963,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 5,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         },
         {
           "target": {
@@ -943,17 +984,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 6,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         },
         {
           "target": {
@@ -961,17 +1005,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 7,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         }
       ],
       "unrelated": {
@@ -980,17 +1027,20 @@
           "entityId": 0,
           "generation": 99
         },
-        "angle": 0.6391213251660934,
+        "angle": 0.6457718232379019,
         "steering": {
           "mode": "stepped",
-          "committedAt": 1775,
-          "held": true
+          "committedAt": 2045.1000000014901,
+          "held": true,
+          "requestedAngle": 0.6391213251660933,
+          "appliedAngle": 0.6457718232379019,
+          "wireAligned": true
         },
-        "actorAngle": 0.6391213251660934,
-        "publishedAngle": 0.6391213251660934,
+        "actorAngle": 0.6457718232379019,
+        "publishedAngle": 0.6457718232379019,
         "calls": 8,
-        "cameraX": 80.26201887852179,
-        "cameraY": 59.64904295580787
+        "cameraX": 100,
+        "cameraY": 0
       },
       "turned": {
         "target": {
@@ -998,18 +1048,75 @@
           "entityId": 0,
           "generation": 99
         },
-        "angle": 0.06861860814894448,
+        "angle": 0.06981317007977318,
         "steering": {
           "mode": "stepped",
-          "committedAt": 1775.6000000014901,
-          "held": false
+          "committedAt": 2045.6999999955297,
+          "held": false,
+          "requestedAngle": 0.06861860815710402,
+          "appliedAngle": 0.06981317007977318,
+          "wireAligned": true
         },
-        "actorAngle": 0.06861860814894448,
-        "publishedAngle": 0.06861860814894448,
+        "actorAngle": 0.06981317007977318,
+        "publishedAngle": 0.06981317007977318,
         "calls": 9,
-        "cameraX": 99.76466669169749,
-        "cameraY": 6.856477221905386
+        "cameraX": 100,
+        "cameraY": 0
       }
+    },
+    "wireRay": {
+      "first": {
+        "angle": 0.6457718232379019,
+        "rayAngle": 0.6457718232379027,
+        "requestedAngle": 0.6390430758126785,
+        "packet": 37,
+        "actorAngle": 0.6457718232379019,
+        "calls": 0,
+        "cameraX": 100,
+        "cameraY": 0
+      },
+      "blocked": {
+        "angle": 0.6457718232379019,
+        "rayAngle": 0.645771823237902,
+        "requestedAngle": 0.06894714127894506,
+        "packet": 37,
+        "actorAngle": 0.6457718232379019,
+        "calls": 0,
+        "cameraX": 100,
+        "cameraY": 0
+      },
+      "applied": {
+        "angle": 0.06981317007977318,
+        "rayAngle": 0.06981317007977336,
+        "requestedAngle": 0.06894714127894506,
+        "packet": 4,
+        "actorAngle": 0.06981317007977318,
+        "calls": 0,
+        "cameraX": 100,
+        "cameraY": 0
+      },
+      "firePackets": [
+        [
+          6,
+          37
+        ],
+        [
+          4
+        ]
+      ],
+      "packets": [
+        [
+          6,
+          37
+        ],
+        [
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ]
     },
     "localMovement": [
       {
@@ -1098,10 +1205,10 @@
       }
     ],
     "stopResponse": {
-      "moving": 1116.3530878088318,
+      "moving": 1116.3964511701884,
       "stopped": 1071,
-      "guideY": 459.9920643119142,
-      "impactY": 459.9920643119142,
+      "guideY": 461.2469680437857,
+      "impactY": 461.2469680437857,
       "moves": 1
     },
     "contact": {
@@ -1132,10 +1239,10 @@
       "appearanceMoves": 1,
       "firstY": 1060,
       "secondY": 970,
-      "firstGuideY": 450.51316701949486,
-      "secondGuideY": 374.93196961916067,
-      "firstImpactY": 450.51316701949486,
-      "secondImpactY": 374.93196961916067,
+      "firstGuideY": 449.36134244420805,
+      "secondGuideY": 376.14642287938796,
+      "firstImpactY": 449.36134244420805,
+      "secondImpactY": 376.14642287938796,
       "firstMoves": 1,
       "secondMoves": 1
     },
@@ -1183,7 +1290,7 @@
       "errors": []
     }
   },
-  "limitations": "No live combat measurements for this hash. Discrete steering intentionally holds the last angle between observations and local movement corrections, so it trades continuous sub-frame correction for visible steps. A new received target observation commits immediately; effective local refresh timing also depends on frame rate. Fallback render-only feeds retain frame solving. Native 20 ms publish bound and network/server latency remain. Already emitted projectiles do not turn. The unchanged standalone-predictor benchmark does not measure held steering in live combat.",
+  "limitations": "This hash has no live combat measurements. Matching the commanded native direction and guide does not establish authoritative projectile spawn, spread, server collision or network latency. Whole-degree precision remains; native camera shake/jolt effects are retained. The stepped steering tradeoff remains. Already emitted projectiles do not turn. The standalone-predictor benchmark does not measure held steering in live combat.",
   "previousBuildLiveCheck": {
     "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
     "result": {
@@ -1512,63 +1619,92 @@
         "sign": -1,
         "ownVx": 199.9999999999957,
         "targetVy": -199.99999999999574,
-        "leadY": -24.432611724237177,
+        "leadY": -24.48427310481361,
         "rapid": false,
         "moves": 1,
         "guideError": 0,
-        "angleError": 0
+        "angleError": 2.4492935982947064e-16
       },
       {
         "sign": 1,
         "ownVx": 200.00000000000293,
         "targetVy": 200,
-        "leadY": 21.44114497636724,
+        "leadY": 21.513359607352413,
         "rapid": true,
         "moves": 1,
         "guideError": 0,
-        "angleError": 0
+        "angleError": 9.43689570931383e-16
       },
       {
         "sign": -1,
         "ownVx": 200.00000000000293,
         "targetVy": -200,
-        "leadY": -16.446271263129006,
+        "leadY": -16.531691885912437,
         "rapid": true,
         "moves": 1,
         "guideError": 0,
-        "angleError": 0
+        "angleError": 3.469446951953614e-17
       }
     ]
   },
   "onlyAimAndReviewedNativeChanged": true,
   "nativeSnap": {
-    "sites": 5,
+    "sites": 7,
     "changes": [
-      "two native angle senders: 20 ms aim cadence, integer-angle dedupe, closed-socket guard",
-      "sync API: immediate own actor facing and native publish invocation",
-      "camera x offset: snap only while aim owns direction",
-      "camera y offset: snap only while aim owns direction"
+      "two bounded whole-degree native publishers record the actual sent direction",
+      "native mouse input preserves physical pointer and rounds active aim to the nearest degree",
+      "fire-start publisher runs before opcode 4",
+      "vector release clears published direction",
+      "sync adapter applies last published angle to vector, mouse and own actor",
+      "camera lookahead uses physical cursor, with original interpolation retained"
     ],
-    "transport": "Original encoder, opcode 6, socket and shared native timestamp retained; no WebSocket interception",
+    "transport": "Original encoder/socket/opcode 6 retained; fire-start opcode 4 is preceded by a direction flush when needed. No production WebSocket interception.",
     "manualCadenceMs": {
       "idle": 150,
       "active": 60
     },
     "aimMinimumIntervalMs": 20,
+    "exceptions": "First acquired direction and fire start may flush earlier; repeated identical whole-degree directions stay deduplicated",
+    "nativeTests": 8,
     "browser": {
       "firstAngle": 3.141592653589793,
       "secondAngle": 1.5707963267948966,
       "firstCamera": {
-        "x": -100,
-        "y": 1.2246467991473532e-14
+        "x": 100,
+        "y": 0
       },
       "secondCamera": {
-        "x": 6.123233995736766e-15,
-        "y": 100
+        "x": 100,
+        "y": 0
       },
-      "publishes": 2
-    },
-    "nativeTests": 4
+      "publishes": 2,
+      "spin": [
+        {
+          "x": 100,
+          "y": 0,
+          "pointerX": 1641,
+          "pointerY": 400
+        },
+        {
+          "x": 100,
+          "y": 0,
+          "pointerX": 1641,
+          "pointerY": 400
+        },
+        {
+          "x": 100,
+          "y": 0,
+          "pointerX": 1641,
+          "pointerY": 400
+        },
+        {
+          "x": 100,
+          "y": 0,
+          "pointerX": 1641,
+          "pointerY": 400
+        }
+      ]
+    }
   },
   "sameTargetTurn": {
     "reason": "A shallow turn out of a straight leg blended pre-turn velocities and could later be misclassified as a circle",
@@ -1603,12 +1739,12 @@
             "vx": 196.96155060244675,
             "vy": 34.72963553338672,
             "model": "linear",
-            "angle": 0.047950407409482095,
-            "actorAngle": 0.047950407409482095,
-            "publishedAngle": 0.047950407409482095,
+            "angle": 0.05235987755982988,
+            "actorAngle": 0.05235987755982988,
+            "publishedAngle": 0.05235987755982988,
             "calls": 2,
-            "cameraX": 99.88505994690762,
-            "cameraY": 4.793203459344482,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
             "guideError": 0
           },
@@ -1622,14 +1758,14 @@
             "vx": 196.96155060245627,
             "vy": 34.72963553339241,
             "model": "linear",
-            "angle": 0.047950407409488055,
-            "actorAngle": 0.047950407409488055,
-            "publishedAngle": 0.047950407409488055,
+            "angle": 0.05235987755982988,
+            "actorAngle": 0.05235987755982988,
+            "publishedAngle": 0.05235987755982988,
             "calls": 3,
-            "cameraX": 99.88505994690759,
-            "cameraY": 4.793203459345077,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 4.1740258326821776e-12
+            "guideError": 0.04623181840958974
           },
           {
             "index": 2,
@@ -1641,14 +1777,14 @@
             "vx": 196.96155060244104,
             "vy": 34.729635533385576,
             "model": "linear",
-            "angle": 0.04796751489332567,
-            "actorAngle": 0.04796751489332567,
-            "publishedAngle": 0.04796751489332567,
+            "angle": 0.05235987755982988,
+            "actorAngle": 0.05235987755982988,
+            "publishedAngle": 0.05235987755982988,
             "calls": 4,
-            "cameraX": 99.8849779326404,
-            "cameraY": 4.79491224069225,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.04654252668738603
+            "guideError": 0.04623181840276003
           },
           {
             "index": 3,
@@ -1660,14 +1796,14 @@
             "vx": 196.9615506024365,
             "vy": 34.729635533385576,
             "model": "linear",
-            "angle": 0.04796751489332555,
-            "actorAngle": 0.04796751489332555,
-            "publishedAngle": 0.04796751489332555,
+            "angle": 0.05235987755982988,
+            "actorAngle": 0.05235987755982988,
+            "publishedAngle": 0.05235987755982988,
             "calls": 5,
-            "cameraX": 99.8849779326404,
-            "cameraY": 4.794912240692238,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.046542526685797156
+            "guideError": 0.06934777241610456
           },
           {
             "index": 4,
@@ -1679,14 +1815,14 @@
             "vx": 196.96155060244104,
             "vy": 34.729635533385576,
             "model": "linear",
-            "angle": 0.04797606691225768,
-            "actorAngle": 0.04797606691225768,
-            "publishedAngle": 0.04797606691225768,
+            "angle": 0.05235987755982988,
+            "actorAngle": 0.05235987755982988,
+            "publishedAngle": 0.05235987755982988,
             "calls": 6,
-            "cameraX": 99.8849369228075,
-            "cameraY": 4.795766458739201,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.06981380381092078
+            "guideError": 0.06934777241746694
           }
         ]
       },
@@ -1708,12 +1844,12 @@
             "vx": 193.18516525781885,
             "vy": -51.76380902050254,
             "model": "linear",
-            "angle": -0.07163020840175295,
-            "actorAngle": -0.07163020840175295,
-            "publishedAngle": -0.07163020840175295,
+            "angle": 6.213372137099814,
+            "actorAngle": 6.213372137099814,
+            "publishedAngle": 6.213372137099814,
             "calls": 8,
-            "cameraX": 99.74356533511936,
-            "cameraY": -7.15689696997074,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
             "guideError": 0
           },
@@ -1727,14 +1863,14 @@
             "vx": 193.18516525781888,
             "vy": -51.763809020496865,
             "model": "linear",
-            "angle": -0.07163020840174683,
-            "actorAngle": -0.07163020840174683,
-            "publishedAngle": -0.07163020840174683,
+            "angle": 6.213372137099814,
+            "actorAngle": 6.213372137099814,
+            "publishedAngle": 6.213372137099814,
             "calls": 9,
-            "cameraX": 99.7435653351194,
-            "cameraY": -7.15689696997013,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 1.946005200878027e-12
+            "guideError": 4.547473508864641e-13
           },
           {
             "index": 2,
@@ -1746,14 +1882,14 @@
             "vx": 193.18516525781428,
             "vy": -51.76380902050367,
             "model": "linear",
-            "angle": -0.07163020840175456,
-            "actorAngle": -0.07163020840175456,
-            "publishedAngle": -0.07163020840175456,
+            "angle": 6.213372137099814,
+            "actorAngle": 6.213372137099814,
+            "publishedAngle": 6.213372137099814,
             "calls": 10,
-            "cameraX": 99.74356533511934,
-            "cameraY": -7.156896969970901,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 2.2991740043103942e-12
+            "guideError": 2.049518613753201e-12
           },
           {
             "index": 3,
@@ -1765,14 +1901,14 @@
             "vx": 193.18516525780973,
             "vy": -51.76380902050367,
             "model": "linear",
-            "angle": -0.07164305379317153,
-            "actorAngle": -0.07164305379317153,
-            "publishedAngle": -0.07164305379317153,
+            "angle": 6.213372137099814,
+            "actorAngle": 6.213372137099814,
+            "publishedAngle": 6.213372137099814,
             "calls": 11,
-            "cameraX": 99.74347339374738,
-            "cameraY": -7.158178214518459,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.023193687171577177
+            "guideError": 3.6450773090749405e-12
           },
           {
             "index": 4,
@@ -1784,14 +1920,14 @@
             "vx": 193.18516525781428,
             "vy": -51.76380902050367,
             "model": "linear",
-            "angle": -0.07164305379317121,
-            "actorAngle": -0.07164305379317121,
-            "publishedAngle": -0.07164305379317121,
+            "angle": 6.213372137099814,
+            "actorAngle": 6.213372137099814,
+            "publishedAngle": 6.213372137099814,
             "calls": 12,
-            "cameraX": 99.7434733937474,
-            "cameraY": -7.158178214518427,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.023193687172900518
+            "guideError": 0.022844147461264574
           }
         ]
       },
@@ -1813,12 +1949,12 @@
             "vx": 141.4213562373163,
             "vy": 141.42135623731062,
             "model": "linear",
-            "angle": 0.20306291247089228,
-            "actorAngle": 0.20306291247089228,
-            "publishedAngle": 0.20306291247089228,
+            "angle": 0.20943951023931953,
+            "actorAngle": 0.20943951023931953,
+            "publishedAngle": 0.20943951023931953,
             "calls": 14,
-            "cameraX": 97.94534748110316,
-            "cameraY": 20.16702523442563,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
             "guideError": 0
           },
@@ -1832,14 +1968,14 @@
             "vx": 141.42135623732582,
             "vy": 141.42135623731446,
             "model": "linear",
-            "angle": 0.20306291247089525,
-            "actorAngle": 0.20306291247089525,
-            "publishedAngle": 0.20306291247089525,
+            "angle": 0.20943951023931953,
+            "actorAngle": 0.20943951023931953,
+            "publishedAngle": 0.20943951023931953,
             "calls": 15,
-            "cameraX": 97.9453474811031,
-            "cameraY": 20.16702523442592,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 3.7637040252882e-12
+            "guideError": 3.701375270816176e-12
           },
           {
             "index": 2,
@@ -1851,14 +1987,14 @@
             "vx": 141.4213562373106,
             "vy": 141.42135623730604,
             "model": "linear",
-            "angle": 0.2030629124708888,
-            "actorAngle": 0.2030629124708888,
-            "publishedAngle": 0.2030629124708888,
+            "angle": 0.20943951023931953,
+            "actorAngle": 0.20943951023931953,
+            "publishedAngle": 0.20943951023931953,
             "calls": 16,
-            "cameraX": 97.94534748110323,
-            "cameraY": 20.167025234425292,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 3.15877605077044e-12
+            "guideError": 3.255495599495669e-12
           },
           {
             "index": 3,
@@ -1870,14 +2006,14 @@
             "vx": 141.42135623730604,
             "vy": 141.4213562373106,
             "model": "linear",
-            "angle": 0.20306291247089267,
-            "actorAngle": 0.20306291247089267,
-            "publishedAngle": 0.20306291247089267,
+            "angle": 0.20943951023931953,
+            "actorAngle": 0.20943951023931953,
+            "publishedAngle": 0.20943951023931953,
             "calls": 17,
-            "cameraX": 97.94534748110314,
-            "cameraY": 20.16702523442567,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 3.9250782041635985e-12
+            "guideError": 4.192563418333925e-12
           },
           {
             "index": 4,
@@ -1889,14 +2025,14 @@
             "vx": 141.4213562373106,
             "vy": 141.42135623730604,
             "model": "linear",
-            "angle": 0.2031794635921192,
-            "actorAngle": 0.2031794635921192,
-            "publishedAngle": 0.2031794635921192,
+            "angle": 0.20943951023931953,
+            "actorAngle": 0.20943951023931953,
+            "publishedAngle": 0.20943951023931953,
             "calls": 18,
-            "cameraX": 97.94299632645277,
-            "cameraY": 20.17844073749158,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.06627040998995955
+            "guideError": 0.05690209380612707
           }
         ]
       },
@@ -1918,12 +2054,12 @@
             "vx": 0,
             "vy": -199.99999999999997,
             "model": "linear",
-            "angle": -0.3219281850269193,
-            "actorAngle": -0.3219281850269193,
-            "publishedAngle": -0.3219281850269193,
+            "angle": 5.969026041820607,
+            "actorAngle": 5.969026041820607,
+            "publishedAngle": 5.969026041820607,
             "calls": 20,
-            "cameraX": 94.86271113466888,
-            "cameraY": -31.639627623920724,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
             "guideError": 0
           },
@@ -1937,14 +2073,14 @@
             "vx": 7.579122514774403e-12,
             "vy": -199.99999999999622,
             "model": "linear",
-            "angle": -0.3219281850269134,
-            "actorAngle": -0.3219281850269134,
-            "publishedAngle": -0.3219281850269134,
+            "angle": 5.969026041820607,
+            "actorAngle": 5.969026041820607,
+            "publishedAngle": 5.969026041820607,
             "calls": 21,
-            "cameraX": 94.86271113466907,
-            "cameraY": -31.63962762392017,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 2.3738508636848907e-12
+            "guideError": 0.006628268961220071
           },
           {
             "index": 2,
@@ -1956,14 +2092,14 @@
             "vx": 0,
             "vy": -199.99999999999994,
             "model": "linear",
-            "angle": -0.3219281850269193,
-            "actorAngle": -0.3219281850269193,
-            "publishedAngle": -0.3219281850269193,
+            "angle": 5.969026041820607,
+            "actorAngle": 5.969026041820607,
+            "publishedAngle": 5.969026041820607,
             "calls": 22,
-            "cameraX": 94.86271113466888,
-            "cameraY": -31.639627623920724,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0
+            "guideError": 0.013258107015530407
           },
           {
             "index": 3,
@@ -1975,14 +2111,14 @@
             "vx": 0,
             "vy": -199.99999999999994,
             "model": "linear",
-            "angle": -0.322003583023704,
-            "actorAngle": -0.322003583023704,
-            "publishedAngle": -0.322003583023704,
+            "angle": 5.969026041820607,
+            "actorAngle": 5.969026041820607,
+            "publishedAngle": 5.969026041820607,
             "calls": 23,
-            "cameraX": 94.86032530048877,
-            "cameraY": -31.646779992369677,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.018814804495472078
+            "guideError": 0.013258107015530407
           },
           {
             "index": 4,
@@ -1994,14 +2130,14 @@
             "vx": 0,
             "vy": -199.99999999999994,
             "model": "linear",
-            "angle": -0.322003583023704,
-            "actorAngle": -0.322003583023704,
-            "publishedAngle": -0.322003583023704,
+            "angle": 5.969026041820607,
+            "actorAngle": 5.969026041820607,
+            "publishedAngle": 5.969026041820607,
             "calls": 24,
-            "cameraX": 94.86032530048877,
-            "cameraY": -31.646779992369677,
+            "cameraX": 100,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.018814804495472078
+            "guideError": 0.013258107015530407
           }
         ]
       },
@@ -2042,14 +2178,14 @@
             "vx": -199.99999999999244,
             "vy": 3.789561257387201e-12,
             "model": "linear",
-            "angle": 5.35059831612256e-15,
-            "actorAngle": 5.35059831612256e-15,
-            "publishedAngle": 5.35059831612256e-15,
+            "angle": 0,
+            "actorAngle": 0,
+            "publishedAngle": 0,
             "calls": 27,
             "cameraX": 100,
-            "cameraY": 5.35059831612256e-13,
+            "cameraY": 0,
             "updates": 1,
-            "guideError": 0.01750000025913323
+            "guideError": 1.5916157281026244e-12
           },
           {
             "index": 2,
@@ -2068,7 +2204,7 @@
             "cameraX": 100,
             "cameraY": 0,
             "updates": 1,
-            "guideError": 0.017500000260724846
+            "guideError": 0
           },
           {
             "index": 3,
@@ -2087,7 +2223,7 @@
             "cameraX": 100,
             "cameraY": 0,
             "updates": 1,
-            "guideError": 0.017500000260724846
+            "guideError": 0.03500000052144969
           },
           {
             "index": 4,
@@ -2106,7 +2242,7 @@
             "cameraX": 100,
             "cameraY": 0,
             "updates": 1,
-            "guideError": 0.035000000521677066
+            "guideError": 0.03500000052144969
           }
         ]
       }
@@ -2137,17 +2273,20 @@
           "entityId": 0,
           "generation": 99
         },
-        "angle": 0.6391213251660934,
+        "angle": 0.6457718232379019,
         "steering": {
           "mode": "stepped",
-          "committedAt": 1775,
-          "held": false
+          "committedAt": 2045.1000000014901,
+          "held": false,
+          "requestedAngle": 0.6391213251660933,
+          "appliedAngle": 0.6457718232379019,
+          "wireAligned": true
         },
-        "actorAngle": 0.6391213251660934,
-        "publishedAngle": 0.6391213251660934,
+        "actorAngle": 0.6457718232379019,
+        "publishedAngle": 0.6457718232379019,
         "calls": 1,
-        "cameraX": 80.26201887852179,
-        "cameraY": 59.64904295580787
+        "cameraX": 100,
+        "cameraY": 0
       },
       "frames": [
         {
@@ -2156,17 +2295,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 2,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         },
         {
           "target": {
@@ -2174,17 +2316,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 3,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         },
         {
           "target": {
@@ -2192,17 +2337,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 4,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         },
         {
           "target": {
@@ -2210,17 +2358,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 5,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         },
         {
           "target": {
@@ -2228,17 +2379,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 6,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         },
         {
           "target": {
@@ -2246,17 +2400,20 @@
             "entityId": 0,
             "generation": 99
           },
-          "angle": 0.6391213251660934,
+          "angle": 0.6457718232379019,
           "steering": {
             "mode": "stepped",
-            "committedAt": 1775,
-            "held": true
+            "committedAt": 2045.1000000014901,
+            "held": true,
+            "requestedAngle": 0.6391213251660933,
+            "appliedAngle": 0.6457718232379019,
+            "wireAligned": true
           },
-          "actorAngle": 0.6391213251660934,
-          "publishedAngle": 0.6391213251660934,
+          "actorAngle": 0.6457718232379019,
+          "publishedAngle": 0.6457718232379019,
           "calls": 7,
-          "cameraX": 80.26201887852179,
-          "cameraY": 59.64904295580787
+          "cameraX": 100,
+          "cameraY": 0
         }
       ],
       "unrelated": {
@@ -2265,17 +2422,20 @@
           "entityId": 0,
           "generation": 99
         },
-        "angle": 0.6391213251660934,
+        "angle": 0.6457718232379019,
         "steering": {
           "mode": "stepped",
-          "committedAt": 1775,
-          "held": true
+          "committedAt": 2045.1000000014901,
+          "held": true,
+          "requestedAngle": 0.6391213251660933,
+          "appliedAngle": 0.6457718232379019,
+          "wireAligned": true
         },
-        "actorAngle": 0.6391213251660934,
-        "publishedAngle": 0.6391213251660934,
+        "actorAngle": 0.6457718232379019,
+        "publishedAngle": 0.6457718232379019,
         "calls": 8,
-        "cameraX": 80.26201887852179,
-        "cameraY": 59.64904295580787
+        "cameraX": 100,
+        "cameraY": 0
       },
       "turned": {
         "target": {
@@ -2283,19 +2443,88 @@
           "entityId": 0,
           "generation": 99
         },
-        "angle": 0.06861860814894448,
+        "angle": 0.06981317007977318,
         "steering": {
           "mode": "stepped",
-          "committedAt": 1775.6000000014901,
-          "held": false
+          "committedAt": 2045.6999999955297,
+          "held": false,
+          "requestedAngle": 0.06861860815710402,
+          "appliedAngle": 0.06981317007977318,
+          "wireAligned": true
         },
-        "actorAngle": 0.06861860814894448,
-        "publishedAngle": 0.06861860814894448,
+        "actorAngle": 0.06981317007977318,
+        "publishedAngle": 0.06981317007977318,
         "calls": 9,
-        "cameraX": 99.76466669169749,
-        "cameraY": 6.856477221905386
+        "cameraX": 100,
+        "cameraY": 0
       }
     },
     "scope": "Controlled client fixture with explicit aim ticks and real native actor/camera functions; native publish call observed, no live server transport or combat measurements"
+  },
+  "wireRayAlignment": {
+    "reasons": [
+      "Fractional predictor ray previously differed from the whole-degree payload",
+      "During the send interval the display could show a newer direction than the last published one",
+      "Forced camera lookahead and overridden mouse coordinates coupled camera motion to aim/Spiner"
+    ],
+    "fix": "Construct the displayed ray and its forward/lateral launch transform from the actual native applied angle; hold both local facing and input at the last sent direction until a changed angle is published",
+    "unitTests": 3,
+    "syntheticWireAndMuzzleCases": 126,
+    "browser": {
+      "first": {
+        "angle": 0.6457718232379019,
+        "rayAngle": 0.6457718232379027,
+        "requestedAngle": 0.6390430758126785,
+        "packet": 37,
+        "actorAngle": 0.6457718232379019,
+        "calls": 0,
+        "cameraX": 100,
+        "cameraY": 0
+      },
+      "blocked": {
+        "angle": 0.6457718232379019,
+        "rayAngle": 0.645771823237902,
+        "requestedAngle": 0.06894714127894506,
+        "packet": 37,
+        "actorAngle": 0.6457718232379019,
+        "calls": 0,
+        "cameraX": 100,
+        "cameraY": 0
+      },
+      "applied": {
+        "angle": 0.06981317007977318,
+        "rayAngle": 0.06981317007977336,
+        "requestedAngle": 0.06894714127894506,
+        "packet": 4,
+        "actorAngle": 0.06981317007977318,
+        "calls": 0,
+        "cameraX": 100,
+        "cameraY": 0
+      },
+      "firePackets": [
+        [
+          6,
+          37
+        ],
+        [
+          4
+        ]
+      ],
+      "packets": [
+        [
+          6,
+          37
+        ],
+        [
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ]
+    },
+    "camera": "Preserve physical mouse coordinates during automated direction calculation; use that cursor for camera lookahead and retain native camera interpolation",
+    "scope": "Full compiled client with controlled scene, native senders and captured arguments to the original encoder; socket/codec fixture stubs prevent live network traffic"
   }
 }

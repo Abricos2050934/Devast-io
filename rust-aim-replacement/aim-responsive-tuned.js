@@ -687,6 +687,16 @@ function createShotCalibration(){
  }
  return {observeSelf,sample,geometry,reset(){self.length=0;learned.clear();seen.clear();identity=null;}};
 };
+  function alignShotRay(solution,profile,angle){
+    const desired=solution.angle*Math.PI/180;
+    const offset=!(profile.side===undefined&&profile.forward===undefined&&solution.contactRadius===0);
+    const forward=offset?(profile.forward??profile.muzzle??0):0,side=offset?(profile.side??0):0;
+    const cx=solution.ox-Math.cos(desired)*forward+Math.sin(desired)*side;
+    const cy=solution.oy-Math.sin(desired)*forward-Math.cos(desired)*side;
+    const launch={x:cx+Math.cos(angle)*forward-Math.sin(angle)*side,y:cy+Math.sin(angle)*forward+Math.cos(angle)*side};
+    const distance=solution.speed*solution.flight;
+    return {launch,impact:{x:launch.x+Math.cos(angle)*distance,y:launch.y+Math.sin(angle)*distance}};
+  }
   function createAimSteps(interval=50){
     let committed=null;
     return {
@@ -944,18 +954,25 @@ function createShotCalibration(){
       if(projectile&&!solution?.valid){
         status=solution?.status||'stale-position';clearCommand();clearGuides();return;
       }
-      const impactWorld=solution?{x:solution.x,y:solution.y}:{x:target.x,y:target.y};
-      const launchWorld=solution?{x:solution.ox,y:solution.oy}:{x:native.ownX,y:native.ownY};
-      const impact = project(impactWorld), launch = project(launchWorld);
-      if (![impact.x, impact.y, launch.x, launch.y].every(Number.isFinite)) { dropTarget('invalid-solution'); return; }
-      const input = {x: (native.inputOriginX + impactWorld.x - launchWorld.x) * native.scale / native.inputRatioX,
+      let impactWorld=solution?{x:solution.x,y:solution.y}:{x:target.x,y:target.y};
+      let launchWorld=solution?{x:solution.ox,y:solution.oy}:{x:native.ownX,y:native.ownY};
+      if (![impactWorld.x, impactWorld.y, launchWorld.x, launchWorld.y].every(Number.isFinite)) { dropTarget('invalid-solution'); return; }
+      let input = {x: (native.inputOriginX + impactWorld.x - launchWorld.x) * native.scale / native.inputRatioX,
         y: (native.inputOriginY + impactWorld.y - launchWorld.y) * native.scale / native.inputRatioY};
       const nativeAngle = move(rect.left + input.x, rect.top + input.y,
         {x: impactWorld.x - launchWorld.x, y: impactWorld.y - launchWorld.y});
+      // The native wire angle is whole-degree and can still be the preceding
+      // step while its bounded publisher waits. Draw that actual commanded ray.
+      if(solution&&Number.isFinite(nativeAngle)){
+        const applied=alignShotRay(solution,profile,nativeAngle);launchWorld=applied.launch;impactWorld=applied.impact;
+        input={x:(native.inputOriginX+impactWorld.x-launchWorld.x)*native.scale/native.inputRatioX,
+          y:(native.inputOriginY+impactWorld.y-launchWorld.y)*native.scale/native.inputRatioY};
+      }
+      const impact=project(impactWorld),launch=project(launchWorld);
       commanding = true; status = solution ? 'tracking' : 'tracking-direct';
       lastShot = {target: {...locked}, mode: solution ? 'projectile' : 'direct', origin, launch, impact, input,
         launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
-        weapon,speed:solution?solution.speed:null,at,geometry,steering:step?{mode:'stepped',committedAt:step.at,held:step.held}:null,
+        weapon,speed:solution?solution.speed:null,at,geometry,steering:step?{mode:'stepped',committedAt:step.at,held:step.held,requestedAngle:solution.angle*Math.PI/180,appliedAngle:nativeAngle,wireAligned:true}:null,
         collision:solution?{source:'client-estimate',projectileRadius,bodyRadius,contactRadius:solution.contactRadius,targetCenterWorld:{x:solution.targetX,y:solution.targetY},contactWorld:impactWorld}:null,
         prediction:{bulletSpeedCoefficient:settings.bulletSpeedCoefficient,distanceCoefficient:settings.distanceCoefficient,shooterSource:renderedSelf?'native-local-frames':'native-packets',selfVx:solution?.selfVelocity?.x??0,selfVy:solution?.selfVelocity?.y??0,model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
           delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
