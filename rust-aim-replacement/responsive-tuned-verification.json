@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "ea2cc7c29b652d6088ba2377eb9ec50f95561b38ffeeb2061488245ee4b9b41c",
-  "overrideSha256": "769df1f6fd6a2f897c43860412cbbeef13cfbafed06fe35fcd9091e84ca44495",
+  "clientSha256": "219d73bcbe4bdae3717f9b8bebf2119ba93ee0aa00ef6c406b06c5b170511142",
+  "overrideSha256": "da447fcd53532087466a29733f3752098ba3c8b2c27ae4d006816ae9ae2a0bca",
   "onlyAimChanged": true,
   "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
-  "unitTests": 10,
+  "unitTests": 13,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "ea2cc7c29b652d6088ba2377eb9ec50f95561b38ffeeb2061488245ee4b9b41c",
+    "client_sha256": "219d73bcbe4bdae3717f9b8bebf2119ba93ee0aa00ef6c406b06c5b170511142",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -193,6 +193,10 @@
       "stale": false,
       "solo": false
     },
+    "nativeRadii": {
+      "player": 38,
+      "projectile": 4
+    },
     "statusOff": {
       "enabled": "false",
       "text": "\u2022 AimBot \u2014 \u0412\u042b\u041a\u041b"
@@ -212,11 +216,29 @@
       }
     },
     "stopResponse": {
-      "moving": 1121.0697566966214,
+      "moving": 1116.3964511709962,
       "stopped": 1071,
-      "guideY": 471,
-      "impactY": 471,
+      "guideY": 459.9920643119142,
+      "impactY": 459.9920643119142,
       "moves": 1
+    },
+    "contact": {
+      "model": {
+        "source": "client-estimate",
+        "projectileRadius": 4,
+        "bodyRadius": 38,
+        "contactRadius": 30,
+        "targetCenterWorld": {
+          "x": 1180,
+          "y": 1000
+        },
+        "contactWorld": {
+          "x": 1150,
+          "y": 1000
+        }
+      },
+      "insideDistance": 30,
+      "rayError": 0
     },
     "packetResponse": {
       "incarnation": {
@@ -228,10 +250,10 @@
       "appearanceMoves": 1,
       "firstY": 1060,
       "secondY": 970,
-      "firstGuideY": 460,
-      "secondGuideY": 370,
-      "firstImpactY": 460,
-      "secondImpactY": 370,
+      "firstGuideY": 450.51316701949486,
+      "secondGuideY": 374.93196961916067,
+      "firstImpactY": 450.51316701949486,
+      "secondImpactY": 374.93196961916067,
       "firstMoves": 1,
       "secondMoves": 1
     },
@@ -279,7 +301,7 @@
       "errors": []
     }
   },
-  "limitations": "Reaction begins after receipt of a position showing a stop; unseen remote input cannot be inferred. Controlled/browser tests passed, live server hit accuracy not measured.",
+  "limitations": "Client descriptor radii and native visual intersection were studied and checked in Chromium. Server collision logic and true projectile age/spawn depth are unavailable. 216 analytic cases verify specified geometry, not live accuracy. The legacy 2400-case benchmark does not exercise contactRadius mode. No live hit-rate measurement.",
   "previousBuildLiveCheck": {
     "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
     "result": {
@@ -373,7 +395,7 @@
     ]
   },
   "restoredFrom": "1a0cdf8",
-  "restoreCheck": "Base is restored 1a0cdf8 with only immediate stop recognition added in motion(); no menu, shooter compensation or shot-angle changes",
+  "restoreCheck": "Base is restored 1a0cdf8 with immediate-stop recognition and client-estimated projectile contact solving. Original menu retained.",
   "stopResponse": {
     "scenarios": 24,
     "resumeOnFirstMovement": true,
@@ -393,5 +415,35 @@
     "durationSeconds": 3.564,
     "observed": "Target moves toward right boundary and line direction settles afterwards. Video alone does not establish server packet timing.",
     "inspection": "Video Understanding frames, 0\u20132 seconds and 2.25\u20132.75 seconds; an intermediate pagination request timed out."
+  },
+  "projectileContact": {
+    "source": "client-estimate, not authoritative server physics",
+    "bodyDescriptorRadius": 38,
+    "projectileDescriptorRadius": 4,
+    "clientVisualContactRadius": 34,
+    "interiorAimRadius": 30,
+    "analyticCases": 216,
+    "motionKinds": [
+      "linear",
+      "circle"
+    ],
+    "speeds": [
+      500,
+      1400,
+      1450
+    ],
+    "forwardOffsetInSyntheticCases": 22,
+    "sideOffsetsInSyntheticCases": [
+      -39,
+      0,
+      24
+    ],
+    "calibrationTests": "independent weapon offsets -39 and +24 learned from controlled observed rays",
+    "unknown": [
+      "server collider and damage timing",
+      "true forward muzzle offset",
+      "spread and obstacles"
+    ],
+    "fallback": "no confirmed side offset uses centre origin; no body dimensions uses previous centre intercept"
   }
 }

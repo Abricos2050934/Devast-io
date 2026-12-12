@@ -566,16 +566,17 @@
     const initial=position(0),distance=Math.hypot(initial.x-ox,initial.y-oy);
     const weapon=Number.isInteger(profile.weapon)&&profile.weapon>=0?profile.weapon:self.weapon;
     const model=speedFor(weapon,profile),muzzle=profile.forward??profile.muzzle??0,side=profile.side??0;
+    const contactRadius=bounded(profile.contactRadius,0,0,100);
     const motionModel=reversal?'rapid-reversal':target.curve?'circle':targetStrafe?.name??'linear';
     const unavailable={valid:false,status:'unreachable',distance,...model};
     if(!Number.isFinite(model.speed)||model.speed<=0||!Number.isFinite(muzzle)||profile.forward===undefined&&muzzle<0||!Number.isFinite(side))return unavailable;
     const limit=Math.min(3,profile.range>0?profile.range/model.speed:3);
     const exactFlight=()=>{
-      if(motionModel==='linear')return offsetIntercept(initial.x-ox,initial.y-oy,target.vx*lead,target.vy*lead,model.speed,muzzle,side);
+      if(motionModel==='linear'&&(contactRadius===0||side===0))return offsetIntercept(initial.x-ox,initial.y-oy,target.vx*lead,target.vy*lead,model.speed,muzzle+contactRadius,side);
       const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead;
       const gap=t=>{
         const p=position(t);
-        return Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side);
+        return Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side)-contactRadius;
       };
       const radialMinimum=side===0?model.speed:model.speed*muzzle/Math.hypot(muzzle,side);
       return nonlinearFlight(gap,model.speed,speedBound,limit,radialMinimum);
@@ -584,8 +585,8 @@
     if(timing){
       // Start with stationary-target flight time, then refine the predicted
       // point. A bounded Newton step avoids unbounded fixed-point oscillation.
-      let candidate=Math.max(0,(distance-muzzle)/model.speed);
-      const gap=(t)=>{const p=position(t);return Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side);};
+      let candidate=Math.max(0,(distance-muzzle-contactRadius)/model.speed);
+      const gap=(t)=>{const p=position(t);return Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side)-contactRadius;};
       const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead;
       const radialMinimum=side===0?model.speed:model.speed*muzzle/Math.hypot(muzzle,side);
       if(speedBound<(motionModel==='linear'?model.speed:radialMinimum)&&candidate<=limit){
@@ -609,9 +610,10 @@
     const {x,y}=position(flight),radians=Math.atan2(y-oy,x-ox)-Math.atan2(side,model.speed*flight+muzzle),angle=radians*180/Math.PI;
     // A lateral hand offset changes both the launch point and the direction.
     // Keep the legacy origin convention unless the new side profile is used.
-    const launch=profile.side===undefined&&profile.forward===undefined?{x:ox,y:oy}:{x:ox+Math.cos(radians)*muzzle-Math.sin(radians)*side,y:oy+Math.sin(radians)*muzzle+Math.cos(radians)*side};
+    const launch=profile.side===undefined&&profile.forward===undefined&&contactRadius===0?{x:ox,y:oy}:{x:ox+Math.cos(radians)*muzzle-Math.sin(radians)*side,y:oy+Math.sin(radians)*muzzle+Math.cos(radians)*side};
+    const contact=contactRadius>0?{x:launch.x+Math.cos(radians)*model.speed*flight,y:launch.y+Math.sin(radians)*model.speed*flight}:{x,y};
     const velocity=(m,strafe)=>({x:strafe?.vx??m.vx,y:strafe?.vy??m.vy});
-    return {valid:true,status:'tracking',angle,x,y,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
+    return {valid:true,status:'tracking',angle,x:contact.x,y:contact.y,targetX:x,targetY:y,contactRadius,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
       selfVelocity:velocity(self,selfStrafe),targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
   }
   return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
@@ -868,7 +870,12 @@ function createShotCalibration(){
       const selfMotion=retain(ownId,{x:native.ownX,y:native.ownY}),targetMotion=retain(target.id,target);
       const weapon=Number.isInteger(native.weapon)&&native.weapon>=0?native.weapon:selfMotion?.weapon;
       const baseProfile=native.profiles?.[weapon]||{speed:native.speed,range:native.range};
-      const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
+      // The pinned native projectile descriptor has radius 4. The client
+      // visual contact check uses playerRadius - 4; reserve a further bullet
+      // radius of interior clearance rather than aiming at the grazing edge.
+      const projectileRadius=4,bodyRadius=Number.isFinite(native.playerRadius)?native.playerRadius:0;
+      const contactRadius=Math.max(0,bodyRadius-2*projectileRadius);
+      const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,contactRadius,...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
       const projectile=Number.isFinite(profile.speed)&&profile.speed>0&&Number.isFinite(profile.range)&&profile.range>0;
       const solution=projectile?predictor.resolve('p:'+ownId,'p:'+target.id,profile):null;
       if(projectile&&!solution?.valid){
@@ -886,6 +893,7 @@ function createShotCalibration(){
       lastShot = {target: {...locked}, mode: solution ? 'projectile' : 'direct', origin, launch, impact, input,
         launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
         weapon,speed:solution?solution.speed:null,at,geometry,
+        collision:solution?{source:'client-estimate',projectileRadius,bodyRadius,contactRadius:solution.contactRadius,targetCenterWorld:{x:solution.targetX,y:solution.targetY},contactWorld:impactWorld}:null,
         prediction:{model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
           delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
           snapshotAgeSeconds:targetMotion?.age??0,source:serverFeed&&serverObservedIds.has(ownId)&&serverObservedIds.has(target.id)?'native-packets':'render-fallback',speedSource:solution?.source}};
