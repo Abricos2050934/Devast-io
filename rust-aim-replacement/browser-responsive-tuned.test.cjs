@@ -106,6 +106,16 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
     return result;
    }finally{globalThis.__standaloneAimRead=original;__standaloneVisualAim.resetSettings();}
   });for(const row of report.weaponSide)assert.ok(Math.abs(row.side-(row.weapon===5?28:-12))<1e-6);
+  report.automaticGun=await page.evaluate(async()=>{
+   const original=__standaloneAimRead,folder=__devastMod.menu.__folders.AimBot,at=performance.now()-100,epoch=910;
+   const rows=[];for(let i=0;i<8;i++)rows.push({sequence:i+1,at:at-(7-i)*50,type:0,id:7,generation:99,entityId:0,x:930+i*10,y:1000,weapon:10,active:true});
+   rows.push({sequence:9,at,type:0,id:9,generation:99,entityId:0,x:1180,y:1000,weapon:0,active:true});
+   globalThis.__standaloneAimRead=(after=0)=>({...original(),ownX:1000,ownY:1000,weapon:10,players:[{id:9,entityId:0,generation:99,x:1180,y:1000,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:9,observations:rows.filter(r=>r.sequence>after),serverPlayers:[rows[7],rows[8]],lastReceiveAt:at});
+   const set=(key,value)=>folder.__controllers.find(c=>c.property===key).setValue(value);
+   try{set('autoSelfMotion',false);set('selfMotionMs',250);const results=[];
+    for(const factor of [0,.5,1]){set('selfMotionCoefficient',factor);await Promise.resolve();results.push({factor,launchX:__standaloneVisualAim.shot.launchWorld.x});}return results;
+   }finally{globalThis.__standaloneAimRead=original;__standaloneVisualAim.resetSettings();}
+  });for(const row of report.automaticGun)assert.ok(Math.abs(row.launchX-(1000+7*row.factor))<1e-6);
   report.packetResponse=await page.evaluate(async()=>{
     const originalRead=globalThis.__standaloneAimRead,originalSync=globalThis.__standaloneAimSyncAngle;
     let moves=0,sequence=1000,y=1060,targetId=9,targetGeneration=99,nativeX=1000,nativeY=1000;const epoch=901;

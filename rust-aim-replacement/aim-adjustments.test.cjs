@@ -13,12 +13,12 @@ test('prediction strength zero removes lead; fractions reduce it and cap limits 
  const capped=shot({maxPredictionMs:50});assert.ok(capped.valid);assert.ok(Math.abs(capped.y-1080)<1e-7);
  assert.ok(Math.abs(Math.hypot(capped.x-capped.ox,capped.y-capped.oy)-1400*capped.flight)<1e-6);
 });
-test('shooter movement has its own time window and coefficient in all four directions',()=>{
+test('spear manual movement has its own time window and coefficient in all four directions',()=>{
  for(const velocity of [{x:200,y:0},{x:-200,y:0},{x:0,y:200},{x:0,y:-200}]){
-  const a=shot({selfMotionMs:50,selfMotionCoefficient:.5},{},velocity);
+  const a=shot({selfMotionMs:50,selfMotionCoefficient:.5},{weapon:5},velocity);
   assert.ok(Math.abs(a.ox-(1000+velocity.x*.025))<1e-7);assert.ok(Math.abs(a.oy-(1000+velocity.y*.025))<1e-7);
-  const off=shot({selfMotionMs:200,selfMotionCoefficient:0},{},velocity);assert.equal(off.ox,1000);assert.equal(off.oy,1000);
-  const reverse=shot({selfMotionMs:50,selfMotionCoefficient:-1},{},velocity);assert.ok(Math.abs(reverse.ox-(1000-velocity.x*.05))<1e-7);
+  const off=shot({selfMotionMs:200,selfMotionCoefficient:0},{weapon:5},velocity);assert.equal(off.ox,1000);assert.equal(off.oy,1000);
+  const reverse=shot({selfMotionMs:50,selfMotionCoefficient:-1},{weapon:5},velocity);assert.ok(Math.abs(reverse.ox-(1000-velocity.x*.05))<1e-7);
  }
 });
 test('manual muzzle offsets change the launch and angle consistently with the drawn ray',()=>{
@@ -51,5 +51,14 @@ test('spear side is selected by equipped weapon and restores other weapons on ev
  for(const weapon of [5,10,37,5,10]){
   const r=aim.resolve('self','enemy',{weapon,speed:weapon===5?500:1400,range:900,shooterPosition:{x:1000,y:1000}}),a=r.angle*Math.PI/180;
   assert.ok(r.valid);const side=-(r.ox-1000)*Math.sin(a)+(r.oy-1000)*Math.cos(a);assert.ok(Math.abs(side-(weapon===5?28:-12))<1e-7);
+ }
+});
+
+test('guns always calculate movement automatically; only strength changes correction',()=>{
+ for(const weapon of [9,10,11,20,29,30,31,34,37,38,53])for(const factor of [0,.5,1,2]){
+  let now=1000;const aim=ctx.f({...parts.settings,autoSelfMotion:false,selfMotionMs:250,selfMotionCoefficient:factor},()=>now);
+  for(let i=0;i<8;i++){now=1000+i*50;aim.track('self',1000+i*10,1000,true,{weapon});aim.track('enemy',1500,1100,true);}
+  now+=100;const r=aim.resolve('self','enemy',{weapon,speed:1400,range:900,shooterPosition:{x:1070,y:1000}});
+  assert.ok(r.valid);assert.ok(Math.abs(r.ox-(1070+200*.035*factor))<1e-7);assert.equal(r.oy,1000);
  }
 });

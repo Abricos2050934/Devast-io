@@ -553,12 +553,14 @@
     }
     // Native rendering already supplies the current shooter position. Do not
     // extrapolate that position by the age of an older server observation again.
+    const weapon=Number.isInteger(profile.weapon)&&profile.weapon>=0?profile.weapon:self.weapon;
     const observedOrigin=profile.shooterPosition;
     const anchored=Number.isFinite(observedOrigin?.x)&&Number.isFinite(observedOrigin?.y);
     const origin=anchored?{x:observedOrigin.x,y:observedOrigin.y}:future(self,selfStrafe,self.age+delay);
     // Tune shooter movement over a separate launch window, never bullet flight.
-    let selfWindow=bounded(settings.selfMotionMs,0,0,250)/1000;
-    if(settings.autoSelfMotion&&selfWindow===0&&anchored){
+    let selfWindow=weapon===5?bounded(settings.selfMotionMs,0,0,250)/1000:0;
+    const automaticMovement=weapon!==5||settings.autoSelfMotion&&selfWindow===0;
+    if(automaticMovement&&anchored){
       const speed2=self.vx*self.vx+self.vy*self.vy;
       // Correct only the missing along-motion displacement. Native coordinates
       // may already include part of it; never apply that displacement twice.
@@ -580,7 +582,6 @@
     // tuning and long flight time cannot fling the point away from this player.
     const position=t=>reversal?{x:target.x+reversal.vx*Math.min(.02,horizon(t)),y:target.y+reversal.vy*Math.min(.02,horizon(t))}:future(target,targetStrafe,horizon(t));
     const initial=position(0),distance=Math.hypot(initial.x-ox,initial.y-oy);
-    const weapon=Number.isInteger(profile.weapon)&&profile.weapon>=0?profile.weapon:self.weapon;
     const manualSide=weapon===5?bounded(settings.spearMuzzleSide,settings.muzzleSide??0,-100,100):bounded(settings.muzzleSide,0,-100,100);
     const model=speedFor(weapon,profile),muzzle=(profile.forward??profile.muzzle??0)+bounded(settings.muzzleForward,0,-100,100),side=(profile.side??0)+manualSide;
     const motionModel=reversal?'rapid-reversal':target.curve?'circle':targetStrafe?.name??'linear';
@@ -917,10 +918,10 @@ function createShotCalibration(){
     add('maxDistance','Дистанция (0 = авто)',[0,5000,10],'Максимальная дальность захвата в игровых единицах. 0 — дальность текущего оружия.');
     add('targetPredictionCoefficient','Прогноз цели',[0,2,.01],'0 — текущая позиция цели; 1 — обычное упреждение; меньше 1 — линия ближе к цели.');
     add('maxPredictionMs','Предел прогноза, мс',[0,1500,5],'Ограничить время предсказания движения цели. 0 — без ограничения.');
-    add('autoSelfMotion','Автоучёт движения',null,'Определять направление по координатам и восполнять недостающий сдвиг: максимум 35 мс движения, без повторного учёта уже отображённого смещения.');
+    add('autoSelfMotion','Копьё: авто движения',null,'Автоучёт для копья при нулевой ручной задержке. Для огнестрельного оружия учёт движения всегда автоматический.');
     add('spearMuzzleSide','Копьё: ствол вбок',[-100,100,1],'Отдельная боковая поправка только для копья. С другим оружием используется общий Ствол: вбок.');
-    add('selfMotionMs','Моё движение, мс',[0,250,1],'На сколько миллисекунд движения стрелка сдвигать точку вылета. 0 — автоматическая поправка, если включён автоучёт; иначе без сдвига.');
-    add('selfMotionCoefficient','Сила моего движения',[-2,2,.01],'Масштаб поправки из предыдущего поля: 0 — выключить, 1 — обычная сила, минус — обратная поправка.');
+    add('selfMotionMs','Копьё: движение, мс',[0,250,1],'Ручное окно поправки только для копья. 0 — режим автоучёта копья. На огнестрельное оружие это поле не влияет.');
+    add('selfMotionCoefficient','Сила учёта движения',[0,2,.01],'Единственная настройка силы автоматической поправки для огнестрельного оружия: 0 — выключить, 1 — обычная сила; больше 1 — усилить. Также масштабирует поправку копья.');
     add('muzzleForward','Ствол: вперёд',[-100,100,1],'Добавочный сдвиг точки вылета вдоль оружия, в игровых единицах. 0 — без ручной поправки.');
     add('muzzleSide','Ствол: вбок',[-100,100,1],'Добавочный сдвиг точки вылета поперёк оружия, в игровых единицах. Знак меняет сторону.');
     add('distanceCoefficient','Коэф. упреждения',[0,2,.01],'1 — обычный расчёт. Меньше — меньше упреждение движения, больше — больше.');
