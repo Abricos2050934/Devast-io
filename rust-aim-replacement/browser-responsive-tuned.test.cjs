@@ -61,7 +61,7 @@ globalThis.__replacementHostTick=(time)=>{
  }finally{е͏٠.state=state;Object.assign(І̄︆.ⲅ̜ࡈ,own);}
 };
 `;
-const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(cameraHeader)].length,1);const client=base.replace(cameraHeader,match=>probe+match);
+const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(cameraHeader)].length,1);const client=base.replace(cameraHeader,match=>probe+match).replace('  let menuRoot=null,menuFolder=null,menuControls=[];', '  globalThis.__replacementAimTick=(at)=>{const saved=lastAt;try{updateAim(at,true,false);}finally{lastAt=saved;}};\n  let menuRoot=null,menuFolder=null,menuControls=[];');
 (async()=>{
  const name=process.env.AIM_BROWSER||'chromium',browser=await(name==='firefox'?firefox.launch({headless:true}):chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']}));
  const report={status:'failed',browser:name,client_sha256:sha(base),mode:'Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server',optionalAnimations:process.env.OPTIONAL_ANIMATIONS==='1'};
@@ -149,6 +149,24 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
    assert.ok(Math.abs(step.vx-200*Math.cos(rad))<1e-6);assert.ok(Math.abs(step.vy-200*Math.sin(rad))<1e-6);assert.equal(step.model,'linear');
    assert.ok(Math.abs(step.actorAngle-step.angle)<1e-8);assert.ok(Math.abs(step.publishedAngle-step.angle)<1e-8);assert.equal(step.updates,1);assert.ok(step.guideError<.36);if(step.index===0)assert.ok(step.guideError<1e-8,'first turned point is drawn immediately');
    assert.ok(Math.abs(step.cameraX-100*Math.cos(step.angle))<1e-8);assert.ok(Math.abs(step.cameraY-100*Math.sin(step.angle))<1e-8);
+  }
+  report.steppedCharacter=await page.evaluate(async()=>__replacementWithNativeFacing(async sampleNative=>{
+   const read=__standaloneAimRead,epoch=1100,base=performance.now()-180,rows=[];let y=1070,sequence=16;
+   for(let i=0;i<8;i++){rows.push({sequence:2*i+1,at:base-350+i*50,type:0,id:7,generation:99,entityId:0,x:1000,y:1000,weapon:10,active:true});rows.push({sequence:2*i+2,at:base-350+i*50,type:0,id:9,generation:99,entityId:0,x:1180,y:1000+i*10,weapon:0,active:true});}
+   globalThis.__standaloneAimRead=(after=0)=>({...read(),at:performance.now(),ownX:1000,ownY:1000,weapon:10,players:[{id:9,entityId:0,generation:99,x:1180,y,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:sequence,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
+   const sample=()=>{const s=__standaloneVisualAim.shot;return {target:s?.target,angle:s?.nativeAngle,steering:s?.steering,...sampleNative()};};
+   try{
+    document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();
+    const first=sample(),now=performance.now(),frames=[];
+    for(let i=1;i<=6;i++){__replacementAimTick(now+i*12);frames.push(sample());}
+    const other={...rows.at(-1),id:11,sequence:++sequence,at:base+25,x:1700,y:1100};rows.push(other);__standaloneAimOnObservation(other,{feedEpoch:epoch,ownId:7});await Promise.resolve();const unrelated=sample();
+    y-=10;const row={...rows[15],sequence:++sequence,at:base+50,y};rows.push(row);__standaloneAimOnObservation(row,{feedEpoch:epoch,ownId:7});await Promise.resolve();const turned=sample();
+    return {first,frames,unrelated,turned};
+   }finally{globalThis.__standaloneAimRead=read;}
+  }));
+  {const r=report.steppedCharacter;assert.equal(r.first.steering.mode,'stepped');
+   for(const s of [...r.frames,r.unrelated]){assert.deepEqual(s.target,r.first.target);assert.equal(s.steering.held,true);assert.ok(Math.abs(s.angle-r.first.angle)<1e-10);assert.ok(Math.abs(s.actorAngle-r.first.angle)<1e-10);}
+   assert.deepEqual(r.turned.target,r.first.target);assert.equal(r.turned.steering.held,false);assert.ok(Math.abs(r.turned.angle-r.first.angle)>.1);assert.ok(Math.abs(r.turned.actorAngle-r.turned.angle)<1e-10);assert.ok(Math.abs(r.turned.publishedAngle-r.turned.angle)<1e-10);
   }
   report.localMovement=await page.evaluate(async()=>{
    const read=__standaloneAimRead,results=[];let epoch=940;

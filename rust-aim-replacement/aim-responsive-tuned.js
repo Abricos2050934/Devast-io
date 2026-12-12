@@ -9,7 +9,7 @@
   const settings = Object.seal({"rapidReversalEnabled":true,"rapidReversalKey":"NoKey","predictionAutoSpeed":true,"predictionLatencyMs":0,"bulletSpeedCoefficient":1,"manualBulletSpeed":1500,"distanceCoefficient":1,"maxDistance":0,"VideoAimEnabled":false,"videoPingMs":90,"videoPingSteps":125,"videoAimSteps":2,"videoDelayMs":1,"videoDelaySendMs":20});
   const defaults=Object.freeze({...settings}),storageKey='DevastAim:tuning:v1';
   const limits={predictionLatencyMs:[0,300],bulletSpeedCoefficient:[.25,3],manualBulletSpeed:[100,20000],distanceCoefficient:[0,2],maxDistance:[0,5000]};
-  let refreshMenu=()=>{},resetReversals=()=>{};
+  let refreshMenu=()=>{},resetReversals=()=>{},tuningRevision=0;
   function configure(values,save=true){
     if(!values||typeof values!=='object'||Array.isArray(values))throw new TypeError('Expected aim settings');
     const next={};for(const [key,value]of Object.entries(values)){
@@ -19,7 +19,7 @@
       else throw new TypeError('Unknown aim setting: '+key);
     }
     if(Object.hasOwn(next,'rapidReversalEnabled')&&next.rapidReversalEnabled!==settings.rapidReversalEnabled)resetReversals();
-    Object.assign(settings,next);if(save)try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(['rapidReversalEnabled','rapidReversalKey','predictionAutoSpeed',...Object.keys(limits)].map(k=>[k,settings[k]]))));}catch{}
+    Object.assign(settings,next);tuningRevision++;if(save)try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(['rapidReversalEnabled','rapidReversalKey','predictionAutoSpeed',...Object.keys(limits)].map(k=>[k,settings[k]]))));}catch{}
     refreshMenu();return {...settings};
   }
   try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');for(const [k,v]of Object.entries(saved)){try{configure({[k]:v},false);}catch{}}}catch{}
@@ -488,7 +488,7 @@
     const abruptTurn=at<=(t.abruptUntil??-Infinity);
     const curve=!stationary&&!abruptTurn&&t.curve?.streak>=2?t.curve:null;
     if(curve){vx=-curve.radius*curve.omega*Math.sin(curve.angle);vy=curve.radius*curve.omega*Math.cos(curve.angle);}
-    const value={x:last.x,y:last.y,vx,vy,age:(at-last.at)/1000,weapon:t.weapon,generation:t.generation,samples:s.length,curve,stationary,abruptTurn};
+    const value={x:last.x,y:last.y,observationAt:last.at,vx,vy,age:(at-last.at)/1000,weapon:t.weapon,generation:t.generation,samples:s.length,curve,stationary,abruptTurn};
     t.motionCache={at,value};return {...value};
   }
   function projectile(key,weapon,speed,nominal) {
@@ -687,6 +687,26 @@ function createShotCalibration(){
  }
  return {observeSelf,sample,geometry,reset(){self.length=0;learned.clear();seen.clear();identity=null;}};
 };
+  function createAimSteps(interval=50){
+    let committed=null;
+    return {
+      resolve(input,calculate){
+        const reuse=input.packetDriven&&!input.force&&committed?.key===input.key&&input.at>=committed.at&&
+          (Math.hypot(input.ownX-committed.ownX,input.ownY-committed.ownY)<=.5||input.at-committed.at<interval);
+        if(reuse){
+          const dx=input.ownX-committed.ownX,dy=input.ownY-committed.ownY,s=committed.solution;
+          // Move the held ray with the local body without rotating it between
+          // commits. The same ray drives native facing and the guide.
+          return {solution:{...s,x:s.x+dx,y:s.y+dy,ox:s.ox+dx,oy:s.oy+dy},at:committed.at,held:true};
+        }
+        const solution=calculate();
+        committed=solution?.valid?{...input,solution}:null;
+        return {solution,at:input.at,held:false};
+      },
+      reset(){committed=null;}
+    };
+  }
+  const aimSteps=createAimSteps();
   const calibrator=makeCalibration();
   if (globalThis[bootKey] !== owner) return;
   function acceptObservation(row,meta){
@@ -705,15 +725,16 @@ function createShotCalibration(){
     }finally{predictionClock=previousClock;}
     return true;
   }
-  const observationOwner=(row,meta)=>{if(globalThis[bootKey]!==owner)return;const accepted=acceptObservation(row,meta);if(accepted&&row.type===0&&(row.active||row.id===ownId||row.id===locked?.id))requestFreshUpdate();};
+  const observationOwner=(row,meta)=>{if(globalThis[bootKey]!==owner)return;const accepted=acceptObservation(row,meta);if(accepted&&row.type===0&&(row.active||row.id===ownId||row.id===locked?.id))requestFreshUpdate(false);};
   globalThis.__standaloneAimOnObservation=observationOwner;
   const subscriptions = new AbortController();
   const capture = {capture: true, signal: subscriptions.signal};
   let canvas = null, pointer = null, enabled = false, disposed = false;
-  let freshUpdatePending=false;
-  function requestFreshUpdate(){
-    if(!enabled||disposed||freshUpdatePending)return;freshUpdatePending=true;
-    queueMicrotask(()=>{freshUpdatePending=false;if(enabled&&!disposed&&globalThis[bootKey]===owner)updateAim(performance.now(),true);});
+  let freshUpdatePending=false,forceStepPending=false;
+  function requestFreshUpdate(forceStep=true){
+    if(!enabled||disposed)return;forceStepPending ||= forceStep;
+    if(freshUpdatePending)return;freshUpdatePending=true;
+    queueMicrotask(()=>{const force=forceStepPending;freshUpdatePending=false;forceStepPending=false;if(enabled&&!disposed&&globalThis[bootKey]===owner)updateAim(performance.now(),true,force);});
   }
   let frame = null, lastAt = -Infinity, status = 'idle', error = null, spaceClaimed = false;
   let locked = null, ownId = null, lastShot = null, commanding = false;
@@ -751,7 +772,7 @@ function createShotCalibration(){
   function cancelFrame() { if (frame !== null) cancelAnimationFrame(frame); frame = null; }
   function clearCommand() {
     const restoring = commanding;
-    commanding = false; lastShot = null; globalThis.__standaloneAimSetVector?.();
+    commanding = false; lastShot = null; aimSteps.reset(); globalThis.__standaloneAimSetVector?.();
     if (restoring && canvas && pointer) move(pointer.x, pointer.y);
   }
   function release(reason = 'idle') {
@@ -817,7 +838,7 @@ function createShotCalibration(){
     frame = requestAnimationFrame(tick);
     if (at - lastAt >= config.interval) updateAim(at);
   }
-  function updateAim(at,fresh=false) {
+  function updateAim(at,fresh=false,forceStep=false) {
     if (at < lastAt || !fresh&&at===lastAt) return; lastAt = at;
     if (document.hidden || document.pointerLockElement || !canvas?.isConnected || editable(document.activeElement)) { release(); return; }
     const rect = canvas.getBoundingClientRect();
@@ -912,7 +933,14 @@ function createShotCalibration(){
       const contactRadius=Math.max(0,bodyRadius-2*projectileRadius);
       const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,contactRadius,...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
       const projectile=Number.isFinite(profile.speed)&&profile.speed>0&&Number.isFinite(profile.range)&&profile.range>0;
-      const solution=projectile?predictor.resolve(shooterPredictionKey,'p:'+target.id,profile):null;
+      // Authoritative observations commit a full new angle immediately.
+      // Do not turn the character a little farther on every extrapolated RAF.
+      // Local movement receives a new discrete correction at most every 50 ms.
+      const stepKey=JSON.stringify([feedEpoch,ownId,selfServer?.generation,selfServer?.at,target.id,target.entityId,target.generation,
+        targetMotion?.observationAt,weapon,profile.speed,profile.range,profile.forward,profile.side,contactRadius,tuningRevision]);
+      const step=projectile?aimSteps.resolve({key:stepKey,at:solveAt,ownX:native.ownX,ownY:native.ownY,packetDriven:serverFeed,force:forceStep},
+        ()=>predictor.resolve(shooterPredictionKey,'p:'+target.id,profile)):null;
+      const solution=step?.solution??null;
       if(projectile&&!solution?.valid){
         status=solution?.status||'stale-position';clearCommand();clearGuides();return;
       }
@@ -927,7 +955,7 @@ function createShotCalibration(){
       commanding = true; status = solution ? 'tracking' : 'tracking-direct';
       lastShot = {target: {...locked}, mode: solution ? 'projectile' : 'direct', origin, launch, impact, input,
         launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
-        weapon,speed:solution?solution.speed:null,at,geometry,
+        weapon,speed:solution?solution.speed:null,at,geometry,steering:step?{mode:'stepped',committedAt:step.at,held:step.held}:null,
         collision:solution?{source:'client-estimate',projectileRadius,bodyRadius,contactRadius:solution.contactRadius,targetCenterWorld:{x:solution.targetX,y:solution.targetY},contactWorld:impactWorld}:null,
         prediction:{bulletSpeedCoefficient:settings.bulletSpeedCoefficient,distanceCoefficient:settings.distanceCoefficient,shooterSource:renderedSelf?'native-local-frames':'native-packets',selfVx:solution?.selfVelocity?.x??0,selfVy:solution?.selfVelocity?.y??0,model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
           delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
