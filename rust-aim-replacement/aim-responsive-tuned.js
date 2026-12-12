@@ -504,11 +504,17 @@
     if (radialMinimum>=targetSpeed) {
       // The expanding reach of the bullet overtakes every position along
       // the predicted path at most once when the gap can only decrease.
-      let hi=limit;
-      if (gap(hi)>0) return null;
-      for (let i=0;i<32;i++) {
-        const mid=(lo+hi)/2;
-        if (gap(mid)>0) lo=mid; else hi=mid;
+      let hi=limit, upper=gap(hi);
+      if (upper>0) return null;
+      // Safeguarded interpolation keeps a bracket while converging quickly
+      // on smooth paths. Stop on spatial residual, not an arbitrary frame count.
+      for (let i=0;i<48;i++) {
+        const span=hi-lo;
+        const fraction=Math.min(.9,Math.max(.1,remaining/(remaining-upper)));
+        const mid=lo+span*fraction, residual=gap(mid);
+        if(Math.abs(residual)<=1e-8)return mid;
+        if (residual>0) {lo=mid;remaining=residual;}
+        else {hi=mid;upper=residual;}
       }
       return hi;
     }
@@ -669,7 +675,7 @@ function createShotCalibration(){
     }finally{predictionClock=previousClock;}
     return true;
   }
-  const observationOwner=(row,meta)=>{if(globalThis[bootKey]!==owner)return;const accepted=acceptObservation(row,meta);if(accepted&&row.type===0&&(row.id===ownId||row.id===locked?.id))requestFreshUpdate();};
+  const observationOwner=(row,meta)=>{if(globalThis[bootKey]!==owner)return;const accepted=acceptObservation(row,meta);if(accepted&&row.type===0&&(row.active||row.id===ownId||row.id===locked?.id))requestFreshUpdate();};
   globalThis.__standaloneAimOnObservation=observationOwner;
   const subscriptions = new AbortController();
   const capture = {capture: true, signal: subscriptions.signal};

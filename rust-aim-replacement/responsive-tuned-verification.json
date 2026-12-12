@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
-  "overrideSha256": "907acca501ff32d21b7d33f3b7c7e44b1e8155a109a7c635a62461932d477bf4",
+  "clientSha256": "ef7c0997dd79e9fdb532fb4e4fbfd5f0126d4f328c684cb62b3ebd3a7e38e35e",
+  "overrideSha256": "e1d5cc4c80bbc2199b4b5de306daabf0aa144c269f7518530bd89686a07c4923",
   "onlyAimChanged": true,
   "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
-  "unitTests": 6,
+  "unitTests": 7,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
+    "client_sha256": "ef7c0997dd79e9fdb532fb4e4fbfd5f0126d4f328c684cb62b3ebd3a7e38e35e",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -212,6 +212,8 @@
       }
     },
     "packetResponse": {
+      "acquired": 12,
+      "appearanceMoves": 1,
       "firstY": 1060,
       "secondY": 970,
       "firstGuideY": 460,
@@ -265,17 +267,31 @@
       "errors": []
     }
   },
-  "live": {
-    "status": "passed",
-    "transport": "actual Resource Override UI import and webRequest redirects; no Playwright response replacement",
-    "browser": "138.0.7204.183",
-    "joined": true,
-    "observedSeconds": 70.435,
-    "sameSocket": true,
-    "sameOwnId": true,
-    "errors": [],
-    "exactBootstrapVerified": true,
-    "exactPartPathsVerified": true
+  "limitations": "Latest build tested on synthetic trajectories and in a controlled browser scene. Live connection check belongs to previous build, identified separately; live hit rate is not measured.",
+  "previousBuildLiveCheck": {
+    "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
+    "result": {
+      "status": "passed",
+      "transport": "actual Resource Override UI import and webRequest redirects; no Playwright response replacement",
+      "browser": "138.0.7204.183",
+      "joined": true,
+      "observedSeconds": 70.435,
+      "sameSocket": true,
+      "sameOwnId": true,
+      "errors": [],
+      "exactBootstrapVerified": true,
+      "exactPartPathsVerified": true
+    }
   },
-  "limitations": "Live session had no nearby targets: connection verified, live weapon hit rate not measured. Server death opcode observed after observation window; no disconnect during window."
+  "refinement": {
+    "cases": 27,
+    "before": {
+      "calls": 918,
+      "maxResidual": 1.060854003753775e-06
+    },
+    "after": {
+      "calls": 306,
+      "maxResidual": 1.5938752540023415e-09
+    }
+  }
 }
