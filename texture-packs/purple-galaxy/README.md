@@ -7,3 +7,5 @@ All images are embedded PNGs. Original texture canvases and alpha masks are reta
 Import `resource-override.json` through Resource Override's Load Rules control and disable the previous skin pack to avoid duplicate rules. This pack only replaces images and can coexist with an independently installed game script.
 
 Verification: all 464 PNGs decode; no duplicate URLs; all images embedded; actual Resource Override import and all 464 URL redirects passed in Chromium 138 on a controlled HTML page. No live gameplay appearance test is claimed. See `verification.json` and `preview.png`. Browser test: `node texture-packs/purple-galaxy/browser.test.cjs /path/to/resource-override.json` (requires Chromium and Resource Override paths configured in that test).
+
+Format correction: group ID is `d7`, satisfying the extension importer’s `^d[0-9]+$` requirement (`src/ui/importExport.js`). The strict schema check and import/export round trip confirm all 464 rules are enabled and all 464 replacement PNGs remain embedded.

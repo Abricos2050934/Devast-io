@@ -3703,15 +3703,43 @@
     "status": "passed",
     "rules": 464,
     "errors": [],
+    "strictSchema": "passed",
+    "roundTripExport": {
+      "v": 1,
+      "groups": [
+        {
+          "id": "d1",
+          "on": true,
+          "matchUrl": "*",
+          "rules": 1,
+          "enabled": 1,
+          "embedded": 0
+        },
+        {
+          "id": "d2",
+          "on": true,
+          "matchUrl": "https://devast.io/*",
+          "rules": 464,
+          "enabled": 464,
+          "embedded": 464
+        }
+      ]
+    },
     "failed": [],
     "loaded": 464,
     "transport": "Actual Resource Override extension import and image redirects; controlled HTML, not a live game session"
   },
-  "sha256": "a16b3d0b3004a12d8122451793c9d8568535d7754d8cb3985d3fe8434cdd7ac1",
+  "sha256": "ab6f4264485867939eef71e1ea43414cdc380bddac7b3aa4370a090c0bc19bc0",
   "allImagesEmbedded": true,
   "distinctInventoryItems": 54,
   "nativeAdditionalTextures": 141,
   "newRules": 130,
   "preservedTransparentSprites": 2,
-  "scope": "Equipment skins only. Original 334 rules expanded to 464; 462 images edited; 2 fully transparent images preserved. Original canvas dimensions and alpha masks retained. All 464 image URLs tested through real Resource Override extension on controlled page; not a live gameplay test."
+  "scope": "Equipment skins only. Original 334 rules expanded to 464; 462 images edited; 2 fully transparent images preserved. Original canvas dimensions and alpha masks retained. All 464 image URLs tested through real Resource Override extension on controlled page; not a live gameplay test.",
+  "formatFix": {
+    "groupId": "d7",
+    "source": "Resource Override src/ui/importExport.js checkDomain requires /^d[0-9]+$/",
+    "version": 1,
+    "roundTripVerified": true
+  }
 }
