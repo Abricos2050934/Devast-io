@@ -1,0 +1,3717 @@
+{
+  "rules": 464,
+  "edited": 462,
+  "sprites": [
+    {
+      "asset": "day-AK47.png",
+      "size": [
+        232,
+        50
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-AK47.png",
+      "size": [
+        232,
+        50
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-ak47.png",
+      "size": [
+        185,
+        77
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-ak47.png",
+      "size": [
+        185,
+        77
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-ak47-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-ak47-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-ak47-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-AK47-cartridge.png",
+      "size": [
+        15,
+        31
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-AK47-cartridge.png",
+      "size": [
+        15,
+        31
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-bullet3.png",
+      "size": [
+        650,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-bullet4.png",
+      "size": [
+        650,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-bullet4l.png",
+      "size": [
+        650,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-bullet3.png",
+      "size": [
+        650,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-bullet4.png",
+      "size": [
+        650,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-bullet4l.png",
+      "size": [
+        650,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-laser-submachine.png",
+      "size": [
+        164,
+        58
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-laser-submachine.png",
+      "size": [
+        164,
+        58
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-laser-submachine.png",
+      "size": [
+        181,
+        100
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-laser-submachine.png",
+      "size": [
+        181,
+        100
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-laser-submachine-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-laser-submachine-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-laser-submachine-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-cells-cartridge.png",
+      "size": [
+        16,
+        25
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-cells-cartridge.png",
+      "size": [
+        16,
+        25
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-laser0.png",
+      "size": [
+        778,
+        39
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-laser0.png",
+      "size": [
+        778,
+        39
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-laser1l.png",
+      "size": [
+        778,
+        29
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-laser1l.png",
+      "size": [
+        778,
+        29
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-SWAT-suit.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-SWAT-suit.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-SWAT-suit.png",
+      "size": [
+        104,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-SWAT-suit.png",
+      "size": [
+        104,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-SWAT-suit.png",
+      "size": [
+        104,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-SWAT-suit.png",
+      "size": [
+        104,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-SWAT-suit.png",
+      "size": [
+        131,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-SWAT-suit.png",
+      "size": [
+        131,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-SWAT-suit-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-SWAT-suit-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-SWAT-suit-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-sulfur-axe.png",
+      "size": [
+        123,
+        275
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-sulfur-axe.png",
+      "size": [
+        123,
+        275
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-sulfur-axe.png",
+      "size": [
+        81,
+        152
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-sulfur-axe.png",
+      "size": [
+        81,
+        152
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sulfur-axe-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sulfur-axe-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sulfur-axe-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-sulfur-pickaxe.png",
+      "size": [
+        246,
+        218
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-sulfur-pickaxe.png",
+      "size": [
+        246,
+        218
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-sulfur-pickaxe.png",
+      "size": [
+        140,
+        163
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-sulfur-pickaxe.png",
+      "size": [
+        140,
+        163
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sulfur-pickaxe-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sulfur-pickaxe-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sulfur-pickaxe-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-coat.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-coat.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-coat.png",
+      "size": [
+        106,
+        71
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-coat.png",
+      "size": [
+        106,
+        71
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-coat.png",
+      "size": [
+        106,
+        71
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-coat.png",
+      "size": [
+        106,
+        71
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-coat.png",
+      "size": [
+        127,
+        125
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-coat.png",
+      "size": [
+        127,
+        125
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-coat-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-coat-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-coat-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-headscarf.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-headscarf.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-headscarf.png",
+      "size": [
+        127,
+        125
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-headscarf.png",
+      "size": [
+        127,
+        125
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-headscarf-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-headscarf-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-headscarf-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-chapka.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-chapka.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-chapka.png",
+      "size": [
+        143,
+        102
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-chapka.png",
+      "size": [
+        143,
+        102
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-chapka-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-chapka-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-chapka-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-chapka.png",
+      "size": [
+        97,
+        61
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-chapka.png",
+      "size": [
+        97,
+        61
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-chapka.png",
+      "size": [
+        97,
+        61
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-chapka.png",
+      "size": [
+        97,
+        61
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-gaz-mask.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-gaz-mask.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-gaz-mask.png",
+      "size": [
+        112,
+        75
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-gaz-mask.png",
+      "size": [
+        112,
+        75
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-gaz-mask-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-gaz-mask-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-gaz-mask-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-metal-helmet.png",
+      "size": [
+        200,
+        219
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-metal-helmet.png",
+      "size": [
+        200,
+        219
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-metal-helmet.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-metal-helmet.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-metal-helmet-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-metal-helmet-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-metal-helmet-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-welding-helmet.png",
+      "size": [
+        246,
+        271
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-welding-helmet.png",
+      "size": [
+        246,
+        271
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-welding-helmet.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-welding-helmet.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-welding-helmet-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-welding-helmet-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-welding-helmet-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-welding-helmet.png",
+      "size": [
+        115,
+        88
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-welding-helmet.png",
+      "size": [
+        115,
+        88
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-welding-helmet.png",
+      "size": [
+        115,
+        88
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-welding-helmet.png",
+      "size": [
+        115,
+        88
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-gladiator-helmet.png",
+      "size": [
+        224,
+        205
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-gladiator-helmet.png",
+      "size": [
+        224,
+        205
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-gladiator-helmet.png",
+      "size": [
+        149,
+        148
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-gladiator-helmet.png",
+      "size": [
+        149,
+        148
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-gladiator-helmet-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-gladiator-helmet-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-gladiator-helmet-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-christmas-hat.png",
+      "size": [
+        208,
+        242
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-christmas-hat.png",
+      "size": [
+        208,
+        242
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-christmas-hat.png",
+      "size": [
+        131,
+        128
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-christmas-hat.png",
+      "size": [
+        131,
+        128
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-christmas-hat-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-christmas-hat-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-christmas-hat-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-deer-hat.png",
+      "size": [
+        268,
+        302
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-deer-hat.png",
+      "size": [
+        268,
+        302
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-deer-hat.png",
+      "size": [
+        131,
+        106
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-deer-hat.png",
+      "size": [
+        131,
+        106
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-deer-hat-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-deer-hat-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-deer-hat-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-snowman-hat.png",
+      "size": [
+        268,
+        302
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-snowman-hat.png",
+      "size": [
+        268,
+        302
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-snowman-hat.png",
+      "size": [
+        131,
+        126
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-snowman-hat.png",
+      "size": [
+        131,
+        126
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-snowman-hat-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-snowman-hat-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-snowman-hat-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-snowman-hat.png",
+      "size": [
+        109,
+        69
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-snowman-hat.png",
+      "size": [
+        109,
+        69
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-snowman-hat.png",
+      "size": [
+        109,
+        69
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-snowman-hat.png",
+      "size": [
+        109,
+        69
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-elf-hat.png",
+      "size": [
+        218,
+        202
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-elf-hat.png",
+      "size": [
+        218,
+        202
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-elf-hat.png",
+      "size": [
+        131,
+        108
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-elf-hat.png",
+      "size": [
+        131,
+        108
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-elf-hat-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-elf-hat-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-elf-hat-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-elf-hat.png",
+      "size": [
+        109,
+        69
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-elf-hat.png",
+      "size": [
+        109,
+        69
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-elf-hat.png",
+      "size": [
+        109,
+        69
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-elf-hat.png",
+      "size": [
+        109,
+        69
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-9mm.png",
+      "size": [
+        91,
+        30
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-9mm.png",
+      "size": [
+        91,
+        30
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-9mm.png",
+      "size": [
+        109,
+        77
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-9mm.png",
+      "size": [
+        109,
+        77
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-9mm-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-9mm-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-9mm-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-desert-eagle.png",
+      "size": [
+        91,
+        30
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-desert-eagle.png",
+      "size": [
+        91,
+        30
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-desert-eagle.png",
+      "size": [
+        109,
+        77
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-desert-eagle.png",
+      "size": [
+        109,
+        77
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-desert-eagle-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-desert-eagle-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-desert-eagle-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-MP5.png",
+      "size": [
+        145,
+        40
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-MP5.png",
+      "size": [
+        145,
+        40
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-MP5.png",
+      "size": [
+        156,
+        90
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-MP5.png",
+      "size": [
+        156,
+        90
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-MP5-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-MP5-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-MP5-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-shotgun.png",
+      "size": [
+        152,
+        45
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-shotgun.png",
+      "size": [
+        152,
+        45
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-shotgun.png",
+      "size": [
+        185,
+        62
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-shotgun.png",
+      "size": [
+        185,
+        62
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-shotgun-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-shotgun-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-shotgun-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-sawed-off-shotgun.png",
+      "size": [
+        137,
+        63
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-sawed-off-shotgun.png",
+      "size": [
+        137,
+        63
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-sawed-off-shotgun.png",
+      "size": [
+        171,
+        154
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-sawed-off-shotgun.png",
+      "size": [
+        171,
+        154
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sawed-off-shotgun-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sawed-off-shotgun-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sawed-off-shotgun-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-sniper.png",
+      "size": [
+        213,
+        43
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-sniper.png",
+      "size": [
+        213,
+        43
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-sniper.png",
+      "size": [
+        185,
+        62
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-sniper.png",
+      "size": [
+        185,
+        62
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sniper-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sniper-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sniper-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-laser-pistol.png",
+      "size": [
+        130,
+        56
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-laser-pistol.png",
+      "size": [
+        130,
+        56
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-laser-pistol.png",
+      "size": [
+        121,
+        109
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-laser-pistol.png",
+      "size": [
+        121,
+        109
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-laser-pistol-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-laser-pistol-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-laser-pistol-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-laser-sniper.png",
+      "size": [
+        229,
+        63
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-laser-sniper.png",
+      "size": [
+        229,
+        63
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-laser-sniper.png",
+      "size": [
+        155,
+        65
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-laser-sniper.png",
+      "size": [
+        155,
+        65
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-laser-sniper-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-laser-sniper-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-laser-sniper-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-nail-gun.png",
+      "size": [
+        131,
+        44
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-nail-gun.png",
+      "size": [
+        131,
+        44
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-nail-gun.png",
+      "size": [
+        117,
+        106
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-nail-gun.png",
+      "size": [
+        117,
+        106
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-nail-gun-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-nail-gun-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-nail-gun-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-hammer.png",
+      "size": [
+        137,
+        272
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-hammer.png",
+      "size": [
+        137,
+        272
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-hammer.png",
+      "size": [
+        159,
+        163
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-hammer.png",
+      "size": [
+        159,
+        163
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-hammer-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-hammer-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-hammer-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-repair-hammer.png",
+      "size": [
+        132,
+        265
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-repair-hammer.png",
+      "size": [
+        132,
+        265
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-repair-hammer.png",
+      "size": [
+        159,
+        163
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-repair-hammer.png",
+      "size": [
+        159,
+        163
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-repair-hammer-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-repair-hammer-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-repair-hammer-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-super-hammer.png",
+      "size": [
+        147,
+        272
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-super-hammer.png",
+      "size": [
+        147,
+        272
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-super-hammer.png",
+      "size": [
+        86,
+        152
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-super-hammer.png",
+      "size": [
+        86,
+        152
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-super-hammer-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-super-hammer-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-super-hammer-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-hachet.png",
+      "size": [
+        76,
+        218
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-hachet.png",
+      "size": [
+        76,
+        218
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-hachet.png",
+      "size": [
+        82,
+        143
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-hachet.png",
+      "size": [
+        82,
+        143
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-hachet-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-hachet-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-hachet-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-stone-axe.png",
+      "size": [
+        121,
+        259
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-stone-axe.png",
+      "size": [
+        121,
+        259
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-stone-axe.png",
+      "size": [
+        88,
+        172
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-stone-axe.png",
+      "size": [
+        88,
+        172
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-stone-axe-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-stone-axe-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-stone-axe-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-stone-pickaxe.png",
+      "size": [
+        160,
+        219
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-stone-pickaxe.png",
+      "size": [
+        160,
+        219
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-stone-pickaxe.png",
+      "size": [
+        140,
+        163
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-stone-pickaxe.png",
+      "size": [
+        140,
+        163
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-stone-pickaxe-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-stone-pickaxe-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-stone-pickaxe-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-steel-pickaxe.png",
+      "size": [
+        160,
+        219
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-steel-pickaxe.png",
+      "size": [
+        160,
+        219
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-steel-pickaxe.png",
+      "size": [
+        137,
+        159
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-steel-pickaxe.png",
+      "size": [
+        137,
+        159
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-steel-pickaxe-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-steel-pickaxe-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-steel-pickaxe-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-bullet-9mm.png",
+      "size": [
+        98,
+        93
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-bullet-9mm.png",
+      "size": [
+        98,
+        93
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-bullet-9mm-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-bullet-9mm-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-bullet-9mm-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-bullet-shotgun.png",
+      "size": [
+        100,
+        91
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-bullet-shotgun.png",
+      "size": [
+        100,
+        91
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-bullet-shotgun-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-bullet-shotgun-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-bullet-shotgun-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-bullet-sniper.png",
+      "size": [
+        100,
+        88
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-bullet-sniper.png",
+      "size": [
+        100,
+        88
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-bullet-sniper-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-bullet-sniper-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-bullet-sniper-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-nails.png",
+      "size": [
+        117,
+        99
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-nails.png",
+      "size": [
+        117,
+        99
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-nails-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-nails-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-nails-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-small-energy-cells.png",
+      "size": [
+        121,
+        109
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-small-energy-cells.png",
+      "size": [
+        121,
+        109
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-small-energy-cells-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-small-energy-cells-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-small-energy-cells-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-9mm-cartridge.png",
+      "size": [
+        17,
+        25
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-9mm-cartridge.png",
+      "size": [
+        17,
+        25
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-shotgun-cartridge.png",
+      "size": [
+        18,
+        27
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-shotgun-cartridge.png",
+      "size": [
+        18,
+        27
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-nails-cartridge.png",
+      "size": [
+        13,
+        17
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-nails-cartridge.png",
+      "size": [
+        13,
+        17
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-bullet1.png",
+      "size": [
+        640,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-bullet1.png",
+      "size": [
+        640,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-bullet2.png",
+      "size": [
+        640,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-bullet2.png",
+      "size": [
+        640,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-bullet2l.png",
+      "size": [
+        640,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-bullet2l.png",
+      "size": [
+        640,
+        15
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-bullet5.png",
+      "size": [
+        778,
+        11
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-bullet5.png",
+      "size": [
+        778,
+        11
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-bullet6.png",
+      "size": [
+        778,
+        11
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-bullet6.png",
+      "size": [
+        778,
+        11
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-bullet6l.png",
+      "size": [
+        778,
+        11
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-bullet6l.png",
+      "size": [
+        778,
+        11
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-nail1.png",
+      "size": [
+        640,
+        19
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-nail1.png",
+      "size": [
+        640,
+        19
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-nail2.png",
+      "size": [
+        640,
+        19
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-nail2.png",
+      "size": [
+        640,
+        19
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-nail2l.png",
+      "size": [
+        640,
+        19
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-nail2l.png",
+      "size": [
+        640,
+        19
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-C4.png",
+      "size": [
+        199,
+        200
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-camouflage-gear.png",
+      "size": [
+        218,
+        246
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-dynamite.png",
+      "size": [
+        199,
+        200
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-gaz-protection.png",
+      "size": [
+        260,
+        260
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-C4.png",
+      "size": [
+        102,
+        119
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-camouflage-gear.png",
+      "size": [
+        179,
+        149
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-dynamite.png",
+      "size": [
+        102,
+        119
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-gaz-protection.png",
+      "size": [
+        140,
+        125
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-grenade.png",
+      "size": [
+        98,
+        109
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-kevlar-suit.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-landmine.png",
+      "size": [
+        91,
+        78
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-leather-jacket.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-protective-suit.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-radiation-suit.png",
+      "size": [
+        113,
+        128
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-sugar-can-bow.png",
+      "size": [
+        92,
+        141
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-tesla-armor.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-wood-arrow.png",
+      "size": [
+        89,
+        125
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-wood-bow.png",
+      "size": [
+        133,
+        131
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-wood-crossarrow.png",
+      "size": [
+        126,
+        45
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-wood-crossbow.png",
+      "size": [
+        145,
+        115
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-ground-wood-spear.png",
+      "size": [
+        41,
+        254
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-kevlar-suit.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-leather-jacket.png",
+      "size": [
+        246,
+        225
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-camouflage-gear.png",
+      "size": [
+        136,
+        121
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-gaz-protection.png",
+      "size": [
+        106,
+        71
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-kevlar-suit.png",
+      "size": [
+        115,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-leather-jacket.png",
+      "size": [
+        115,
+        88
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-protective-suit.png",
+      "size": [
+        115,
+        94
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-radiation-suit.png",
+      "size": [
+        104,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-left-arm-tesla-armor.png",
+      "size": [
+        115,
+        94
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-protective-suit.png",
+      "size": [
+        214,
+        235
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-radiation-suit.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-camouflage-gear.png",
+      "size": [
+        136,
+        121
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-gaz-protection.png",
+      "size": [
+        106,
+        71
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-kevlar-suit.png",
+      "size": [
+        115,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-leather-jacket.png",
+      "size": [
+        115,
+        88
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-protective-suit.png",
+      "size": [
+        115,
+        94
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-radiation-suit.png",
+      "size": [
+        104,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-right-arm-tesla-armor.png",
+      "size": [
+        115,
+        94
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-tesla-armor.png",
+      "size": [
+        246,
+        225
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-wood-arrow.png",
+      "size": [
+        543,
+        37
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-wood-bow.png",
+      "size": [
+        83,
+        235
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-wood-crossarrow.png",
+      "size": [
+        543,
+        61
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-wood-crossbow.png",
+      "size": [
+        139,
+        183
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-wood-spear.png",
+      "size": [
+        311,
+        24
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-C4-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-C4-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-C4-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-camouflage-gear-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-camouflage-gear-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-camouflage-gear-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-dynamite-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-dynamite-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-dynamite-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-gaz-protection-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-gaz-protection-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-gaz-protection-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-grenade-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-grenade-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-grenade-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-kevlar-suit-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-kevlar-suit-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-kevlar-suit-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-landmine-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-landmine-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-landmine-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-leather-jacket-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-leather-jacket-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-leather-jacket-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-protective-suit-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-protective-suit-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-protective-suit-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-radiation-suit-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-radiation-suit-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-radiation-suit-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sugar-can-bow-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sugar-can-bow-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-sugar-can-bow-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-tesla-armor-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-tesla-armor-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-tesla-armor-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-arrow-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-arrow-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-arrow-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-bow-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-bow-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-bow-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-crossarrow-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-crossarrow-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-crossarrow-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-crossbow-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-crossbow-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-crossbow-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-spear-click.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-spear-in.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "inv-wood-spear-out.png",
+      "size": [
+        132,
+        132
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-C4.png",
+      "size": [
+        199,
+        200
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-camouflage-gear.png",
+      "size": [
+        218,
+        246
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-dynamite.png",
+      "size": [
+        199,
+        200
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-gaz-protection.png",
+      "size": [
+        260,
+        260
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-C4.png",
+      "size": [
+        102,
+        119
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-camouflage-gear.png",
+      "size": [
+        179,
+        149
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-dynamite.png",
+      "size": [
+        102,
+        119
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-gaz-protection.png",
+      "size": [
+        140,
+        125
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-grenade.png",
+      "size": [
+        98,
+        109
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-kevlar-suit.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-landmine.png",
+      "size": [
+        91,
+        78
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-leather-jacket.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-protective-suit.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-radiation-suit.png",
+      "size": [
+        113,
+        128
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-sugar-can-bow.png",
+      "size": [
+        92,
+        141
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-tesla-armor.png",
+      "size": [
+        149,
+        136
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-wood-arrow.png",
+      "size": [
+        89,
+        125
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-wood-bow.png",
+      "size": [
+        133,
+        131
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-wood-crossarrow.png",
+      "size": [
+        126,
+        45
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-wood-crossbow.png",
+      "size": [
+        145,
+        115
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-ground-wood-spear.png",
+      "size": [
+        41,
+        254
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-kevlar-suit.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-leather-jacket.png",
+      "size": [
+        246,
+        225
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-camouflage-gear.png",
+      "size": [
+        136,
+        121
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-gaz-protection.png",
+      "size": [
+        106,
+        71
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-kevlar-suit.png",
+      "size": [
+        115,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-leather-jacket.png",
+      "size": [
+        115,
+        88
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-protective-suit.png",
+      "size": [
+        115,
+        94
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-radiation-suit.png",
+      "size": [
+        104,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-left-arm-tesla-armor.png",
+      "size": [
+        115,
+        94
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-protective-suit.png",
+      "size": [
+        214,
+        235
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-radiation-suit.png",
+      "size": [
+        268,
+        228
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-camouflage-gear.png",
+      "size": [
+        136,
+        121
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-gaz-protection.png",
+      "size": [
+        106,
+        71
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-kevlar-suit.png",
+      "size": [
+        115,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-leather-jacket.png",
+      "size": [
+        115,
+        88
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-protective-suit.png",
+      "size": [
+        115,
+        94
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-radiation-suit.png",
+      "size": [
+        104,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-right-arm-tesla-armor.png",
+      "size": [
+        115,
+        94
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-tesla-armor.png",
+      "size": [
+        246,
+        225
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-wood-arrow.png",
+      "size": [
+        543,
+        37
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-wood-bow.png",
+      "size": [
+        83,
+        235
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-wood-crossarrow.png",
+      "size": [
+        543,
+        61
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-wood-crossbow.png",
+      "size": [
+        139,
+        183
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-wood-spear.png",
+      "size": [
+        311,
+        24
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-laser-effect0.png",
+      "size": [
+        72,
+        77
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-laser-effect0.png",
+      "size": [
+        86,
+        91
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-laser-effect1.png",
+      "size": [
+        88,
+        95
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-laser-effect1.png",
+      "size": [
+        778,
+        39
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-laser-effect2.png",
+      "size": [
+        778,
+        29
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-laser-effect2.png",
+      "size": [
+        82,
+        74
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-laser-effect3.png",
+      "size": [
+        72,
+        77
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-laser-effect3.png",
+      "size": [
+        72,
+        77
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "day-laser-effect4.png",
+      "size": [
+        86,
+        91
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "asset": "night-laser-effect4.png",
+      "size": [
+        88,
+        95
+      ],
+      "alphaPreserved": true
+    }
+  ],
+  "browser": {
+    "status": "passed",
+    "rules": 464,
+    "errors": [],
+    "failed": [],
+    "loaded": 464,
+    "transport": "Actual Resource Override extension import and image redirects; controlled HTML, not a live game session"
+  },
+  "sha256": "a16b3d0b3004a12d8122451793c9d8568535d7754d8cb3985d3fe8434cdd7ac1",
+  "allImagesEmbedded": true,
+  "distinctInventoryItems": 54,
+  "nativeAdditionalTextures": 141,
+  "newRules": 130,
+  "preservedTransparentSprites": 2,
+  "scope": "Equipment skins only. Original 334 rules expanded to 464; 462 images edited; 2 fully transparent images preserved. Original canvas dimensions and alpha masks retained. All 464 image URLs tested through real Resource Override extension on controlled page; not a live gameplay test."
+}
