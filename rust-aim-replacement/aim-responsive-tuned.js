@@ -400,6 +400,7 @@
     t.curve=curve;
     // Invalidate lazily: unselected players do not need a velocity fit.
     t.recentVelocity=undefined;
+    t.motionCache=null;
   }
   function recentVelocity(samples) {
     // Detect a sustained straight acceleration/braking trend. The derivative
@@ -433,6 +434,7 @@
   function motion(key,at=clock()) {
     const t=tracks.get(key),last=t?.samples.at(-1);
     if(!last || at<last.at || at-last.at>maxAge)return null;
+    if(t.motionCache?.at===at)return {...t.motionCache.value};
     const s=t.timedSamples ??= sampleTimes(t.samples);let vx=0,vy=0;
     if(s.length>1){
       const p=s.at(-2),dt=(last.at-p.at)/1000;
@@ -461,7 +463,8 @@
     const abruptTurn=at<=(t.abruptUntil??-Infinity);
     const curve=!stationary&&!abruptTurn&&t.curve?.streak>=2?t.curve:null;
     if(curve){vx=-curve.radius*curve.omega*Math.sin(curve.angle);vy=curve.radius*curve.omega*Math.cos(curve.angle);}
-    return {x:last.x,y:last.y,vx,vy,age:(at-last.at)/1000,weapon:t.weapon,samples:s.length,curve,stationary,abruptTurn};
+    const value={x:last.x,y:last.y,vx,vy,age:(at-last.at)/1000,weapon:t.weapon,generation:t.generation,samples:s.length,curve,stationary,abruptTurn};
+    t.motionCache={at,value};return {...value};
   }
   function projectile(key,weapon,speed,nominal) {
     const at=clock();
@@ -822,6 +825,11 @@ function createShotCalibration(){
       function retain(id,actor){
         if(inactivePlayers.has(id))return null;
         let motion=predictor.motion('p:'+id);
+        // A reused player id must not carry the previous incarnation velocity.
+        if(actor&&actor.generation!==undefined&&motion&&motion.generation!==actor.generation){
+          predictor.track('p:'+id,actor.x,actor.y,true,{generation:actor.generation,weapon:id===ownId?native.weapon:undefined});
+          motion=predictor.motion('p:'+id);
+        }
         if(!motion&&serverFeed&&solveAt-native.lastReceiveAt<=750){
           const last=native.serverPlayers?.find(p=>p.id===id);
           if(last&&(id===ownId||!actor||last.generation===actor.generation))predictor.track('p:'+id,last.x,last.y,true,{generation:last.generation,weapon:last.weapon});
