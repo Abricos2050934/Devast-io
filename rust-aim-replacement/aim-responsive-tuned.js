@@ -325,23 +325,41 @@
     if(dt>200){t.reversal=null;return;}
     const dx=x-last.x,dy=y-last.y,length=Math.hypot(dx,dy);
     let r=t.reversal;
-    if(!r)r=t.reversal={flips:[],direction:null,lastMoveAt:-Infinity,until:-Infinity,vx:0,vy:0};
-    if(length<1.5){r.vx=0;r.vy=0;return;}
-    const direction={x:dx/length,y:dy/length};
+    if(!r)r=t.reversal={flips:[],turns:[],direction:null,lastMoveAt:-Infinity,until:-Infinity,vx:0,vy:0,legStart:{...last}};
+    if(length<1.5){
+      r.vx=0;r.vy=0;r.stoppedAt??=at;
+      if(at-r.stoppedAt>=80){r.until=-Infinity;r.flips=[];r.turns=[];r.direction=null;r.legStart={x,y,at};}
+      return;
+    }
+    r.stoppedAt=null;
+    const direction={x:dx/length,y:dy/length};let flipped=false;
     if(r.direction&&at-r.lastMoveAt<=220){
       const dot=direction.x*r.direction.x+direction.y*r.direction.y;
       const cross=Math.abs(direction.x*r.direction.y-direction.y*r.direction.x);
       if(dot<-.85&&cross<.3){
-        if(r.flips.length&&at-r.flips.at(-1)>220)r.flips=[];
+        flipped=true;
+        if(r.flips.length&&at-r.flips.at(-1)>220){r.flips=[];r.turns=[];}
         r.flips.push(at);r.flips=r.flips.filter(time=>at-time<=500);
-        if(r.flips.length>=2)r.until=at+350;
+        r.turns.push({...last});r.turns=r.turns.filter(p=>at-p.at<=500).slice(-4);
+        const shortLeg=at-r.legStart.at<=160;
+        if(r.flips.length>=2||shortLeg){
+          r.until=at+350;r.axis=direction;
+          const endpoints=r.turns.length>=2?r.turns.slice(-2):[r.legStart,last];
+          r.envelope={origin:{x,y},axis:direction,
+            min:Math.min(0,...endpoints.map(p=>(p.x-x)*direction.x+(p.y-y)*direction.y))-2,
+            max:Math.max(0,...endpoints.map(p=>(p.x-x)*direction.x+(p.y-y)*direction.y))+2};
+        }
+        r.legStart={...last};
       }
     }
+    // A real breakout must never leave the aim point behind the moving body.
+    const e=r.envelope,along=e?(x-e.origin.x)*e.axis.x+(y-e.origin.y)*e.axis.y:0;
+    if(!flipped&&(at-r.legStart.at>=150||e&&(along<e.min||along>e.max))){r.until=-Infinity;r.envelope=null;r.flips=[];r.turns=[];}
     r.direction=direction;r.lastMoveAt=at;r.vx=dx*1000/dt;r.vy=dy*1000/dt;
   }
   function rapidReversal(key,at=clock()) {
     const r=tracks.get(key)?.reversal;
-    return settings.rapidReversalEnabled&&r&&at<=r.until?{active:true,vx:r.vx,vy:r.vy,until:r.until}:null;
+    return settings.rapidReversalEnabled&&r&&at<=r.until?{active:true,vx:r.vx,vy:r.vy,until:r.until,envelope:r.envelope}:null;
   }
   function track(key,x,y,active,meta={}) {
     if(!active){tracks.delete(key);return;}
@@ -578,9 +596,20 @@
     }
     const origin=future(self,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
     const lead=bounded(settings.distanceCoefficient,1,0,2);
-    // On repeated reversals use the newest observed velocity directly. Keep
-    // flight-time lead; clamping it to 20 ms collapses aim toward the body.
-    const position=t=>reversal?{x:target.x+reversal.vx*(target.age+delay+t*lead),y:target.y+reversal.vy*(target.age+delay+t*lead)}:future(target,targetStrafe,target.age+delay+t*lead);
+    // Short alternating legs must not extrapolate a full flight beyond their
+    // observed turn endpoints. Keep ordinary prediction unchanged outside this mode.
+    const reversalLeadLimit=Math.min(16,(profile.contactRadius>0?profile.contactRadius:32)/2);
+    const position=t=>{
+      if(!reversal)return future(target,targetStrafe,target.age+delay+t*lead);
+      const horizon=target.age+delay+t*lead,p={x:target.x+reversal.vx*horizon,y:target.y+reversal.vy*horizon},e=reversal.envelope;
+      if(e){const along=(p.x-e.origin.x)*e.axis.x+(p.y-e.origin.y)*e.axis.y;
+        const correction=Math.max(e.min,Math.min(e.max,along))-along;
+        p.x+=e.axis.x*correction;p.y+=e.axis.y*correction;
+      }
+      const dx=p.x-target.x,dy=p.y-target.y,distance=Math.hypot(dx,dy);
+      if(distance>reversalLeadLimit){p.x=target.x+dx*reversalLeadLimit/distance;p.y=target.y+dy*reversalLeadLimit/distance;}
+      return p;
+    };
     const initial=position(0),distance=Math.hypot(initial.x-ox,initial.y-oy);
     const weapon=Number.isInteger(profile.weapon)&&profile.weapon>=0?profile.weapon:self.weapon;
     const model=speedFor(weapon,profile),muzzle=profile.forward??profile.muzzle??0,side=profile.side??0;
@@ -590,7 +619,7 @@
     if(!Number.isFinite(model.speed)||model.speed<=0||!Number.isFinite(muzzle)||profile.forward===undefined&&muzzle<0||!Number.isFinite(side))return unavailable;
     const limit=Math.min(3,profile.range>0?profile.range/model.speed:3);
     const exactFlight=()=>{
-      if((motionModel==='linear'||reversal)&&(contactRadius===0||side===0)){const v=reversal??target;return offsetIntercept(initial.x-ox,initial.y-oy,v.vx*lead,v.vy*lead,model.speed,muzzle+contactRadius,side);}
+      if((motionModel==='linear'||reversal&&!reversal.envelope)&&(contactRadius===0||side===0)){const v=reversal??target;return offsetIntercept(initial.x-ox,initial.y-oy,v.vx*lead,v.vy*lead,model.speed,muzzle+contactRadius,side);}
       const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead;
       const gap=t=>{
         const p=position(t);
@@ -632,9 +661,9 @@
     const contact=contactRadius>0?{x:launch.x+Math.cos(radians)*model.speed*flight,y:launch.y+Math.sin(radians)*model.speed*flight}:{x,y};
     const velocity=(m,strafe)=>({x:strafe?.vx??m.vx,y:strafe?.vy??m.vy});
     return {valid:true,status:'tracking',angle,x:contact.x,y:contact.y,targetX:x,targetY:y,contactRadius,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
-      selfVelocity:velocity(self,selfStrafe),targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
+      selfVelocity:velocity(self,selfStrafe),targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,rapidEnvelope:reversal?.envelope??null,rapidLeadLimit:reversal?reversalLeadLimit:null,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
   }
-  return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
+  return {track,motion,projectile,speedFor,resolve,intercept,reversalInfo:rapidReversal,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
 };
   let predictionClock=0, afterSequence=0, feedEpoch=null, fallbackAt=-Infinity;
   let shooterFrameAt=-Infinity,shooterFrameEpoch=null,shooterFrameOwn=null;
@@ -823,7 +852,7 @@ function createShotCalibration(){
       else{claim(event);if(event.repeat)return;if(event.code==='Escape'){capturingReversalKey=false;refreshMenu();reversalKeyInput.blur();return;}try{configure({rapidReversalKey:['Backspace','Delete'].includes(event.code)?'NoKey':event.code});capturingReversalKey=false;reversalKeyInput.blur();}catch(failure){reversalKeyInput.value=failure.message;}return;}
     }
     if(event.code===settings.rapidReversalKey&&settings.rapidReversalKey!=='NoKey'&&!event.isComposing&&!editable(event.target)&&!document.hidden&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&!keyConflict(event.code)){
-      claim(event);if(!event.repeat)configure({rapidReversalEnabled:!settings.rapidReversalEnabled});return;
+      claim(event);if(!event.repeat){configure({rapidReversalEnabled:!settings.rapidReversalEnabled});requestFreshUpdate();}return;
     }
     if (event.code !== config.key || event.isComposing || editable(event.target) || event.ctrlKey && !config.key.startsWith('Control') || event.altKey && !config.key.startsWith('Alt') || event.metaKey && !config.key.startsWith('Meta')) return;
     if (event.repeat) { if (spaceClaimed) claim(event); return; }
@@ -947,7 +976,7 @@ function createShotCalibration(){
       // Do not turn the character a little farther on every extrapolated RAF.
       // Local movement receives a new discrete correction at most every 50 ms.
       const stepKey=JSON.stringify([feedEpoch,ownId,selfServer?.generation,selfServer?.at,target.id,target.entityId,target.generation,
-        targetMotion?.observationAt,weapon,profile.speed,profile.range,profile.forward,profile.side,contactRadius,tuningRevision]);
+        targetMotion?.observationAt,!!predictor.reversalInfo('p:'+target.id),weapon,profile.speed,profile.range,profile.forward,profile.side,contactRadius,tuningRevision]);
       const step=projectile?aimSteps.resolve({key:stepKey,at:solveAt,ownX:native.ownX,ownY:native.ownY,packetDriven:serverFeed,force:forceStep},
         ()=>predictor.resolve(shooterPredictionKey,'p:'+target.id,profile)):null;
       const solution=step?.solution??null;
@@ -974,7 +1003,7 @@ function createShotCalibration(){
         launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
         weapon,speed:solution?solution.speed:null,at,geometry,steering:step?{mode:'stepped',committedAt:step.at,held:step.held,requestedAngle:solution.angle*Math.PI/180,appliedAngle:nativeAngle,wireAligned:true}:null,
         collision:solution?{source:'client-estimate',projectileRadius,bodyRadius,contactRadius:solution.contactRadius,targetCenterWorld:{x:solution.targetX,y:solution.targetY},contactWorld:impactWorld}:null,
-        prediction:{bulletSpeedCoefficient:settings.bulletSpeedCoefficient,distanceCoefficient:settings.distanceCoefficient,shooterSource:renderedSelf?'native-local-frames':'native-packets',selfVx:solution?.selfVelocity?.x??0,selfVy:solution?.selfVelocity?.y??0,model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
+        prediction:{bulletSpeedCoefficient:settings.bulletSpeedCoefficient,distanceCoefficient:settings.distanceCoefficient,shooterSource:renderedSelf?'native-local-frames':'native-packets',selfVx:solution?.selfVelocity?.x??0,selfVy:solution?.selfVelocity?.y??0,model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,rapidEnvelope:solution?.rapidEnvelope??null,rapidLeadLimit:solution?.rapidLeadLimit??null,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
           delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
           snapshotAgeSeconds:targetMotion?.age??0,source:serverFeed&&serverObservedIds.has(ownId)&&serverObservedIds.has(target.id)?'native-packets':'render-fallback',speedSource:solution?.source}};
       drawGuides(rect,impact,launch);
@@ -992,8 +1021,8 @@ function createShotCalibration(){
     add('manualBulletSpeed','Ручная скорость',[100,20000,10],'Используется, когда автоскорость выключена. Игровые единицы в секунду.');
     add('predictionLatencyMs','Задержка, мс',[0,300,1],'Добавочная компенсация задержки. 0 — без ручной поправки.');
     const reversalFolder=menuFolder.addFolder('Анти-развороты W/S');
-    const toggle=reversalFolder.add(ui,'rapidReversalEnabled').name('Включить');toggle.domElement.title='При частых разворотах сразу использует последнюю наблюдаемую скорость и сохраняет упреждение за время полёта. После стабилизации возвращает обычный прогноз.';menuControls.push(toggle);toggle.onChange(value=>configure({rapidReversalEnabled:value}));
-    const activity={get mode(){return lastShot?.prediction.rapidReversal?'Частые развороты':'Обычный прогноз';}};
+    const toggle=reversalFolder.add(ui,'rapidReversalEnabled').name('Включить');toggle.domElement.title='Определяет короткие движения туда-сюда по координатам. Сразу меняет направление прогноза и ограничивает его недавними точками разворота. При остановке или ровном движении возвращает обычный расчёт; твои коэффициенты сохраняются.';menuControls.push(toggle);toggle.onChange(value=>{configure({rapidReversalEnabled:value});requestFreshUpdate();});
+    const activity={get mode(){return !settings.rapidReversalEnabled?'Выключено':!enabled||!locked?'Ожидание цели':lastShot?.prediction.rapidReversal?'Активен: W/S':'Обычный прогноз';}};
     const stateControl=reversalFolder.add(activity,'mode').name('Сейчас').listen();const stateInput=stateControl.domElement.querySelector('input');if(stateInput)stateInput.readOnly=true;
     reversalKeyboard=root.__folders?.Keyboard;
     if(reversalKeyboard){reversalKeyController=reversalKeyboard.add(ui,'rapidReversalKey').name('Анти-развороты');reversalKeyController.onChange(value=>{try{configure({rapidReversalKey:value});}catch{ui.rapidReversalKey=settings.rapidReversalKey;reversalKeyController.updateDisplay();}});menuControls.push(reversalKeyController);reversalKeyInput=reversalKeyController.domElement.querySelector('input');if(reversalKeyInput){reversalKeyInput.readOnly=true;reversalKeyInput.title='Нажмите и выберите свободную клавишу. Delete — убрать, Escape — отменить.';reversalKeyInput.addEventListener('click',()=>{capturingReversalKey=true;reversalKeyInput.value='Нажмите клавишу';reversalKeyInput.focus();},{signal:subscriptions.signal});reversalKeyInput.addEventListener('blur',()=>{capturingReversalKey=false;refreshMenu();},{signal:subscriptions.signal});}}

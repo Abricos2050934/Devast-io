@@ -13,7 +13,7 @@ test('same target takes the new heading on the first observation and never refit
   // Sub-1.5-unit transverse differences remain within coordinate noise.
   if(Math.abs(turn)<25&&interval===20)continue;
   for(const {r,x,y,expectedVx,expectedVy}of scenario(current,turn,interval,heading)){
-   assert.ok(r.valid);assert.equal(r.motionModel,'linear');assert.ok(Math.abs(r.targetVelocity.x-expectedVx)<1e-6);assert.ok(Math.abs(r.targetVelocity.y-expectedVy)<1e-6);assert.ok(Math.abs(r.targetX-x-expectedVx*r.flight)<1e-6);assert.ok(Math.abs(r.targetY-y-expectedVy*r.flight)<1e-6);
+   assert.ok(r.valid);assert.ok(r.motionModel==='linear'||r.motionModel==='rapid-reversal');assert.ok(Math.abs(r.targetVelocity.x-expectedVx)<1e-6);assert.ok(Math.abs(r.targetVelocity.y-expectedVy)<1e-6);if(r.rapidReversal)assert.ok(Math.hypot(r.targetX-x,r.targetY-y)<=r.rapidLeadLimit+1e-6);else{assert.ok(Math.abs(r.targetX-x-expectedVx*r.flight)<1e-6);assert.ok(Math.abs(r.targetY-y-expectedVy*r.flight)<1e-6);}
   }scenarios++;
  }console.log({sameTargetTurnScenarios:scenarios,postTurnObservations:scenarios*10});
 });

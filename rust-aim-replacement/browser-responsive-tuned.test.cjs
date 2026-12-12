@@ -137,7 +137,7 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
    try{for(let i=0;i<7;i++){frameAt=base+i*20;x=1000+i*4;document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();}
     const result=[];for(const [i,sign]of [-1,1,-1].entries()){frameAt=base+140+i*20;x+=4;y+=sign*4;const row={...rows.at(-1),at:frameAt,sequence:++sequence,y};rows.push(row);const prior=moves;__standaloneAimOnObservation(row,{feedEpoch:epoch,ownId:7});await Promise.resolve();const s=__standaloneVisualAim.shot;result.push({sign,ownVx:s.prediction.selfVx,targetVy:s.prediction.vy,leadY:s.collision.targetCenterWorld.y-y,rapid:s.prediction.rapidReversal,moves:moves-prior,guideError:Math.abs(__guideEndpoint.y-s.impact.y),angleError:Math.abs(Math.atan2(Math.sin(s.nativeAngle-Math.atan2(s.impactWorld.y-s.launchWorld.y,s.impactWorld.x-s.launchWorld.x)),Math.cos(s.nativeAngle-Math.atan2(s.impactWorld.y-s.launchWorld.y,s.impactWorld.x-s.launchWorld.x))))});}return result;
    }finally{globalThis.__standaloneAimRead=read;globalThis.__standaloneAimSyncAngle=sync;}
-  });for(const row of report.crossingSnap){assert.ok(Math.abs(row.ownVx-200)<1e-6);assert.ok(Math.abs(row.targetVy-row.sign*200)<1e-6);assert.ok(row.leadY*row.sign>8);assert.equal(row.moves,1);assert.ok(row.guideError<1e-8);assert.ok(row.angleError<1e-8);}assert.equal(report.crossingSnap[2].rapid,true);
+  });for(const row of report.crossingSnap){assert.ok(Math.abs(row.ownVx-200)<1e-6);assert.ok(Math.abs(row.targetVy-row.sign*200)<1e-6);if(row.rapid){assert.ok(row.leadY*row.sign>=-1e-6);assert.ok(Math.abs(row.leadY)<=15.001);}else assert.ok(row.leadY*row.sign>8);assert.equal(row.moves,1);assert.ok(row.guideError<1e-8);assert.ok(row.angleError<1e-8);}assert.equal(report.crossingSnap[2].rapid,true);
   report.sameTargetTurn=await page.evaluate(async()=>__replacementWithNativeFacing(async sampleNative=>{
    const read=__standaloneAimRead,results=[];let epoch=1000;
    try{for(const degree of [10,-15,45,-90,180]){
@@ -192,6 +192,25 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   },true)));
   {const r=report.wireRay;for(const s of [r.first,r.blocked,r.applied]){const wire=s.packet*Math.PI/180;assert.ok(Math.abs(s.angle-wire)<1e-10);assert.ok(Math.abs(s.actorAngle-wire)<1e-10);assert.ok(Math.abs(Math.atan2(Math.sin(s.rayAngle-wire),Math.cos(s.rayAngle-wire)))<1e-10);assert.ok(Math.abs(s.cameraX-100)<1e-8);assert.ok(Math.abs(s.cameraY)<1e-8);}
    assert.equal(r.blocked.angle,r.first.angle);assert.ok(Math.abs(r.blocked.requestedAngle-r.blocked.angle)>.1);assert.notEqual(r.applied.packet,r.first.packet);const fire=r.firePackets.findIndex(p=>p[0]===4);assert.ok(fire>0);assert.equal(r.firePackets.slice(0,fire).filter(p=>p[0]===6).at(-1)[1],r.blocked.packet);
+  }
+  report.antiStrafeLifecycle=await page.evaluate(async()=>__replacementWithNativeFacing(async sampleNative=>{
+   const read=__standaloneAimRead,api=__standaloneVisualAim,saved=api.settings,folder=__devastMod.menu.__folders.AimBot.__folders['Анти-развороты W/S'],toggle=folder.__controllers.find(c=>c.property==='rapidReversalEnabled'),status=folder.__controllers.find(c=>c.property==='mode');
+   const epoch=1300,base=performance.now()-180,rows=[];let y=1056,sequence=16,at=base;
+   for(let i=0;i<8;i++){rows.push({sequence:2*i+1,at:base-140+i*20,type:0,id:7,generation:99,entityId:0,x:1000,y:1000,weapon:10,active:true});rows.push({sequence:2*i+2,at:base-140+i*20,type:0,id:9,generation:99,entityId:0,x:1180,y:1000+i*8,weapon:0,active:true});}
+   globalThis.__standaloneAimRead=(after=0)=>({...read(),at:performance.now(),ownX:1000,ownY:1000,weapon:10,players:[{id:9,entityId:0,generation:99,x:1180,y,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:sequence,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
+   const sample=()=>{const shot=api.shot;return {target:shot?.target,enabled:api.settings.rapidReversalEnabled,active:shot?.prediction.rapidReversal,limit:shot?.prediction.rapidLeadLimit,targetY:shot?.collision.targetCenterWorld.y,y,label:status.getValue(),distanceCoefficient:api.settings.distanceCoefficient,latency:api.settings.predictionLatencyMs,...sampleNative()};};
+   const move=async delta=>{y+=delta;at+=20;const row={...rows[15],sequence:++sequence,at,y};rows.push(row);__standaloneAimOnObservation(row,{feedEpoch:epoch,ownId:7});await Promise.resolve();return sample();};
+   try{
+    api.configure({rapidReversalEnabled:true,distanceCoefficient:1.2,predictionLatencyMs:37});document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();
+    const alternating=[];for(const sign of [-1,1,-1])alternating.push(await move(sign*8));const breakout=await move(-8),reactivated=await move(8);
+    document.dispatchEvent(new KeyboardEvent('keydown',{code:'F9',bubbles:true}));await Promise.resolve();const keyOff=sample();document.dispatchEvent(new KeyboardEvent('keydown',{code:'F9',bubbles:true}));await Promise.resolve();const keyOn=sample();
+    await move(-8);const resumed=await move(8);toggle.setValue(false);await Promise.resolve();const off=sample();toggle.setValue(true);await Promise.resolve();const on=sample();
+    return {alternating,breakout,reactivated,keyOff,keyOn,resumed,off,on};
+   }finally{globalThis.__standaloneAimRead=read;api.configure({rapidReversalEnabled:saved.rapidReversalEnabled,distanceCoefficient:saved.distanceCoefficient,predictionLatencyMs:saved.predictionLatencyMs});}
+  }));
+  {const r=report.antiStrafeLifecycle;for(const s of [...r.alternating,r.reactivated,r.resumed]){assert.equal(s.active,true);assert.equal(s.label,'Активен: W/S');assert.ok(Math.abs(s.targetY-s.y)<=15.001);assert.equal(s.target.id,9);assert.equal(s.target.generation,99);}
+   assert.equal(r.breakout.active,false);assert.equal(r.breakout.label,'Обычный прогноз');for(const s of [r.keyOff,r.off]){assert.equal(s.enabled,false);assert.equal(s.active,false);assert.equal(s.label,'Выключено');}for(const s of [r.keyOn,r.on]){assert.equal(s.enabled,true);assert.equal(s.active,false);}
+   for(const s of [...r.alternating,r.breakout,r.reactivated,r.keyOff,r.keyOn,r.resumed,r.off,r.on]){assert.equal(s.distanceCoefficient,1.2);assert.equal(s.latency,37);}
   }
   report.localMovement=await page.evaluate(async()=>{
    const read=__standaloneAimRead,results=[];let epoch=940;
