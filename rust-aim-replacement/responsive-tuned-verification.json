@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "01ff3321533b8e848dac190421471d0dc3d35f36d5ba71e94f69a0ac690bcd3f",
-  "overrideSha256": "3431b47f4c3af4000c332f534305e7222b5fd322f6580e8acab1b6444730a7f6",
+  "clientSha256": "c1a0e4bca56afd4305098c2243405495c53981378a1657c7080820d38705405b",
+  "overrideSha256": "58c46e2ee6b10cc197947fda0837d15bcab3629b51da5b3eff163df5d4742021",
   "onlyAimChanged": true,
   "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
-  "unitTests": 16,
+  "unitTests": 19,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "01ff3321533b8e848dac190421471d0dc3d35f36d5ba71e94f69a0ac690bcd3f",
+    "client_sha256": "c1a0e4bca56afd4305098c2243405495c53981378a1657c7080820d38705405b",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -218,12 +218,12 @@
     "coefficients": {
       "zero": {
         "speed": 1400,
-        "targetY": 1090.060000000894,
+        "targetY": 1090.1,
         "point": {
-          "x": 1153.1707624555297,
-          "y": 1076.636438149344
+          "x": 1153.173148441548,
+          "y": 1076.6716704143525
         },
-        "flight": 0.12233782710398182,
+        "flight": 0.12235061371876708,
         "distanceCoefficient": 0,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
@@ -231,38 +231,38 @@
       },
       "half": {
         "speed": 1400,
-        "targetY": 1102.9071436526276,
+        "targetY": 1102.990084936476,
         "point": {
-          "x": 1153.9558227540808,
-          "y": 1088.0175220461815
+          "x": 1153.9609941322738,
+          "y": 1088.0914214588174
         },
-        "flight": 0.12667143652031584,
+        "flight": 0.12670084936177992,
         "distanceCoefficient": 0.5,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
-        "rayError": 0
+        "rayError": 1.4210854715202004e-14
       },
       "full": {
         "speed": 1400,
-        "targetY": 1116.634966780905,
+        "targetY": 1116.78676451211,
         "point": {
-          "x": 1154.82338692982,
-          "y": 1100.3212255081485
+          "x": 1154.8330770726827,
+          "y": 1100.4580783931822
         },
-        "flight": 0.1317748339060153,
+        "flight": 0.13183382255905984,
         "distanceCoefficient": 1,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
-        "rayError": 0
+        "rayError": 1.4210854715202004e-14
       },
       "fast": {
         "speed": 2800,
-        "targetY": 1102.9693494415824,
+        "targetY": 1103.1559730554177,
         "point": {
-          "x": 1153.9597011751455,
-          "y": 1088.0729459456952
+          "x": 1153.9713404806114,
+          "y": 1088.2392413884693
         },
-        "flight": 0.06334674720791228,
+        "flight": 0.06337986527857824,
         "distanceCoefficient": 1,
         "bulletSpeedCoefficient": 2,
         "guideError": 0,
@@ -273,6 +273,38 @@
         "DistanceCoefficient"
       ]
     },
+    "crossingSnap": [
+      {
+        "sign": -1,
+        "ownVx": 199.9999999999957,
+        "targetVy": -199.99999999999574,
+        "leadY": -24.48427310481361,
+        "rapid": false,
+        "moves": 1,
+        "guideError": 0,
+        "angleError": 0
+      },
+      {
+        "sign": 1,
+        "ownVx": 200.00000000000293,
+        "targetVy": 200,
+        "leadY": 21.51335960600727,
+        "rapid": true,
+        "moves": 1,
+        "guideError": 0,
+        "angleError": 0
+      },
+      {
+        "sign": -1,
+        "ownVx": 200.00000000000293,
+        "targetVy": -200,
+        "leadY": -16.531691885912437,
+        "rapid": true,
+        "moves": 1,
+        "guideError": 0,
+        "angleError": 0
+      }
+    ],
     "localMovement": [
       {
         "vx": 200,
@@ -360,7 +392,7 @@
       }
     ],
     "stopResponse": {
-      "moving": 1116.3747693689359,
+      "moving": 1116.3747693705513,
       "stopped": 1071,
       "guideY": 459.9920643119142,
       "impactY": 459.9920643119142,
@@ -445,7 +477,7 @@
       "errors": []
     }
   },
-  "limitations": "Local actor coordinates are client-side and may be interpolated. No server shot timestamp, server collider or live hit-rate measurement is available. Tests establish model and client direction consistency, not guaranteed combat hits.",
+  "limitations": "Controlled model and browser tests passed. Sharp reaction begins when a new movement observation or local frame arrives. Unknown future keypresses, server collision timing and projectile spread are not controlled. No live combat hit-rate claim.",
   "previousBuildLiveCheck": {
     "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
     "result": {
@@ -753,5 +785,53 @@
         "DistanceCoefficient"
       ]
     }
+  },
+  "sharpCrossing": {
+    "analyticCases": 36,
+    "turnsDegrees": [
+      -90,
+      90,
+      180
+    ],
+    "projectileSpeeds": [
+      500,
+      1400,
+      1450
+    ],
+    "unexpectedFittedTurn": "old fitted history discarded on confirmed deviation; predictable curves retained",
+    "rapidReversal": "newest observed velocity with complete flight-time lead; no 20 ms clamp",
+    "feedReset": "reread observation history from zero before advancing cursor in a new epoch",
+    "browser": [
+      {
+        "sign": -1,
+        "ownVx": 199.9999999999957,
+        "targetVy": -199.99999999999574,
+        "leadY": -24.48427310481361,
+        "rapid": false,
+        "moves": 1,
+        "guideError": 0,
+        "angleError": 0
+      },
+      {
+        "sign": 1,
+        "ownVx": 200.00000000000293,
+        "targetVy": 200,
+        "leadY": 21.51335960600727,
+        "rapid": true,
+        "moves": 1,
+        "guideError": 0,
+        "angleError": 0
+      },
+      {
+        "sign": -1,
+        "ownVx": 200.00000000000293,
+        "targetVy": -200,
+        "leadY": -16.531691885912437,
+        "rapid": true,
+        "moves": 1,
+        "guideError": 0,
+        "angleError": 0
+      }
+    ]
   }
 }

@@ -353,6 +353,7 @@
     if(last && (Math.hypot(x-last.x,y-last.y)>200 || at-last.at>=8&&Math.hypot(x-last.x,y-last.y)/(at-last.at)*1000>maxSpeed)){t.samples=[];last=null;t.curve=null;t.stopAnchor=null;t.reversal=null;t.abruptUntil=-Infinity;}
     if(meta.weapon!==undefined)t.weapon=meta.weapon;
     if(meta.generation!==undefined)t.generation=meta.generation;
+    let breakTrajectory=false;
     const older=t.samples.at(-2),turnDt=last?at-last.at:0;
     if(older&&turnDt>=16&&turnDt<=200){
       const ax=last.x-older.x,ay=last.y-older.y,bx=x-last.x,by=y-last.y;
@@ -361,7 +362,7 @@
         let expected=null;
         if(t.curve?.streak>=2){const c=t.curve,angle=c.angle+c.omega*turnDt/1000;expected={x:c.cx+c.radius*Math.cos(angle)-last.x,y:c.cy+c.radius*Math.sin(angle)-last.y};}
         else{const timed=t.timedSamples??sampleTimes(t.samples),fit=fitStrafe(timed)??fitDriftingStrafe(timed);if(fit)expected=fit.offset(turnDt/1000);}
-        if(!expected||Math.hypot(bx-expected.x,by-expected.y)>2){t.abruptUntil=at+100;t.curve=null;}
+        if(!expected||Math.hypot(bx-expected.x,by-expected.y)>2){breakTrajectory=!!expected;t.abruptUntil=at+100;t.curve=null;}
       }
     }
     // Server displacement, not held movement keys, establishes a stop.
@@ -387,6 +388,9 @@
         if(!expected||Math.hypot(x-last.x-expected.x,y-last.y-expected.y)>2){t.stopAnchor={x,y};t.stopPackets=1;}
       }
     }
+    // A genuinely unexpected turn starts a new motion leg immediately.
+    // Keeping a fitted pre-turn path would let it regain control later.
+    if(breakTrajectory&&last){t.samples=[last];t.curve=null;t.strafe=null;}
     const newObservation=!last||at-t.observationAt>=8;
     if(!newObservation)t.samples[t.samples.length-1]={x,y,at};
     else {t.samples.push({x,y,at});t.observationAt=at;}
@@ -559,10 +563,9 @@
     }
     const origin=future(self,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
     const lead=bounded(settings.distanceCoefficient,1,0,2);
-    // A rapid reversal is observed movement, not knowledge of a remote keypress.
-    // Bound the newest-direction correction to 20 ms so old velocity, latency
-    // tuning and long flight time cannot fling the point away from this player.
-    const position=t=>reversal?{x:target.x+reversal.vx*Math.min(.02,target.age+delay+t*lead),y:target.y+reversal.vy*Math.min(.02,target.age+delay+t*lead)}:future(target,targetStrafe,target.age+delay+t*lead);
+    // On repeated reversals use the newest observed velocity directly. Keep
+    // flight-time lead; clamping it to 20 ms collapses aim toward the body.
+    const position=t=>reversal?{x:target.x+reversal.vx*(target.age+delay+t*lead),y:target.y+reversal.vy*(target.age+delay+t*lead)}:future(target,targetStrafe,target.age+delay+t*lead);
     const initial=position(0),distance=Math.hypot(initial.x-ox,initial.y-oy);
     const weapon=Number.isInteger(profile.weapon)&&profile.weapon>=0?profile.weapon:self.weapon;
     const model=speedFor(weapon,profile),muzzle=profile.forward??profile.muzzle??0,side=profile.side??0;
@@ -572,7 +575,7 @@
     if(!Number.isFinite(model.speed)||model.speed<=0||!Number.isFinite(muzzle)||profile.forward===undefined&&muzzle<0||!Number.isFinite(side))return unavailable;
     const limit=Math.min(3,profile.range>0?profile.range/model.speed:3);
     const exactFlight=()=>{
-      if(motionModel==='linear'&&(contactRadius===0||side===0))return offsetIntercept(initial.x-ox,initial.y-oy,target.vx*lead,target.vy*lead,model.speed,muzzle+contactRadius,side);
+      if((motionModel==='linear'||reversal)&&(contactRadius===0||side===0)){const v=reversal??target;return offsetIntercept(initial.x-ox,initial.y-oy,v.vx*lead,v.vy*lead,model.speed,muzzle+contactRadius,side);}
       const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead;
       const gap=t=>{
         const p=position(t);
@@ -805,7 +808,11 @@ function createShotCalibration(){
     const rect = canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) { release('outside-canvas'); return; }
     try {
-      const native = globalThis.__standaloneAimRead?.(afterSequence);
+      let native = globalThis.__standaloneAimRead?.(afterSequence);
+      // A new feed may restart sequence numbering. Read its history from zero
+      // before advancing the cursor, rather than losing the first motion leg.
+      if(native&&Array.isArray(native.observations)&&feedEpoch!==native.feedEpoch&&afterSequence>0)
+        native=globalThis.__standaloneAimRead?.(0)??native;
       const fields = ['ownX', 'ownY', 'cameraX', 'cameraY', 'scale', 'viewWidth', 'viewHeight', 'inputOriginX', 'inputOriginY', 'inputRatioX', 'inputRatioY'];
       if(!native||native.ownId!==ownId){
         const session=globalThis.__standaloneAimSession?.();
@@ -925,7 +932,7 @@ function createShotCalibration(){
     add('manualBulletSpeed','Ручная скорость',[100,20000,10],'Используется, когда автоскорость выключена. Игровые единицы в секунду.');
     add('predictionLatencyMs','Задержка, мс',[0,300,1],'Добавочная компенсация задержки. 0 — без ручной поправки.');
     const reversalFolder=menuFolder.addFolder('Анти-развороты W/S');
-    const toggle=reversalFolder.add(ui,'rapidReversalEnabled').name('Включить');toggle.domElement.title='По частым разворотам координат временно уменьшает упреждение. После стабилизации возвращает обычный расчёт.';menuControls.push(toggle);toggle.onChange(value=>configure({rapidReversalEnabled:value}));
+    const toggle=reversalFolder.add(ui,'rapidReversalEnabled').name('Включить');toggle.domElement.title='При частых разворотах сразу использует последнюю наблюдаемую скорость и сохраняет упреждение за время полёта. После стабилизации возвращает обычный прогноз.';menuControls.push(toggle);toggle.onChange(value=>configure({rapidReversalEnabled:value}));
     const activity={get mode(){return lastShot?.prediction.rapidReversal?'Частые развороты':'Обычный прогноз';}};
     const stateControl=reversalFolder.add(activity,'mode').name('Сейчас').listen();const stateInput=stateControl.domElement.querySelector('input');if(stateInput)stateInput.readOnly=true;
     reversalKeyboard=root.__folders?.Keyboard;
