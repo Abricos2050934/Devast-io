@@ -551,7 +551,11 @@
       }
       return {x:m.x+m.vx*t,y:m.y+m.vy*t};
     }
-    const origin=future(self,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
+    // Native rendering already supplies the current shooter position. Do not
+    // extrapolate that position by the age of an older server observation again.
+    const observedOrigin=profile.shooterPosition;
+    const anchored=Number.isFinite(observedOrigin?.x)&&Number.isFinite(observedOrigin?.y);
+    const origin=anchored?{x:observedOrigin.x,y:observedOrigin.y}:future(self,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
     const lead=bounded(settings.distanceCoefficient,1,0,2);
     // A rapid reversal is observed movement, not knowledge of a remote keypress.
     // Bound the newest-direction correction to 20 ms so old velocity, latency
@@ -862,7 +866,7 @@ function createShotCalibration(){
       const selfMotion=retain(ownId,{x:native.ownX,y:native.ownY}),targetMotion=retain(target.id,target);
       const weapon=Number.isInteger(native.weapon)&&native.weapon>=0?native.weapon:selfMotion?.weapon;
       const baseProfile=native.profiles?.[weapon]||{speed:native.speed,range:native.range};
-      const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
+      const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,shooterPosition:{x:native.ownX,y:native.ownY},...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
       const projectile=Number.isFinite(profile.speed)&&profile.speed>0&&Number.isFinite(profile.range)&&profile.range>0;
       const solution=projectile?predictor.resolve('p:'+ownId,'p:'+target.id,profile):null;
       if(projectile&&!solution?.valid){

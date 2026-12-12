@@ -89,11 +89,11 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   });assert.equal(report.pointerSnap.left.id,11);assert.equal(report.pointerSnap.right.id,9);assert.ok(Math.abs(Math.cos(report.pointerSnap.left.angle)+1)<.01);assert.ok(Math.abs(report.pointerSnap.right.angle)<.1);
   report.packetResponse=await page.evaluate(async()=>{
     const originalRead=globalThis.__standaloneAimRead,originalSync=globalThis.__standaloneAimSyncAngle;
-    let moves=0,sequence=1000,y=1060,targetId=9,targetGeneration=99;const epoch=901;
+    let moves=0,sequence=1000,y=1060,targetId=9,targetGeneration=99,nativeX=1000,nativeY=1000;const epoch=901;
     globalThis.__standaloneAimSyncAngle=(...args)=>{moves++;return originalSync(...args);};
     const rows=[];const own=()=>({sequence:++sequence,at:performance.now(),type:0,id:7,generation:99,entityId:0,x:1000,y:1000,weapon:10,active:true});
     const enemy=()=>({sequence:++sequence,at:performance.now(),type:0,id:targetId,generation:99,entityId:0,x:1180,y,weapon:0,active:true});
-    globalThis.__standaloneAimRead=(after=0)=>({...originalRead(),players:[{id:targetId,entityId:0,generation:targetGeneration,x:1180,y,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:sequence,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
+    globalThis.__standaloneAimRead=(after=0)=>({...originalRead(),ownX:nativeX,ownY:nativeY,players:[{id:targetId,entityId:0,generation:targetGeneration,x:1180,y,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:sequence,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
     try{
       rows.push(own(),enemy());for(const row of rows)__standaloneAimOnObservation(row,{feedEpoch:epoch,ownId:7});
       await Promise.resolve();const first=__standaloneVisualAim.shot,firstGuide={...__guideEndpoint},firstMoves=moves;
@@ -101,9 +101,11 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
       await Promise.resolve();const second=__standaloneVisualAim.shot,secondGuide={...__guideEndpoint};
       const previousMoves=moves;targetId=12;y=1000;const appeared=enemy();rows.push(appeared);__standaloneAimOnObservation(appeared,{feedEpoch:epoch,ownId:7});await Promise.resolve();const acquired=__standaloneVisualAim.target?.id;
       const appearanceMoves=moves-previousMoves;targetGeneration=100;y=1005;document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();const incarnation={generation:__standaloneVisualAim.target?.generation,vx:__standaloneVisualAim.shot?.prediction.vx,vy:__standaloneVisualAim.shot?.prediction.vy};
-      return {incarnation,acquired,appearanceMoves,firstY:first.impactWorld.y,secondY:second.impactWorld.y,firstGuideY:firstGuide.y,secondGuideY:secondGuide.y,firstImpactY:first.impact.y,secondImpactY:second.impact.y,firstMoves,secondMoves:previousMoves-firstMoves};
+      const anchors=[];for(const [x,z]of [[1030,1000],[970,1000],[1000,1030],[1000,970]]){nativeX=x;nativeY=z;document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();const shot=__standaloneVisualAim.shot;anchors.push({x,z,launch:shot.launchWorld,angle:shot.nativeAngle,expected:Math.atan2(shot.impactWorld.y-z,shot.impactWorld.x-x)});}
+      return {anchors,incarnation,acquired,appearanceMoves,firstY:first.impactWorld.y,secondY:second.impactWorld.y,firstGuideY:firstGuide.y,secondGuideY:secondGuide.y,firstImpactY:first.impact.y,secondImpactY:second.impact.y,firstMoves,secondMoves:previousMoves-firstMoves};
     }finally{globalThis.__standaloneAimRead=originalRead;globalThis.__standaloneAimSyncAngle=originalSync;}
   });
+  for(const a of report.packetResponse.anchors){assert.equal(a.launch.x,a.x);assert.equal(a.launch.y,a.z);assert.ok(Math.abs(a.angle-a.expected)<1e-8);}
   assert.equal(report.packetResponse.incarnation.generation,100);assert.equal(report.packetResponse.incarnation.vx,0);assert.equal(report.packetResponse.incarnation.vy,0);assert.equal(report.packetResponse.acquired,12);assert.equal(report.packetResponse.appearanceMoves,1);
   assert.equal(report.packetResponse.firstY,1060);assert.equal(report.packetResponse.secondY,970);
   assert.equal(report.packetResponse.firstGuideY,report.packetResponse.firstImpactY);assert.equal(report.packetResponse.secondGuideY,report.packetResponse.secondImpactY);
