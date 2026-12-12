@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "c7f736c85d6cad9c72929d95eb82a968a1bf4f131dd7b81bfa19875de5964500",
-  "overrideSha256": "9a6e49468401d59d4281c5504cad0bd297ce48ae5c3144ba0b9849473e4dae0b",
+  "clientSha256": "563041a106e0140a866aaf3cf9152359376b3267728bc3e8b7a0ae521d4d5821",
+  "overrideSha256": "cf4b0d334439f1546e2252f4fb77e2155e13254ce0ceb3b3f9e33a3adea837c8",
   "onlyAimChanged": true,
   "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
-  "unitTests": 10,
+  "unitTests": 13,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "c7f736c85d6cad9c72929d95eb82a968a1bf4f131dd7b81bfa19875de5964500",
+    "client_sha256": "563041a106e0140a866aaf3cf9152359376b3267728bc3e8b7a0ae521d4d5821",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -176,6 +176,12 @@
     },
     "aimControls": [
       "maxDistance",
+      "targetPredictionCoefficient",
+      "maxPredictionMs",
+      "selfMotionMs",
+      "selfMotionCoefficient",
+      "muzzleForward",
+      "muzzleSide",
       "distanceCoefficient",
       "bulletSpeedCoefficient",
       "predictionAutoSpeed",
@@ -209,6 +215,54 @@
       "right": {
         "id": 9,
         "angle": 0
+      }
+    },
+    "adjustments": {
+      "residual": 0,
+      "guideError": 0,
+      "settings": {
+        "rapidReversalEnabled": true,
+        "rapidReversalKey": "F9",
+        "predictionAutoSpeed": true,
+        "predictionLatencyMs": 0,
+        "bulletSpeedCoefficient": 1,
+        "manualBulletSpeed": 1500,
+        "distanceCoefficient": 1,
+        "targetPredictionCoefficient": 0.6,
+        "maxPredictionMs": 100,
+        "selfMotionCoefficient": 0.5,
+        "selfMotionMs": 40,
+        "muzzleForward": 15,
+        "muzzleSide": 20,
+        "maxDistance": 0,
+        "VideoAimEnabled": false,
+        "videoPingMs": 90,
+        "videoPingSteps": 125,
+        "videoAimSteps": 2,
+        "videoDelayMs": 1,
+        "videoDelaySendMs": 20
+      },
+      "reset": {
+        "rapidReversalEnabled": true,
+        "rapidReversalKey": "F9",
+        "predictionAutoSpeed": true,
+        "predictionLatencyMs": 0,
+        "bulletSpeedCoefficient": 1,
+        "manualBulletSpeed": 1500,
+        "distanceCoefficient": 1,
+        "targetPredictionCoefficient": 1,
+        "maxPredictionMs": 0,
+        "selfMotionCoefficient": 1,
+        "selfMotionMs": 0,
+        "muzzleForward": 0,
+        "muzzleSide": 0,
+        "maxDistance": 0,
+        "VideoAimEnabled": false,
+        "videoPingMs": 90,
+        "videoPingSteps": 125,
+        "videoAimSteps": 2,
+        "videoDelayMs": 1,
+        "videoDelaySendMs": 20
       }
     },
     "packetResponse": {
@@ -299,6 +353,12 @@
       "bulletSpeedCoefficient": 1.2,
       "manualBulletSpeed": 1500,
       "distanceCoefficient": 1.1,
+      "targetPredictionCoefficient": 0.6,
+      "maxPredictionMs": 120,
+      "selfMotionCoefficient": 0.5,
+      "selfMotionMs": 35,
+      "muzzleForward": 12,
+      "muzzleSide": -8,
       "maxDistance": 700,
       "VideoAimEnabled": false,
       "videoPingMs": 90,
@@ -314,7 +374,7 @@
       "errors": []
     }
   },
-  "limitations": "Native shooter-position anchoring tested on controlled scenes and 72 analytic cases. Existing 2400-case benchmark exercises predictor fallback without native shooter anchor. No live hit-rate measurement for this build.",
+  "limitations": "Manual correction values are user tuning, not measured server physics. Controlled solver/browser tests passed; live hit rate not measured. Default fallback predictor benchmark covers 2400 synthetic trajectories.",
   "previousBuildLiveCheck": {
     "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
     "result": {
@@ -371,5 +431,34 @@
     "nativeOriginAndAngleBrowserCases": 4,
     "movingTargetLeadTest": "passed",
     "liveHitRate": "not measured"
+  },
+  "manualAdjustments": {
+    "targetPredictionCoefficient": [
+      0,
+      2
+    ],
+    "maxPredictionMs": [
+      0,
+      1500
+    ],
+    "selfMotionMs": [
+      0,
+      250
+    ],
+    "selfMotionCoefficient": [
+      -2,
+      2
+    ],
+    "muzzleForward": [
+      -100,
+      100
+    ],
+    "muzzleSide": [
+      -100,
+      100
+    ],
+    "persistence": "browser verified",
+    "reset": "browser verified",
+    "guideAndNativeRay": "browser verified"
   }
 }
