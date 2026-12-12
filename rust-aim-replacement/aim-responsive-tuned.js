@@ -354,15 +354,30 @@
     if(meta.weapon!==undefined)t.weapon=meta.weapon;
     if(meta.generation!==undefined)t.generation=meta.generation;
     let breakTrajectory=false;
+    // A turn out of a confirmed straight leg must not blend old headings or
+    // later become a circle fitted across the corner. Require a long, very
+    // straight history so quantized/noisy curves keep their existing models.
+    const leg=t.samples.slice(-6),start=leg[0],end=leg.at(-1);
+    let straightLeg=false;
+    if(leg.length>=6&&end.at-start.at>=80){
+      const ux=end.x-start.x,uy=end.y-start.y,length=Math.hypot(ux,uy);
+      straightLeg=length>=10&&leg.every((p,i)=>{
+        if(Math.abs(ux*(p.y-start.y)-uy*(p.x-start.x))/length>.25)return false;
+        if(!i)return true;
+        const q=leg[i-1],dx=p.x-q.x,dy=p.y-q.y;
+        return dx*ux+dy*uy>0&&Math.abs(ux*dy-uy*dx)<=.02*length*Math.hypot(dx,dy);
+      });
+    }
     const older=t.samples.at(-2),turnDt=last?at-last.at:0;
     if(older&&turnDt>=16&&turnDt<=200){
       const ax=last.x-older.x,ay=last.y-older.y,bx=x-last.x,by=y-last.y;
       const priorLength=Math.hypot(ax,ay),nextLength=Math.hypot(bx,by);
-      if(priorLength>=2&&nextLength>=2&&(ax*bx+ay*by)<Math.cos(Math.PI/9)*priorLength*nextLength){
+      const corner=straightLeg&&Math.abs(ax*by-ay*bx)/priorLength>1.5;
+      if(priorLength>=2&&nextLength>=2&&((ax*bx+ay*by)<Math.cos(Math.PI/9)*priorLength*nextLength||corner)){
         let expected=null;
         if(t.curve?.streak>=2){const c=t.curve,angle=c.angle+c.omega*turnDt/1000;expected={x:c.cx+c.radius*Math.cos(angle)-last.x,y:c.cy+c.radius*Math.sin(angle)-last.y};}
         else{const timed=t.timedSamples??sampleTimes(t.samples),fit=fitStrafe(timed)??fitDriftingStrafe(timed);if(fit)expected=fit.offset(turnDt/1000);}
-        if(!expected||Math.hypot(bx-expected.x,by-expected.y)>2){breakTrajectory=!!expected;t.abruptUntil=at+100;t.curve=null;}
+        if(!expected||Math.hypot(bx-expected.x,by-expected.y)>2){breakTrajectory=!!expected||straightLeg;t.abruptUntil=at+100;t.curve=null;}
       }
     }
     // Server displacement, not held movement keys, establishes a stop.

@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "a54601dc84093b8f0ab628b71fdd306d5c12f5b573fe0177ab3ce6c43237bf62",
-  "overrideSha256": "4f8375f614f8593d792a185fba06b381b8672ca3ac8e3a34ac2a000272cefddc",
+  "clientSha256": "9fbe686309d333ef4fac13a6f3bf56a02c20b17aeee5656503e01bb839bfdde3",
+  "overrideSha256": "d025cbe5ca2e21384d056f08efaa6940c403b51c78124923428532d28d84de35",
   "onlyAimChanged": false,
   "preservationCheck": "Builder reverses all five native edits and restores original aim module, then asserts byte-for-byte equality with exact input client",
-  "unitTests": 23,
+  "unitTests": 25,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -27,7 +27,7 @@
           "solutions": 800,
           "within20": 692,
           "percent": 86.5,
-          "meanMissWithNoSolutionPenalty": 16.81359142594616
+          "meanMissWithNoSolutionPenalty": 16.876969143952913
         }
       },
       "334462": {
@@ -43,7 +43,7 @@
           "solutions": 800,
           "within20": 697,
           "percent": 87.125,
-          "meanMissWithNoSolutionPenalty": 17.370025581051664
+          "meanMissWithNoSolutionPenalty": 17.42197270084575
         }
       },
       "8581401": {
@@ -59,7 +59,7 @@
           "solutions": 800,
           "within20": 693,
           "percent": 86.625,
-          "meanMissWithNoSolutionPenalty": 17.877324183671945
+          "meanMissWithNoSolutionPenalty": 17.940213016201046
         }
       }
     }
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "a54601dc84093b8f0ab628b71fdd306d5c12f5b573fe0177ab3ce6c43237bf62",
+    "client_sha256": "9fbe686309d333ef4fac13a6f3bf56a02c20b17aeee5656503e01bb839bfdde3",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -212,11 +212,11 @@
     },
     "statusOff": {
       "enabled": "false",
-      "text": "\u2022 AimBot \u2014 \u0412\u042b\u041a\u041b"
+      "text": "• AimBot — ВЫКЛ"
     },
     "statusOn": {
       "enabled": "true",
-      "text": "\u2022 AimBot \u2014 \u0412\u041a\u041b"
+      "text": "• AimBot — ВКЛ"
     },
     "pointerSnap": {
       "left": {
@@ -231,12 +231,12 @@
     "coefficients": {
       "zero": {
         "speed": 1400,
-        "targetY": 1090.120000000298,
+        "targetY": 1090.1,
         "point": {
-          "x": 1153.1743415931162,
-          "y": 1076.6892870245404
+          "x": 1153.173148441548,
+          "y": 1076.6716704143525
         },
-        "flight": 0.12235700872900866,
+        "flight": 0.12235061371876708,
         "distanceCoefficient": 0,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
@@ -244,38 +244,38 @@
       },
       "half": {
         "speed": 1400,
-        "targetY": 1103.031556273262,
+        "targetY": 1103.0108205470408,
         "point": {
-          "x": 1153.963580271232,
-          "y": 1088.1283738041573
+          "x": 1153.9622871643255,
+          "y": 1088.109897411646
         },
-        "flight": 0.1267155627236776,
+        "flight": 0.12670820546444855,
         "distanceCoefficient": 0.5,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
-        "rayError": 1.4210854715202004e-14
+        "rayError": 0
       },
       "full": {
         "speed": 1400,
-        "targetY": 1116.8084508585014,
+        "targetY": 1116.7650784046527,
         "point": {
-          "x": 1154.8344615547576,
-          "y": 1100.47763107623
+          "x": 1154.831692634461,
+          "y": 1100.4385262777107
         },
-        "flight": 0.1318422542895267,
+        "flight": 0.13182539202326324,
         "distanceCoefficient": 1,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
-        "rayError": 1.4210854715202004e-14
+        "rayError": 0
       },
       "fast": {
         "speed": 2800,
-        "targetY": 1103.197446241721,
+        "targetY": 1103.114500332855,
         "point": {
-          "x": 1153.9739278128807,
-          "y": 1088.2762007672022
+          "x": 1153.9687534459472,
+          "y": 1088.2022837691743
         },
-        "flight": 0.0633872312071152,
+        "flight": 0.06337250166129485,
         "distanceCoefficient": 1,
         "bulletSpeedCoefficient": 2,
         "guideError": 0,
@@ -291,7 +291,7 @@
         "sign": -1,
         "ownVx": 199.9999999999957,
         "targetVy": -199.99999999999574,
-        "leadY": -24.398172387765612,
+        "leadY": -24.46705232704619,
         "rapid": false,
         "moves": 1,
         "guideError": 0,
@@ -301,7 +301,7 @@
         "sign": 1,
         "ownVx": 200.00000000000293,
         "targetVy": 200,
-        "leadY": 21.423092653721824,
+        "leadY": 21.495305146840337,
         "rapid": true,
         "moves": 1,
         "guideError": 0,
@@ -311,11 +311,538 @@
         "sign": -1,
         "ownVx": 200.00000000000293,
         "targetVy": -200,
-        "leadY": -16.446271261856168,
+        "leadY": -16.514607217042567,
         "rapid": true,
         "moves": 1,
         "guideError": 0,
         "angleError": 0
+      }
+    ],
+    "sameTargetTurn": [
+      {
+        "degree": 10,
+        "initialTarget": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 99
+        },
+        "steps": [
+          {
+            "index": 0,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 196.96155060244675,
+            "vy": 34.72963553338672,
+            "model": "linear",
+            "angle": 0.047950407409482095,
+            "actorAngle": 0.047950407409482095,
+            "publishedAngle": 0.047950407409482095,
+            "calls": 2,
+            "cameraX": 99.88505994690762,
+            "cameraY": 4.793203459344482,
+            "updates": 1,
+            "guideError": 0
+          },
+          {
+            "index": 1,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 196.96155060245627,
+            "vy": 34.72963553339241,
+            "model": "linear",
+            "angle": 0.04795896172560438,
+            "actorAngle": 0.04795896172560438,
+            "publishedAngle": 0.04795896172560438,
+            "calls": 3,
+            "cameraX": 99.88501894067538,
+            "cameraY": 4.794057907547775,
+            "updates": 1,
+            "guideError": 0.023271258177452448
+          },
+          {
+            "index": 2,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 196.96155060244104,
+            "vy": 34.729635533385576,
+            "model": "linear",
+            "angle": 0.04796751489332567,
+            "actorAngle": 0.04796751489332567,
+            "publishedAngle": 0.04796751489332567,
+            "calls": 4,
+            "cameraX": 99.8849779326404,
+            "cameraY": 4.79491224069225,
+            "updates": 1,
+            "guideError": 0.04654252668738603
+          },
+          {
+            "index": 3,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 196.9615506024365,
+            "vy": 34.729635533385576,
+            "model": "linear",
+            "angle": 0.04797606691289471,
+            "actorAngle": 0.04797606691289471,
+            "publishedAngle": 0.04797606691289471,
+            "calls": 5,
+            "cameraX": 99.88493692280443,
+            "cameraY": 4.795766458802831,
+            "updates": 1,
+            "guideError": 0.06981380554324278
+          },
+          {
+            "index": 4,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 196.96155060244104,
+            "vy": 34.729635533385576,
+            "model": "linear",
+            "angle": 0.04797606691289486,
+            "actorAngle": 0.04797606691289486,
+            "publishedAngle": 0.04797606691289486,
+            "calls": 6,
+            "cameraX": 99.88493692280443,
+            "cameraY": 4.795766458802846,
+            "updates": 1,
+            "guideError": 0.06981380554460731
+          }
+        ]
+      },
+      {
+        "degree": -15,
+        "initialTarget": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 99
+        },
+        "steps": [
+          {
+            "index": 0,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 193.18516525781885,
+            "vy": -51.76380902050254,
+            "model": "linear",
+            "angle": -0.07163020840079581,
+            "actorAngle": -0.07163020840079581,
+            "publishedAngle": -0.07163020840079581,
+            "calls": 8,
+            "cameraX": 99.7435653351262,
+            "cameraY": -7.156896969875272,
+            "updates": 1,
+            "guideError": 0
+          },
+          {
+            "index": 1,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 193.18516525781888,
+            "vy": -51.763809020496865,
+            "model": "linear",
+            "angle": -0.0716302084007897,
+            "actorAngle": -0.0716302084007897,
+            "publishedAngle": -0.0716302084007897,
+            "calls": 9,
+            "cameraX": 99.74356533512625,
+            "cameraY": -7.156896969874661,
+            "updates": 1,
+            "guideError": 1.946005200878027e-12
+          },
+          {
+            "index": 2,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 193.18516525781428,
+            "vy": -51.76380902050367,
+            "model": "linear",
+            "angle": -0.07164305379221417,
+            "actorAngle": -0.07164305379221417,
+            "publishedAngle": -0.07164305379221417,
+            "calls": 10,
+            "cameraX": 99.74347339375424,
+            "cameraY": -7.1581782144229695,
+            "updates": 1,
+            "guideError": 0.023193687173121074
+          },
+          {
+            "index": 3,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 193.18516525780973,
+            "vy": -51.76380902050367,
+            "model": "linear",
+            "angle": -0.07164305379221453,
+            "actorAngle": -0.07164305379221453,
+            "publishedAngle": -0.07164305379221453,
+            "calls": 11,
+            "cameraX": 99.74347339375424,
+            "cameraY": -7.158178214423005,
+            "updates": 1,
+            "guideError": 0.023193687171577177
+          },
+          {
+            "index": 4,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 193.18516525781428,
+            "vy": -51.76380902050367,
+            "model": "linear",
+            "angle": -0.07164305379221417,
+            "actorAngle": -0.07164305379221417,
+            "publishedAngle": -0.07164305379221417,
+            "calls": 12,
+            "cameraX": 99.74347339375424,
+            "cameraY": -7.1581782144229695,
+            "updates": 1,
+            "guideError": 0.023193687173121074
+          }
+        ]
+      },
+      {
+        "degree": 45,
+        "initialTarget": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 99
+        },
+        "steps": [
+          {
+            "index": 0,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 141.4213562373163,
+            "vy": 141.42135623731062,
+            "model": "linear",
+            "angle": 0.20306291247378752,
+            "actorAngle": 0.20306291247378752,
+            "publishedAngle": 0.20306291247378752,
+            "calls": 14,
+            "cameraX": 97.94534748104476,
+            "cameraY": 20.167025234709207,
+            "updates": 1,
+            "guideError": 0
+          },
+          {
+            "index": 1,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 141.42135623732582,
+            "vy": 141.42135623731446,
+            "model": "linear",
+            "angle": 0.20306291247379052,
+            "actorAngle": 0.20306291247379052,
+            "publishedAngle": 0.20306291247379052,
+            "calls": 15,
+            "cameraX": 97.9453474810447,
+            "cameraY": 20.167025234709502,
+            "updates": 1,
+            "guideError": 3.7637040252882e-12
+          },
+          {
+            "index": 2,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 141.4213562373106,
+            "vy": 141.42135623730604,
+            "model": "linear",
+            "angle": 0.20310176729770396,
+            "actorAngle": 0.20310176729770396,
+            "publishedAngle": 0.20310176729770396,
+            "calls": 16,
+            "cameraX": 97.94456382089663,
+            "cameraY": 20.170830868715008,
+            "updates": 1,
+            "guideError": 0.02208995071762715
+          },
+          {
+            "index": 3,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 141.42135623730604,
+            "vy": 141.4213562373106,
+            "model": "linear",
+            "angle": 0.2031017672977087,
+            "actorAngle": 0.2031017672977087,
+            "publishedAngle": 0.2031017672977087,
+            "calls": 17,
+            "cameraX": 97.94456382089653,
+            "cameraY": 20.170830868715473,
+            "updates": 1,
+            "guideError": 0.022089950717388587
+          },
+          {
+            "index": 4,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 141.4213562373106,
+            "vy": 141.42135623730604,
+            "model": "linear",
+            "angle": 0.2031794635921192,
+            "actorAngle": 0.2031794635921192,
+            "publishedAngle": 0.2031794635921192,
+            "calls": 18,
+            "cameraX": 97.94299632645277,
+            "cameraY": 20.17844073749158,
+            "updates": 1,
+            "guideError": 0.06627040834409034
+          }
+        ]
+      },
+      {
+        "degree": -90,
+        "initialTarget": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 99
+        },
+        "steps": [
+          {
+            "index": 0,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 0,
+            "vy": -199.99999999999997,
+            "model": "linear",
+            "angle": -0.322003583029321,
+            "actorAngle": -0.322003583029321,
+            "publishedAngle": -0.322003583029321,
+            "calls": 20,
+            "cameraX": 94.860325300311,
+            "cameraY": -31.646779992902513,
+            "updates": 1,
+            "guideError": 0
+          },
+          {
+            "index": 1,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 7.579122514774403e-12,
+            "vy": -199.99999999999622,
+            "model": "linear",
+            "angle": -0.32200358302931475,
+            "actorAngle": -0.32200358302931475,
+            "publishedAngle": -0.32200358302931475,
+            "calls": 21,
+            "cameraX": 94.86032530031122,
+            "cameraY": -31.646779992901912,
+            "updates": 1,
+            "guideError": 2.408980901738811e-12
+          },
+          {
+            "index": 2,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 0,
+            "vy": -199.99999999999994,
+            "model": "linear",
+            "angle": -0.32207897803998153,
+            "actorAngle": -0.32207897803998153,
+            "publishedAngle": -0.32207897803998153,
+            "calls": 22,
+            "cameraX": 94.85793902138596,
+            "cameraY": -31.65393189818641,
+            "updates": 1,
+            "guideError": 0.018815172414906725
+          },
+          {
+            "index": 3,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 0,
+            "vy": -199.99999999999994,
+            "model": "linear",
+            "angle": -0.32215437005817305,
+            "actorAngle": -0.32215437005817305,
+            "publishedAngle": -0.32215437005817305,
+            "calls": 23,
+            "cameraX": 94.85555229799452,
+            "cameraY": -31.66108333968416,
+            "updates": 1,
+            "guideError": 0.037630711363507374
+          },
+          {
+            "index": 4,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 0,
+            "vy": -199.99999999999994,
+            "model": "linear",
+            "angle": -0.32215437005817305,
+            "actorAngle": -0.32215437005817305,
+            "publishedAngle": -0.32215437005817305,
+            "calls": 24,
+            "cameraX": 94.85555229799452,
+            "cameraY": -31.66108333968416,
+            "updates": 1,
+            "guideError": 0.037630711363507374
+          }
+        ]
+      },
+      {
+        "degree": 180,
+        "initialTarget": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 99
+        },
+        "steps": [
+          {
+            "index": 0,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": -199.99999999999997,
+            "vy": 0,
+            "model": "linear",
+            "angle": 0,
+            "actorAngle": 0,
+            "publishedAngle": 0,
+            "calls": 26,
+            "cameraX": 100,
+            "cameraY": 0,
+            "updates": 1,
+            "guideError": 0
+          },
+          {
+            "index": 1,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": -199.99999999999244,
+            "vy": 3.789561257387201e-12,
+            "model": "linear",
+            "angle": 5.35059831612256e-15,
+            "actorAngle": 5.35059831612256e-15,
+            "publishedAngle": 5.35059831612256e-15,
+            "calls": 27,
+            "cameraX": 100,
+            "cameraY": 5.35059831612256e-13,
+            "updates": 1,
+            "guideError": 0.01750000025913323
+          },
+          {
+            "index": 2,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": -199.99999999999994,
+            "vy": 0,
+            "model": "linear",
+            "angle": 0,
+            "actorAngle": 0,
+            "publishedAngle": 0,
+            "calls": 28,
+            "cameraX": 100,
+            "cameraY": 0,
+            "updates": 1,
+            "guideError": 0.017500000260724846
+          },
+          {
+            "index": 3,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": -199.99999999999994,
+            "vy": 0,
+            "model": "linear",
+            "angle": 0,
+            "actorAngle": 0,
+            "publishedAngle": 0,
+            "calls": 29,
+            "cameraX": 100,
+            "cameraY": 0,
+            "updates": 1,
+            "guideError": 0.017500000260724846
+          },
+          {
+            "index": 4,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": -199.99999999999994,
+            "vy": 0,
+            "model": "linear",
+            "angle": 0,
+            "actorAngle": 0,
+            "publishedAngle": 0,
+            "calls": 30,
+            "cameraX": 100,
+            "cameraY": 0,
+            "updates": 1,
+            "guideError": 0.017500000260724846
+          }
+        ]
       }
     ],
     "localMovement": [
@@ -387,7 +914,7 @@
         "vy": -200,
         "moving": {
           "vx": 0,
-          "vy": -200.0000000000135,
+          "vy": -200.00000000000756,
           "source": "native-local-frames"
         },
         "stopped": {
@@ -405,7 +932,7 @@
       }
     ],
     "stopResponse": {
-      "moving": 1116.3530878088318,
+      "moving": 1116.3747693705513,
       "stopped": 1071,
       "guideY": 459.9920643119142,
       "impactY": 459.9920643119142,
@@ -465,7 +992,7 @@
     "invalidSettings": 4,
     "reboundStatus": {
       "enabled": "true",
-      "text": "\u2022 AimBot \u2014 \u0412\u041a\u041b"
+      "text": "• AimBot — ВКЛ"
     },
     "restoredAimSettings": {
       "rapidReversalEnabled": true,
@@ -490,7 +1017,7 @@
       "errors": []
     }
   },
-  "limitations": "Model/native VM and controlled full-client browser tests passed. No live server timing or hit-rate measurement for this build; emitted projectile trajectories are unchanged. Network/server processing and native whole-degree precision still apply.",
+  "limitations": "No live combat measurements for this hash. Direction changes require received position data; differences within coordinate noise are not treated as a confirmed turn. Existing native 20 ms publish bound, network/server latency and whole-degree angle precision remain. Already emitted projectiles do not turn. The 2400-case legacy benchmark retained tolerance counts with small mean-error changes; this is a responsiveness fix, not proof of improved live hit rate.",
   "previousBuildLiveCheck": {
     "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
     "result": {
@@ -510,11 +1037,11 @@
     "cases": 27,
     "before": {
       "calls": 918,
-      "maxResidual": 1.060854003753775e-06
+      "maxResidual": 0.000001060854003753775
     },
     "after": {
       "calls": 306,
-      "maxResidual": 1.5938752540023415e-09
+      "maxResidual": 1.5938752540023415e-9
     }
   },
   "sameTimestampMotionFits": {
@@ -603,7 +1130,7 @@
     "file": "VID_20261212_175912.mp4",
     "durationSeconds": 3.564,
     "observed": "Target moves toward right boundary and line direction settles afterwards. Video alone does not establish server packet timing.",
-    "inspection": "Video Understanding frames, 0\u20132 seconds and 2.25\u20132.75 seconds; an intermediate pagination request timed out."
+    "inspection": "Video Understanding frames, 0–2 seconds and 2.25–2.75 seconds; an intermediate pagination request timed out."
   },
   "projectileContact": {
     "source": "client-estimate, not authoritative server physics",
@@ -819,7 +1346,7 @@
         "sign": -1,
         "ownVx": 199.9999999999957,
         "targetVy": -199.99999999999574,
-        "leadY": -24.48427310481361,
+        "leadY": -24.46705232704619,
         "rapid": false,
         "moves": 1,
         "guideError": 0,
@@ -829,7 +1356,7 @@
         "sign": 1,
         "ownVx": 200.00000000000293,
         "targetVy": 200,
-        "leadY": 21.51335960600727,
+        "leadY": 21.495305146840337,
         "rapid": true,
         "moves": 1,
         "guideError": 0,
@@ -839,7 +1366,7 @@
         "sign": -1,
         "ownVx": 200.00000000000293,
         "targetVy": -200,
-        "leadY": -16.531691885912437,
+        "leadY": -16.514607217042567,
         "rapid": true,
         "moves": 1,
         "guideError": 0,
@@ -876,5 +1403,549 @@
       "publishes": 2
     },
     "nativeTests": 4
+  },
+  "sameTargetTurn": {
+    "reason": "A shallow turn out of a straight leg blended pre-turn velocities and could later be misclassified as a circle",
+    "fix": "Split the trajectory at the last pre-turn observation when a confirmed straight leg changes heading above coordinate noise; keep the player id and generation",
+    "straightLeg": {
+      "observations": 6,
+      "minimumSpanMs": 80,
+      "minimumLength": 10,
+      "maxPerpendicularError": 0.25,
+      "maxNormalizedCross": 0.02
+    },
+    "turnMinimumTransverseDisplacement": 1.5,
+    "unitTests": 2,
+    "scenarios": 144,
+    "postTurnObservations": 1440,
+    "browser": [
+      {
+        "degree": 10,
+        "initialTarget": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 99
+        },
+        "steps": [
+          {
+            "index": 0,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 196.96155060244675,
+            "vy": 34.72963553338672,
+            "model": "linear",
+            "angle": 0.047950407409482095,
+            "actorAngle": 0.047950407409482095,
+            "publishedAngle": 0.047950407409482095,
+            "calls": 2,
+            "cameraX": 99.88505994690762,
+            "cameraY": 4.793203459344482,
+            "updates": 1,
+            "guideError": 0
+          },
+          {
+            "index": 1,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 196.96155060245627,
+            "vy": 34.72963553339241,
+            "model": "linear",
+            "angle": 0.04795896172560438,
+            "actorAngle": 0.04795896172560438,
+            "publishedAngle": 0.04795896172560438,
+            "calls": 3,
+            "cameraX": 99.88501894067538,
+            "cameraY": 4.794057907547775,
+            "updates": 1,
+            "guideError": 0.023271258177452448
+          },
+          {
+            "index": 2,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 196.96155060244104,
+            "vy": 34.729635533385576,
+            "model": "linear",
+            "angle": 0.04796751489332567,
+            "actorAngle": 0.04796751489332567,
+            "publishedAngle": 0.04796751489332567,
+            "calls": 4,
+            "cameraX": 99.8849779326404,
+            "cameraY": 4.79491224069225,
+            "updates": 1,
+            "guideError": 0.04654252668738603
+          },
+          {
+            "index": 3,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 196.9615506024365,
+            "vy": 34.729635533385576,
+            "model": "linear",
+            "angle": 0.04797606691289471,
+            "actorAngle": 0.04797606691289471,
+            "publishedAngle": 0.04797606691289471,
+            "calls": 5,
+            "cameraX": 99.88493692280443,
+            "cameraY": 4.795766458802831,
+            "updates": 1,
+            "guideError": 0.06981380554324278
+          },
+          {
+            "index": 4,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 196.96155060244104,
+            "vy": 34.729635533385576,
+            "model": "linear",
+            "angle": 0.04797606691289486,
+            "actorAngle": 0.04797606691289486,
+            "publishedAngle": 0.04797606691289486,
+            "calls": 6,
+            "cameraX": 99.88493692280443,
+            "cameraY": 4.795766458802846,
+            "updates": 1,
+            "guideError": 0.06981380554460731
+          }
+        ]
+      },
+      {
+        "degree": -15,
+        "initialTarget": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 99
+        },
+        "steps": [
+          {
+            "index": 0,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 193.18516525781885,
+            "vy": -51.76380902050254,
+            "model": "linear",
+            "angle": -0.07163020840079581,
+            "actorAngle": -0.07163020840079581,
+            "publishedAngle": -0.07163020840079581,
+            "calls": 8,
+            "cameraX": 99.7435653351262,
+            "cameraY": -7.156896969875272,
+            "updates": 1,
+            "guideError": 0
+          },
+          {
+            "index": 1,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 193.18516525781888,
+            "vy": -51.763809020496865,
+            "model": "linear",
+            "angle": -0.0716302084007897,
+            "actorAngle": -0.0716302084007897,
+            "publishedAngle": -0.0716302084007897,
+            "calls": 9,
+            "cameraX": 99.74356533512625,
+            "cameraY": -7.156896969874661,
+            "updates": 1,
+            "guideError": 1.946005200878027e-12
+          },
+          {
+            "index": 2,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 193.18516525781428,
+            "vy": -51.76380902050367,
+            "model": "linear",
+            "angle": -0.07164305379221417,
+            "actorAngle": -0.07164305379221417,
+            "publishedAngle": -0.07164305379221417,
+            "calls": 10,
+            "cameraX": 99.74347339375424,
+            "cameraY": -7.1581782144229695,
+            "updates": 1,
+            "guideError": 0.023193687173121074
+          },
+          {
+            "index": 3,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 193.18516525780973,
+            "vy": -51.76380902050367,
+            "model": "linear",
+            "angle": -0.07164305379221453,
+            "actorAngle": -0.07164305379221453,
+            "publishedAngle": -0.07164305379221453,
+            "calls": 11,
+            "cameraX": 99.74347339375424,
+            "cameraY": -7.158178214423005,
+            "updates": 1,
+            "guideError": 0.023193687171577177
+          },
+          {
+            "index": 4,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 193.18516525781428,
+            "vy": -51.76380902050367,
+            "model": "linear",
+            "angle": -0.07164305379221417,
+            "actorAngle": -0.07164305379221417,
+            "publishedAngle": -0.07164305379221417,
+            "calls": 12,
+            "cameraX": 99.74347339375424,
+            "cameraY": -7.1581782144229695,
+            "updates": 1,
+            "guideError": 0.023193687173121074
+          }
+        ]
+      },
+      {
+        "degree": 45,
+        "initialTarget": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 99
+        },
+        "steps": [
+          {
+            "index": 0,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 141.4213562373163,
+            "vy": 141.42135623731062,
+            "model": "linear",
+            "angle": 0.20306291247378752,
+            "actorAngle": 0.20306291247378752,
+            "publishedAngle": 0.20306291247378752,
+            "calls": 14,
+            "cameraX": 97.94534748104476,
+            "cameraY": 20.167025234709207,
+            "updates": 1,
+            "guideError": 0
+          },
+          {
+            "index": 1,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 141.42135623732582,
+            "vy": 141.42135623731446,
+            "model": "linear",
+            "angle": 0.20306291247379052,
+            "actorAngle": 0.20306291247379052,
+            "publishedAngle": 0.20306291247379052,
+            "calls": 15,
+            "cameraX": 97.9453474810447,
+            "cameraY": 20.167025234709502,
+            "updates": 1,
+            "guideError": 3.7637040252882e-12
+          },
+          {
+            "index": 2,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 141.4213562373106,
+            "vy": 141.42135623730604,
+            "model": "linear",
+            "angle": 0.20310176729770396,
+            "actorAngle": 0.20310176729770396,
+            "publishedAngle": 0.20310176729770396,
+            "calls": 16,
+            "cameraX": 97.94456382089663,
+            "cameraY": 20.170830868715008,
+            "updates": 1,
+            "guideError": 0.02208995071762715
+          },
+          {
+            "index": 3,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 141.42135623730604,
+            "vy": 141.4213562373106,
+            "model": "linear",
+            "angle": 0.2031017672977087,
+            "actorAngle": 0.2031017672977087,
+            "publishedAngle": 0.2031017672977087,
+            "calls": 17,
+            "cameraX": 97.94456382089653,
+            "cameraY": 20.170830868715473,
+            "updates": 1,
+            "guideError": 0.022089950717388587
+          },
+          {
+            "index": 4,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 141.4213562373106,
+            "vy": 141.42135623730604,
+            "model": "linear",
+            "angle": 0.2031794635921192,
+            "actorAngle": 0.2031794635921192,
+            "publishedAngle": 0.2031794635921192,
+            "calls": 18,
+            "cameraX": 97.94299632645277,
+            "cameraY": 20.17844073749158,
+            "updates": 1,
+            "guideError": 0.06627040834409034
+          }
+        ]
+      },
+      {
+        "degree": -90,
+        "initialTarget": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 99
+        },
+        "steps": [
+          {
+            "index": 0,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 0,
+            "vy": -199.99999999999997,
+            "model": "linear",
+            "angle": -0.322003583029321,
+            "actorAngle": -0.322003583029321,
+            "publishedAngle": -0.322003583029321,
+            "calls": 20,
+            "cameraX": 94.860325300311,
+            "cameraY": -31.646779992902513,
+            "updates": 1,
+            "guideError": 0
+          },
+          {
+            "index": 1,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 7.579122514774403e-12,
+            "vy": -199.99999999999622,
+            "model": "linear",
+            "angle": -0.32200358302931475,
+            "actorAngle": -0.32200358302931475,
+            "publishedAngle": -0.32200358302931475,
+            "calls": 21,
+            "cameraX": 94.86032530031122,
+            "cameraY": -31.646779992901912,
+            "updates": 1,
+            "guideError": 2.408980901738811e-12
+          },
+          {
+            "index": 2,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 0,
+            "vy": -199.99999999999994,
+            "model": "linear",
+            "angle": -0.32207897803998153,
+            "actorAngle": -0.32207897803998153,
+            "publishedAngle": -0.32207897803998153,
+            "calls": 22,
+            "cameraX": 94.85793902138596,
+            "cameraY": -31.65393189818641,
+            "updates": 1,
+            "guideError": 0.018815172414906725
+          },
+          {
+            "index": 3,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 0,
+            "vy": -199.99999999999994,
+            "model": "linear",
+            "angle": -0.32215437005817305,
+            "actorAngle": -0.32215437005817305,
+            "publishedAngle": -0.32215437005817305,
+            "calls": 23,
+            "cameraX": 94.85555229799452,
+            "cameraY": -31.66108333968416,
+            "updates": 1,
+            "guideError": 0.037630711363507374
+          },
+          {
+            "index": 4,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": 0,
+            "vy": -199.99999999999994,
+            "model": "linear",
+            "angle": -0.32215437005817305,
+            "actorAngle": -0.32215437005817305,
+            "publishedAngle": -0.32215437005817305,
+            "calls": 24,
+            "cameraX": 94.85555229799452,
+            "cameraY": -31.66108333968416,
+            "updates": 1,
+            "guideError": 0.037630711363507374
+          }
+        ]
+      },
+      {
+        "degree": 180,
+        "initialTarget": {
+          "id": 9,
+          "entityId": 0,
+          "generation": 99
+        },
+        "steps": [
+          {
+            "index": 0,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": -199.99999999999997,
+            "vy": 0,
+            "model": "linear",
+            "angle": 0,
+            "actorAngle": 0,
+            "publishedAngle": 0,
+            "calls": 26,
+            "cameraX": 100,
+            "cameraY": 0,
+            "updates": 1,
+            "guideError": 0
+          },
+          {
+            "index": 1,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": -199.99999999999244,
+            "vy": 3.789561257387201e-12,
+            "model": "linear",
+            "angle": 5.35059831612256e-15,
+            "actorAngle": 5.35059831612256e-15,
+            "publishedAngle": 5.35059831612256e-15,
+            "calls": 27,
+            "cameraX": 100,
+            "cameraY": 5.35059831612256e-13,
+            "updates": 1,
+            "guideError": 0.01750000025913323
+          },
+          {
+            "index": 2,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": -199.99999999999994,
+            "vy": 0,
+            "model": "linear",
+            "angle": 0,
+            "actorAngle": 0,
+            "publishedAngle": 0,
+            "calls": 28,
+            "cameraX": 100,
+            "cameraY": 0,
+            "updates": 1,
+            "guideError": 0.017500000260724846
+          },
+          {
+            "index": 3,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": -199.99999999999994,
+            "vy": 0,
+            "model": "linear",
+            "angle": 0,
+            "actorAngle": 0,
+            "publishedAngle": 0,
+            "calls": 29,
+            "cameraX": 100,
+            "cameraY": 0,
+            "updates": 1,
+            "guideError": 0.017500000260724846
+          },
+          {
+            "index": 4,
+            "target": {
+              "id": 9,
+              "entityId": 0,
+              "generation": 99
+            },
+            "vx": -199.99999999999994,
+            "vy": 0,
+            "model": "linear",
+            "angle": 0,
+            "actorAngle": 0,
+            "publishedAngle": 0,
+            "calls": 30,
+            "cameraX": 100,
+            "cameraY": 0,
+            "updates": 1,
+            "guideError": 0.017500000260724846
+          }
+        ]
+      }
+    ],
+    "guideTolerance": "First turned point exactly redrawn; subsequent sub-quarter-pixel coordinate changes may reuse the prior raster endpoint",
+    "scope": "Controlled synthetic observations and native client facing/camera integration; no live combat measurements"
   }
 }
