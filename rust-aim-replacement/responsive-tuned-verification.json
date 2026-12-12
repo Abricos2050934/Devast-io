@@ -1,0 +1,281 @@
+{
+  "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
+  "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
+  "overrideSha256": "907acca501ff32d21b7d33f3b7c7e44b1e8155a109a7c635a62461932d477bf4",
+  "onlyAimChanged": true,
+  "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
+  "unitTests": 6,
+  "accuracy": {
+    "scope": "independent synthetic trajectories, not a live hit rate",
+    "turnAccuracy": {
+      "scenarios": 18,
+      "beforeMin": 10.476416901530689,
+      "beforeMax": 43.558523316850774,
+      "afterMax": 4.229394844000642e-12
+    },
+    "reports": {
+      "70859": {
+        "before": {
+          "opportunities": 800,
+          "solutions": 800,
+          "within20": 692,
+          "percent": 86.5,
+          "meanMissWithNoSolutionPenalty": 16.845127704385856
+        },
+        "after": {
+          "opportunities": 800,
+          "solutions": 800,
+          "within20": 692,
+          "percent": 86.5,
+          "meanMissWithNoSolutionPenalty": 16.81359142594616
+        }
+      },
+      "334462": {
+        "before": {
+          "opportunities": 800,
+          "solutions": 800,
+          "within20": 697,
+          "percent": 87.125,
+          "meanMissWithNoSolutionPenalty": 17.373424749393635
+        },
+        "after": {
+          "opportunities": 800,
+          "solutions": 800,
+          "within20": 697,
+          "percent": 87.125,
+          "meanMissWithNoSolutionPenalty": 17.370025581051664
+        }
+      },
+      "8581401": {
+        "before": {
+          "opportunities": 800,
+          "solutions": 800,
+          "within20": 693,
+          "percent": 86.625,
+          "meanMissWithNoSolutionPenalty": 17.899239421066337
+        },
+        "after": {
+          "opportunities": 800,
+          "solutions": 800,
+          "within20": 693,
+          "percent": 86.625,
+          "meanMissWithNoSolutionPenalty": 17.877324183671945
+        }
+      }
+    }
+  },
+  "velocityFitsOn100UnchangedFrames": {
+    "before": 400,
+    "after": 0
+  },
+  "unselectedTrackFits": 0,
+  "browser": {
+    "status": "passed",
+    "browser": "chromium",
+    "client_sha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
+    "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
+    "optionalAnimations": false,
+    "host": {
+      "info": {
+        "backend": "Rust/WebAssembly",
+        "profile": "non-aim-host",
+        "functions": 182,
+        "wasmSha256": "e0f951801cb0326a72d21f7f8e109ef915f085dc194c846ef32f2301cea5b2cf"
+      },
+      "keys": [
+        "settings",
+        "observeWireSend",
+        "loot",
+        "diagnostics",
+        "chat",
+        "clipboard",
+        "copyNickname",
+        "reconnect",
+        "observeSocket",
+        "observeCloseRequest",
+        "observeDeath",
+        "highlightMine",
+        "beginPlay",
+        "guardPlayCallback",
+        "guardHandshakeCallback",
+        "guardHandshakeCallbacks",
+        "connectionInfo",
+        "step",
+        "setSetting",
+        "openUnderMouse",
+        "doorInteraction",
+        "clanColor",
+        "prepareClanTag",
+        "playerLabel",
+        "preparePlayerLabel",
+        "observePlayerSpawn",
+        "observePlayerLeave",
+        "zoomOffset",
+        "render",
+        "records",
+        "menu",
+        "playerList",
+        "overlay",
+        "functionList",
+        "dispose"
+      ],
+      "settings": [
+        "SAutoLootEnabled",
+        "FAutoLootEnabled",
+        "LootDataEnabled",
+        "AutoTakeEnabled",
+        "AutoBuiledEnabled",
+        "AntiKickEnabled",
+        "HidePlayerLabels",
+        "OpenEverythingByClick",
+        "RightClickDoors",
+        "ShowBuildingOwner",
+        "AutoBuiledKey",
+        "SAutoLootKey",
+        "FAutoLootKey",
+        "AutoTakeKey",
+        "ShowMines",
+        "ShowWires",
+        "ShowPlayerHitbox",
+        "XrayBuildings",
+        "Xraytransparency",
+        "XrayKey",
+        "PlayersListKey",
+        "PlayersListEnabled",
+        "SpamChatEnabled",
+        "SpamChatText",
+        "PlayerId",
+        "ModMenuKey",
+        "StandaloneAimKey",
+        "hit",
+        "ShowPosition",
+        "ShowNamesOnMap",
+        "KarmaAboveHead",
+        "TeamClanColor",
+        "EnemyClanColor",
+        "NicknameColor",
+        "AutoOpenSlotsInv",
+        "token",
+        "userId",
+        "tokenId",
+        "Token",
+        "zoomFactor",
+        "showFunctionList"
+      ],
+      "errors": []
+    },
+    "reversalMenu": {
+      "enabled": true,
+      "folder": true,
+      "keyboard": true
+    },
+    "capture": {
+      "key": "F9",
+      "input": "F9",
+      "active": "BODY"
+    },
+    "aimControls": [
+      "maxDistance",
+      "distanceCoefficient",
+      "bulletSpeedCoefficient",
+      "predictionAutoSpeed",
+      "manualBulletSpeed",
+      "predictionLatencyMs",
+      "reset"
+    ],
+    "zoom": {
+      "frames": 144,
+      "maxError": 0
+    },
+    "native": {
+      "ally": true,
+      "enemy": false,
+      "stale": false,
+      "solo": false
+    },
+    "statusOff": {
+      "enabled": "false",
+      "text": "\u2022 AimBot \u2014 \u0412\u042b\u041a\u041b"
+    },
+    "statusOn": {
+      "enabled": "true",
+      "text": "\u2022 AimBot \u2014 \u0412\u041a\u041b"
+    },
+    "pointerSnap": {
+      "left": {
+        "id": 11,
+        "angle": 3.141592653589793
+      },
+      "right": {
+        "id": 9,
+        "angle": 0
+      }
+    },
+    "packetResponse": {
+      "firstY": 1060,
+      "secondY": 970,
+      "firstGuideY": 460,
+      "secondGuideY": 370,
+      "firstImpactY": 460,
+      "secondImpactY": 370,
+      "firstMoves": 1,
+      "secondMoves": 1
+    },
+    "weaponSwitch": {
+      "weapon": 37,
+      "speed": 1450
+    },
+    "guides": {
+      "count": 1,
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    "line": {
+      "lines": 1,
+      "arcs": 0,
+      "ellipses": 0,
+      "width": 1,
+      "telemetry": 0
+    },
+    "tunedSpeed": 2800,
+    "invalidSettings": 4,
+    "reboundStatus": {
+      "enabled": "true",
+      "text": "\u2022 AimBot \u2014 \u0412\u041a\u041b"
+    },
+    "restoredAimSettings": {
+      "rapidReversalEnabled": true,
+      "rapidReversalKey": "F9",
+      "predictionAutoSpeed": true,
+      "predictionLatencyMs": 15,
+      "bulletSpeedCoefficient": 1.2,
+      "manualBulletSpeed": 1500,
+      "distanceCoefficient": 1.1,
+      "maxDistance": 700,
+      "VideoAimEnabled": false,
+      "videoPingMs": 90,
+      "videoPingSteps": 125,
+      "videoAimSteps": 2,
+      "videoDelayMs": 1,
+      "videoDelaySendMs": 20
+    },
+    "restoredKey": "F8",
+    "disposed": {
+      "aimEnabled": false,
+      "guides": 0,
+      "errors": []
+    }
+  },
+  "live": {
+    "status": "passed",
+    "transport": "actual Resource Override UI import and webRequest redirects; no Playwright response replacement",
+    "browser": "138.0.7204.183",
+    "joined": true,
+    "observedSeconds": 70.435,
+    "sameSocket": true,
+    "sameOwnId": true,
+    "errors": [],
+    "exactBootstrapVerified": true,
+    "exactPartPathsVerified": true
+  },
+  "limitations": "Live session had no nearby targets: connection verified, live weapon hit rate not measured. Server death opcode observed after observation window; no disconnect during window."
+}

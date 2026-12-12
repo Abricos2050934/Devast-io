@@ -448,3 +448,17 @@ AimBot → «Сетевая компенсация» → «По подтверж
 угла сохранены. Старые native-frame/close-range отчёты относятся только
 к указанным в них прежним хешам; они не описывают восстановленную сборку.
 Текущий отчёт: `restored-aim-verification.json`.
+
+## Attached Responsive-Aim variant
+
+`aim-responsive-tuned.js` upgrades the exact user-provided Responsive-Aim client (SHA-256 `0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4`). Pointer changes request an immediate update; unexpected turns above 20 degrees start a new direction fit. Velocity fitting is cached until the next observation and computed only for queried tracks. Projectile speed learning rejects samples belonging to the previous weapon after switching.
+
+The builder verifies that every byte outside the aim module remains identical. This is a separate downloadable variant at `assets/runtime/data/r098/7c42/segments/responsive-tuned.json`.
+
+```sh
+node rust-aim-replacement/build-responsive-tuned.cjs /path/Devast-0.9.8-Responsive-Aim.json out
+node rust-aim-replacement/responsive-tuned.test.cjs
+AIM_CLIENT_FILE=/path/Devast-0.9.8-Responsive-Tuned.js node rust-aim-replacement/browser-responsive-tuned.test.cjs
+```
+
+Six tests cover 18 abrupt-turn cases, velocity-fit work, weapon switching, stops, circles and 2400 paired synthetic trajectories. Browser checks cover immediate pointer retargeting, packet-driven guide updates, zoom and persisted controls. Resource Override import and a 70.435-second live server session passed. No nearby players were available in that session, so it does not measure live hit rate. See `responsive-tuned-verification.json` for hashes and results.
