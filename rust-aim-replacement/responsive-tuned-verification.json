@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "c1a0e4bca56afd4305098c2243405495c53981378a1657c7080820d38705405b",
-  "overrideSha256": "58c46e2ee6b10cc197947fda0837d15bcab3629b51da5b3eff163df5d4742021",
-  "onlyAimChanged": true,
-  "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
-  "unitTests": 19,
+  "clientSha256": "a54601dc84093b8f0ab628b71fdd306d5c12f5b573fe0177ab3ce6c43237bf62",
+  "overrideSha256": "4f8375f614f8593d792a185fba06b381b8672ca3ac8e3a34ac2a000272cefddc",
+  "onlyAimChanged": false,
+  "preservationCheck": "Builder reverses all five native edits and restores original aim module, then asserts byte-for-byte equality with exact input client",
+  "unitTests": 23,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "c1a0e4bca56afd4305098c2243405495c53981378a1657c7080820d38705405b",
+    "client_sha256": "a54601dc84093b8f0ab628b71fdd306d5c12f5b573fe0177ab3ce6c43237bf62",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -197,6 +197,19 @@
       "player": 38,
       "projectile": 4
     },
+    "nativeSnap": {
+      "firstAngle": 3.141592653589793,
+      "secondAngle": 1.5707963267948966,
+      "firstCamera": {
+        "x": -100,
+        "y": 1.2246467991473532e-14
+      },
+      "secondCamera": {
+        "x": 6.123233995736766e-15,
+        "y": 100
+      },
+      "publishes": 2
+    },
     "statusOff": {
       "enabled": "false",
       "text": "\u2022 AimBot \u2014 \u0412\u042b\u041a\u041b"
@@ -218,12 +231,12 @@
     "coefficients": {
       "zero": {
         "speed": 1400,
-        "targetY": 1090.1,
+        "targetY": 1090.120000000298,
         "point": {
-          "x": 1153.173148441548,
-          "y": 1076.6716704143525
+          "x": 1153.1743415931162,
+          "y": 1076.6892870245404
         },
-        "flight": 0.12235061371876708,
+        "flight": 0.12235700872900866,
         "distanceCoefficient": 0,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
@@ -231,12 +244,12 @@
       },
       "half": {
         "speed": 1400,
-        "targetY": 1102.990084936476,
+        "targetY": 1103.031556273262,
         "point": {
-          "x": 1153.9609941322738,
-          "y": 1088.0914214588174
+          "x": 1153.963580271232,
+          "y": 1088.1283738041573
         },
-        "flight": 0.12670084936177992,
+        "flight": 0.1267155627236776,
         "distanceCoefficient": 0.5,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
@@ -244,12 +257,12 @@
       },
       "full": {
         "speed": 1400,
-        "targetY": 1116.78676451211,
+        "targetY": 1116.8084508585014,
         "point": {
-          "x": 1154.8330770726827,
-          "y": 1100.4580783931822
+          "x": 1154.8344615547576,
+          "y": 1100.47763107623
         },
-        "flight": 0.13183382255905984,
+        "flight": 0.1318422542895267,
         "distanceCoefficient": 1,
         "bulletSpeedCoefficient": 1,
         "guideError": 0,
@@ -257,16 +270,16 @@
       },
       "fast": {
         "speed": 2800,
-        "targetY": 1103.1559730554177,
+        "targetY": 1103.197446241721,
         "point": {
-          "x": 1153.9713404806114,
-          "y": 1088.2392413884693
+          "x": 1153.9739278128807,
+          "y": 1088.2762007672022
         },
-        "flight": 0.06337986527857824,
+        "flight": 0.0633872312071152,
         "distanceCoefficient": 1,
         "bulletSpeedCoefficient": 2,
         "guideError": 0,
-        "rayError": 1.4210854715202004e-14
+        "rayError": 0
       },
       "labels": [
         "BulletSpeedCoefficient",
@@ -278,7 +291,7 @@
         "sign": -1,
         "ownVx": 199.9999999999957,
         "targetVy": -199.99999999999574,
-        "leadY": -24.48427310481361,
+        "leadY": -24.398172387765612,
         "rapid": false,
         "moves": 1,
         "guideError": 0,
@@ -288,7 +301,7 @@
         "sign": 1,
         "ownVx": 200.00000000000293,
         "targetVy": 200,
-        "leadY": 21.51335960600727,
+        "leadY": 21.423092653721824,
         "rapid": true,
         "moves": 1,
         "guideError": 0,
@@ -298,7 +311,7 @@
         "sign": -1,
         "ownVx": 200.00000000000293,
         "targetVy": -200,
-        "leadY": -16.531691885912437,
+        "leadY": -16.446271261856168,
         "rapid": true,
         "moves": 1,
         "guideError": 0,
@@ -392,7 +405,7 @@
       }
     ],
     "stopResponse": {
-      "moving": 1116.3747693705513,
+      "moving": 1116.3530878088318,
       "stopped": 1071,
       "guideY": 459.9920643119142,
       "impactY": 459.9920643119142,
@@ -477,7 +490,7 @@
       "errors": []
     }
   },
-  "limitations": "Controlled model and browser tests passed. Sharp reaction begins when a new movement observation or local frame arrives. Unknown future keypresses, server collision timing and projectile spread are not controlled. No live combat hit-rate claim.",
+  "limitations": "Model/native VM and controlled full-client browser tests passed. No live server timing or hit-rate measurement for this build; emitted projectile trajectories are unchanged. Network/server processing and native whole-degree precision still apply.",
   "previousBuildLiveCheck": {
     "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
     "result": {
@@ -833,5 +846,35 @@
         "angleError": 0
       }
     ]
+  },
+  "onlyAimAndReviewedNativeChanged": true,
+  "nativeSnap": {
+    "sites": 5,
+    "changes": [
+      "two native angle senders: 20 ms aim cadence, integer-angle dedupe, closed-socket guard",
+      "sync API: immediate own actor facing and native publish invocation",
+      "camera x offset: snap only while aim owns direction",
+      "camera y offset: snap only while aim owns direction"
+    ],
+    "transport": "Original encoder, opcode 6, socket and shared native timestamp retained; no WebSocket interception",
+    "manualCadenceMs": {
+      "idle": 150,
+      "active": 60
+    },
+    "aimMinimumIntervalMs": 20,
+    "browser": {
+      "firstAngle": 3.141592653589793,
+      "secondAngle": 1.5707963267948966,
+      "firstCamera": {
+        "x": -100,
+        "y": 1.2246467991473532e-14
+      },
+      "secondCamera": {
+        "x": 6.123233995736766e-15,
+        "y": 100
+      },
+      "publishes": 2
+    },
+    "nativeTests": 4
   }
 }

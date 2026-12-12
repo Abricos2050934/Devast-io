@@ -453,7 +453,7 @@ AimBot → «Сетевая компенсация» → «По подтверж
 
 `aim-responsive-tuned.js` upgrades the exact user-provided Responsive-Aim client (SHA-256 `0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4`). Pointer changes request an immediate update; unexpected turns above 20 degrees start a new direction fit. Velocity fitting is cached until the next observation and computed only for queried tracks. Projectile speed learning rejects samples belonging to the previous weapon after switching.
 
-The builder verifies that every byte outside the aim module remains identical. This is a separate downloadable variant at `assets/runtime/data/r098/7c42/segments/responsive-tuned.json`.
+The builder verifies that every byte outside the aim module and five reviewed native facing/camera sites remains identical. This is a separate downloadable variant at `assets/runtime/data/r098/7c42/segments/responsive-tuned.json`.
 
 ```sh
 node rust-aim-replacement/build-responsive-tuned.cjs /path/Devast-0.9.8-Responsive-Aim.json out
@@ -461,7 +461,7 @@ node rust-aim-replacement/responsive-tuned.test.cjs
 AIM_CLIENT_FILE=/path/Devast-0.9.8-Responsive-Tuned.js node rust-aim-replacement/browser-responsive-tuned.test.cjs
 ```
 
-Nineteen tests cover 18 abrupt-turn cases, velocity-fit work, weapon switching, stops, circles and 2400 paired synthetic trajectories. Browser checks cover immediate pointer retargeting, packet-driven guide updates, zoom and persisted controls. The preceding build passed Resource Override import and a 70.435-second live server session. The latest refinement passed controlled browser checks. No nearby players were available in that session, so it does not measure live hit rate. See `responsive-tuned-verification.json` for hashes and results.
+Twenty-three tests cover 18 abrupt-turn cases, velocity-fit work, weapon switching, stops, circles and 2400 paired synthetic trajectories. Browser checks cover immediate pointer retargeting, packet-driven guide updates, zoom and persisted controls. The preceding build passed Resource Override import and a 70.435-second live server session. The latest refinement passed controlled browser checks. No nearby players were available in that session, so it does not measure live hit rate. See `responsive-tuned-verification.json` for hashes and results.
 
 The refined solver uses safeguarded interpolation for monotone curved-path intercepts, retaining a bracket and checking spatial residual. Across 27 deterministic cases, gap evaluations decreased from 918 to 306 and maximum numerical residual decreased from 1.06e-6 to 1.60e-9 world units. This numerical gain does not imply a corresponding change in server hit rate. Active player observations also request a coalesced update when that player is not yet selected. Run `node rust-aim-replacement/responsive-refinement.test.cjs` for this additional solver check.
 
@@ -500,3 +500,11 @@ The attachment-based aim now preserves full flight-time target lead during rapid
 On feed-epoch changes with reset sequence numbers, the read adapter is asked for history from zero before advancing the cursor, preventing loss of the first motion samples.
 
 `crossing-snap.test.cjs` covers 36 combinations of moving shooter, crossing target, 90/180-degree direction changes, three projectile speeds and muzzle geometry, as well as repeated reversal lead and established-curve invalidation. The browser fixture checks a continuously moving local shooter while the target reverses repeatedly: both velocities remain correct, full lead changes sign immediately, one packet-triggered calculation updates the guide and applied angle together. All 19 unit tests, the 2400-case legacy benchmark and the extended browser fixture passed. These checks do not predict unobserved remote keypresses or establish a live hit rate.
+
+## Native facing and camera snap
+
+`native-snap-responsive.cjs` applies five reviewed patches to the exact attachment: two native facing publishers, the synchronous input adapter, and the two native camera lookahead interpolation statements. The builder reverses all five patches plus the aim-module replacement and asserts equality with the complete original input, so unrelated client bytes remain unchanged.
+
+Active aim publishes changed whole-degree angles through the original native encoder/socket/opcode 6 and shared timestamp with a 20 ms minimum interval instead of the native 150/60 ms cadence. Calls are deduplicated and disabled for closed sockets. The sync adapter updates the active local actor orientation immediately and invokes the native publisher. Manual input and Spiner retain their previous cadence. The lookahead offset uses its full target value on the first camera frame while the aim owns direction; manual camera interpolation remains original. These are native direction/camera changes, not another prediction formula change or a projectile trajectory modification.
+
+`native-snap-responsive.test.cjs` covers bounded/deduplicated native publishing, unmodified manual cadence, closed sockets, immediate own-actor angle without modifying other actors, and aim/manual camera interpolation. The full browser fixture confirms 180-to-90-degree own-actor facing changes and camera offsets (-100,0) to (0,100) in one camera update. All 23 unit tests and the matching browser fixture passed. The new build has not been measured in live combat; network/server delay, spread and whole-degree native facing precision remain relevant. Changes affect direction for subsequent shots, not already emitted bullets.

@@ -19,6 +19,18 @@ globalThis.__replacementNativeProbe=(kind)=>{
   return {frame,angle,projectileRadius:Number(ρ︃︍[2].ᴌߓі),legacyTransport:typeof е͏٠.օއ๑.__devastAimTransport};
  }finally{Object.assign(І̄︆.ⲅ̜ࡈ,saved.own);ᴌрމ.ԁᚄ̆[ᴎ٣‌]=saved.actors;ᴌрމ[ᴌᄉ٢][ᴎ٣‌]=saved.active;І̄︆.ⲥܘ３[9]=saved.meta;І̄︆.а︂๐[3]=saved.clan;}
 };
+globalThis.__replacementSnapProbe=()=>{
+ const saved={state:е͏٠.state,own:{...І̄︆.ⲅ̜ࡈ},actors:ᴌрމ.ԁᚄ̆[ᴎ٣‌],active:ᴌрމ.border[ᴎ٣‌],mouse:{...ᴌсࡈ},publish:е͏٠.іࡉᴉ,cx:рߓ︃,cy:ᴇ︈̇,shake:օρ̢.ᴏ̋ϲ,jolt:օρ̢.ι̉ކ,view:globalThis.__standaloneAimView};let publishes=0;
+ try{
+  е͏٠.state=1;І̄︆.ⲅ̜ࡈ.id=7;е͏٠.іࡉᴉ=()=>publishes++;
+  const own={ոι５:7,id:0,ᅟс̜:1,x:1000,y:1000,о༨̇:10<<8,angle:0};
+  ᴌрމ.ԁᚄ̆[ᴎ٣‌]=[own];ᴌрމ.border[ᴎ٣‌]={...saved.active,ⲥᄅߓ:[0],border:1};
+  ᴌсࡈ.ᅠ१ࠃ=10000;օρ̢.ᴏ̋ϲ=0;օρ̢.ι̉ކ=0;рߓ︃=0;ᴇ︈̇=0;
+  __standaloneAimSyncAngle(-100,0);const firstAngle=own.angle;ρᚃ︋();const firstCamera={x:рߓ︃,y:ᴇ︈̇};
+  __standaloneAimSyncAngle(0,100);const secondAngle=own.angle;ρᚃ︋();const secondCamera={x:рߓ︃,y:ᴇ︈̇};
+  return {firstAngle,secondAngle,firstCamera,secondCamera,publishes};
+ }finally{е͏٠.state=saved.state;е͏٠.іࡉᴉ=saved.publish;Object.assign(І̄︆.ⲅ̜ࡈ,saved.own);Object.assign(ᴌсࡈ,saved.mouse);ᴌрމ.ԁᚄ̆[ᴎ٣‌]=saved.actors;ᴌрމ.border[ᴎ٣‌]=saved.active;рߓ︃=saved.cx;ᴇ︈̇=saved.cy;օρ̢.ᴏ̋ϲ=saved.shake;օρ̢.ι̉ކ=saved.jolt;globalThis.__standaloneAimView=saved.view;__standaloneAimSetVector();}
+};
 globalThis.__replacementZoomProbe=()=>{
  const saved={scale:ԁࡄރ,previous:ᴌ̵̗,delta:ܐ๒̝,width:ᴎ́๓,height:ᴏⲣᴘ,native:օρ̢.scale,impulses:ρܒߎ.slice(),zoom:__devastMod.settings.zoomFactor};
  const result={frames:0,maxError:0};
@@ -68,6 +80,7 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
   report.native={};for(const kind of ['ally','enemy','stale','solo']){
    const p=await page.evaluate(kind=>__replacementNativeProbe(kind),kind);assert.equal(p.frame.players[0].clanAlly,kind==='ally');assert.equal(p.frame.playerRadius,38);assert.equal(p.legacyTransport,'undefined');assert.ok(Math.abs(p.angle-Math.atan2(120,450))<1e-10);report.native[kind]=p.frame.players[0].clanAlly;report.nativeRadii={player:p.frame.playerRadius,projectile:p.projectileRadius};assert.equal(p.projectileRadius,4);
   }
+  report.nativeSnap=await page.evaluate(()=>__replacementSnapProbe());assert.ok(Math.abs(report.nativeSnap.firstAngle-Math.PI)<1e-8);assert.ok(Math.abs(report.nativeSnap.secondAngle-Math.PI/2)<1e-8);assert.ok(report.nativeSnap.firstCamera.x<0);assert.ok(Math.abs(report.nativeSnap.firstCamera.y)<1e-8);assert.ok(Math.abs(report.nativeSnap.secondCamera.x)<1e-8);assert.ok(Math.abs(report.nativeSnap.secondCamera.y+report.nativeSnap.firstCamera.x)<1e-8);assert.equal(report.nativeSnap.publishes,2);
   await page.evaluate(()=>{
    document.activeElement?.blur();globalThis.fixture={allied9:false};
    globalThis.__standaloneAimSession=()=>({active:true,ownId:7});
