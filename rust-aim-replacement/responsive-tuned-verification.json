@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "0360b252677609956e5371a336f4000476b6306dbd1d42f9fbf3161feb9f2bba",
-  "overrideSha256": "5f9e3631ba66d6c5f6a1e7bb29503940ce09e762486c85319b76a9be7689272a",
+  "clientSha256": "c7a794996a3a82df6279c6b5a7c6fff947b0ee4a98ce1413bb757243c08eef94",
+  "overrideSha256": "c4a34156bae0fc3379db2a288ed8b9f4787c640233e10bbcd39af270974886fd",
   "onlyAimChanged": true,
   "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
-  "unitTests": 16,
+  "unitTests": 10,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "0360b252677609956e5371a336f4000476b6306dbd1d42f9fbf3161feb9f2bba",
+    "client_sha256": "c7a794996a3a82df6279c6b5a7c6fff947b0ee4a98ce1413bb757243c08eef94",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -176,14 +176,6 @@
     },
     "aimControls": [
       "maxDistance",
-      "targetPredictionCoefficient",
-      "maxPredictionMs",
-      "autoSelfMotion",
-      "spearMuzzleSide",
-      "selfMotionMs",
-      "selfMotionCoefficient",
-      "muzzleForward",
-      "muzzleSide",
       "distanceCoefficient",
       "bulletSpeedCoefficient",
       "predictionAutoSpeed",
@@ -219,90 +211,15 @@
         "angle": 0
       }
     },
-    "adjustments": {
-      "residual": 0,
+    "nativeRay": {
+      "cross": 0,
       "guideError": 0,
-      "settings": {
-        "rapidReversalEnabled": true,
-        "rapidReversalKey": "F9",
-        "predictionAutoSpeed": true,
-        "predictionLatencyMs": 0,
-        "bulletSpeedCoefficient": 1,
-        "manualBulletSpeed": 1500,
-        "distanceCoefficient": 1,
-        "targetPredictionCoefficient": 0.6,
-        "maxPredictionMs": 100,
-        "autoSelfMotion": true,
-        "spearMuzzleSide": 0,
-        "selfMotionCoefficient": 0.5,
-        "selfMotionMs": 40,
-        "muzzleForward": 15,
-        "muzzleSide": 20,
-        "maxDistance": 0,
-        "VideoAimEnabled": false,
-        "videoPingMs": 90,
-        "videoPingSteps": 125,
-        "videoAimSteps": 2,
-        "videoDelayMs": 1,
-        "videoDelaySendMs": 20
-      },
-      "reset": {
-        "rapidReversalEnabled": true,
-        "rapidReversalKey": "F9",
-        "predictionAutoSpeed": true,
-        "predictionLatencyMs": 0,
-        "bulletSpeedCoefficient": 1,
-        "manualBulletSpeed": 1500,
-        "distanceCoefficient": 1,
-        "targetPredictionCoefficient": 1,
-        "maxPredictionMs": 0,
-        "autoSelfMotion": true,
-        "spearMuzzleSide": 0,
-        "selfMotionCoefficient": 1,
-        "selfMotionMs": 0,
-        "muzzleForward": 0,
-        "muzzleSide": 0,
-        "maxDistance": 0,
-        "VideoAimEnabled": false,
-        "videoPingMs": 90,
-        "videoPingSteps": 125,
-        "videoAimSteps": 2,
-        "videoDelayMs": 1,
-        "videoDelaySendMs": 20
-      }
+      "predictionDifference": 4.49988281341553
     },
-    "weaponSide": [
-      {
-        "weapon": 5,
-        "side": 27.999999999999936
-      },
-      {
-        "weapon": 10,
-        "side": -12.000000000000007
-      },
-      {
-        "weapon": 37,
-        "side": -12.000000000000007
-      },
-      {
-        "weapon": 5,
-        "side": 27.999999999999936
-      }
-    ],
-    "automaticGun": [
-      {
-        "factor": 0,
-        "launchX": 1000
-      },
-      {
-        "factor": 0.5,
-        "launchX": 1003.5
-      },
-      {
-        "factor": 1,
-        "launchX": 1006.9999999999999
-      }
-    ],
+    "removedControls": {
+      "present": [],
+      "rejected": 8
+    },
     "packetResponse": {
       "anchors": [
         {
@@ -391,14 +308,6 @@
       "bulletSpeedCoefficient": 1.2,
       "manualBulletSpeed": 1500,
       "distanceCoefficient": 1.1,
-      "targetPredictionCoefficient": 0.6,
-      "maxPredictionMs": 120,
-      "autoSelfMotion": true,
-      "spearMuzzleSide": 28,
-      "selfMotionCoefficient": 0.5,
-      "selfMotionMs": 35,
-      "muzzleForward": 12,
-      "muzzleSide": -8,
       "maxDistance": 700,
       "VideoAimEnabled": false,
       "videoPingMs": 90,
@@ -414,7 +323,7 @@
       "errors": []
     }
   },
-  "limitations": "Automatic motion correction is a bounded client-side estimate, not measured server latency. Controlled tests and browser checks passed; live hit rate not measured.",
+  "limitations": "Controlled predictor and browser tests passed. Actual server projectile spread, collisions and network/server shot timing are not controlled. No live hit-rate or guaranteed bullet/guide coincidence claim.",
   "previousBuildLiveCheck": {
     "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
     "result": {
@@ -472,76 +381,14 @@
     "movingTargetLeadTest": "passed",
     "liveHitRate": "not measured"
   },
-  "manualAdjustments": {
-    "targetPredictionCoefficient": [
-      0,
-      2
-    ],
-    "maxPredictionMs": [
-      0,
-      1500
-    ],
-    "selfMotionMs": [
-      0,
-      250
-    ],
-    "selfMotionCoefficient": [
-      -2,
-      2
-    ],
-    "muzzleForward": [
-      -100,
-      100
-    ],
-    "muzzleSide": [
-      -100,
-      100
-    ],
-    "persistence": "browser verified",
-    "reset": "browser verified",
-    "guideAndNativeRay": "browser verified"
-  },
-  "autoMotion": {
-    "defaultEnabled": true,
-    "maximumWindowMs": 35,
-    "method": "Observed shooter velocity and snapshot age minus already-rendered along-velocity displacement; no inferred RTT",
-    "tests": [
-      "four directions",
-      "stop",
-      "already-rendered displacement",
-      "bounded additional correction"
-    ],
-    "gunPolicy": "Always automatic for weapons other than spear. Only selfMotionCoefficient scales it; manual timing and autoSelfMotion checkbox apply to spear only.",
-    "weaponIdsTested": [
-      9,
-      10,
-      11,
-      20,
-      29,
-      30,
-      31,
-      34,
-      37,
-      38,
-      53
-    ],
-    "strengthsTested": [
-      0,
-      0.5,
-      1,
-      2
-    ]
-  },
-  "spearSide": {
-    "weaponId": 5,
-    "setting": "spearMuzzleSide",
-    "browserSwitches": [
-      5,
-      10,
-      37,
-      5
-    ],
-    "persistence": "passed",
-    "migration": "Prior general side copied if no spear setting is saved"
-  }
+  "restoredControls": [
+    "maxDistance",
+    "distanceCoefficient",
+    "bulletSpeedCoefficient",
+    "predictionAutoSpeed",
+    "manualBulletSpeed",
+    "predictionLatencyMs",
+    "reset"
+  ],
+  "nativeRay": "Guide follows angle returned by native input and its physical muzzle ray; original predicted point retained separately for diagnostics."
 }

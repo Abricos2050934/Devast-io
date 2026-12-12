@@ -6,23 +6,23 @@
   globalThis[bootKey] = owner;
   let toggleKey='Space';
   const config = Object.freeze({get key(){return toggleKey;}, interval:0, guideInterval:0});
-  const settings = Object.seal({"rapidReversalEnabled":true,"rapidReversalKey":"NoKey","predictionAutoSpeed":true,"predictionLatencyMs":0,"bulletSpeedCoefficient":1,"manualBulletSpeed":1500,"distanceCoefficient":1,"targetPredictionCoefficient":1,"maxPredictionMs":0,"autoSelfMotion":true,"spearMuzzleSide":0,"selfMotionCoefficient":1,"selfMotionMs":0,"muzzleForward":0,"muzzleSide":0,"maxDistance":0,"VideoAimEnabled":false,"videoPingMs":90,"videoPingSteps":125,"videoAimSteps":2,"videoDelayMs":1,"videoDelaySendMs":20});
+  const settings = Object.seal({"rapidReversalEnabled":true,"rapidReversalKey":"NoKey","predictionAutoSpeed":true,"predictionLatencyMs":0,"bulletSpeedCoefficient":1,"manualBulletSpeed":1500,"distanceCoefficient":1,"maxDistance":0,"VideoAimEnabled":false,"videoPingMs":90,"videoPingSteps":125,"videoAimSteps":2,"videoDelayMs":1,"videoDelaySendMs":20});
   const defaults=Object.freeze({...settings}),storageKey='DevastAim:tuning:v1';
-  const limits={spearMuzzleSide:[-100,100],targetPredictionCoefficient:[0,2],maxPredictionMs:[0,1500],selfMotionCoefficient:[-2,2],selfMotionMs:[0,250],muzzleForward:[-100,100],muzzleSide:[-100,100],predictionLatencyMs:[0,300],bulletSpeedCoefficient:[.25,3],manualBulletSpeed:[100,20000],distanceCoefficient:[0,2],maxDistance:[0,5000]};
+  const limits={predictionLatencyMs:[0,300],bulletSpeedCoefficient:[.25,3],manualBulletSpeed:[100,20000],distanceCoefficient:[0,2],maxDistance:[0,5000]};
   let refreshMenu=()=>{},resetReversals=()=>{};
   function configure(values,save=true){
     if(!values||typeof values!=='object'||Array.isArray(values))throw new TypeError('Expected aim settings');
     const next={};for(const [key,value]of Object.entries(values)){
       if(key==='rapidReversalKey'){if(typeof value!=='string'||value!=='NoKey'&&!/^(Key[A-Z]|Digit[0-9]|F(?:[1-9]|1[0-2]))$/.test(value))throw new TypeError('Invalid reversal key');if(value!=='NoKey'&&keyConflict(value))throw new RangeError('Клавиша уже используется');next[key]=value;}
-      else if(key==='predictionAutoSpeed'||key==='rapidReversalEnabled'||key==='autoSelfMotion'){if(typeof value!=='boolean')throw new TypeError('Invalid automatic speed');next[key]=value;}
+      else if(key==='predictionAutoSpeed'||key==='rapidReversalEnabled'){if(typeof value!=='boolean')throw new TypeError('Invalid automatic speed');next[key]=value;}
       else if(Object.hasOwn(limits,key)){const [lo,hi]=limits[key];if(typeof value!=='number'||!Number.isFinite(value)||value<lo||value>hi)throw new RangeError('Invalid aim setting: '+key);next[key]=value;}
       else throw new TypeError('Unknown aim setting: '+key);
     }
     if(Object.hasOwn(next,'rapidReversalEnabled')&&next.rapidReversalEnabled!==settings.rapidReversalEnabled)resetReversals();
-    Object.assign(settings,next);if(save)try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(['rapidReversalEnabled','rapidReversalKey','predictionAutoSpeed','autoSelfMotion',...Object.keys(limits)].map(k=>[k,settings[k]]))));}catch{}
+    Object.assign(settings,next);if(save)try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(['rapidReversalEnabled','rapidReversalKey','predictionAutoSpeed',...Object.keys(limits)].map(k=>[k,settings[k]]))));}catch{}
     refreshMenu();return {...settings};
   }
-  try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');for(const [k,v]of Object.entries(saved)){try{configure({[k]:v},false);}catch{}}if(!Object.hasOwn(saved,'spearMuzzleSide'))settings.spearMuzzleSide=settings.muzzleSide;}catch{}
+  try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');for(const [k,v]of Object.entries(saved)){try{configure({[k]:v},false);}catch{}}}catch{}
 
   const createPrediction = function __createBallisticAim(settings, clock) {
   const tracks=new Map(), speeds=new Map(), projectiles=new Map();
@@ -553,44 +553,24 @@
     }
     // Native rendering already supplies the current shooter position. Do not
     // extrapolate that position by the age of an older server observation again.
-    const weapon=Number.isInteger(profile.weapon)&&profile.weapon>=0?profile.weapon:self.weapon;
     const observedOrigin=profile.shooterPosition;
     const anchored=Number.isFinite(observedOrigin?.x)&&Number.isFinite(observedOrigin?.y);
-    const origin=anchored?{x:observedOrigin.x,y:observedOrigin.y}:future(self,selfStrafe,self.age+delay);
-    // Tune shooter movement over a separate launch window, never bullet flight.
-    let selfWindow=weapon===5?bounded(settings.selfMotionMs,0,0,250)/1000:0;
-    const automaticMovement=weapon!==5||settings.autoSelfMotion&&selfWindow===0;
-    if(automaticMovement&&anchored){
-      const speed2=self.vx*self.vx+self.vy*self.vy;
-      // Correct only the missing along-motion displacement. Native coordinates
-      // may already include part of it; never apply that displacement twice.
-      const alreadyApplied=speed2>64?((origin.x-self.x)*self.vx+(origin.y-self.y)*self.vy)/speed2:0;
-      selfWindow=speed2>64?Math.min(.035,Math.max(0,self.age-alreadyApplied)):0;
-    }
-    const selfFactor=bounded(settings.selfMotionCoefficient,1,-2,2);
-    if(selfWindow>0&&selfFactor!==0){
-      const a=future(self,selfStrafe,self.age),b=future(self,selfStrafe,self.age+selfWindow);
-      origin.x+=(b.x-a.x)*selfFactor;origin.y+=(b.y-a.y)*selfFactor;
-    }
-    const ox=origin.x,oy=origin.y;
+    const origin=anchored?{x:observedOrigin.x,y:observedOrigin.y}:future(self,selfStrafe,self.age+delay),ox=origin.x,oy=origin.y;
     const lead=bounded(settings.distanceCoefficient,1,0,2);
-    const targetFactor=bounded(settings.targetPredictionCoefficient,1,0,2);
-    const predictionLimit=bounded(settings.maxPredictionMs,0,0,1500)/1000;
-    const horizon=t=>{const h=(target.age+delay+t*lead)*targetFactor;return predictionLimit>0?Math.min(predictionLimit,h):h;};
     // A rapid reversal is observed movement, not knowledge of a remote keypress.
     // Bound the newest-direction correction to 20 ms so old velocity, latency
     // tuning and long flight time cannot fling the point away from this player.
-    const position=t=>reversal?{x:target.x+reversal.vx*Math.min(.02,horizon(t)),y:target.y+reversal.vy*Math.min(.02,horizon(t))}:future(target,targetStrafe,horizon(t));
+    const position=t=>reversal?{x:target.x+reversal.vx*Math.min(.02,target.age+delay+t*lead),y:target.y+reversal.vy*Math.min(.02,target.age+delay+t*lead)}:future(target,targetStrafe,target.age+delay+t*lead);
     const initial=position(0),distance=Math.hypot(initial.x-ox,initial.y-oy);
-    const manualSide=weapon===5?bounded(settings.spearMuzzleSide,settings.muzzleSide??0,-100,100):bounded(settings.muzzleSide,0,-100,100);
-    const model=speedFor(weapon,profile),muzzle=(profile.forward??profile.muzzle??0)+bounded(settings.muzzleForward,0,-100,100),side=(profile.side??0)+manualSide;
+    const weapon=Number.isInteger(profile.weapon)&&profile.weapon>=0?profile.weapon:self.weapon;
+    const model=speedFor(weapon,profile),muzzle=profile.forward??profile.muzzle??0,side=profile.side??0;
     const motionModel=reversal?'rapid-reversal':target.curve?'circle':targetStrafe?.name??'linear';
     const unavailable={valid:false,status:'unreachable',distance,...model};
-    if(!Number.isFinite(model.speed)||model.speed<=0||!Number.isFinite(muzzle)||profile.forward===undefined&&!(settings.muzzleForward)&&muzzle<0||!Number.isFinite(side))return unavailable;
+    if(!Number.isFinite(model.speed)||model.speed<=0||!Number.isFinite(muzzle)||profile.forward===undefined&&muzzle<0||!Number.isFinite(side))return unavailable;
     const limit=Math.min(3,profile.range>0?profile.range/model.speed:3);
     const exactFlight=()=>{
-      if(motionModel==='linear'&&predictionLimit===0)return offsetIntercept(initial.x-ox,initial.y-oy,target.vx*lead*targetFactor,target.vy*lead*targetFactor,model.speed,muzzle,side);
-      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead*targetFactor;
+      if(motionModel==='linear')return offsetIntercept(initial.x-ox,initial.y-oy,target.vx*lead,target.vy*lead,model.speed,muzzle,side);
+      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead;
       const gap=t=>{
         const p=position(t);
         return Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side);
@@ -604,7 +584,7 @@
       // point. A bounded Newton step avoids unbounded fixed-point oscillation.
       let candidate=Math.max(0,(distance-muzzle)/model.speed);
       const gap=(t)=>{const p=position(t);return Math.hypot(p.x-ox,p.y-oy)-Math.hypot(model.speed*t+muzzle,side);};
-      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead*targetFactor;
+      const speedBound=(reversal?Math.hypot(reversal.vx,reversal.vy):(targetStrafe?.speed??Math.hypot(target.vx,target.vy)))*lead;
       const radialMinimum=side===0?model.speed:model.speed*muzzle/Math.hypot(muzzle,side);
       if(speedBound<(motionModel==='linear'?model.speed:radialMinimum)&&candidate<=limit){
         for(let step=1;step<=timing.aimSteps;step++){
@@ -627,9 +607,9 @@
     const {x,y}=position(flight),radians=Math.atan2(y-oy,x-ox)-Math.atan2(side,model.speed*flight+muzzle),angle=radians*180/Math.PI;
     // A lateral hand offset changes both the launch point and the direction.
     // Keep the legacy origin convention unless the new side profile is used.
-    const launch=profile.side===undefined&&profile.forward===undefined&&!settings.muzzleForward&&!manualSide?{x:ox,y:oy}:{x:ox+Math.cos(radians)*muzzle-Math.sin(radians)*side,y:oy+Math.sin(radians)*muzzle+Math.cos(radians)*side};
+    const launch=profile.side===undefined&&profile.forward===undefined?{x:ox,y:oy}:{x:ox+Math.cos(radians)*muzzle-Math.sin(radians)*side,y:oy+Math.sin(radians)*muzzle+Math.cos(radians)*side};
     const velocity=(m,strafe)=>({x:strafe?.vx??m.vx,y:strafe?.vy??m.vy});
-    return {valid:true,status:'tracking',angle,x,y,ox:launch.x,oy:launch.y,distance,flight,motionModel,...model,
+    return {valid:true,status:'tracking',angle,x,y,ox:launch.x,oy:launch.y,distance,flight,muzzleForward:muzzle,muzzleSide:side,motionModel,...model,
       selfVelocity:velocity(self,selfStrafe),targetVelocity:reversal?{x:reversal.vx,y:reversal.vy}:velocity(target,targetStrafe),rapidReversal:!!reversal,...(timing?{video:{...timing,iterations,exactFallback}}:{})};
   }
   return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
@@ -892,17 +872,27 @@ function createShotCalibration(){
       if(projectile&&!solution?.valid){
         status=solution?.status||'stale-position';clearCommand();clearGuides();return;
       }
-      const impactWorld=solution?{x:solution.x,y:solution.y}:{x:target.x,y:target.y};
-      const launchWorld=solution?{x:solution.ox,y:solution.oy}:{x:native.ownX,y:native.ownY};
-      const impact = project(impactWorld), launch = project(launchWorld);
+      let impactWorld=solution?{x:solution.x,y:solution.y}:{x:target.x,y:target.y};
+      let launchWorld=solution?{x:solution.ox,y:solution.oy}:{x:native.ownX,y:native.ownY};
+      let impact = project(impactWorld), launch = project(launchWorld);
       if (![impact.x, impact.y, launch.x, launch.y].every(Number.isFinite)) { dropTarget('invalid-solution'); return; }
       const input = {x: (native.inputOriginX + impactWorld.x - launchWorld.x) * native.scale / native.inputRatioX,
         y: (native.inputOriginY + impactWorld.y - launchWorld.y) * native.scale / native.inputRatioY};
       const nativeAngle = move(rect.left + input.x, rect.top + input.y,
         {x: impactWorld.x - launchWorld.x, y: impactWorld.y - launchWorld.y});
+      // Show the ray actually applied by native input, including its muzzle
+      // offset. Prediction remains available separately for diagnostics.
+      const predictedImpactWorld={...impactWorld};
+      if(solution&&Number.isFinite(nativeAngle)){
+        const dx=Math.cos(nativeAngle),dy=Math.sin(nativeAngle);
+        const forward=solution.muzzleForward,side=solution.muzzleSide;
+        launchWorld={x:native.ownX+dx*forward-dy*side,y:native.ownY+dy*forward+dx*side};
+        impactWorld={x:launchWorld.x+dx*solution.speed*solution.flight,y:launchWorld.y+dy*solution.speed*solution.flight};
+        launch=project(launchWorld);impact=project(impactWorld);
+      }
       commanding = true; status = solution ? 'tracking' : 'tracking-direct';
       lastShot = {target: {...locked}, mode: solution ? 'projectile' : 'direct', origin, launch, impact, input,
-        launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
+        launchWorld, impactWorld, predictedImpactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
         weapon,speed:solution?solution.speed:null,at,geometry,
         prediction:{model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
           delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
@@ -914,16 +904,8 @@ function createShotCalibration(){
   function attachMenu(root){
     if(!root||disposed)return false;if(menuFolder&&menuRoot===root)return true;
     menuRoot=root;menuFolder=root.addFolder('AimBot');const ui={...settings,reset(){api.resetSettings();for(const c of menuControls){ui[c.property]=settings[c.property];c.updateDisplay();}}};
-    function add(key,label,range,help){const c=(range?menuFolder.add(ui,key,...range):menuFolder.add(ui,key)).name(label);c.domElement.title=help;menuControls.push(c);c.onChange(value=>{try{configure({[key]:value});requestFreshUpdate();}catch{ui[key]=settings[key];c.updateDisplay();}});return c;}
+    function add(key,label,range,help){const c=(range?menuFolder.add(ui,key,...range):menuFolder.add(ui,key)).name(label);c.domElement.title=help;menuControls.push(c);c.onChange(value=>{try{configure({[key]:value});}catch{ui[key]=settings[key];c.updateDisplay();}});return c;}
     add('maxDistance','Дистанция (0 = авто)',[0,5000,10],'Максимальная дальность захвата в игровых единицах. 0 — дальность текущего оружия.');
-    add('targetPredictionCoefficient','Прогноз цели',[0,2,.01],'0 — текущая позиция цели; 1 — обычное упреждение; меньше 1 — линия ближе к цели.');
-    add('maxPredictionMs','Предел прогноза, мс',[0,1500,5],'Ограничить время предсказания движения цели. 0 — без ограничения.');
-    add('autoSelfMotion','Копьё: авто движения',null,'Автоучёт для копья при нулевой ручной задержке. Для огнестрельного оружия учёт движения всегда автоматический.');
-    add('spearMuzzleSide','Копьё: ствол вбок',[-100,100,1],'Отдельная боковая поправка только для копья. С другим оружием используется общий Ствол: вбок.');
-    add('selfMotionMs','Копьё: движение, мс',[0,250,1],'Ручное окно поправки только для копья. 0 — режим автоучёта копья. На огнестрельное оружие это поле не влияет.');
-    add('selfMotionCoefficient','Сила учёта движения',[0,2,.01],'Единственная настройка силы автоматической поправки для огнестрельного оружия: 0 — выключить, 1 — обычная сила; больше 1 — усилить. Также масштабирует поправку копья.');
-    add('muzzleForward','Ствол: вперёд',[-100,100,1],'Добавочный сдвиг точки вылета вдоль оружия, в игровых единицах. 0 — без ручной поправки.');
-    add('muzzleSide','Ствол: вбок',[-100,100,1],'Добавочный сдвиг точки вылета поперёк оружия, в игровых единицах. Знак меняет сторону.');
     add('distanceCoefficient','Коэф. упреждения',[0,2,.01],'1 — обычный расчёт. Меньше — меньше упреждение движения, больше — больше.');
     add('bulletSpeedCoefficient','Коэф. скорости пули',[.25,3,.01],'Умножает скорость текущего оружия: больше скорость — меньше упреждение.');
     add('predictionAutoSpeed','Автоскорость пули',null,'Брать скорость из текущего оружия и подтверждённых наблюдений снарядов.');
@@ -941,7 +923,7 @@ function createShotCalibration(){
     version:"0.9.8",
     get settings(){return Object.freeze({...settings});},
     configure,attachMenu,
-    resetSettings(){return configure(Object.fromEntries(["rapidReversalEnabled","predictionAutoSpeed","autoSelfMotion",...Object.keys(limits)].map(k=>[k,defaults[k]])));},
+    resetSettings(){return configure(Object.fromEntries(["rapidReversalEnabled","predictionAutoSpeed",...Object.keys(limits)].map(k=>[k,defaults[k]])));},
     get key() { return toggleKey; },
     setKey(value) {
       if(disposed)return false;
