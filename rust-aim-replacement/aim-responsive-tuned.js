@@ -907,7 +907,7 @@ function createShotCalibration(){
         launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
         weapon,speed:solution?solution.speed:null,at,geometry,
         collision:solution?{source:'client-estimate',projectileRadius,bodyRadius,contactRadius:solution.contactRadius,targetCenterWorld:{x:solution.targetX,y:solution.targetY},contactWorld:impactWorld}:null,
-        prediction:{shooterSource:renderedSelf?'native-local-frames':'native-packets',selfVx:solution?.selfVelocity?.x??0,selfVy:solution?.selfVelocity?.y??0,model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
+        prediction:{bulletSpeedCoefficient:settings.bulletSpeedCoefficient,distanceCoefficient:settings.distanceCoefficient,shooterSource:renderedSelf?'native-local-frames':'native-packets',selfVx:solution?.selfVelocity?.x??0,selfVy:solution?.selfVelocity?.y??0,model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
           delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
           snapshotAgeSeconds:targetMotion?.age??0,source:serverFeed&&serverObservedIds.has(ownId)&&serverObservedIds.has(target.id)?'native-packets':'render-fallback',speedSource:solution?.source}};
       drawGuides(rect,impact,launch);
@@ -917,10 +917,10 @@ function createShotCalibration(){
   function attachMenu(root){
     if(!root||disposed)return false;if(menuFolder&&menuRoot===root)return true;
     menuRoot=root;menuFolder=root.addFolder('AimBot');const ui={...settings,reset(){api.resetSettings();for(const c of menuControls){ui[c.property]=settings[c.property];c.updateDisplay();}}};
-    function add(key,label,range,help){const c=(range?menuFolder.add(ui,key,...range):menuFolder.add(ui,key)).name(label);c.domElement.title=help;menuControls.push(c);c.onChange(value=>{try{configure({[key]:value});}catch{ui[key]=settings[key];c.updateDisplay();}});return c;}
+    function add(key,label,range,help){const c=(range?menuFolder.add(ui,key,...range):menuFolder.add(ui,key)).name(label);c.domElement.title=help;menuControls.push(c);if(key==='bulletSpeedCoefficient'||key==='distanceCoefficient'){const label=c.domElement.closest('.cr')?.querySelector('.property-name');if(label)label.style.fontSize='10px';}c.onChange(value=>{try{configure({[key]:value});requestFreshUpdate();}catch{ui[key]=settings[key];c.updateDisplay();}});return c;}
     add('maxDistance','Дистанция (0 = авто)',[0,5000,10],'Максимальная дальность захвата в игровых единицах. 0 — дальность текущего оружия.');
-    add('distanceCoefficient','Коэф. упреждения',[0,2,.01],'1 — обычный расчёт. Меньше — меньше упреждение движения, больше — больше.');
-    add('bulletSpeedCoefficient','Коэф. скорости пули',[.25,3,.01],'Умножает скорость текущего оружия: больше скорость — меньше упреждение.');
+    add('distanceCoefficient','DistanceCoefficient',[0,2,.01],'Масштаб движения цели за время полёта: 1 — обычный расчёт, 0.5 — половина, 0 — без упреждения за полёт. Дальность захвата и твою скорость не меняет.');
+    add('bulletSpeedCoefficient','BulletSpeedCoefficient',[.25,3,.01],'Расчётная скорость = скорость оружия × коэффициент. 1 — штатная; выше 1 — меньше упреждение, ниже 1 — больше. Скорость реальных пуль не меняется.');
     add('predictionAutoSpeed','Автоскорость пули',null,'Брать скорость из текущего оружия и подтверждённых наблюдений снарядов.');
     add('manualBulletSpeed','Ручная скорость',[100,20000,10],'Используется, когда автоскорость выключена. Игровые единицы в секунду.');
     add('predictionLatencyMs','Задержка, мс',[0,300,1],'Добавочная компенсация задержки. 0 — без ручной поправки.');

@@ -87,6 +87,15 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
     const right={id:__standaloneVisualAim.target?.id,angle:__standaloneVisualAim.shot?.nativeAngle};return {left,right};
    }finally{globalThis.__standaloneAimRead=read;}
   });assert.equal(report.pointerSnap.left.id,11);assert.equal(report.pointerSnap.right.id,9);assert.ok(Math.abs(Math.cos(report.pointerSnap.left.angle)+1)<.01);assert.ok(Math.abs(report.pointerSnap.right.angle)<.1);
+  report.coefficients=await page.evaluate(async()=>{
+   const read=__standaloneAimRead,folder=__devastMod.menu.__folders.AimBot,base=performance.now()-450,epoch=960,rows=[];
+   for(let i=0;i<8;i++){rows.push({sequence:2*i+1,at:base+i*50,type:0,id:7,generation:99,entityId:0,x:1000,y:1000,weapon:10,active:true});rows.push({sequence:2*i+2,at:base+i*50,type:0,id:9,generation:99,entityId:0,x:1180,y:1000+i*10,weapon:0,active:true});}
+   globalThis.__standaloneAimRead=(after=0)=>({...read(),players:[{id:9,entityId:0,generation:99,x:1180,y:1070,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:16,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
+   const dc=folder.__controllers.find(c=>c.property==='distanceCoefficient'),bc=folder.__controllers.find(c=>c.property==='bulletSpeedCoefficient');
+   const sample=()=>{const s=__standaloneVisualAim.shot,a=s.nativeAngle;return {speed:s.speed,targetY:s.collision.targetCenterWorld.y,point:{...s.impactWorld},flight:s.flightSeconds,distanceCoefficient:s.prediction.distanceCoefficient,bulletSpeedCoefficient:s.prediction.bulletSpeedCoefficient,guideError:Math.abs(__guideEndpoint.y-s.impact.y),rayError:Math.abs((s.impactWorld.x-s.launchWorld.x)*Math.sin(a)-(s.impactWorld.y-s.launchWorld.y)*Math.cos(a))};};
+   try{bc.setValue(1);dc.setValue(0);await Promise.resolve();const zero=sample();dc.setValue(.5);await Promise.resolve();const half=sample();dc.setValue(1);await Promise.resolve();const full=sample();bc.setValue(2);await Promise.resolve();const fast=sample();return {zero,half,full,fast,labels:[bc.domElement.closest('.cr').querySelector('.property-name').textContent,dc.domElement.closest('.cr').querySelector('.property-name').textContent]};}
+   finally{globalThis.__standaloneAimRead=read;bc.setValue(1);dc.setValue(1);}
+  });assert.ok(report.coefficients.zero.targetY<report.coefficients.half.targetY);assert.ok(report.coefficients.half.targetY<report.coefficients.full.targetY);assert.ok(report.coefficients.fast.targetY<report.coefficients.full.targetY);assert.equal(report.coefficients.full.speed,1400);assert.equal(report.coefficients.fast.speed,2800);assert.deepEqual(report.coefficients.labels,['BulletSpeedCoefficient','DistanceCoefficient']);for(const key of ['zero','half','full','fast']){assert.ok(report.coefficients[key].guideError<1e-8);assert.ok(report.coefficients[key].rayError<1e-8);}
   report.localMovement=await page.evaluate(async()=>{
    const read=__standaloneAimRead,results=[];let epoch=940;
    try{for(const [vx,vy]of [[200,0],[-200,0],[0,200],[0,-200]]){

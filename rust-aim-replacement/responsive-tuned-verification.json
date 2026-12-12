@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "34c1d4bfe12a6dc5d57070da71417366ddadffd50d71c995a0aa78f63f4d76fa",
-  "overrideSha256": "28a75fc3f8d4b8a5d51ccd361e851ba4ba4d68238b1a179be766ba36614d250c",
+  "clientSha256": "01ff3321533b8e848dac190421471d0dc3d35f36d5ba71e94f69a0ac690bcd3f",
+  "overrideSha256": "3431b47f4c3af4000c332f534305e7222b5fd322f6580e8acab1b6444730a7f6",
   "onlyAimChanged": true,
   "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
-  "unitTests": 13,
+  "unitTests": 16,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "34c1d4bfe12a6dc5d57070da71417366ddadffd50d71c995a0aa78f63f4d76fa",
+    "client_sha256": "01ff3321533b8e848dac190421471d0dc3d35f36d5ba71e94f69a0ac690bcd3f",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -214,6 +214,64 @@
         "id": 9,
         "angle": 0
       }
+    },
+    "coefficients": {
+      "zero": {
+        "speed": 1400,
+        "targetY": 1090.060000000894,
+        "point": {
+          "x": 1153.1707624555297,
+          "y": 1076.636438149344
+        },
+        "flight": 0.12233782710398182,
+        "distanceCoefficient": 0,
+        "bulletSpeedCoefficient": 1,
+        "guideError": 0,
+        "rayError": 0
+      },
+      "half": {
+        "speed": 1400,
+        "targetY": 1102.9071436526276,
+        "point": {
+          "x": 1153.9558227540808,
+          "y": 1088.0175220461815
+        },
+        "flight": 0.12667143652031584,
+        "distanceCoefficient": 0.5,
+        "bulletSpeedCoefficient": 1,
+        "guideError": 0,
+        "rayError": 0
+      },
+      "full": {
+        "speed": 1400,
+        "targetY": 1116.634966780905,
+        "point": {
+          "x": 1154.82338692982,
+          "y": 1100.3212255081485
+        },
+        "flight": 0.1317748339060153,
+        "distanceCoefficient": 1,
+        "bulletSpeedCoefficient": 1,
+        "guideError": 0,
+        "rayError": 0
+      },
+      "fast": {
+        "speed": 2800,
+        "targetY": 1102.9693494415824,
+        "point": {
+          "x": 1153.9597011751455,
+          "y": 1088.0729459456952
+        },
+        "flight": 0.06334674720791228,
+        "distanceCoefficient": 1,
+        "bulletSpeedCoefficient": 2,
+        "guideError": 0,
+        "rayError": 1.4210854715202004e-14
+      },
+      "labels": [
+        "BulletSpeedCoefficient",
+        "DistanceCoefficient"
+      ]
     },
     "localMovement": [
       {
@@ -628,5 +686,72 @@
         }
       }
     ]
+  },
+  "coefficients": {
+    "bulletSpeedCoefficient": "Multiplies nominal, observed or manual projectile speed once; does not change physical game bullets",
+    "distanceCoefficient": "Scales target displacement over projectile flight; snapshot age/latency correction remains separate; does not scale shooter movement or selection range",
+    "labels": [
+      "BulletSpeedCoefficient",
+      "DistanceCoefficient"
+    ],
+    "menuUpdate": "coalesced microtask on controller change",
+    "browserChecks": {
+      "zero": {
+        "speed": 1400,
+        "targetY": 1090.060000000894,
+        "point": {
+          "x": 1153.1707624555297,
+          "y": 1076.636438149344
+        },
+        "flight": 0.12233782710398182,
+        "distanceCoefficient": 0,
+        "bulletSpeedCoefficient": 1,
+        "guideError": 0,
+        "rayError": 0
+      },
+      "half": {
+        "speed": 1400,
+        "targetY": 1102.9071436526276,
+        "point": {
+          "x": 1153.9558227540808,
+          "y": 1088.0175220461815
+        },
+        "flight": 0.12667143652031584,
+        "distanceCoefficient": 0.5,
+        "bulletSpeedCoefficient": 1,
+        "guideError": 0,
+        "rayError": 0
+      },
+      "full": {
+        "speed": 1400,
+        "targetY": 1116.634966780905,
+        "point": {
+          "x": 1154.82338692982,
+          "y": 1100.3212255081485
+        },
+        "flight": 0.1317748339060153,
+        "distanceCoefficient": 1,
+        "bulletSpeedCoefficient": 1,
+        "guideError": 0,
+        "rayError": 0
+      },
+      "fast": {
+        "speed": 2800,
+        "targetY": 1102.9693494415824,
+        "point": {
+          "x": 1153.9597011751455,
+          "y": 1088.0729459456952
+        },
+        "flight": 0.06334674720791228,
+        "distanceCoefficient": 1,
+        "bulletSpeedCoefficient": 2,
+        "guideError": 0,
+        "rayError": 1.4210854715202004e-14
+      },
+      "labels": [
+        "BulletSpeedCoefficient",
+        "DistanceCoefficient"
+      ]
+    }
   }
 }
