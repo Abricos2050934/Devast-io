@@ -89,13 +89,13 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
    }finally{globalThis.__standaloneAimRead=read;}
   });assert.equal(report.pointerSnap.left.id,11);assert.equal(report.pointerSnap.right.id,9);assert.ok(Math.abs(Math.cos(report.pointerSnap.left.angle)+1)<.01);assert.ok(Math.abs(report.pointerSnap.right.angle)<.1);
   report.nativeRay=await page.evaluate(async()=>{
-   const sync=__standaloneAimSyncAngle;const offset=.025;
-   try{globalThis.__standaloneAimSyncAngle=(x,y)=>sync(x*Math.cos(offset)-y*Math.sin(offset),x*Math.sin(offset)+y*Math.cos(offset));
+   const sync=__standaloneAimSyncAngle;const offset=.025;let calls=0;
+   try{globalThis.__standaloneAimSyncAngle=(x,y)=>{calls++;return sync(x*Math.cos(offset)-y*Math.sin(offset),x*Math.sin(offset)+y*Math.cos(offset));};
     document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();
     const s=__standaloneVisualAim.shot,a=s.nativeAngle;
-    return {cross:(s.impactWorld.x-s.launchWorld.x)*Math.sin(a)-(s.impactWorld.y-s.launchWorld.y)*Math.cos(a),guideError:Math.abs(__guideEndpoint.y-s.impact.y),predictionDifference:Math.hypot(s.predictedImpactWorld.x-s.impactWorld.x,s.predictedImpactWorld.y-s.impactWorld.y)};
+    return {calls,cross:(s.impactWorld.x-s.launchWorld.x)*Math.sin(a)-(s.impactWorld.y-s.launchWorld.y)*Math.cos(a),guideError:Math.abs(__guideEndpoint.y-s.impact.y),predictionDifference:Math.hypot(s.predictedImpactWorld.x-s.impactWorld.x,s.predictedImpactWorld.y-s.impactWorld.y)};
    }finally{globalThis.__standaloneAimSyncAngle=sync;}
-  });assert.ok(Math.abs(report.nativeRay.cross)<1e-8);assert.ok(report.nativeRay.guideError<1e-8);assert.ok(report.nativeRay.predictionDifference>1);
+  });assert.ok(Math.abs(report.nativeRay.cross)<1e-8);assert.ok(report.nativeRay.guideError<1e-8);assert.ok(report.nativeRay.predictionDifference<1e-8);assert.equal(report.nativeRay.calls,2);
   report.removedControls=await page.evaluate(()=>{const removed=['targetPredictionCoefficient','maxPredictionMs','selfMotionMs','selfMotionCoefficient','muzzleForward','muzzleSide','spearMuzzleSide','autoSelfMotion'];return {present:removed.filter(k=>k in __standaloneVisualAim.settings),rejected:removed.filter(k=>{try{__standaloneVisualAim.configure({[k]:1});return false;}catch{return true;}}).length};});assert.equal(report.removedControls.present.length,0);assert.equal(report.removedControls.rejected,8);
   report.packetResponse=await page.evaluate(async()=>{
     const originalRead=globalThis.__standaloneAimRead,originalSync=globalThis.__standaloneAimSyncAngle;

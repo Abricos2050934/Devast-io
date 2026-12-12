@@ -738,8 +738,23 @@ function createShotCalibration(){
   function dropTarget(reason = 'waiting-target') {
     locked = null; status = reason; clearCommand(); clearGuides();
   }
-  function move(clientX, clientY, direction) {
-    if (typeof globalThis.__standaloneAimSyncAngle === 'function') return globalThis.__standaloneAimSyncAngle(direction?.x,direction?.y);
+  function move(clientX, clientY, direction, desiredAngle) {
+    if (typeof globalThis.__standaloneAimSyncAngle === 'function') {
+      let x=direction?.x,y=direction?.y;
+      let applied=globalThis.__standaloneAimSyncAngle(x,y);
+      // The predicted guide point is authoritative. Correct native input to
+      // its angle rather than rotating the guide toward a different angle.
+      if(Number.isFinite(desiredAngle)&&Number.isFinite(x)&&Number.isFinite(y)){
+        for(let i=0;i<2&&Number.isFinite(applied);i++){
+          const error=Math.atan2(Math.sin(desiredAngle-applied),Math.cos(desiredAngle-applied));
+          if(Math.abs(error)<1e-8)break;
+          const c=Math.cos(error),s=Math.sin(error),nextX=x*c-y*s;
+          y=x*s+y*c;x=nextX;
+          applied=globalThis.__standaloneAimSyncAngle(x,y);
+        }
+      }
+      return applied;
+    }
     globalThis.__standaloneAimSetVector?.(direction?.x, direction?.y);
     canvas.dispatchEvent(new MouseEvent('mousemove', {bubbles: true, clientX, clientY, buttons: pointer?.buttons || 0, view: window}));
     return globalThis.__standaloneAimSyncAngle?.(direction?.x, direction?.y);
@@ -879,17 +894,9 @@ function createShotCalibration(){
       const input = {x: (native.inputOriginX + impactWorld.x - launchWorld.x) * native.scale / native.inputRatioX,
         y: (native.inputOriginY + impactWorld.y - launchWorld.y) * native.scale / native.inputRatioY};
       const nativeAngle = move(rect.left + input.x, rect.top + input.y,
-        {x: impactWorld.x - launchWorld.x, y: impactWorld.y - launchWorld.y});
-      // Show the ray actually applied by native input, including its muzzle
-      // offset. Prediction remains available separately for diagnostics.
+        {x: impactWorld.x - launchWorld.x, y: impactWorld.y - launchWorld.y},
+        solution?solution.angle*Math.PI/180:Math.atan2(impactWorld.y-launchWorld.y,impactWorld.x-launchWorld.x));
       const predictedImpactWorld={...impactWorld};
-      if(solution&&Number.isFinite(nativeAngle)){
-        const dx=Math.cos(nativeAngle),dy=Math.sin(nativeAngle);
-        const forward=solution.muzzleForward,side=solution.muzzleSide;
-        launchWorld={x:native.ownX+dx*forward-dy*side,y:native.ownY+dy*forward+dx*side};
-        impactWorld={x:launchWorld.x+dx*solution.speed*solution.flight,y:launchWorld.y+dy*solution.speed*solution.flight};
-        launch=project(launchWorld);impact=project(impactWorld);
-      }
       commanding = true; status = solution ? 'tracking' : 'tracking-direct';
       lastShot = {target: {...locked}, mode: solution ? 'projectile' : 'direct', origin, launch, impact, input,
         launchWorld, impactWorld, predictedImpactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,

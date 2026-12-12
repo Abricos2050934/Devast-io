@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "c7a794996a3a82df6279c6b5a7c6fff947b0ee4a98ce1413bb757243c08eef94",
-  "overrideSha256": "c4a34156bae0fc3379db2a288ed8b9f4787c640233e10bbcd39af270974886fd",
+  "clientSha256": "eef0777cf924cd7818423dc9f500c48c725976c95d9c3ceff0ea3464b11030e0",
+  "overrideSha256": "fb51a96d3dd4ce5b892587c04dafe9efd778b5a0a8eca0403b1029ef9d0a302e",
   "onlyAimChanged": true,
   "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
-  "unitTests": 10,
+  "unitTests": 13,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "c7a794996a3a82df6279c6b5a7c6fff947b0ee4a98ce1413bb757243c08eef94",
+    "client_sha256": "eef0777cf924cd7818423dc9f500c48c725976c95d9c3ceff0ea3464b11030e0",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -212,9 +212,10 @@
       }
     },
     "nativeRay": {
+      "calls": 2,
       "cross": 0,
       "guideError": 0,
-      "predictionDifference": 4.49988281341553
+      "predictionDifference": 0
     },
     "removedControls": {
       "present": [],
@@ -390,5 +391,10 @@
     "predictionLatencyMs",
     "reset"
   ],
-  "nativeRay": "Guide follows angle returned by native input and its physical muzzle ray; original predicted point retained separately for diagnostics."
+  "nativeRay": "Prediction point remains fixed. Native input angle is compared with desired solver angle; up to two bounded corrective rotations align native input with the predicted guide. No packet transport interception.",
+  "directionTests": {
+    "biasedInputCases": 54,
+    "matchingInputCalls": 1,
+    "manualRestore": "passed"
+  }
 }
