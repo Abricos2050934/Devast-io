@@ -1,10 +1,10 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "563041a106e0140a866aaf3cf9152359376b3267728bc3e8b7a0ae521d4d5821",
-  "overrideSha256": "cf4b0d334439f1546e2252f4fb77e2155e13254ce0ceb3b3f9e33a3adea837c8",
+  "clientSha256": "71f06e3a1d544f1181ffb3787266b248f85ffcdc1264c34ce91a9cc415602835",
+  "overrideSha256": "0d28877f39e8c5fbd76234444f06c8c07fbd5bd83af48aee640ddf74f33feaf9",
   "onlyAimChanged": true,
   "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
-  "unitTests": 13,
+  "unitTests": 15,
   "accuracy": {
     "scope": "independent synthetic trajectories, not a live hit rate",
     "turnAccuracy": {
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "563041a106e0140a866aaf3cf9152359376b3267728bc3e8b7a0ae521d4d5821",
+    "client_sha256": "71f06e3a1d544f1181ffb3787266b248f85ffcdc1264c34ce91a9cc415602835",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -178,6 +178,8 @@
       "maxDistance",
       "targetPredictionCoefficient",
       "maxPredictionMs",
+      "autoSelfMotion",
+      "spearMuzzleSide",
       "selfMotionMs",
       "selfMotionCoefficient",
       "muzzleForward",
@@ -230,6 +232,8 @@
         "distanceCoefficient": 1,
         "targetPredictionCoefficient": 0.6,
         "maxPredictionMs": 100,
+        "autoSelfMotion": true,
+        "spearMuzzleSide": 0,
         "selfMotionCoefficient": 0.5,
         "selfMotionMs": 40,
         "muzzleForward": 15,
@@ -252,6 +256,8 @@
         "distanceCoefficient": 1,
         "targetPredictionCoefficient": 1,
         "maxPredictionMs": 0,
+        "autoSelfMotion": true,
+        "spearMuzzleSide": 0,
         "selfMotionCoefficient": 1,
         "selfMotionMs": 0,
         "muzzleForward": 0,
@@ -265,6 +271,24 @@
         "videoDelaySendMs": 20
       }
     },
+    "weaponSide": [
+      {
+        "weapon": 5,
+        "side": 27.999999999999936
+      },
+      {
+        "weapon": 10,
+        "side": -12.000000000000007
+      },
+      {
+        "weapon": 37,
+        "side": -12.000000000000007
+      },
+      {
+        "weapon": 5,
+        "side": 27.999999999999936
+      }
+    ],
     "packetResponse": {
       "anchors": [
         {
@@ -355,6 +379,8 @@
       "distanceCoefficient": 1.1,
       "targetPredictionCoefficient": 0.6,
       "maxPredictionMs": 120,
+      "autoSelfMotion": true,
+      "spearMuzzleSide": 28,
       "selfMotionCoefficient": 0.5,
       "selfMotionMs": 35,
       "muzzleForward": 12,
@@ -374,7 +400,7 @@
       "errors": []
     }
   },
-  "limitations": "Manual correction values are user tuning, not measured server physics. Controlled solver/browser tests passed; live hit rate not measured. Default fallback predictor benchmark covers 2400 synthetic trajectories.",
+  "limitations": "Automatic motion correction is a bounded client-side estimate, not measured server latency. Controlled tests and browser checks passed; live hit rate not measured.",
   "previousBuildLiveCheck": {
     "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
     "result": {
@@ -460,5 +486,28 @@
     "persistence": "browser verified",
     "reset": "browser verified",
     "guideAndNativeRay": "browser verified"
+  },
+  "autoMotion": {
+    "defaultEnabled": true,
+    "maximumWindowMs": 35,
+    "method": "Observed shooter velocity and snapshot age minus already-rendered along-velocity displacement; no inferred RTT",
+    "tests": [
+      "four directions",
+      "stop",
+      "already-rendered displacement",
+      "bounded additional correction"
+    ]
+  },
+  "spearSide": {
+    "weaponId": 5,
+    "setting": "spearMuzzleSide",
+    "browserSwitches": [
+      5,
+      10,
+      37,
+      5
+    ],
+    "persistence": "passed",
+    "migration": "Prior general side copied if no spear setting is saved"
   }
 }

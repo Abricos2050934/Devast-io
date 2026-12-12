@@ -29,3 +29,27 @@ test('manual muzzle offsets change the launch and angle consistently with the dr
   assert.ok(Math.abs(r.ox+Math.cos(angle)*1400*r.flight-r.x)<1e-6);assert.ok(Math.abs(r.oy+Math.sin(angle)*1400*r.flight-r.y)<1e-6);
  }
 });
+
+test('automatic movement follows each direction, subtracts rendered displacement and bounds correction',()=>{
+ for(const velocity of [{x:200,y:0},{x:-200,y:0},{x:0,y:200},{x:0,y:-200}]){
+  let now=1000;const aim=ctx.f({...parts.settings},()=>now);
+  for(let i=0;i<8;i++){now=1000+i*50;aim.track('self',1000+velocity.x*(i-7)*.05,1000+velocity.y*(i-7)*.05,true,{weapon:10});aim.track('enemy',1500,1000,true);}
+  now+=100;
+  for(const renderedTime of [0,.08,.1]){
+   const start={x:1000+velocity.x*renderedTime,y:1000+velocity.y*renderedTime};
+   const r=aim.resolve('self','enemy',{weapon:10,speed:1400,range:900,shooterPosition:start});
+   const dt=Math.min(.035,Math.max(0,.1-renderedTime));
+   assert.ok(Math.abs(r.ox-start.x-velocity.x*dt)<1e-7);assert.ok(Math.abs(r.oy-start.y-velocity.y*dt)<1e-7);
+  }
+  now+=50;const last=aim.motion('self');aim.track('self',last.x,last.y,true,{weapon:10});
+  const stopped=aim.resolve('self','enemy',{weapon:10,speed:1400,range:900,shooterPosition:{x:1000,y:1000}});assert.equal(stopped.ox,1000);assert.equal(stopped.oy,1000);
+ }
+});
+test('spear side is selected by equipped weapon and restores other weapons on every switch',()=>{
+ let now=1000;const aim=ctx.f({...parts.settings,spearMuzzleSide:28,muzzleSide:-12},()=>now);
+ for(let i=0;i<8;i++){now+=50;aim.track('self',1000,1000,true,{weapon:5});aim.track('enemy',1450,1100,true);}
+ for(const weapon of [5,10,37,5,10]){
+  const r=aim.resolve('self','enemy',{weapon,speed:weapon===5?500:1400,range:900,shooterPosition:{x:1000,y:1000}}),a=r.angle*Math.PI/180;
+  assert.ok(r.valid);const side=-(r.ox-1000)*Math.sin(a)+(r.oy-1000)*Math.cos(a);assert.ok(Math.abs(side-(weapon===5?28:-12))<1e-7);
+ }
+});
