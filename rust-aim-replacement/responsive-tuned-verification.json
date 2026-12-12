@@ -1,7 +1,7 @@
 {
   "inputClientSha256": "0e4a0c33f1c2f507672c610181af4ee96982bb9ce159f9bd4a9d177a67f1d0e4",
-  "clientSha256": "219d73bcbe4bdae3717f9b8bebf2119ba93ee0aa00ef6c406b06c5b170511142",
-  "overrideSha256": "da447fcd53532087466a29733f3752098ba3c8b2c27ae4d006816ae9ae2a0bca",
+  "clientSha256": "34c1d4bfe12a6dc5d57070da71417366ddadffd50d71c995a0aa78f63f4d76fa",
+  "overrideSha256": "28a75fc3f8d4b8a5d51ccd361e851ba4ba4d68238b1a179be766ba36614d250c",
   "onlyAimChanged": true,
   "preservationCheck": "Builder restores original aim module and asserts byte-for-byte equality with input client",
   "unitTests": 13,
@@ -72,7 +72,7 @@
   "browser": {
     "status": "passed",
     "browser": "chromium",
-    "client_sha256": "219d73bcbe4bdae3717f9b8bebf2119ba93ee0aa00ef6c406b06c5b170511142",
+    "client_sha256": "34c1d4bfe12a6dc5d57070da71417366ddadffd50d71c995a0aa78f63f4d76fa",
     "mode": "Full Rust host + configurable 0.9.8 aim; controlled native metadata and scene; no live game server",
     "optionalAnimations": false,
     "host": {
@@ -215,8 +215,94 @@
         "angle": 0
       }
     },
+    "localMovement": [
+      {
+        "vx": 200,
+        "vy": 0,
+        "moving": {
+          "vx": 199.99999999999574,
+          "vy": 0,
+          "source": "native-local-frames"
+        },
+        "stopped": {
+          "vx": 0,
+          "vy": 0,
+          "launch": {
+            "x": 1000,
+            "y": 1000
+          }
+        },
+        "reversed": {
+          "vx": -199.99999999999574,
+          "vy": 0
+        }
+      },
+      {
+        "vx": -200,
+        "vy": 0,
+        "moving": {
+          "vx": -200.0000000000135,
+          "vy": 0,
+          "source": "native-local-frames"
+        },
+        "stopped": {
+          "vx": 0,
+          "vy": 0,
+          "launch": {
+            "x": 1000,
+            "y": 1000
+          }
+        },
+        "reversed": {
+          "vx": 199.99999999999574,
+          "vy": 0
+        }
+      },
+      {
+        "vx": 0,
+        "vy": 200,
+        "moving": {
+          "vx": 0,
+          "vy": 199.99999999999574,
+          "source": "native-local-frames"
+        },
+        "stopped": {
+          "vx": 0,
+          "vy": 0,
+          "launch": {
+            "x": 1000,
+            "y": 1000
+          }
+        },
+        "reversed": {
+          "vx": 0,
+          "vy": -199.99999999999574
+        }
+      },
+      {
+        "vx": 0,
+        "vy": -200,
+        "moving": {
+          "vx": 0,
+          "vy": -200.0000000000135,
+          "source": "native-local-frames"
+        },
+        "stopped": {
+          "vx": 0,
+          "vy": 0,
+          "launch": {
+            "x": 1000,
+            "y": 1000
+          }
+        },
+        "reversed": {
+          "vx": 0,
+          "vy": 199.99999999999574
+        }
+      }
+    ],
     "stopResponse": {
-      "moving": 1116.3964511709962,
+      "moving": 1116.3747693689359,
       "stopped": 1071,
       "guideY": 459.9920643119142,
       "impactY": 459.9920643119142,
@@ -301,7 +387,7 @@
       "errors": []
     }
   },
-  "limitations": "Client descriptor radii and native visual intersection were studied and checked in Chromium. Server collision logic and true projectile age/spawn depth are unavailable. 216 analytic cases verify specified geometry, not live accuracy. The legacy 2400-case benchmark does not exercise contactRadius mode. No live hit-rate measurement.",
+  "limitations": "Local actor coordinates are client-side and may be interpolated. No server shot timestamp, server collider or live hit-rate measurement is available. Tests establish model and client direction consistency, not guaranteed combat hits.",
   "previousBuildLiveCheck": {
     "clientSha256": "d7d852db0ae2f57b4037a93a791c49f3c73f418586a2841124cf932d6a1a5fcd",
     "result": {
@@ -395,7 +481,7 @@
     ]
   },
   "restoredFrom": "1a0cdf8",
-  "restoreCheck": "Base is restored 1a0cdf8 with immediate-stop recognition and client-estimated projectile contact solving. Original menu retained.",
+  "restoreCheck": "Restored attachment-based prediction plus stop recognition, client-estimated contact solving and separate fresh local shooter tracking; original menu retained.",
   "stopResponse": {
     "scenarios": 24,
     "resumeOnFirstMovement": true,
@@ -445,5 +531,102 @@
       "spread and obstacles"
     ],
     "fallback": "no confirmed side offset uses centre origin; no body dimensions uses previous centre intercept"
+  },
+  "localShooterTracking": {
+    "source": "native local actor frames, separate from target packet track",
+    "freshnessLimitMs": 100,
+    "fallback": "original packet-based shooter motion when a fresh frame is unavailable",
+    "checks": [
+      "four movement directions",
+      "stop while server still reports moving",
+      "direction reversal while server still reports moving",
+      "original weapon and target behavior"
+    ],
+    "results": [
+      {
+        "vx": 200,
+        "vy": 0,
+        "moving": {
+          "vx": 199.99999999999574,
+          "vy": 0,
+          "source": "native-local-frames"
+        },
+        "stopped": {
+          "vx": 0,
+          "vy": 0,
+          "launch": {
+            "x": 1000,
+            "y": 1000
+          }
+        },
+        "reversed": {
+          "vx": -199.99999999999574,
+          "vy": 0
+        }
+      },
+      {
+        "vx": -200,
+        "vy": 0,
+        "moving": {
+          "vx": -200.0000000000135,
+          "vy": 0,
+          "source": "native-local-frames"
+        },
+        "stopped": {
+          "vx": 0,
+          "vy": 0,
+          "launch": {
+            "x": 1000,
+            "y": 1000
+          }
+        },
+        "reversed": {
+          "vx": 199.99999999999574,
+          "vy": 0
+        }
+      },
+      {
+        "vx": 0,
+        "vy": 200,
+        "moving": {
+          "vx": 0,
+          "vy": 199.99999999999574,
+          "source": "native-local-frames"
+        },
+        "stopped": {
+          "vx": 0,
+          "vy": 0,
+          "launch": {
+            "x": 1000,
+            "y": 1000
+          }
+        },
+        "reversed": {
+          "vx": 0,
+          "vy": -199.99999999999574
+        }
+      },
+      {
+        "vx": 0,
+        "vy": -200,
+        "moving": {
+          "vx": 0,
+          "vy": -200.0000000000135,
+          "source": "native-local-frames"
+        },
+        "stopped": {
+          "vx": 0,
+          "vy": 0,
+          "launch": {
+            "x": 1000,
+            "y": 1000
+          }
+        },
+        "reversed": {
+          "vx": 0,
+          "vy": 199.99999999999574
+        }
+      }
+    ]
   }
 }

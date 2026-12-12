@@ -87,6 +87,21 @@ const cameraHeader=/function\s+ρᚃ︋\s*\(/g;assert.equal([...base.matchAll(ca
     const right={id:__standaloneVisualAim.target?.id,angle:__standaloneVisualAim.shot?.nativeAngle};return {left,right};
    }finally{globalThis.__standaloneAimRead=read;}
   });assert.equal(report.pointerSnap.left.id,11);assert.equal(report.pointerSnap.right.id,9);assert.ok(Math.abs(Math.cos(report.pointerSnap.left.angle)+1)<.01);assert.ok(Math.abs(report.pointerSnap.right.angle)<.1);
+  report.localMovement=await page.evaluate(async()=>{
+   const read=__standaloneAimRead,results=[];let epoch=940;
+   try{for(const [vx,vy]of [[200,0],[-200,0],[0,200],[0,-200]]){
+    epoch++;const base=performance.now()-180;let frameAt=base,x=1000,y=1000;
+    const rows=[];for(let i=0;i<8;i++)rows.push({sequence:i+1,at:base-370+i*50,type:0,id:7,generation:99,entityId:0,x:930+i*10,y:1000,weapon:10,active:true});
+    rows.push({sequence:9,at:base+100,type:0,id:9,generation:99,entityId:0,x:1180,y:1100,weapon:0,active:true});
+    globalThis.__standaloneAimRead=(after=0)=>({...read(),at:frameAt,ownX:x,ownY:y,weapon:10,players:[{id:9,entityId:0,generation:99,x:1180,y:1100,clanAlly:false}],profiles:{10:{speed:1400,range:900}},feedEpoch:epoch,packetSequence:9,observations:rows.filter(r=>r.sequence>after),serverPlayers:rows,lastReceiveAt:performance.now()});
+    const tick=async()=>{document.getElementById('can').dispatchEvent(new PointerEvent('pointermove',{clientX:840,clientY:400,bubbles:true}));await Promise.resolve();return __standaloneVisualAim.shot;};
+    for(let i=0;i<7;i++){frameAt=base+i*20;x=1000+vx*(i-6)*.02;y=1000+vy*(i-6)*.02;await tick();}
+    const moving=__standaloneVisualAim.shot.prediction;
+    frameAt=base+140;const stopped=await tick();
+    frameAt=base+160;x-=vx*.02;y-=vy*.02;const reversed=await tick();
+    results.push({vx,vy,moving:{vx:moving.selfVx,vy:moving.selfVy,source:moving.shooterSource},stopped:{vx:stopped.prediction.selfVx,vy:stopped.prediction.selfVy,launch:stopped.launchWorld},reversed:{vx:reversed.prediction.selfVx,vy:reversed.prediction.selfVy}});
+   }return results;}finally{globalThis.__standaloneAimRead=read;}
+  });for(const row of report.localMovement){assert.equal(row.moving.source,'native-local-frames');assert.ok(Math.abs(row.moving.vx-row.vx)<1e-6);assert.ok(Math.abs(row.moving.vy-row.vy)<1e-6);assert.equal(row.stopped.vx,0);assert.equal(row.stopped.vy,0);assert.equal(row.stopped.launch.x,1000);assert.equal(row.stopped.launch.y,1000);assert.ok(row.reversed.vx*row.vx+row.reversed.vy*row.vy<0);}
   report.stopResponse=await page.evaluate(async()=>{
    const read=__standaloneAimRead,sync=__standaloneAimSyncAngle,epoch=920,base=performance.now()-450;let y=1070,moves=0;
    const rows=[];for(let i=0;i<8;i++){rows.push({sequence:2*i+1,at:base+i*50,type:0,id:7,generation:99,entityId:0,x:1000,y:1000,weapon:10,active:true});rows.push({sequence:2*i+2,at:base+i*50,type:0,id:9,generation:99,entityId:0,x:1180,y:1000+i*10,weapon:0,active:true});}

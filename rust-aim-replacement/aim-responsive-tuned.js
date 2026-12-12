@@ -619,6 +619,7 @@
   return {track,motion,projectile,speedFor,resolve,intercept,sampleRtt,timingInfo,resetTiming(){rttSamples.length=0;},resetReversals(){for(const t of tracks.values())t.reversal=null;},reset(){tracks.clear();projectiles.clear();rttSamples.length=0;}};
 };
   let predictionClock=0, afterSequence=0, feedEpoch=null, fallbackAt=-Infinity;
+  let shooterFrameAt=-Infinity,shooterFrameEpoch=null,shooterFrameOwn=null;
   const inactivePlayers=new Set(),serverObservedIds=new Set();
   const predictor=createPrediction(settings,()=>predictionClock);
   resetReversals=()=>predictor.resetReversals();
@@ -829,6 +830,18 @@ function createShotCalibration(){
       }
       predictionClock=solveAt;
       const selfServer=native.serverPlayers?.find(p=>p.id===ownId);
+      // The local actor keeps updating between network observations. Track it
+      // independently so an old moving packet cannot keep moving the launch
+      // point after the local player has stopped or changed direction.
+      const shooterKey='shooter:'+ownId,frameAt=Number.isFinite(native.at)?Math.min(solveAt,native.at):NaN;
+      if(Number.isFinite(frameAt)&&solveAt-frameAt<=100&&
+         (shooterFrameEpoch!==feedEpoch||shooterFrameOwn!==ownId||frameAt>shooterFrameAt)){
+        predictionClock=frameAt;
+        predictor.track(shooterKey,native.ownX,native.ownY,true,{generation:selfServer?.generation??0,weapon:native.weapon});
+        predictionClock=solveAt;shooterFrameAt=frameAt;shooterFrameEpoch=feedEpoch;shooterFrameOwn=ownId;
+      }
+      const renderedSelf=Number.isFinite(frameAt)&&solveAt-frameAt<=100?predictor.motion(shooterKey):null;
+      const shooterPredictionKey=renderedSelf?shooterKey:'p:'+ownId;
       calibrator.observeSelf({id:ownId,generation:selfServer?.generation??0,weapon:native.weapon,x:native.ownX,y:native.ownY,at:solveAt});
       function retain(id,actor){
         if(inactivePlayers.has(id))return null;
@@ -867,7 +880,7 @@ function createShotCalibration(){
       if (!target) { dropTarget('waiting-target'); return; }
       locked={id:target.id,entityId:target.entityId,generation:target.generation};
       const origin = project({x:native.ownX,y:native.ownY});
-      const selfMotion=retain(ownId,{x:native.ownX,y:native.ownY}),targetMotion=retain(target.id,target);
+      const selfMotion=renderedSelf??retain(ownId,{x:native.ownX,y:native.ownY}),targetMotion=retain(target.id,target);
       const weapon=Number.isInteger(native.weapon)&&native.weapon>=0?native.weapon:selfMotion?.weapon;
       const baseProfile=native.profiles?.[weapon]||{speed:native.speed,range:native.range};
       // The pinned native projectile descriptor has radius 4. The client
@@ -877,7 +890,7 @@ function createShotCalibration(){
       const contactRadius=Math.max(0,bodyRadius-2*projectileRadius);
       const geometry=calibrator.geometry(weapon,solveAt),profile={...baseProfile,weapon,contactRadius,...(geometry?{forward:geometry.forward,side:geometry.side}:{})};
       const projectile=Number.isFinite(profile.speed)&&profile.speed>0&&Number.isFinite(profile.range)&&profile.range>0;
-      const solution=projectile?predictor.resolve('p:'+ownId,'p:'+target.id,profile):null;
+      const solution=projectile?predictor.resolve(shooterPredictionKey,'p:'+target.id,profile):null;
       if(projectile&&!solution?.valid){
         status=solution?.status||'stale-position';clearCommand();clearGuides();return;
       }
@@ -894,7 +907,7 @@ function createShotCalibration(){
         launchWorld, impactWorld, nativeAngle, flightSeconds:solution?solution.flight:null,
         weapon,speed:solution?solution.speed:null,at,geometry,
         collision:solution?{source:'client-estimate',projectileRadius,bodyRadius,contactRadius:solution.contactRadius,targetCenterWorld:{x:solution.targetX,y:solution.targetY},contactWorld:impactWorld}:null,
-        prediction:{model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
+        prediction:{shooterSource:renderedSelf?'native-local-frames':'native-packets',selfVx:solution?.selfVelocity?.x??0,selfVy:solution?.selfVelocity?.y??0,model:solution?.motionModel||'direct',rapidReversal:!!solution?.rapidReversal,vx:solution?.targetVelocity?.x??0,vy:solution?.targetVelocity?.y??0,
           delaySeconds:settings.VideoAimEnabled?(solution?.video?.totalDelayMs??0)/1000:settings.predictionLatencyMs/1000,
           snapshotAgeSeconds:targetMotion?.age??0,source:serverFeed&&serverObservedIds.has(ownId)&&serverObservedIds.has(target.id)?'native-packets':'render-fallback',speedSource:solution?.source}};
       drawGuides(rect,impact,launch);
